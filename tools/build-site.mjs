@@ -330,6 +330,7 @@ function renderSite(data, editorial = {articles: []}, keywordMap = {targets: {}}
   }
 
 
+  add("menu-engineering/index.html","مهندسی منوی رستوران | آزمایشگاه منو داینر","تحلیل فودکاست، حاشیه مشارکت، فروش آیتم‌ها و سناریوهای قیمت‌گذاری برای رستوران‌ها.",`<section class="pagehead wrap"><p class="eyebrow">DINER MENU LAB</p><h1>مهندسی منوی رستوران</h1><p class="lead">منوی سودده فقط فهرست غذا و قیمت نیست. هزینه متغیر هر پرس، محبوبیت غذا و حاشیه مشارکت را کنار هم قرار دهید و پیش از تغییر قیمت، سناریوهای مختلف را مقایسه کنید.</p><div class="actions"><a class="button button-dark" href="${link("menu-lab/")}">ورود به آزمایشگاه منو</a><a class="button button-outline" href="https://t.me/nimaafsharnaderi" rel="noopener noreferrer">درخواست مشاوره تخصصی</a></div><p class="muted">نسخه آزمایشی مشاور: پردازش محلی، پشتیبان رمزگذاری‌شده؛ بدون حساب مشتری یا همگام‌سازی ابری.</p></section><section class="block wrap"><h2>از تشخیص تا اصلاح منو</h2><p>ابتدا صورت هزینه و فروش را تطبیق دهید. سپس آیتم‌ها را در گروه‌های قابل مقایسه بر اساس تعداد فروش و حاشیه مشارکت بررسی کنید. سناریوی قیمت‌گذاری ابزار مقایسه فرضیات است، نه پیش‌بینی قطعی تقاضا.</p><p><a href="${link("guides/menu-engineering/")}">راهنمای مهندسی منو</a> · <a href="${link("library/05/")}">کتاب منوی سودده</a></p></section>`);
   renderPromptPages({add,esc,link,crumbs});
   renderPersonalMediaPages({pages,catalog:mediaCatalog});
   renderPhotographyPages({pages,catalog:photoCatalog});
@@ -350,7 +351,7 @@ const out=path.join(root,"site-dist");
 fs.rmSync(out,{recursive:true,force:true});
 fs.mkdirSync(out,{recursive:true});
 for(const file of ["site-global.css","download.html","privacy.html","style.css","app.js","site-v2.css","site-v2.js","article-calculators.js","persian-digits.js","journal.mjs","journal-model.mjs",".nojekyll"]){fs.copyFileSync(path.join(root,file),path.join(out,file));}
-for(const dir of ["assets","consulting","advisor","app","investment","sarvino"]){fs.cpSync(path.join(root,dir),path.join(out,dir),{recursive:true});}
+for(const dir of ["assets","consulting","advisor","app","investment","sarvino","menu-lab"]){fs.cpSync(path.join(root,dir),path.join(out,dir),{recursive:true});}
 const data=JSON.parse(fs.readFileSync(path.join(root,"content/catalog.json"),"utf8"));
 data.bookPricing=JSON.parse(fs.readFileSync(path.join(root,"content/book-pricing.json"),"utf8"));
 data.bookSamples=JSON.parse(fs.readFileSync(path.join(root,"content/book-samples.json"),"utf8"));
