@@ -7,142 +7,183 @@
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#171717">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'self'; object-src 'none'">
-  <title>پرونده مهندسی منوی رستوران گرجی | نیما داینر</title>
-  <meta name="description" content="فضای کاری محلی برای پرسشنامه، اطلاعات فروش، رسپی، بهای تمام‌شده و مهندسی منوی رستوران گرجی.">
+  <title>فرم دریافت اطلاعات رستوران گرجی | نیما داینر</title>
+  <meta name="description" content="فرم یکپارچه دریافت اطلاعات فروش، رسپی، هزینه و عملیات رستوران برای تحلیل مهندسی منو.">
   <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
   <style>
     @font-face{font-family:Vazirmatn;src:url("../../assets/Vazirmatn-Regular.ttf") format("truetype");font-display:swap}
     :root{color-scheme:light;--ink:#22211f;--muted:#706d65;--line:#e4e0d6;--paper:#f6f5f0;--yellow:#f4cf38;--red:#a83c31;--green:#28734c}
     *{box-sizing:border-box}
     body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.9 Vazirmatn,Tahoma,sans-serif}
-    button,input,textarea{font:inherit}
+    button,input,textarea,select{font:inherit}
     button{cursor:pointer;border:1px solid #d5d1c6;background:#fff;color:var(--ink);border-radius:9px;padding:9px 14px}
     button:hover{border-color:#9c8b45}
-    button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #9a7a00;outline-offset:2px}
-    input,textarea{width:100%;border:1px solid #d9d5ca;border-radius:8px;background:#fff;padding:9px 11px;color:var(--ink)}
+    button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #9a7a00;outline-offset:2px}
+    input,textarea,select{width:100%;border:1px solid #d9d5ca;border-radius:8px;background:#fff;padding:9px 11px;color:var(--ink)}
     textarea{resize:vertical;min-height:62px}
     label{display:block;font-weight:700;font-size:13px}
-    label input,label textarea{margin-top:5px;font-weight:400}
+    label input,label textarea,label select{margin-top:5px;font-weight:400}
+    input[type=checkbox]{width:auto;margin:0 0 0 7px;vertical-align:middle}
     [hidden]{display:none!important}
-    .topbar{background:#171717;color:#fff;border-bottom:5px solid var(--yellow);padding:22px max(16px,calc((100vw - 1260px)/2))}
+    .topbar{background:#171717;color:#fff;border-bottom:5px solid var(--yellow);padding:22px max(16px,calc((100vw - 1180px)/2))}
     .topbar small{display:block;color:var(--yellow);font:700 11px Arial;letter-spacing:2px;direction:ltr;text-align:right}
     .topbar h1{font-size:clamp(23px,4vw,34px);line-height:1.45;margin:4px 0}
     .topbar p{margin:0;color:#d4d0c6}
     .topbar a{color:#fff;text-decoration:none}
-    .top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
-    .top-actions a,.top-actions button{font-size:12px}
-    .shell{max-width:1280px;margin:0 auto;padding:20px}
+    .shell{max-width:1180px;margin:0 auto;padding:18px}
     .notice{background:#fff6d8;border:1px solid #eadca6;border-right:4px solid #c49a18;border-radius:10px;padding:13px 15px;margin:14px 0}
-    .notice strong{color:#57430b}
     .notice.danger{background:#fff0ee;border-color:#efc9c4;border-right-color:var(--red)}
-    .gate-card,.panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px;margin:14px 0;box-shadow:0 3px 14px rgba(30,25,10,.035)}
-    .gate-card{max-width:560px;margin:35px auto}
-    .gate-card h2,.panel h2{margin:0 0 8px;font-size:21px}
-    .gate-card form{display:grid;gap:12px;margin:15px 0}
-    .primary{background:var(--yellow);border-color:#c3a21d;color:#201d12;font-weight:700}
-    .dark{background:#222;color:#fff;border-color:#222}
-    .danger-btn{color:#9e2c22;border-color:#e4b9b3}
+    .notice strong{color:#57430b}
+    .panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px;margin:14px 0;box-shadow:0 3px 14px rgba(30,25,10,.035)}
+    .panel h2{margin:0 0 8px;font-size:20px}
+    .panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
+    .eyebrow{font:700 10px Arial;letter-spacing:1.8px;color:#8b6b00;direction:ltr;text-align:right;margin:0 0 4px}
     .muted,small{color:var(--muted)}
     .muted{font-size:12px}
-    .eyebrow{font:700 10px Arial;letter-spacing:1.8px;color:#8b6b00;direction:ltr;text-align:right;margin:0 0 4px}
-    .pill{display:inline-flex;align-items:center;border:1px solid #e6dcae;background:#fff9df;border-radius:999px;padding:4px 10px;font-size:11px;white-space:nowrap}
-    .panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
     .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
-    .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px;margin:14px 0}
-    .metric{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px}
-    .metric span{display:block;color:var(--muted);font-size:12px}
-    .metric strong{display:block;font-size:21px;line-height:1.6}
-    .metric small{display:block;font-size:11px}
-    .actions{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0}
-    .main-nav,.section-nav{display:flex;gap:7px;overflow-x:auto;padding:5px 0 12px;scrollbar-width:thin}
-    .main-nav button,.section-nav button{white-space:nowrap;flex:0 0 auto}
-    .main-nav button.active,.section-nav button.active{background:#222;color:#fff;border-color:#222}
-    #status{font-size:11px;color:#4f6e54;min-height:24px}
-    #status.error{color:#a72424}
-    .question-list{display:grid;gap:10px}
-    .question-card{border:1px solid #e9e5db;border-radius:10px;padding:12px;background:#fdfcf9}
-    .question-title{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
-    .question-title b{font-size:13px}
-    .question-title small{font-size:10px;white-space:nowrap}
+    .grid label{margin-bottom:4px}
+    .pill{display:inline-flex;align-items:center;border:1px solid #e6dcae;background:#fff9df;border-radius:999px;padding:4px 10px;font-size:11px;white-space:nowrap}
+    .progress-panel{position:sticky;top:0;z-index:5;background:rgba(246,245,240,.96);padding:9px 0 7px;backdrop-filter:blur(8px)}
+    .progress-head{display:flex;justify-content:space-between;gap:10px;font-size:12px;margin-bottom:5px}
+    progress{width:100%;height:9px;accent-color:#c49a18}
+    .section-card,.product-card{border:1px solid #e6e2d9;border-radius:11px;background:#fdfcf9;margin:10px 0;overflow:hidden}
+    details>summary{cursor:pointer;list-style:none;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700}
+    details>summary::-webkit-details-marker{display:none}
+    details>summary:after{content:"＋";font-size:17px;color:#8b6b00}
+    details[open]>summary:after{content:"−"}
+    .section-card>summary{background:#f5f2e8}
+    .section-owner{font-size:11px;color:var(--muted);margin:0;padding:0 14px 8px}
+    .question-list{padding:0 12px 12px;display:grid;gap:9px}
+    .question-card{background:#fff;border:1px solid #ece8df;border-radius:9px;padding:11px}
+    .question-head{display:grid;grid-template-columns:1fr 180px;gap:10px;align-items:start}
+    .question-head label{font-size:13px}
+    .question-head select{font-size:11px;padding:6px}
     .question-card textarea{margin-top:8px}
-    .table-wrap{overflow:auto;border:1px solid var(--line);border-radius:10px}
-    table{width:100%;border-collapse:collapse;min-width:1120px}
-    th,td{text-align:right;vertical-align:top;padding:9px;border-bottom:1px solid #ece8df}
-    th{background:#f0eee7;font-size:12px;white-space:nowrap}
-    td{font-size:12px}
-    td input{min-width:105px;padding:6px}
-    td small{display:block;font-size:10px;margin-top:3px}
-    td details{min-width:120px}
-    td textarea{min-width:190px;margin:6px 0}
-    .task{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #eeeae2}
-    .task input{width:auto;margin-top:8px}
-    .task span{flex:1}
+    .product-card>summary{background:#fff}
+    .product-card>summary span{display:flex;flex-direction:column}
+    .product-card>summary small{font-weight:400}
+    .product-description{font-size:12px;color:var(--muted);padding:0 14px;margin:0 0 10px}
+    .product-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;padding:0 14px 10px}
+    .product-card>label{padding:0 14px 12px}
+    .verify-price{display:flex;align-items:center;gap:6px;font-size:12px!important}
+    .feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}
+    .feature-option{display:flex;align-items:flex-start;gap:8px;background:#faf9f5;border:1px solid #ece8df;border-radius:8px;padding:9px;font-weight:400}
+    .feature-option input{margin-top:6px}
     .upload{display:block;border:1px dashed #b9b3a5;border-radius:10px;padding:16px;background:#faf9f5}
-    .upload input{margin-top:8px}
-    .doc-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #eeeae2}
-    .doc-row small{display:block;font-size:11px}
+    .file-row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid #eeeae2;font-size:12px}
+    .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:9px;margin:12px 0}
+    .metric{background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px}
+    .metric span{display:block;color:var(--muted);font-size:11px}
+    .metric strong{display:block;font-size:21px}
+    .bad{color:#a72424}.good{color:#196740}
+    .issue-preview{padding-right:20px}
+    .issue-preview li{margin:7px 0}
+    .issue-preview small{display:block;font-size:11px}
+    .actions{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0}
+    .primary{background:var(--yellow);border-color:#c3a21d;color:#201d12;font-weight:700}
+    .dark{background:#222;color:#fff;border-color:#222}
+    #storage-status{font-size:11px;color:#4f6e54;min-height:22px}
+    #storage-status.error{color:#a72424}
     .footer{color:var(--muted);font-size:11px;text-align:center;padding:18px}
-    @media(max-width:650px){.shell{padding:11px}.panel,.gate-card{padding:14px}.question-title{display:block}.question-title small{display:block;margin-top:3px}.panel-head{display:block}.panel-head .pill{margin-top:8px}.topbar{padding:18px 14px}}
-    @media print{.top-actions,.main-nav,.section-nav,button,.notice,.footer{display:none!important}.panel{box-shadow:none;border:0}}
+    .final-actions{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin:18px 0}
+    @media(max-width:650px){.shell{padding:10px}.panel{padding:13px}.question-head{grid-template-columns:1fr}.question-head select{max-width:100%}.panel-head{display:block}.topbar{padding:18px 14px}.progress-head{display:block}}
+    @media print{.topbar,.progress-panel,.actions,.notice,.footer,.final-actions button{display:none!important}body{background:#fff}.shell{max-width:none;padding:0}.panel{box-shadow:none;border:0;page-break-inside:avoid}.section-card,.product-card{break-inside:avoid}details:not([open])>*:not(summary){display:block!important}}
   </style>
 </head>
 <body>
   <header class="topbar">
     <small>NIMA'S DINER · MENU ENGINEERING</small>
-    <h1>پرونده مهندسی منوی رستوران گرجی</h1>
-    <p>تشخیص کسب‌وکار، پرسشنامه، داده‌های فروش، رسپی و تحلیل سودآوری</p>
-    <div class="top-actions">
-      <a href="../">بازگشت به آزمایشگاه مهندسی منو</a>
-      <a href="https://imenu.inoti.com/client/gorji" target="_blank" rel="noopener noreferrer">مشاهده منوی آنلاین گرجی</a>
-    </div>
+    <h1>فرم شناخت و تحلیل رستوران گرجی</h1>
+    <p>این فرم را مدیر رستوران تکمیل می‌کند تا اطلاعات لازم برای بررسی منو، فروش، رسپی و هزینه‌ها یک‌جا جمع شود.</p>
   </header>
 
   <main class="shell">
-    <div id="fatal" class="notice danger" hidden role="alert"></div>
+    <div class="notice">
+      <strong>راهنمای تکمیل:</strong>
+      پاسخ‌ها را بر اساس اطلاعات واقعی ثبت کنید. اگر عدد یا گزارشی در دسترس نیست، گزینه «اطلاعات در دسترس نیست» را انتخاب کنید؛ حدس‌زدن لازم نیست. می‌توانید فرم را در چند نوبت تکمیل کنید؛ پاسخ‌ها در همین مرورگر ذخیره می‌شوند.
+    </div>
+    <div class="notice danger">
+      <strong>نحوه تحویل اطلاعات:</strong>
+      این سایت روی GitHub Pages اجرا می‌شود و در این نسخه امکان ارسال مستقیم اطلاعات به سرور وجود ندارد. در پایان، فایل خروجی را دانلود کنید و از طریق مسیر خصوصی برای مشاور بفرستید. اطلاعات و فایل‌های شما در مخزن عمومی سایت ذخیره نمی‌شوند.
+    </div>
 
-    <section id="gate">
-      <div class="notice danger">
-        <strong>محرمانگی و محدودیت دسترسی:</strong>
-        این صفحه ورود کاربری یا کنترل دسترسی سمت سرور ندارد و نشانی آن به‌تنهایی خصوصی نیست. پاسخ‌ها و فایل‌ها فقط در مرورگر همین دستگاه و به‌شکل رمزگذاری‌شده نگهداری می‌شوند؛ هیچ داده‌ای به سایت یا GitHub ارسال نمی‌شود. برای انتقال پرونده از پشتیبان رمزگذاری‌شده استفاده کنید و گذرواژه را از مسیر جداگانه بفرستید.
-      </div>
-      <div class="gate-card">
-        <p class="eyebrow">LOCAL ENCRYPTED CASE</p>
-        <h2>صندوق پرونده گرجی</h2>
-        <p class="muted">برای شروع یک صندوق محلی بسازید یا پشتیبان قبلی را باز کنید. گذرواژه را در جای امن نگهداری کنید؛ بازیابی آن ممکن نیست.</p>
-        <form id="create-form">
-          <label>گذرواژه جدید (حداقل ۱۲ نویسه)<input id="new-pass" type="password" minlength="12" autocomplete="new-password" required></label>
-          <label>تکرار گذرواژه<input id="confirm-pass" type="password" minlength="12" autocomplete="new-password" required></label>
-          <button class="primary" type="submit">ساخت صندوق رمزگذاری‌شده</button>
-        </form>
-        <form id="unlock-form" hidden>
-          <label>گذرواژه صندوق<input id="unlock-pass" type="password" autocomplete="current-password" required></label>
-          <button class="primary" type="submit">بازکردن پرونده</button>
-        </form>
-        <div class="actions">
-          <button id="import-btn" type="button">واردکردن پشتیبان رمزگذاری‌شده</button>
-          <input id="import-file" type="file" accept=".json,application/json" hidden>
-        </div>
-        <p id="gate-message" class="muted" role="status" aria-live="polite"></p>
-      </div>
-    </section>
+    <div class="progress-panel">
+      <div class="progress-head"><span id="progress-label">۰ از ۱۴۲ سؤال تعیین‌تکلیف‌شده</span><span id="storage-status" role="status" aria-live="polite"></span></div>
+      <progress id="progress-bar" value="0" max="142"></progress>
+    </div>
 
-    <section id="workspace" hidden>
-      <div class="panel">
-        <div class="panel-head">
-          <div><p class="eyebrow">ACTIVE CASE</p><h2 id="case-heading">رستوران گرجی</h2><span id="global-progress" class="muted">۰ از ۱۴۲ پاسخ</span></div>
-          <div id="status" role="status" aria-live="polite">آماده</div>
+    <form id="intake-form" novalidate>
+      <section class="panel" id="business-panel">
+        <div class="panel-head"><div><p class="eyebrow">01 · BUSINESS PROFILE</p><h2>مشخصات رستوران و اطلاعات پایه</h2><p class="muted">این اطلاعات برای شناسایی پرونده و تفسیر اعداد ضروری است.</p></div><span class="pill">ضروری</span></div>
+        <div class="grid">
+          <label>نام رستوران<input id="business-name" data-business="name" required></label>
+          <label>شهر و محله<input data-business="city" placeholder="مثلاً مهاباد، محله ..."></label>
+          <label>نام مدیر تکمیل‌کننده<input data-business="manager"></label>
+          <label>سمت در رستوران<input data-business="role" placeholder="مدیر، مالک، حسابدار، سرآشپز..."></label>
+          <label>شماره تماس کاری (اختیاری)<input data-business="phone" inputmode="tel"></label>
+          <label>ایمیل کاری (اختیاری)<input data-business="email" type="email"></label>
+          <label>نشانی رستوران<input data-business="address"></label>
+          <label>لینک منوی آنلاین<input data-business="menuUrl" type="url"></label>
+          <label>نرم‌افزار صندوق / POS<input data-business="posName" placeholder="نام نرم‌افزار یا دستگاه"></label>
+          <label>نرم‌افزار حسابداری<input data-business="accountingName"></label>
+          <label>سامانه منوی دیجیتال<input data-business="menuPlatform"></label>
+          <label>واحد ثبت قیمت در صندوق<select data-business="priceUnit"><option value="unknown">مشخص نیست</option><option value="toman">تومان</option><option value="rial">ریال</option></select></label>
+          <label>نحوه نمایش مالیات در منو<select data-business="taxDisplay"><option value="unknown">مشخص نیست</option><option value="included">در قیمت نهایی لحاظ شده</option><option value="added_all">به همه محصولات اضافه می‌شود</option><option value="mixed">برای بعضی محصولات متفاوت است</option><option value="none">مشمول / جداگانه نیست</option></select></label>
+          <label>شروع دوره گزارش فروش<input data-business="salesStart" type="date"></label>
+          <label>پایان دوره گزارش فروش<input data-business="salesEnd" type="date"></label>
+          <label>امکان خروجی فروش به تفکیک محصول<select data-business="salesExport"><option value="unknown">مشخص نیست</option><option value="yes">بله، قابل استخراج است</option><option value="no">خیر، چنین گزارشی نداریم</option></select></label>
+          <label>تفکیک فروش حضوری، بیرون‌بر و پلتفرم‌ها<select data-business="channelBreakdown"><option value="unknown">مشخص نیست</option><option value="yes">بله</option><option value="no">خیر</option></select></label>
         </div>
+        <p class="muted">قیمت‌های اولیه فهرست محصولات به تومان تبدیل شده‌اند. همه قیمت‌هایی که در این فرم وارد می‌کنید نیز باید به تومان باشند؛ واحد ثبت‌شده در صندوق را جداگانه مشخص کنید.</p>
+      </section>
+
+      <section class="panel" id="questionnaire-panel">
+        <div class="panel-head"><div><p class="eyebrow">02 · DISCOVERY QUESTIONNAIRE</p><h2>پرسشنامه کامل شناخت کسب‌وکار</h2><p class="muted">۱۰ بخش و ۱۴۲ پرسش. هر بخش را باز کنید و پاسخ دهید. اگر پاسخ را نمی‌دانید، وضعیت آن را تغییر دهید.</p></div><span class="pill">۱۴۲ پرسش</span></div>
+        <div id="questions-container"></div>
+      </section>
+
+      <section class="panel" id="products-panel">
+        <div class="panel-head"><div><p class="eyebrow">03 · MENU & UNIT ECONOMICS</p><h2>اطلاعات فروش و بهای تمام‌شده محصولات</h2><p class="muted">قیمت اولیه از منوی آنلاین برداشت شده است. آن را با قیمت فعال تطبیق دهید؛ سپس هزینه متغیر و تعداد فروش دوره را وارد کنید.</p></div><span class="pill">۳۴ محصول اولیه</span></div>
+        <div class="notice">بهای متغیر هر پرس شامل مواد اولیه و هزینه‌های متغیر مستقیم همان سفارش است؛ اجاره و حقوق ثابت را در این ستون وارد نکنید. اگر هزینه یا فروش را نمی‌دانید، خالی بگذارید تا در گزارش به‌عنوان شکاف داده مشخص شود.</div>
+        <div id="products-container"></div>
+      </section>
+
+      <section class="panel" id="software-panel">
+        <div class="panel-head"><div><p class="eyebrow">04 · SOFTWARE NEEDS</p><h2>نیازها و محدودیت‌های نرم‌افزاری</h2><p class="muted">این بخش کمک می‌کند نیازهای واقعی رستوران‌ها را به قابلیت‌های نرم‌افزار مهندسی منوی آینده تبدیل کنیم.</p></div></div>
+        <label>چه اطلاعاتی را در حال حاضر نمی‌توانید از صندوق، حسابداری یا منوی دیجیتال استخراج کنید؟<textarea rows="3" data-feedback="unavailableData" placeholder="مثلاً فروش هر محصول، کمیسیون پلتفرم، گزارش تخفیف یا قیمت خرید مواد اولیه..."></textarea></label>
+        <p><strong>کدام قابلیت‌ها برای مدیریت رستوران شما مفیدتر است؟</strong></p>
+        <div id="feature-list" class="feature-grid"></div>
+        <label>کدام سؤال‌های این فرم نامفهوم یا دشوار بودند؟<textarea rows="3" data-feedback="unclearQuestions"></textarea></label>
+        <label>هنگام تکمیل فرم با چه مشکل فنی یا تجربه کاربری مواجه شدید؟<textarea rows="3" data-feedback="formIssues"></textarea></label>
+        <label>چه قابلیت یا نیاز دیگری باید در نرم‌افزار آینده وجود داشته باشد؟<textarea rows="3" data-feedback="otherNeeds"></textarea></label>
+      </section>
+
+      <section class="panel" id="attachments-panel">
+        <div class="panel-head"><div><p class="eyebrow">05 · SUPPORTING FILES</p><h2>ضمیمه‌کردن اسناد</h2><p class="muted">در صورت امکان، خروجی فروش، فایل رسپی، فاکتور خرید یا تصویر منو را اضافه کنید.</p></div><span class="pill" id="attachment-summary">۰ فایل</span></div>
+        <label class="upload">انتخاب فایل‌های فروش، رسپی، فاکتور یا تصویر<input id="attachment-input" type="file" multiple accept=".xlsx,.xls,.csv,.pdf,.png,.jpg,.jpeg,.webp,.docx,.txt,.json"></label>
+        <p class="muted">سقف هر فایل ۱ مگابایت و مجموع فایل‌ها ۲٫۳ مگابایت است. فایل‌ها داخل خروجی JSON قرار می‌گیرند؛ فایل نهایی را فقط از مسیر خصوصی ارسال کنید.</p>
+        <div id="attachments-list"></div>
+      </section>
+
+      <section class="panel" id="diagnostics-panel">
+        <div class="panel-head"><div><p class="eyebrow">06 · AUTOMATED DIAGNOSTICS</p><h2>پیش‌نمایش کنترل کیفیت اطلاعات</h2><p class="muted">این کنترل‌ها پیش از خروجی، کمبود داده، تناقض‌های اولیه و نیازهای نرم‌افزاری را علامت می‌زنند.</p></div><span class="pill">خودکار</span></div>
+        <div id="diagnostic-preview"></div>
+      </section>
+
+      <section class="final-actions">
+        <h2>پایان و تحویل پرونده</h2>
+        <p class="muted">پس از تکمیل، خروجی JSON را دریافت و برای مشاور ارسال کنید. این فایل پاسخ‌ها، اطلاعات محصولات، فایل‌های ضمیمه و گزارش اشکالات و نیازهای نرم‌افزاری را در خود دارد.</p>
         <div class="actions">
-          <button id="backup-btn" class="primary" type="button">دانلود پشتیبان رمزگذاری‌شده</button>
-          <button id="restore-btn" type="button">واردکردن پشتیبان</button>
-          <button id="lock-btn" class="dark" type="button">قفل‌کردن صندوق</button>
+          <button type="submit" class="primary">تأیید و دریافت خروجی کامل</button>
+          <button type="button" data-action="print">چاپ گزارش / ذخیره PDF</button>
+          <button type="button" data-action="csv">دریافت فهرست محصولات CSV</button>
+          <button type="button" class="dark" data-action="reset">پاک‌کردن فرم</button>
         </div>
-      </div>
-      <nav id="main-nav" class="main-nav" aria-label="بخش‌های پرونده"></nav>
-      <main id="panel"></main>
-    </section>
+        <p class="muted">خروجی شامل اطلاعات محرمانه کسب‌وکار است. آن را در مخزن عمومی، گروه عمومی یا لینک بدون محدودیت قرار ندهید.</p>
+      </section>
+    </form>
   </main>
-  <footer class="footer">نیما داینر · پرونده مشاوره‌ای رستوران گرجی · داده‌ها در مرورگر محلی رمزگذاری می‌شوند</footer>
+  <footer class="footer">نیما داینر · فرم دریافت اطلاعات برای پروژه مهندسی منو · نسخه ۱</footer>
   <script type="module" src="./app.mjs"></script>
 </body>
 </html>

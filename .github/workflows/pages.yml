@@ -46,6 +46,7 @@ jobs:
           node tools/test-manager.mjs
           node --check menu-lab/app.mjs
           node --check menu-lab/georgian/app.mjs
+          node --check menu-lab/georgian/workspace/app.mjs
           node tools/test-menu-lab.mjs
           node tools/test-georgian-case.mjs
       - name: Protect existing public page URLs
