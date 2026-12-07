@@ -6,14 +6,20 @@
   "client": "مرمید (دو شعبه، تهران)",
   "consultant": "نیما افشارنادری — نیما داینر",
   "public": true,
-  "viewerAccess": "عمومی با نشانی مستقیم، بدون لینک از سایت و با noindex",
+  "viewerAccess": "مشترک میان مشاور و کارفرما؛ با نشانی مستقیم باز می‌شود، بدون لینک از سایت و با noindex",
   "editPolicy": "ویرایش پیش‌نویس در مرورگر هر کاربر؛ انتشار فقط با دسترسی نوشتن در مخزن nimania/nimasdiner",
   "updated": "2026-12-07",
   "updatedJalali": "۱۶ آذر ۱۴۰۵",
   "currency": "تومان",
   "timezone": "Asia/Tehran",
   "confidentiality": "فقط دادهٔ قابل‌انتشار؛ عدد فروش، فودکاست، اجاره، قرارداد و اطلاعات شخصی در این پورتال ثبت نشود",
-  "dataStatus": "چارچوب اولیهٔ پروژه؛ بیشتر داده‌ها هنوز دریافت و راستی‌آزمایی نشده‌اند"
+  "dataStatus": "چارچوب اولیهٔ پروژه؛ بیشتر داده‌ها هنوز دریافت و راستی‌آزمایی نشده‌اند",
+  "sharedWithClient": true,
+  "links": {
+   "instagram": "https://www.instagram.com/Mermaid_burger",
+   "onlineMenu": null,
+   "googleMaps": null
+  }
  },
  "branches": [
   {
@@ -24,7 +30,8 @@
    "hours": null,
    "peak": null,
    "seats": null,
-   "notes": "متراژ، ظرفیت نشستن، ساعت کار و ساعت اوج هنوز ثبت نشده است."
+   "notes": "سالن با کاشی شطرنجی، نیمکت قرمز بدون پشتی، میزهای ثابت کوچک، میز بار کنار پنجره و تابلوی منوی دیجیتال. متراژ، ظرفیت نشستن، ساعت کار و ساعت اوج هنوز ثبت نشده است.",
+   "note_photos": "عکس‌های بازدید ۱۵ آذر ۱۴۰۵ موجود است و در فایل کاری بیرون از این صفحه نگهداری می‌شود."
   },
   {
    "id": "B2",
@@ -34,12 +41,12 @@
    "hours": null,
    "peak": null,
    "seats": null,
-   "notes": "متراژ، ظرفیت نشستن، ساعت کار و ساعت اوج هنوز ثبت نشده است."
+   "notes": "سالن با کاشی شطرنجی، نیمکت قرمز بدون پشتی، میزهای ثابت کوچک، میز بار کنار پنجره و تابلوی منوی دیجیتال. متراژ، ظرفیت نشستن، ساعت کار و ساعت اوج هنوز ثبت نشده است."
   }
  ],
  "scope": {
   "engagement": "ساماندهی عملیات، منو و تجربهٔ مشتری در دو شعبه",
-  "summary": "کار از تشخیص با داده شروع می‌شود، به منو و استانداردهای عملیاتی می‌رسد و با آموزش تیم و اندازه‌گیری اثر تمام می‌شود.",
+  "summary": "کار از تشخیص با داده شروع می‌شود، به منو، فودکاست و استانداردهای عملیاتی می‌رسد، با کمپین‌های فصلی و هماهنگی آی‌تی و رسانه‌های اجتماعی ادامه پیدا می‌کند و با آموزش تیم و اندازه‌گیری اثر تمام می‌شود.",
   "status": "دامنهٔ کار نهایی و با کارفرما مکتوب نشده است.",
   "outOfScope": [
    "توسعهٔ رسپی و آشپزی تخصصی (کار شف است)",
@@ -62,32 +69,52 @@
   {
    "id": "P2",
    "title": "منو و قیمت",
-   "goal": "منوی روشن با ساختار، نام‌گذاری و پلهٔ قیمتی درست و فودکاست هدف."
+   "goal": "منوی روشن با ساختار، نام‌گذاری و پلهٔ قیمتی درست."
   },
   {
    "id": "P3",
+   "title": "فودکاست و کنترل هزینه",
+   "goal": "فودکاست هدف برای هر دستهٔ منو، و سازوکاری که انحراف را همان هفته نشان بدهد."
+  },
+  {
+   "id": "P4",
    "title": "عملیات و استانداردسازی",
    "goal": "یکسان شدن محصول و سرعت در هر دو شعبه با استاندارد نوشته‌شده."
   },
   {
-   "id": "P4",
+   "id": "P5",
    "title": "تجربهٔ مشتری و بازگشت",
    "goal": "تبدیل مشتری بار اول به مشتری تکراری."
   },
   {
-   "id": "P5",
+   "id": "P6",
+   "title": "کمپین‌های فصلی و موضوعی",
+   "goal": "تقویم فروش سال، طراحی هر کمپین و سنجش اثر آن؛ نه پست پراکنده."
+  },
+  {
+   "id": "P7",
+   "title": "منوی آنلاین",
+   "goal": "منوی آنلاین با نشانی ثابت و QR، که همیشه با قیمت واقعی صندوق یکی باشد."
+  },
+  {
+   "id": "P8",
+   "title": "هماهنگی با آی‌تی و رسانه‌های اجتماعی",
+   "goal": "هر تغییر منو و کمپین، هم‌زمان در صندوق، اپ‌ها و فضای مجازی اجرا شود."
+  },
+  {
+   "id": "P9",
    "title": "تیم و استقرار",
    "goal": "اجرای واقعی تغییرها به‌دست تیم هر شعبه، نه روی کاغذ."
   },
   {
-   "id": "P6",
+   "id": "P10",
    "title": "اندازه‌گیری و تحویل",
    "goal": "سنجش اثر تغییرها با خط پایه و تحویل مستند به مالک."
   }
  ],
  "tasks": [
   {
-   "id": "T01",
+   "id": "T001",
    "phase": "P0",
    "title": "تثبیت دامنهٔ کار، تحویل‌دادنی‌ها و زمان‌بندی با کارفرما",
    "status": "in_progress",
@@ -97,7 +124,7 @@
    "evidenceUrl": null
   },
   {
-   "id": "T02",
+   "id": "T002",
    "phase": "P0",
    "title": "تعیین تصمیم‌گیر نهایی و نقطهٔ تماس در مرمید",
    "status": "unknown",
@@ -107,7 +134,7 @@
    "evidenceUrl": null
   },
   {
-   "id": "T03",
+   "id": "T003",
    "phase": "P0",
    "title": "توافق بر تاریخ شروع رسمی و پایان فاز تشخیص",
    "status": "unknown",
@@ -117,9 +144,9 @@
    "evidenceUrl": null
   },
   {
-   "id": "T04",
+   "id": "T004",
    "phase": "P0",
-   "title": "دریافت دسترسی به دادهٔ فروش صندوق (POS) هر دو شعبه",
+   "title": "دریافت دسترسی به گزارش فروش صندوق (POS) هر دو شعبه",
    "status": "unknown",
    "owner": null,
    "due": null,
@@ -127,7 +154,7 @@
    "evidenceUrl": null
   },
   {
-   "id": "T05",
+   "id": "T005",
    "phase": "P0",
    "title": "دریافت فایل و عکس منوی فعلی هر دو شعبه",
    "status": "unknown",
@@ -137,7 +164,7 @@
    "evidenceUrl": null
   },
   {
-   "id": "T06",
+   "id": "T006",
    "phase": "P0",
    "title": "دریافت فهرست رسپی و وزن پرس‌های فعلی",
    "status": "unknown",
@@ -147,7 +174,7 @@
    "evidenceUrl": null
   },
   {
-   "id": "T07",
+   "id": "T007",
    "phase": "P0",
    "title": "دریافت فهرست تأمین‌کننده و قیمت خرید اقلام کلیدی",
    "status": "unknown",
@@ -157,9 +184,9 @@
    "evidenceUrl": null
   },
   {
-   "id": "T08",
+   "id": "T008",
    "phase": "P0",
-   "title": "توافق بر محرمانگی: چه چیزی در این پورتال عمومی ثبت می‌شود و چه چیزی نه",
+   "title": "توافق بر محرمانگی: چه چیزی در این صفحهٔ مشترک ثبت می‌شود و چه چیزی نه",
    "status": "unknown",
    "owner": null,
    "due": null,
@@ -167,7 +194,17 @@
    "evidenceUrl": null
   },
   {
-   "id": "T09",
+   "id": "T009",
+   "phase": "P0",
+   "title": "معرفی مشاور به مسئولان آی‌تی و رسانه‌های اجتماعی و شروع هماهنگی",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T010",
    "phase": "P1",
    "title": "بازدید میدانی شعبهٔ شریعتی در ساعت اوج",
    "status": "unknown",
@@ -177,7 +214,7 @@
    "evidenceUrl": null
   },
   {
-   "id": "T10",
+   "id": "T011",
    "phase": "P1",
    "title": "بازدید میدانی شعبهٔ پارک دانشجو در ساعت اوج",
    "status": "unknown",
@@ -187,7 +224,7 @@
    "evidenceUrl": null
   },
   {
-   "id": "T11",
+   "id": "T012",
    "phase": "P1",
    "title": "زمان‌سنجی از ثبت سفارش تا تحویل در اوج، در هر دو شعبه",
    "status": "unknown",
@@ -197,7 +234,7 @@
    "evidenceUrl": null
   },
   {
-   "id": "T12",
+   "id": "T013",
    "phase": "P1",
    "title": "خرید ناشناس و ثبت تجربهٔ مشتری بار اول",
    "status": "unknown",
@@ -207,7 +244,7 @@
    "evidenceUrl": null
   },
   {
-   "id": "T13",
+   "id": "T014",
    "phase": "P1",
    "title": "مقایسهٔ یکسانی محصول بین دو شعبه: وزن، دما، ظاهر، مزه",
    "status": "unknown",
@@ -217,9 +254,9 @@
    "evidenceUrl": null
   },
   {
-   "id": "T14",
+   "id": "T015",
    "phase": "P1",
-   "title": "استخراج آمیزهٔ فروش هر شعبه به تفکیک آیتم و ساعت",
+   "title": "استخراج آمیزهٔ فروش هر شعبه به تفکیک آیتم، روز و ساعت",
    "status": "unknown",
    "owner": null,
    "due": null,
@@ -227,9 +264,9 @@
    "evidenceUrl": null
   },
   {
-   "id": "T15",
+   "id": "T016",
    "phase": "P1",
-   "title": "محاسبهٔ فودکاست واقعی آیتم‌های پرفروش",
+   "title": "تعیین پرسونای مشتری هر شعبه و تفاوت دو منطقه",
    "status": "unknown",
    "owner": null,
    "due": null,
@@ -237,7 +274,7 @@
    "evidenceUrl": null
   },
   {
-   "id": "T16",
+   "id": "T017",
    "phase": "P1",
    "title": "دسته‌بندی نظرهای عمومی مشتری‌ها و استخراج الگوی شکایت",
    "status": "unknown",
@@ -247,7 +284,7 @@
    "evidenceUrl": null
   },
   {
-   "id": "T17",
+   "id": "T018",
    "phase": "P1",
    "title": "بررسی منو از نگاه مشتری: نام‌گذاری، ترتیب، لنگر قیمت",
    "status": "unknown",
@@ -257,9 +294,9 @@
    "evidenceUrl": null
   },
   {
-   "id": "T18",
+   "id": "T019",
    "phase": "P1",
-   "title": "بررسی تطابق تصویرهای تبلیغاتی با پرس واقعی",
+   "title": "بررسی صفحهٔ اینستاگرام: لحن، ریتم انتشار و تطابق تصویرها با پرس واقعی",
    "status": "unknown",
    "owner": null,
    "due": null,
@@ -267,7 +304,7 @@
    "evidenceUrl": null
   },
   {
-   "id": "T19",
+   "id": "T020",
    "phase": "P1",
    "title": "بررسی رقبای مستقیم هر شعبه در شعاع پیاده",
    "status": "unknown",
@@ -277,7 +314,7 @@
    "evidenceUrl": null
   },
   {
-   "id": "T20",
+   "id": "T021",
    "phase": "P1",
    "title": "گزارش تشخیص و ارائهٔ آن به کارفرما",
    "status": "unknown",
@@ -287,7 +324,7 @@
    "evidenceUrl": null
   },
   {
-   "id": "T21",
+   "id": "T022",
    "phase": "P2",
    "title": "بازطراحی ساختار و دسته‌بندی منو",
    "status": "unknown",
@@ -297,9 +334,9 @@
    "evidenceUrl": null
   },
   {
-   "id": "T22",
+   "id": "T023",
    "phase": "P2",
-   "title": "یکسان‌سازی نام و برچسب آیتم‌ها در منو، تابلو و فضای مجازی",
+   "title": "یکسان‌سازی نام و برچسب آیتم‌ها در منو، تابلو، صندوق و اپ‌ها",
    "status": "unknown",
    "owner": null,
    "due": null,
@@ -307,7 +344,7 @@
    "evidenceUrl": null
   },
   {
-   "id": "T23",
+   "id": "T024",
    "phase": "P2",
    "title": "بازبینی ساختار کمبو و اندازه‌های قابل انتخاب",
    "status": "unknown",
@@ -317,7 +354,7 @@
    "evidenceUrl": null
   },
   {
-   "id": "T24",
+   "id": "T025",
    "phase": "P2",
    "title": "بازبینی پلهٔ قیمتی میان اندازه‌ها و نسخهٔ دوبل",
    "status": "unknown",
@@ -327,17 +364,7 @@
    "evidenceUrl": null
   },
   {
-   "id": "T25",
-   "phase": "P2",
-   "title": "کارت قیمت‌گذاری هر آیتم بر پایهٔ فودکاست هدف",
-   "status": "unknown",
-   "owner": null,
-   "due": null,
-   "notes": "",
-   "evidenceUrl": null
-  },
-  {
-   "id": "T26",
+   "id": "T026",
    "phase": "P2",
    "title": "جای‌گذاری آیتم‌ها در ماتریس منو و تصمیم برای هر خانه",
    "status": "unknown",
@@ -347,7 +374,7 @@
    "evidenceUrl": null
   },
   {
-   "id": "T27",
+   "id": "T027",
    "phase": "P2",
    "title": "تصمیم دربارهٔ حذف، بازسازی یا جابه‌جایی آیتم‌های کم‌فروش",
    "status": "unknown",
@@ -357,7 +384,17 @@
    "evidenceUrl": null
   },
   {
-   "id": "T28",
+   "id": "T028",
+   "phase": "P2",
+   "title": "طراحی آیتم یا کمبوی ویژهٔ هر شعبه بر پایهٔ پرسونای همان منطقه",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T029",
    "phase": "P2",
    "title": "تأیید فایل نهایی منو برای چاپ و نسخهٔ دیجیتال",
    "status": "unknown",
@@ -367,9 +404,9 @@
    "evidenceUrl": null
   },
   {
-   "id": "T29",
+   "id": "T030",
    "phase": "P3",
-   "title": "کارت رسپی استاندارد برای هر آیتم منو",
+   "title": "تعیین فودکاست هدف برای هر دستهٔ منو (برگر، سوخاری، سیب‌زمینی، نوشیدنی، دسر)",
    "status": "unknown",
    "owner": null,
    "due": null,
@@ -377,9 +414,9 @@
    "evidenceUrl": null
   },
   {
-   "id": "T30",
+   "id": "T031",
    "phase": "P3",
-   "title": "استاندارد وزن و پرس‌بندی",
+   "title": "ساخت سبد اقلام کلیدی و پایش هفتگی قیمت خرید",
    "status": "unknown",
    "owner": null,
    "due": null,
@@ -387,9 +424,9 @@
    "evidenceUrl": null
   },
   {
-   "id": "T31",
+   "id": "T032",
    "phase": "P3",
-   "title": "چک‌لیست آماده‌سازی روزانهٔ هر شعبه",
+   "title": "محاسبهٔ فودکاست تئوری هر آیتم از روی کارت رسپی",
    "status": "unknown",
    "owner": null,
    "due": null,
@@ -397,9 +434,9 @@
    "evidenceUrl": null
   },
   {
-   "id": "T32",
+   "id": "T033",
    "phase": "P3",
-   "title": "بازبینی چیدمان ایستگاه‌ها و مسیر حرکت در ساعت اوج",
+   "title": "محاسبهٔ فودکاست واقعی از خرید، موجودی و فروش",
    "status": "unknown",
    "owner": null,
    "due": null,
@@ -407,9 +444,9 @@
    "evidenceUrl": null
   },
   {
-   "id": "T33",
+   "id": "T034",
    "phase": "P3",
-   "title": "استاندارد سرخ‌کن: دما، دورهٔ تعویض روغن و ثبت آن",
+   "title": "مقایسهٔ ماهانهٔ فودکاست تئوری با واقعی و تحلیل انحراف",
    "status": "unknown",
    "owner": null,
    "due": null,
@@ -417,9 +454,9 @@
    "evidenceUrl": null
   },
   {
-   "id": "T34",
+   "id": "T035",
    "phase": "P3",
-   "title": "استاندارد بسته‌بندی سفارش بیرون‌بر و دلیوری",
+   "title": "کنترل پرس‌بندی: ترازو، پیمانه و ابزار اندازه‌گیری در هر ایستگاه",
    "status": "unknown",
    "owner": null,
    "due": null,
@@ -427,9 +464,9 @@
    "evidenceUrl": null
   },
   {
-   "id": "T35",
+   "id": "T036",
    "phase": "P3",
-   "title": "راه‌اندازی ثبت روزانهٔ ضایعات",
+   "title": "راه‌اندازی ثبت روزانهٔ ضایعات با ثبت دلیل",
    "status": "unknown",
    "owner": null,
    "due": null,
@@ -437,7 +474,7 @@
    "evidenceUrl": null
   },
   {
-   "id": "T36",
+   "id": "T037",
    "phase": "P3",
    "title": "شمارش موجودی هفتگی و تعیین سطح پار اقلام",
    "status": "unknown",
@@ -447,8 +484,138 @@
    "evidenceUrl": null
   },
   {
-   "id": "T37",
+   "id": "T038",
+   "phase": "P3",
+   "title": "کنترل مصرف و دورهٔ تعویض روغن سرخ‌کن",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T039",
+   "phase": "P3",
+   "title": "سیاست تخفیف، پذیرایی و غذای پرسنل و اثرش بر هزینه",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T040",
+   "phase": "P3",
+   "title": "مذاکرهٔ قیمت و شرایط پرداخت با تأمین‌کننده‌های اصلی",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T041",
+   "phase": "P3",
+   "title": "قاعدهٔ بازبینی قیمت فروش هنگام جهش قیمت خرید",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T042",
+   "phase": "P3",
+   "title": "داشبورد هفتگی هزینه برای مالک",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T043",
    "phase": "P4",
+   "title": "کارت رسپی استاندارد برای هر آیتم منو",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T044",
+   "phase": "P4",
+   "title": "استاندارد وزن و پرس‌بندی",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T045",
+   "phase": "P4",
+   "title": "چک‌لیست آماده‌سازی روزانهٔ هر شعبه",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T046",
+   "phase": "P4",
+   "title": "بازبینی چیدمان ایستگاه‌ها و مسیر حرکت در ساعت اوج",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T047",
+   "phase": "P4",
+   "title": "استاندارد سرخ‌کن: دما، زمان و ثبت آن",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T048",
+   "phase": "P4",
+   "title": "استاندارد بسته‌بندی سفارش بیرون‌بر و دلیوری",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T049",
+   "phase": "P4",
+   "title": "استاندارد نگهداری و تاریخ‌گذاری مواد در یخچال و انبار",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T050",
+   "phase": "P4",
+   "title": "سازوکار یکسان‌سازی محصول بین دو شعبه و بازرسی دوره‌ای",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T051",
+   "phase": "P5",
    "title": "طراحی لحظهٔ ورود و سفارش",
    "status": "unknown",
    "owner": null,
@@ -457,8 +624,8 @@
    "evidenceUrl": null
   },
   {
-   "id": "T38",
-   "phase": "P4",
+   "id": "T052",
+   "phase": "P5",
    "title": "طراحی پایان تجربه برای ماندن در خاطر",
    "status": "unknown",
    "owner": null,
@@ -467,8 +634,8 @@
    "evidenceUrl": null
   },
   {
-   "id": "T39",
-   "phase": "P4",
+   "id": "T053",
+   "phase": "P5",
    "title": "طراحی مسیر بازگشت مشتری بار اول",
    "status": "unknown",
    "owner": null,
@@ -477,8 +644,8 @@
    "evidenceUrl": null
   },
   {
-   "id": "T40",
-   "phase": "P4",
+   "id": "T054",
+   "phase": "P5",
    "title": "هم‌تراز کردن وعدهٔ تبلیغات با تجربهٔ واقعی مشتری",
    "status": "unknown",
    "owner": null,
@@ -487,28 +654,428 @@
    "evidenceUrl": null
   },
   {
-   "id": "T41",
-   "phase": "P4",
-   "title": "بازبینی صفحهٔ اینستاگرام و محتوای دو شعبه",
-   "status": "unknown",
-   "owner": null,
-   "due": null,
-   "notes": "",
-   "evidenceUrl": null
-  },
-  {
-   "id": "T42",
-   "phase": "P4",
-   "title": "بازبینی حضور و منو در اپ‌های سفارش غذا",
-   "status": "unknown",
-   "owner": null,
-   "due": null,
-   "notes": "",
-   "evidenceUrl": null
-  },
-  {
-   "id": "T43",
+   "id": "T055",
    "phase": "P5",
+   "title": "سازوکار جمع‌آوری نظر مشتری در محل و پاسخ به نظرهای آنلاین",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T056",
+   "phase": "P5",
+   "title": "بازبینی حضور، منو و عکس‌ها در اپ‌های سفارش غذا",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T057",
+   "phase": "P6",
+   "title": "ساخت تقویم کمپین یک‌سالهٔ هر دو شعبه بر پایهٔ مناسبت‌ها و فصل‌ها",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T058",
+   "phase": "P6",
+   "title": "قالب بریف کمپین: هدف، مخاطب، پیشنهاد، بازه، بودجه و شاخص موفقیت",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T059",
+   "phase": "P6",
+   "title": "تعیین سقف تخفیف و قاعدهٔ سودآوری هر کمپین پیش از اجرا",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T060",
+   "phase": "P6",
+   "title": "طراحی کمپین پاییز: بازگشایی دانشگاه‌ها و روز دانشجو (ویژهٔ شعبهٔ پارک دانشجو)",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T061",
+   "phase": "P6",
+   "title": "طراحی کمپین شب یلدا",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T062",
+   "phase": "P6",
+   "title": "طراحی کمپین زمستان: دلیوری شب‌های سرد و فصل امتحانات",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T063",
+   "phase": "P6",
+   "title": "طراحی کمپین نوروز و تعطیلات",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T064",
+   "phase": "P6",
+   "title": "طراحی کمپین ماه رمضان و افطار (تاریخ متغیر)",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T065",
+   "phase": "P6",
+   "title": "طراحی کمپین تابستان: نوشیدنی و ساعت‌های پایانی شب",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T066",
+   "phase": "P6",
+   "title": "طراحی کمپین‌های موضوعی: سالگرد افتتاح، برگر ماه، معرفی آیتم تازه",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T067",
+   "phase": "P6",
+   "title": "تعیین تقویم سکوت تبلیغاتی در ایام عزاداری (تاریخ متغیر)",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T068",
+   "phase": "P6",
+   "title": "سازوکار سنجش اثر هر کمپین بر فروش و میانگین فاکتور",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T069",
+   "phase": "P6",
+   "title": "جمع‌بندی بعد از هر کمپین و ثبت درس‌ها برای سال بعد",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T070",
+   "phase": "P7",
+   "title": "تصمیم دربارهٔ نوع منوی آنلاین: صفحهٔ اختصاصی با QR، منو در اپ‌ها، یا هر دو",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T071",
+   "phase": "P7",
+   "title": "تعیین نشانی ثابت منوی آنلاین و مالکیت دامنه",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T072",
+   "phase": "P7",
+   "title": "ساخت ساختار و دسته‌بندی منوی آنلاین بر پایهٔ منوی بازطراحی‌شده",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T073",
+   "phase": "P7",
+   "title": "نوشتن نام و توضیح هر آیتم، بدون ادعای بزرگ‌تر از واقعیت",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T074",
+   "phase": "P7",
+   "title": "عکاسی از پرس واقعی برای منوی آنلاین",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T075",
+   "phase": "P7",
+   "title": "طراحی و ساخت صفحهٔ منوی آنلاین، سبک و مناسب موبایل",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T076",
+   "phase": "P7",
+   "title": "نمایش قیمت و موجود نبودن آیتم، با مسئول مشخص برای به‌روزرسانی",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T077",
+   "phase": "P7",
+   "title": "تعیین مسیر سفارش از منوی آنلاین: تماس، پیام یا اپ",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T078",
+   "phase": "P7",
+   "title": "ساخت QR و نصب روی میز، ویترین و بسته‌بندی هر دو شعبه",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T079",
+   "phase": "P7",
+   "title": "گذاشتن لینک منوی آنلاین در بیو اینستاگرام و گوگل‌مپ",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T080",
+   "phase": "P7",
+   "title": "سازوکار هم‌زمانی قیمت منوی آنلاین با صندوق و اپ‌ها",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T081",
+   "phase": "P7",
+   "title": "سنجش بازدید منوی آنلاین و آیتم‌های پربازدید",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T082",
+   "phase": "P7",
+   "title": "اصلاح اطلاعات هر دو شعبه در گوگل‌مپ: نام، ساعت کار و نشانی",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T083",
+   "phase": "P8",
+   "title": "فهرست‌برداری از سامانه‌های فعلی: صندوق، انبار، اپ‌های دلیوری، شبکه، دوربین، منوبرد",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T084",
+   "phase": "P8",
+   "title": "یکسان‌سازی کدینگ و نام آیتم‌ها در صندوق هر دو شعبه",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T085",
+   "phase": "P8",
+   "title": "تنظیم گزارش فروش ساعتی و آیتمی قابل‌استخراج برای تحلیل",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T086",
+   "phase": "P8",
+   "title": "تعریف آیتم‌ها، کمبوها و کمپین‌ها در صندوق هم‌زمان با تغییر منو",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T087",
+   "phase": "P8",
+   "title": "به‌روزرسانی هم‌زمان قیمت و منو در اپ‌های سفارش غذا",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T088",
+   "phase": "P8",
+   "title": "به‌روزرسانی منوبرد و تابلوهای هر دو شعبه",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T089",
+   "phase": "P8",
+   "title": "پشتیبان‌گیری و سلامت دادهٔ صندوق",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T090",
+   "phase": "P8",
+   "title": "جلسهٔ هم‌ترازی بریف برند و لحن با مسئول رسانه‌های اجتماعی",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T091",
+   "phase": "P8",
+   "title": "هم‌تراز کردن تقویم محتوای اینستاگرام با تقویم کمپین",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T092",
+   "phase": "P8",
+   "title": "جایگزینی تصویرهای غیرواقعی با عکاسی از پرس واقعی",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T093",
+   "phase": "P8",
+   "title": "بستهٔ محتوایی هر کمپین: قالب، زمان انتشار و فراخوان",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T094",
+   "phase": "P8",
+   "title": "سازوکار پاسخ به نظر و پیام مشتری در اینستاگرام و گوگل‌مپ",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T095",
+   "phase": "P8",
+   "title": "سنجش اثر محتوا بر فروش با کد یا پیشنهاد اختصاصی هر کانال",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T096",
+   "phase": "P8",
+   "title": "جلسهٔ هفتگی سه‌نفره: مشاور، آی‌تی، رسانه‌های اجتماعی",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T097",
+   "phase": "P9",
    "title": "شرح وظیفهٔ هر پست کاری در ساعت اوج",
    "status": "unknown",
    "owner": null,
@@ -517,8 +1084,8 @@
    "evidenceUrl": null
   },
   {
-   "id": "T44",
-   "phase": "P5",
+   "id": "T098",
+   "phase": "P9",
    "title": "جلسهٔ آموزش منوی تازه برای تیم هر دو شعبه",
    "status": "unknown",
    "owner": null,
@@ -527,8 +1094,8 @@
    "evidenceUrl": null
   },
   {
-   "id": "T45",
-   "phase": "P5",
+   "id": "T099",
+   "phase": "P9",
    "title": "آموزش ثبت درست سفارش در صندوق",
    "status": "unknown",
    "owner": null,
@@ -537,8 +1104,8 @@
    "evidenceUrl": null
   },
   {
-   "id": "T46",
-   "phase": "P5",
+   "id": "T100",
+   "phase": "P9",
    "title": "چک‌لیست شیفت و تحویل شیفت",
    "status": "unknown",
    "owner": null,
@@ -547,8 +1114,8 @@
    "evidenceUrl": null
   },
   {
-   "id": "T47",
-   "phase": "P5",
+   "id": "T101",
+   "phase": "P9",
    "title": "تعیین مسئول پیگیری تغییرها در هر شعبه",
    "status": "unknown",
    "owner": null,
@@ -557,8 +1124,18 @@
    "evidenceUrl": null
   },
   {
-   "id": "T48",
-   "phase": "P6",
+   "id": "T102",
+   "phase": "P9",
+   "title": "آموزش کنترل پرس‌بندی و ثبت ضایعات به تیم آشپزخانه",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T103",
+   "phase": "P10",
    "title": "تثبیت خط پایهٔ شاخص‌ها پیش از اجرای تغییرها",
    "status": "unknown",
    "owner": null,
@@ -567,8 +1144,8 @@
    "evidenceUrl": null
   },
   {
-   "id": "T49",
-   "phase": "P6",
+   "id": "T104",
+   "phase": "P10",
    "title": "داشبورد هفتگی هفت‌عددی برای مالک",
    "status": "unknown",
    "owner": null,
@@ -577,8 +1154,8 @@
    "evidenceUrl": null
   },
   {
-   "id": "T50",
-   "phase": "P6",
+   "id": "T105",
+   "phase": "P10",
    "title": "اندازه‌گیری اثر تغییر منو پس از چهار هفته",
    "status": "unknown",
    "owner": null,
@@ -587,8 +1164,18 @@
    "evidenceUrl": null
   },
   {
-   "id": "T51",
-   "phase": "P6",
+   "id": "T106",
+   "phase": "P10",
+   "title": "گزارش فصلی اثر کمپین‌ها",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T107",
+   "phase": "P10",
    "title": "جلسهٔ تحویل و مستندسازی کارها",
    "status": "unknown",
    "owner": null,
@@ -597,8 +1184,8 @@
    "evidenceUrl": null
   },
   {
-   "id": "T52",
-   "phase": "P6",
+   "id": "T108",
+   "phase": "P10",
    "title": "برنامهٔ بازبینی سه‌ماهه",
    "status": "unknown",
    "owner": null,
@@ -663,6 +1250,90 @@
    "why": "هم‌ترازی وعدهٔ تبلیغ با پرس واقعی.",
    "from": "کارفرما",
    "status": "not_started"
+  },
+  {
+   "id": "D09",
+   "title": "فهرست سامانه‌های فعلی و نوع نرم‌افزار صندوق هر دو شعبه",
+   "why": "بدون شناخت صندوق، گزارش آمیزهٔ فروش و تعریف کمپین قابل اجرا نیست.",
+   "from": "بخش آی‌تی",
+   "status": "not_started"
+  },
+  {
+   "id": "D10",
+   "title": "نمونهٔ گزارش فروش ساعتی و آیتمی از صندوق",
+   "why": "سنجش ساعت اوج و اثر کمپین بر فروش همان روز.",
+   "from": "بخش آی‌تی",
+   "status": "not_started"
+  },
+  {
+   "id": "D11",
+   "title": "دسترسی یا گزارش عملکرد صفحهٔ اینستاگرام و تقویم محتوای فعلی",
+   "why": "هم‌تراز کردن محتوا با تقویم کمپین.",
+   "from": "رسانه‌های اجتماعی",
+   "status": "not_started"
+  },
+  {
+   "id": "D12",
+   "title": "آرشیو تصویرهای تبلیغاتی و مشخص‌شدن اینکه کدام واقعی و کدام ساختگی است",
+   "why": "فاصلهٔ انتظار و واقعیت، مستقیم روی نظر مشتری بار اول اثر می‌گذارد.",
+   "from": "رسانه‌های اجتماعی",
+   "status": "not_started"
+  },
+  {
+   "id": "D13",
+   "title": "تاریخ افتتاح هر شعبه",
+   "why": "کمپین سالگرد و تحلیل عمر مشتری.",
+   "from": "کارفرما",
+   "status": "not_started"
+  },
+  {
+   "id": "D14",
+   "title": "بودجه یا سقف هزینهٔ تبلیغات و کمپین",
+   "why": "طراحی کمپین بدون سقف بودجه، طراحی روی کاغذ است.",
+   "from": "کارفرما",
+   "status": "not_started"
+  },
+  {
+   "id": "D15",
+   "title": "عکس آیتم‌ها از پرس واقعی، یا اجازهٔ عکاسی تازه",
+   "why": "منوی آنلاین و محتوای کمپین بدون عکس واقعی ساخته نمی‌شود.",
+   "from": "رسانه‌های اجتماعی",
+   "status": "not_started"
+  },
+  {
+   "id": "D16",
+   "title": "دامنه، هاست و دسترسی‌های آنلاین فعلی مرمید",
+   "why": "تعیین نشانی ثابت منوی آنلاین و مالکیت آن.",
+   "from": "بخش آی‌تی",
+   "status": "not_started"
+  },
+  {
+   "id": "D17",
+   "title": "دسترسی یا مالکیت پروفایل گوگل‌مپ هر دو شعبه",
+   "why": "اصلاح نام، ساعت کار و لینک منو در گوگل.",
+   "from": "کارفرما",
+   "status": "not_started"
+  },
+  {
+   "id": "D19",
+   "title": "تأیید وزن واقعی پختهٔ هر برگر در برابر وزن اعلام‌شدهٔ تابلو",
+   "why": "تحلیل پلهٔ اندازه و فودکاست روی وزن واقعی بسته می‌شود، نه وزن تابلو.",
+   "from": "آشپزخانه",
+   "status": "not_started"
+  },
+  {
+   "id": "D20",
+   "title": "فهرست آیتم‌های واقعاً موجود: دونات، بستنی، قهوه و دسر",
+   "why": "وعدهٔ برند روی سینی با تابلو یکی نیست.",
+   "from": "کارفرما",
+   "status": "not_started"
+  },
+  {
+   "id": "D18",
+   "title": "تأیید اینکه منوی دریافت‌شده در هر دو شعبه و روی تابلوهای دیجیتال یکی است",
+   "why": "در عکس دیوار، دبل برگر ۹۲۰ دیده می‌شود و در فایل منو ۱۰۸۰.",
+   "from": "کارفرما",
+   "status": "in_progress"
   }
  ],
  "findings": [
@@ -675,38 +1346,38 @@
   },
   {
    "id": "F02",
-   "title": "فاصلهٔ ادراک اندازهٔ پرس با عرف برگر تهران",
-   "source": "نظرهای عمومی مشتری‌ها",
-   "confidence": "medium",
-   "note": "فرضیه است؛ با وزن‌کشی پرس و مقایسه با رقبای هم‌قیمت راستی‌آزمایی شود."
+   "title": "فاصلهٔ اندازهٔ پرس با عرف برگر تهران",
+   "source": "تابلوی منوی شعبه",
+   "confidence": "high",
+   "note": "با تابلوی منو تأیید شد: فقط ۹۰ گرم و ۲۴۰ گرم وجود دارد و اندازهٔ میانی نیست. اندازهٔ واقعی پخته‌شده هنوز وزن‌کشی نشده."
   },
   {
    "id": "F03",
    "title": "کمبو تنها با کوچک‌ترین اندازهٔ برگر بسته می‌شود",
-   "source": "منوی منتشرشده",
-   "confidence": "medium",
-   "note": "با منوی به‌روز هر دو شعبه تأیید شود."
+   "source": "تابلوی منوی شعبه",
+   "confidence": "high",
+   "note": "کمبو فقط روی ۹۰ گرمی تعریف شده و حدود ۱۰٪ صرفه دارد؛ برای لارج و دبل هیچ کمبویی نیست."
   },
   {
    "id": "F04",
-   "title": "ناهمسانی نام و برچسب آیتم‌ها در منو",
-   "source": "منوی منتشرشده",
-   "confidence": "medium",
-   "note": "باید دید این ناهمسانی بین دو شعبه هم تکرار می‌شود یا نه."
+   "title": "یک نام با دو قیمت روی دو تابلو",
+   "source": "منوی فعلی",
+   "confidence": "high",
+   "note": "برگر کلاسیک و چیزبرگر هرکدام در دو اندازه و دو قیمت، روی دو تابلوی جدا آمده‌اند."
   },
   {
    "id": "F05",
-   "title": "پلهٔ قیمتی ضعیف برای نسخهٔ دوبل",
-   "source": "منوی منتشرشده",
-   "confidence": "medium",
-   "note": "پس از محاسبهٔ فودکاست، اثر پله بر میانگین فاکتور بررسی شود."
+   "title": "پلهٔ قیمتی به مشتری منتقل نمی‌شود",
+   "source": "تابلوی منوی شعبه",
+   "confidence": "high",
+   "note": "قیمت هر گرم گوشت از مدیوم به دبل کمتر می‌شود، یعنی پله به سود مشتری است؛ ولی چون اندازه‌ها کنار هم نیستند، این صرفه دیده نمی‌شود."
   },
   {
    "id": "F06",
    "title": "تصویرهای تبلیغاتی ساختهٔ هوش مصنوعی، پرس را بزرگ‌تر از واقع نشان می‌دهند",
    "source": "صفحهٔ اینستاگرام",
    "confidence": "medium",
-   "note": "فاصلهٔ انتظار و واقعیت، مستقیم روی نظر بار اول اثر می‌گذارد."
+   "note": "پوستر برگر مرغ ۲۵۰ گرمی بزرگ‌ترین تصویر پشت صندوق است، در حالی که برگر پایهٔ منو ۹۰ گرم است."
   },
   {
    "id": "F07",
@@ -714,6 +1385,20 @@
    "source": "خواندن نظرهای عمومی",
    "confidence": "low",
    "note": "فرضیهٔ اصلی پروژه است و تا دیدن دادهٔ خرید تکراری تأیید نمی‌شود."
+  },
+  {
+   "id": "F08",
+   "title": "وعدهٔ برند روی سینی با تابلوی منو یکی نیست",
+   "source": "سینی برند و تابلوی منو",
+   "confidence": "high",
+   "note": "سینی‌ها دونات، قهوه و بستنی را وعده می‌دهند؛ تابلو عمدتاً برگر و کمبو را نشان می‌دهد."
+  },
+  {
+   "id": "F09",
+   "title": "تابلوی منو دیجیتال است",
+   "source": "عکس بازدید",
+   "confidence": "high",
+   "note": "تغییر ساختار و قیمت منو بدون هزینهٔ چاپ شدنی است؛ گلوگاه، هماهنگی با آی‌تی است نه چاپخانه."
   }
  ],
  "kpis": [
@@ -780,6 +1465,62 @@
    "baseline": null,
    "target": null,
    "status": "needs_data"
+  },
+  {
+   "id": "K9",
+   "name": "انحراف فودکاست تئوری از واقعی",
+   "unit": "واحد درصد",
+   "baseline": null,
+   "target": null,
+   "status": "needs_data"
+  },
+  {
+   "id": "K10",
+   "name": "قیمت سبد اقلام کلیدی",
+   "unit": "شاخص هفتگی",
+   "baseline": null,
+   "target": null,
+   "status": "needs_data"
+  },
+  {
+   "id": "K11",
+   "name": "فروش بازهٔ کمپین نسبت به بازهٔ عادی",
+   "unit": "درصد",
+   "baseline": null,
+   "target": null,
+   "status": "needs_data"
+  },
+  {
+   "id": "K12",
+   "name": "سهم سفارش آنلاین از کل فروش",
+   "unit": "درصد",
+   "baseline": null,
+   "target": null,
+   "status": "needs_data"
+  },
+  {
+   "id": "K13",
+   "name": "نرخ پاسخ به نظر و پیام مشتری",
+   "unit": "درصد",
+   "baseline": null,
+   "target": null,
+   "status": "needs_data"
+  },
+  {
+   "id": "K14",
+   "name": "بازدید منوی آنلاین",
+   "unit": "بازدید ماهانه",
+   "baseline": null,
+   "target": null,
+   "status": "needs_data"
+  },
+  {
+   "id": "K15",
+   "name": "نرخ تبدیل بازدید منوی آنلاین به سفارش",
+   "unit": "درصد",
+   "baseline": null,
+   "target": null,
+   "status": "needs_data"
   }
  ],
  "deliverables": [
@@ -802,7 +1543,7 @@
   {
    "id": "V3",
    "title": "کارت‌های رسپی و استاندارد پرس",
-   "phase": "P3",
+   "phase": "P4",
    "format": "PDF",
    "status": "not_started",
    "url": null
@@ -810,7 +1551,7 @@
   {
    "id": "V4",
    "title": "چک‌لیست‌های عملیاتی روزانه و شیفت",
-   "phase": "P3",
+   "phase": "P4",
    "format": "PDF",
    "status": "not_started",
    "url": null
@@ -818,7 +1559,7 @@
   {
    "id": "V5",
    "title": "داشبورد هفت‌عددی هفتگی",
-   "phase": "P6",
+   "phase": "P10",
    "format": "فایل کاری",
    "status": "not_started",
    "url": null
@@ -826,7 +1567,7 @@
   {
    "id": "V6",
    "title": "سند آموزش و استقرار برای تیم",
-   "phase": "P5",
+   "phase": "P9",
    "format": "PDF",
    "status": "not_started",
    "url": null
@@ -834,8 +1575,64 @@
   {
    "id": "V7",
    "title": "گزارش اثر چهار هفته پس از اجرا",
+   "phase": "P10",
+   "format": "PDF",
+   "status": "not_started",
+   "url": null
+  },
+  {
+   "id": "V8",
+   "title": "سند فودکاست هدف و روش محاسبه",
+   "phase": "P3",
+   "format": "PDF",
+   "status": "not_started",
+   "url": null
+  },
+  {
+   "id": "V9",
+   "title": "داشبورد هفتگی کنترل هزینه و ضایعات",
+   "phase": "P3",
+   "format": "فایل کاری",
+   "status": "not_started",
+   "url": null
+  },
+  {
+   "id": "V10",
+   "title": "تقویم کمپین یک‌سالهٔ دو شعبه",
+   "phase": "P6",
+   "format": "فایل کاری",
+   "status": "not_started",
+   "url": null
+  },
+  {
+   "id": "V11",
+   "title": "قالب بریف کمپین",
    "phase": "P6",
    "format": "PDF",
+   "status": "not_started",
+   "url": null
+  },
+  {
+   "id": "V12",
+   "title": "سند هماهنگی آی‌تی: کدینگ آیتم‌ها و گزارش‌های لازم",
+   "phase": "P8",
+   "format": "PDF",
+   "status": "not_started",
+   "url": null
+  },
+  {
+   "id": "V13",
+   "title": "بریف برند و راهنمای محتوای رسانه‌های اجتماعی",
+   "phase": "P8",
+   "format": "PDF",
+   "status": "not_started",
+   "url": null
+  },
+  {
+   "id": "V14",
+   "title": "منوی آنلاین با نشانی ثابت و QR دو شعبه",
+   "phase": "P7",
+   "format": "صفحهٔ وب",
    "status": "not_started",
    "url": null
   }
@@ -875,6 +1672,48 @@
    "impact": "medium",
    "mitigation": "تصمیم‌گیر جانشین و حدود اختیار هر شعبه مشخص شود.",
    "status": "open"
+  },
+  {
+   "id": "R6",
+   "title": "اجرای کمپین بدون ظرفیت آشپزخانه و تیم",
+   "impact": "high",
+   "mitigation": "هر کمپین پیش از اعلام، با ظرفیت اوج و موجودی مواد سنجیده شود.",
+   "status": "open"
+  },
+  {
+   "id": "R7",
+   "title": "ناهمسانی نام و کد آیتم‌ها بین صندوق دو شعبه",
+   "impact": "high",
+   "mitigation": "یکسان‌سازی کدینگ در فاز هماهنگی آی‌تی، پیش از تحلیل آمیزهٔ فروش.",
+   "status": "open"
+  },
+  {
+   "id": "R8",
+   "title": "تخفیف پی‌درپی که حاشیهٔ سود را می‌خورد",
+   "impact": "high",
+   "mitigation": "سقف تخفیف و قاعدهٔ سودآوری پیش از هر کمپین نوشته و تأیید شود.",
+   "status": "open"
+  },
+  {
+   "id": "R9",
+   "title": "ناهماهنگی زمان انتشار محتوا با اجرای واقعی در شعبه",
+   "impact": "medium",
+   "mitigation": "جلسهٔ هفتگی سه‌نفره و تقویم مشترک کمپین و محتوا.",
+   "status": "open"
+  },
+  {
+   "id": "R10",
+   "title": "وابستگی همهٔ محتوا به یک نفر",
+   "impact": "medium",
+   "mitigation": "قالب و تقویم مکتوب، تا تولید محتوا به حافظهٔ یک نفر وابسته نباشد.",
+   "status": "open"
+  },
+  {
+   "id": "R11",
+   "title": "قیمت منوی آنلاین با قیمت صندوق یکی نماند",
+   "impact": "high",
+   "mitigation": "یک مسئول مشخص برای به‌روزرسانی و بازبینی ماهانهٔ تطابق قیمت‌ها.",
+   "status": "open"
   }
  ],
  "meetings": [],
@@ -889,7 +1728,505 @@
    "date": "2026-12-07",
    "title": "کار ساماندهی به نیما داینر سپرده شد",
    "note": "دو شعبه: خیابان شریعتی پایین‌تر از قدس، و روبروی پارک دانشجو. این پورتال برای مدیریت همین کار ساخته شد."
+  },
+  {
+   "date": "2026-12-07",
+   "title": "کمپین‌ها، کنترل هزینه و هماهنگی‌ها به میز کار اضافه شد",
+   "note": "فاز فودکاست و کنترل هزینه، فاز کمپین‌های فصلی و موضوعی، و فاز هماهنگی با آی‌تی و رسانه‌های اجتماعی. صفحه برای دیدن کارفرما آماده شد."
+  },
+  {
+   "date": "2026-12-07",
+   "title": "ساخت منوی آنلاین به دامنهٔ کار اضافه شد",
+   "note": "فاز جدا برای منوی آنلاین با نشانی ثابت و QR دو شعبه. صفحهٔ اینستاگرام مرمید هم در لینک‌های پروژه ثبت شد."
+  },
+  {
+   "date": "2026-12-07",
+   "title": "عکس‌های بازدید و تابلوی منو وارد پرونده شد",
+   "note": "ساختار و قیمت تابلو ثبت شد و سه یافتهٔ فرضی با آن تأیید شد: نبود اندازهٔ میانی، بسته‌شدن کمبو فقط روی ۹۰ گرم، و پلهٔ قیمتی که به مشتری منتقل نمی‌شود."
+  },
+  {
+   "date": "2026-12-07",
+   "title": "منوی فعلی دریافت و در پرونده ثبت شد",
+   "note": "پانزده آیتم با وزن و قیمت، به‌همراه تحلیل پلهٔ اندازه و قیمت. خوانش قبلی از عکس تابلوی دیوار اصلاح شد."
   }
  ],
- "publicDisclaimer": "این صفحه میز کار پروژه است، نه سند قرارداد. یافته‌های نشان‌دار «فرضیه» تا راستی‌آزمایی میدانی قطعی نیستند و هیچ عدد مالی مرمید در این صفحه منتشر نمی‌شود."
+ "publicDisclaimer": "این صفحه میز کار مشترک پروژه است، نه سند قرارداد. یافته‌های نشان‌دار «فرضیه» تا راستی‌آزمایی میدانی قطعی نیستند و هیچ عدد مالی مرمید در این صفحه منتشر نمی‌شود.",
+ "stakeholders": [
+  {
+   "id": "S1",
+   "name": "کارفرما / مالک مرمید",
+   "role": "تصمیم‌گیر نهایی",
+   "scope": "تأیید دامنهٔ کار، منو، قیمت و بودجهٔ کمپین",
+   "contactPolicy": "نام و راه تماس در این صفحهٔ مشترک ثبت نمی‌شود",
+   "status": "نقطهٔ تماس رسمی هنوز تعیین نشده"
+  },
+  {
+   "id": "S2",
+   "name": "مدیر شعبهٔ شریعتی",
+   "role": "اجرا در شعبه",
+   "scope": "اجرای استانداردها، ثبت ضایعات، پیگیری تغییرها",
+   "contactPolicy": "—",
+   "status": "نامعلوم"
+  },
+  {
+   "id": "S3",
+   "name": "مدیر شعبهٔ پارک دانشجو",
+   "role": "اجرا در شعبه",
+   "scope": "اجرای استانداردها، ثبت ضایعات، پیگیری تغییرها",
+   "contactPolicy": "—",
+   "status": "نامعلوم"
+  },
+  {
+   "id": "S4",
+   "name": "سرپرست آشپزخانه",
+   "role": "تولید",
+   "scope": "کارت رسپی، پرس‌بندی، آموزش تیم پخت",
+   "contactPolicy": "—",
+   "status": "نامعلوم"
+  },
+  {
+   "id": "S5",
+   "name": "بخش آی‌تی",
+   "role": "سامانه‌ها",
+   "scope": "صندوق، گزارش‌گیری، اپ‌های سفارش، منوبرد، شبکه و پشتیبان‌گیری",
+   "contactPolicy": "—",
+   "status": "مسئول مشخص نشده"
+  },
+  {
+   "id": "S6",
+   "name": "مجتبی حصامی",
+   "role": "رسانه‌های اجتماعی",
+   "scope": "تقویم محتوا، تولید محتوای کمپین، پاسخ به نظر و پیام مشتری، عکاسی آیتم‌ها",
+   "contactPolicy": "—",
+   "status": "هماهنگی شروع نشده"
+  },
+  {
+   "id": "S7",
+   "name": "نیما افشارنادری — نیما داینر",
+   "role": "مشاور پروژه",
+   "scope": "تشخیص، منو، فودکاست، استاندارد عملیات، طراحی کمپین و سنجش اثر",
+   "contactPolicy": "t.me/nimaafsharnaderi",
+   "status": "فعال"
+  }
+ ],
+ "campaigns": [
+  {
+   "id": "C1",
+   "season": "پاییز",
+   "title": "بازگشایی دانشگاه‌ها",
+   "when": "مهر",
+   "type": "فصلی",
+   "branch": "هر دو شعبه، با تمرکز بر پارک دانشجو",
+   "status": "not_started",
+   "note": "بازگشت ترافیک دانشجویی؛ بهترین زمان برای ساختن عادت هفتگی."
+  },
+  {
+   "id": "C2",
+   "season": "پاییز",
+   "title": "روز دانشجو",
+   "when": "۱۶ آذر",
+   "type": "مناسبتی",
+   "branch": "شعبهٔ پارک دانشجو",
+   "status": "not_started",
+   "note": "مناسبت نزدیک به موقعیت شعبه؛ نیازمند پیشنهاد ویژهٔ همان روز."
+  },
+  {
+   "id": "C3",
+   "season": "پاییز",
+   "title": "شب یلدا",
+   "when": "۳۰ آذر",
+   "type": "مناسبتی",
+   "branch": "هر دو شعبه",
+   "status": "not_started",
+   "note": "شب پرترافیک دورهمی؛ بستهٔ گروهی و ساعت کار بلندتر بررسی شود."
+  },
+  {
+   "id": "C4",
+   "season": "زمستان",
+   "title": "شب‌های سرد و دلیوری",
+   "when": "دی و بهمن",
+   "type": "فصلی",
+   "branch": "هر دو شعبه",
+   "status": "not_started",
+   "note": "سهم سفارش آنلاین بالا می‌رود؛ بسته‌بندی گرم‌نگه‌دارنده مهم می‌شود."
+  },
+  {
+   "id": "C5",
+   "season": "زمستان",
+   "title": "فصل امتحانات",
+   "when": "دی و خرداد",
+   "type": "فصلی",
+   "branch": "شعبهٔ پارک دانشجو",
+   "status": "not_started",
+   "note": "سفارش شبانه و کمبوی ارزان‌تر برای دانشجو."
+  },
+  {
+   "id": "C6",
+   "season": "زمستان",
+   "title": "سپندارمذگان و روزهای دونفره",
+   "when": "بهمن",
+   "type": "مناسبتی",
+   "branch": "هر دو شعبه",
+   "status": "not_started",
+   "note": "پیشنهاد دونفره با حاشیهٔ سود کنترل‌شده."
+  },
+  {
+   "id": "C7",
+   "season": "بهار",
+   "title": "نوروز و تعطیلات",
+   "when": "فروردین",
+   "type": "فصلی",
+   "branch": "هر دو شعبه",
+   "status": "not_started",
+   "note": "ترکیب مشتری عوض می‌شود: اداری کم، گردشی زیاد؛ ساعت کار تعطیلات تصمیم جدا می‌خواهد."
+  },
+  {
+   "id": "C8",
+   "season": "بهار",
+   "title": "ماه رمضان و افطار",
+   "when": "تاریخ متغیر — تقویم سال بررسی شود",
+   "type": "مناسبتی",
+   "branch": "هر دو شعبه",
+   "status": "not_started",
+   "note": "افت فروش روز و فشار ساعت افطار؛ بستهٔ افطار و برنامهٔ شیفت جدا لازم است."
+  },
+  {
+   "id": "C9",
+   "season": "تابستان",
+   "title": "نوشیدنی و ساعت‌های پایانی شب",
+   "when": "تیر تا شهریور",
+   "type": "فصلی",
+   "branch": "هر دو شعبه",
+   "status": "not_started",
+   "note": "سهم نوشیدنی و دسر در تابستان، فرصت بالا بردن میانگین فاکتور است."
+  },
+  {
+   "id": "C10",
+   "season": "همهٔ سال",
+   "title": "سالگرد افتتاح هر شعبه",
+   "when": "تاریخ افتتاح هر شعبه",
+   "type": "موضوعی",
+   "branch": "به تفکیک شعبه",
+   "status": "not_started",
+   "note": "تاریخ افتتاح دو شعبه هنوز ثبت نشده است."
+  },
+  {
+   "id": "C11",
+   "season": "همهٔ سال",
+   "title": "برگر ماه و معرفی آیتم تازه",
+   "when": "ماهانه",
+   "type": "موضوعی",
+   "branch": "هر دو شعبه",
+   "status": "not_started",
+   "note": "ریتم ثابت ماهانه، بهانهٔ بازگشت مشتری و محتوای تازه می‌سازد."
+  },
+  {
+   "id": "C12",
+   "season": "همهٔ سال",
+   "title": "کمپین بازگشت مشتری بار اول",
+   "when": "پیوسته",
+   "type": "موضوعی",
+   "branch": "هر دو شعبه",
+   "status": "not_started",
+   "note": "هستهٔ اصلی پروژه: تبدیل تجربهٔ بار اول به خرید دوم."
+  },
+  {
+   "id": "C13",
+   "season": "همهٔ سال",
+   "title": "سکوت تبلیغاتی در ایام عزاداری",
+   "when": "تاریخ متغیر",
+   "type": "قاعده",
+   "branch": "هر دو شعبه",
+   "status": "not_started",
+   "note": "کمپین تخفیفی و لحن شاد در این بازه متوقف می‌شود؛ در تقویم از پیش دیده شود."
+  }
+ ],
+ "howToUse": [
+  "وضعیت هر کار را در تب «فازها و کارها» می‌بینید؛ رنگ و برچسب هر کار وضعیت امروز آن است.",
+  "«نامشخص» یعنی هنوز بررسی نشده، نه اینکه انجام نشده؛ تا بررسی نشود به «شروع نشده» تغییر نمی‌کند.",
+  "تب «دادهٔ لازم» فهرست چیزهایی است که کار بدون آن‌ها جلو نمی‌رود.",
+  "یافته‌ها برچسب اطمینان دارند: فرضیه تا راستی‌آزمایی میدانی، واقعیت نیست.",
+  "تغییری که در این صفحه بزنید فقط در مرورگر خودتان می‌ماند؛ ثبت نهایی با مشاور است."
+ ],
+ "menuBoard": {
+  "source": "فایل منوی فعلی، دریافت از کارفرما — ۱۶ آذر ۱۴۰۵",
+  "note": "عددها همان‌طور که روی منو آمده ثبت شده‌اند. منو روی دو تابلوی جدا پخش شده: یک تابلو لارج‌ها، یک تابلو مدیوم‌ها و دبل‌ها.",
+  "items": [
+   {
+    "id": "M1",
+    "name": "CLASSIC BURGER",
+    "fa": "برگر کلاسیک",
+    "size": "LARGE",
+    "spec": "۱۲۰ گرم گوشت",
+    "price": "۵۵۰",
+    "group": "تابلوی ۱ — لارج",
+    "meatGrams": 120
+   },
+   {
+    "id": "M2",
+    "name": "CHEESE BURGER",
+    "fa": "چیزبرگر",
+    "size": "LARGE",
+    "spec": "۱۲۰ گرم گوشت + پنیر",
+    "price": "۶۰۰",
+    "group": "تابلوی ۱ — لارج",
+    "meatGrams": 120
+   },
+   {
+    "id": "M3",
+    "name": "CHICKEN BURGER",
+    "fa": "چیکن برگر",
+    "size": "LARGE",
+    "spec": "۲۵۰ گرم فیله مرغ + پنیر",
+    "price": "۶۵۰",
+    "group": "تابلوی ۱ — لارج",
+    "meatGrams": 250
+   },
+   {
+    "id": "M4",
+    "name": "MUSHROOM BURGER",
+    "fa": "ماشروم برگر",
+    "size": "LARGE",
+    "spec": "۱۲۰ گرم گوشت + پنیر + قارچ",
+    "price": "۷۰۰",
+    "group": "تابلوی ۱ — لارج",
+    "meatGrams": 120
+   },
+   {
+    "id": "M5",
+    "name": "BACON BURGER",
+    "fa": "بیکن برگر",
+    "size": "EXTRA LARGE",
+    "spec": "۱۲۰ گرم گوشت + پنیر + ۵۰ گرم بیکن",
+    "price": "۸۵۰",
+    "group": "تابلوی ۱ — لارج",
+    "meatGrams": 120
+   },
+   {
+    "id": "M6",
+    "name": "DUBBLE BURGER",
+    "fa": "دبل برگر",
+    "size": "EXTRA LARGE",
+    "spec": "۲۴۰ گرم گوشت",
+    "price": "۱۰۸۰",
+    "group": "تابلوی ۲ — دبل و مدیوم",
+    "meatGrams": 240
+   },
+   {
+    "id": "M7",
+    "name": "DUBBLE CHEESE BURGER",
+    "fa": "دبل چیزبرگر",
+    "size": "EXTRA LARGE",
+    "spec": "۲۴۰ گرم گوشت + ۲ پنیر",
+    "price": "۱۱۸۰",
+    "group": "تابلوی ۲ — دبل و مدیوم",
+    "meatGrams": 240
+   },
+   {
+    "id": "M8",
+    "name": "CLASSIC BURGER",
+    "fa": "برگر کلاسیک",
+    "size": "MEDIUM",
+    "spec": "۹۰ گرم گوشت",
+    "price": "۴۶۰",
+    "group": "تابلوی ۲ — دبل و مدیوم",
+    "meatGrams": 90
+   },
+   {
+    "id": "M9",
+    "name": "CHEESE BURGER",
+    "fa": "چیزبرگر",
+    "size": "MEDIUM",
+    "spec": "۹۰ گرم گوشت + پنیر",
+    "price": "۵۲۰",
+    "group": "تابلوی ۲ — دبل و مدیوم",
+    "meatGrams": 90
+   },
+   {
+    "id": "M10",
+    "name": "COMBO 1",
+    "fa": "کمبو برگر",
+    "size": "MEDIUM",
+    "spec": "۹۰ گرم + سیب‌زمینی روزانه + نوشابهٔ بزرگ",
+    "price": "۷۴۰",
+    "group": "کمبو",
+    "meatGrams": 90
+   },
+   {
+    "id": "M11",
+    "name": "COMBO 2",
+    "fa": "کمبو چیزبرگر",
+    "size": "MEDIUM",
+    "spec": "۹۰ گرم + پنیر + سیب‌زمینی روزانه + نوشابهٔ بزرگ",
+    "price": "۷۹۰",
+    "group": "کمبو",
+    "meatGrams": 90
+   },
+   {
+    "id": "M12",
+    "name": "FRIES",
+    "fa": "سیب‌زمینی روزانه",
+    "size": "—",
+    "spec": "—",
+    "price": "۲۴۰",
+    "group": "کناری",
+    "meatGrams": null
+   },
+   {
+    "id": "M13",
+    "name": "FRIES + SAUCE",
+    "fa": "سیب‌زمینی با سس قارچ",
+    "size": "—",
+    "spec": "—",
+    "price": "۳۶۰",
+    "group": "کناری",
+    "meatGrams": null
+   },
+   {
+    "id": "M14",
+    "name": "DRINK",
+    "fa": "نوشابهٔ لیوانی لارج",
+    "size": "LARGE",
+    "spec": "—",
+    "price": "۱۲۰",
+    "group": "کناری",
+    "meatGrams": null
+   },
+   {
+    "id": "M15",
+    "name": "DRINK XL",
+    "fa": "نوشابهٔ لیوانی اکسترالارج",
+    "size": "EXTRA LARGE",
+    "spec": "—",
+    "price": "۱۵۰",
+    "group": "کناری",
+    "meatGrams": null
+   }
+  ],
+  "ladder": [
+   {
+    "step": "مدیوم ۹۰ گرم → لارج ۱۲۰ گرم",
+    "math": "۴۶۰ ← ۵۵۰",
+    "read": "۹۰ بیشتر برای ۳۰ گرم گوشت بیشتر: ارزان‌ترین پلهٔ منو و جایی که بیشترین سود نهفته است، ولی این دو هرگز کنار هم دیده نمی‌شوند."
+   },
+   {
+    "step": "لارج ۱۲۰ گرم → دبل ۲۴۰ گرم",
+    "math": "۵۵۰ ← ۱۰۸۰",
+    "read": "تقریباً دوبرابر قیمت برای دوبرابر گوشت؛ پله منطقی است ولی برای مشتری تازه‌وارد پرش بزرگی است."
+   },
+   {
+    "step": "قیمت هر گرم گوشت",
+    "math": "مدیوم ۵٫۱ · لارج ۴٫۶ · دبل ۴٫۵",
+    "read": "هرچه بالاتر می‌روی به‌صرفه‌تر است. این برگ برندهٔ منوست و هیچ‌جا به مشتری گفته نمی‌شود."
+   },
+   {
+    "step": "پنیر",
+    "math": "روی مدیوم ۶۰ · روی لارج ۵۰ · روی دبل ۵۰ برای هر پنیر",
+    "read": "پنیر روی کوچک‌ترین برگر گران‌تر از لارج قیمت خورده است."
+   },
+   {
+    "step": "صرفهٔ کمبو",
+    "math": "۴۶۰+۲۴۰+۱۲۰=۸۲۰ در برابر ۷۴۰",
+    "read": "کمبو حدود ۱۰٪ صرفه دارد؛ اما فقط روی ۹۰ گرمی بسته شده و مشتریِ دنبال ارزش را به کوچک‌ترین برگر هل می‌دهد."
+   },
+   {
+    "step": "سس سیب‌زمینی",
+    "math": "۲۴۰ ← ۳۶۰",
+    "read": "۱۲۰ برای سس قارچ، یعنی ۵۰٪ گران‌تر؛ باید دید چند درصد مشتری‌ها آن را می‌گیرند."
+   }
+  ],
+  "openQuestions": [
+   "آیا هر دو تابلو در هر دو شعبه یکی است؟ در عکس دیوار، دبل ۹۲۰ هم دیده می‌شود که احتمالاً قیمت قدیمی است.",
+   "برگر مرغ ۲۵۰ گرم است و گوشت ۱۲۰ گرم؛ این تفاوت وزن عمدی است یا بازماندهٔ تصمیم‌های قدیمی؟",
+   "«EXTRA LARGE» هم روی بیکن (۱۲۰ گرم) و هم روی دبل (۲۴۰ گرم) آمده؛ کدام تعریف درست است؟",
+   "دونات، بستنی و قهوه که روی سینی برند آمده، چرا در این منو نیستند؟",
+   "کمبو برای لارج و دبل چرا تعریف نشده است؟"
+  ]
+ },
+ "siteNotes": [
+  {
+   "id": "N1",
+   "title": "سه اندازه در منو هست، ولی مشتری هیچ‌وقت کنار هم نمی‌بیندشان",
+   "note": "مدیوم ۹۰ گرم و دبل ۲۴۰ گرم روی یک تابلو، و لارج ۱۲۰ گرم روی تابلوی دیگر. مشتری برای مقایسه باید سرش را بین دو صفحه بچرخاند و در عمل مقایسه نمی‌کند.",
+   "source": "منوی فعلی"
+  },
+  {
+   "id": "N2",
+   "title": "هر دو کمبو فقط روی اندازهٔ مدیوم بسته شده‌اند",
+   "note": "COMBO 1 و COMBO 2 هر دو ۹۰ گرمی‌اند و صرفه‌شان حدود ۱۰٪ است. یعنی مشتریِ دنبال ارزش، خودبه‌خود به کوچک‌ترین برگر هدایت می‌شود و قضاوتش دربارهٔ کل برند با همان ۹۰ گرم شکل می‌گیرد.",
+   "source": "منوی فعلی"
+  },
+  {
+   "id": "N3",
+   "title": "ارزان‌ترین پلهٔ منو پنهان است",
+   "note": "از کلاسیک مدیوم (۴۶۰) به کلاسیک لارج (۵۵۰) فقط ۹۰ تومان فاصله است، برای یک‌سوم گوشت بیشتر. این بهترین پیشنهاد منوست و چون روی دو تابلوی جدا نشسته، عملاً دیده نمی‌شود.",
+   "source": "محاسبه از روی منوی فعلی"
+  },
+  {
+   "id": "N4",
+   "title": "یک نام، دو قیمت، دو تابلو",
+   "note": "«برگر کلاسیک» هم ۴۶۰ است و هم ۵۵۰؛ «چیزبرگر» هم ۵۲۰ است و هم ۶۰۰. تفاوتشان فقط در کلمهٔ MEDIUM و LARGE است. این بیشترین ریسک سوءتفاهم و بحث سر صندوق را می‌سازد.",
+   "source": "منوی فعلی"
+  },
+  {
+   "id": "N5",
+   "title": "پوستر برگر مرغ ۲۵۰ گرمی، انتظار اندازه را بالا می‌برد",
+   "note": "برگر مرغ ۲۵۰ گرم است و برگر گوشت لارج ۱۲۰ گرم، با اختلاف قیمت فقط ۱۰۰ تومان. مشتری‌ای که اول مرغ را خورده، بعد گوشت را کوچک می‌بیند.",
+   "source": "منوی فعلی"
+  },
+  {
+   "id": "N6",
+   "title": "برند روی سینی چیزهایی را وعده می‌دهد که روی تابلو نیست",
+   "note": "روی سینی‌ها نوشته HAMBURGERS, DONUTS, COFFEE, ICE CREAM. اگر دونات و بستنی واقعاً سرو می‌شوند، جایشان در تابلو و در پایان تجربهٔ مشتری خالی است؛ اگر سرو نمی‌شوند، وعدهٔ برند باید اصلاح شود.",
+   "source": "سینی برند و تابلوی منو"
+  },
+  {
+   "id": "N7",
+   "title": "فضا داینر کلاسیک است و درست اجرا شده",
+   "note": "کاشی شطرنجی، نیمکت قرمز، میزهای ثابت، چراغ‌های قاب‌دار و کاشی سفید-قرمز. این فضا دارایی برند است و در عکاسی منو و محتوا کم استفاده شده.",
+   "source": "عکس بازدید"
+  },
+  {
+   "id": "N8",
+   "title": "نیمکت‌های بدون پشتی، ماندن طولانی را کوتاه می‌کنند",
+   "note": "برای گردش میز خوب است، برای دورهمی و سفارش دوم نه. باید تصمیم گرفت کدام را می‌خواهیم؛ این انتخاب روی میانگین فاکتور اثر مستقیم دارد.",
+   "source": "عکس بازدید"
+  },
+  {
+   "id": "N9",
+   "title": "کاشی‌های کنار میز بار پر از یادگاری‌نویسی مشتری‌هاست",
+   "note": "یا باید به بخشی از هویت برند تبدیل شود (دیوار یادگاری با قاعده)، یا پاک و کنترل شود. حالت فعلی، بینابین است.",
+   "source": "عکس بازدید"
+  },
+  {
+   "id": "N10",
+   "title": "جمع‌کردن سینی به‌عهدهٔ مشتری است",
+   "note": "اطلاعیهٔ روی شیشه از مشتری می‌خواهد ظرف خود را جمع کند. این انتخاب درست فست‌فود است، ولی اجرایش به علامت‌گذاری و جای سطل بستگی دارد که باید در بازدید اوج بررسی شود.",
+   "source": "اطلاعیهٔ داخل سالن"
+  },
+  {
+   "id": "N11",
+   "title": "تابلوی منو دیجیتال است",
+   "note": "چند نمایشگر بالای صندوق. یعنی تغییر منو و قیمت، بدون هزینهٔ چاپ و با هماهنگی آی‌تی شدنی است؛ این کار فاز منو را بسیار سریع‌تر می‌کند.",
+   "source": "عکس بازدید"
+  },
+  {
+   "id": "N12",
+   "title": "نام‌گذاری انگلیسی با غلط املایی روی تابلو",
+   "note": "روی تابلو DUBBLE نوشته شده. برای برندی که می‌خواهد دقیق و حرفه‌ای دیده شود، جزئیات املایی روی بزرگ‌ترین تابلوی فروشگاه مهم است.",
+   "source": "تابلوی منو"
+  },
+  {
+   "id": "N13",
+   "title": "«اکسترالارج» دو معنی دارد",
+   "note": "بیکن برگر با ۱۲۰ گرم گوشت اکسترالارج خوانده شده و دبل برگر با ۲۴۰ گرم هم اکسترالارج. برچسب اندازه وقتی دو معنی داشته باشد، دیگر برچسب اندازه نیست.",
+   "source": "منوی فعلی"
+  },
+  {
+   "id": "N14",
+   "title": "منو هیچ پایانی ندارد",
+   "note": "در کل منو نه دسر هست، نه دونات، نه بستنی، نه قهوه. آخرین چیزی که مشتری می‌بیند سیب‌زمینی و نوشابه است. آخرین لقمه، همان چیزی است که در خاطر می‌ماند.",
+   "source": "منوی فعلی"
+  }
+ ]
 }

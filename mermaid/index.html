@@ -106,8 +106,10 @@ th{background:#eef4f2;color:#33605c}tbody tr:last-child td{border-bottom:0}td:fi
 <button data-tab="overview">مرور</button>
 <button data-tab="tasks">فازها و کارها</button>
 <button data-tab="data">دادهٔ لازم</button>
+<button data-tab="menu">منو و بازدید</button>
 <button data-tab="findings">یافته‌ها</button>
-<button data-tab="branches">شعبه‌ها</button>
+<button data-tab="campaigns">کمپین‌ها</button>
+<button data-tab="team">تیم و هماهنگی</button>
 <button data-tab="log">جلسه‌ها و تصمیم‌ها</button>
 <button data-tab="delivery">تحویل و شاخص‌ها</button>
 <button data-tab="publish">انتشار تغییرها</button>
@@ -169,6 +171,8 @@ function renderOverview(){
    '<div class="phase"><div><h3>'+H(r.p.id+' · '+r.p.title)+'</h3><p>'+H(r.p.goal)+'</p></div><b>'+r.done+'/'+r.list.length+'</b></div>'
    +'<div class="progress-track"><i style="width:'+r.pct+'%"></i></div>').join('')+'</section>';
  s+='</div><div>';
+ s+='<section class="box"><h3>چطور این صفحه را بخوانیم</h3>'+A(d.howToUse).map(x=>'<div class="row"><strong>'+H(x)+'</strong></div>').join('')
+  +(d.metadata.links&&d.metadata.links.instagram?'<p class="small" style="margin-top:10px">صفحهٔ اینستاگرام مرمید: <a href="'+H(d.metadata.links.instagram)+'" target="_blank" rel="noopener noreferrer">Mermaid_burger</a></p>':'')+'</section>';
  s+='<section class="box"><h3>ریسک‌ها</h3>'+(A(d.risks).length?A(d.risks).map(r=>
    '<div class="row"><div><strong>'+H(r.title)+'</strong><p class="small muted" style="margin:3px 0 0">'+H(r.mitigation)+'</p></div>'+tag(r.impact,IMPACT)+'</div>').join(''):none("ریسکی ثبت نشده"))+'</section>';
  s+='<section class="box"><h3>گزارش کار</h3><ul class="activity">'+A(d.updates).slice().reverse().map(u=>
@@ -224,15 +228,6 @@ function renderFindings(){
   +'<p>'+H(f.note)+'</p></article>').join('')+'</div>';
  return s;
 }
-function renderBranches(){
- let s='<div class="heading"><div><h2>شعبه‌ها</h2><p>نشانی‌ها به اعلام کارفرما ثبت شده‌اند؛ باقی مشخصات در بازدید میدانی پر می‌شود.</p></div></div>';
- s+='<div class="cards">'+A(d.branches).map(b=>'<article class="card"><h4>'+H(b.name)+'</h4>'
-  +'<p>'+H(b.address)+'</p>'
-  +'<p class="small muted">ساعت کار: '+H(b.hours||"نامعلوم")+' · ساعت اوج: '+H(b.peak||"نامعلوم")+' · ظرفیت نشستن: '+H(b.seats||"نامعلوم")+'</p>'
-  +'<p class="small muted">منبع نشانی: '+H(b.source)+'</p>'
-  +'<div class="note">'+H(b.notes)+'</div></article>').join('')+'</div>';
- return s;
-}
 function renderLog(){
  let s='<div class="heading"><div><h2>جلسه‌ها و تصمیم‌ها</h2><p>هر تصمیم با تاریخ ثبت شود تا بعداً محل اختلاف نباشد.</p></div></div>';
  s+='<div class="columns"><div><section class="box"><h3>افزودن جلسه</h3>'
@@ -285,7 +280,58 @@ function renderPublish(){
  +'<div class="note warn">این نشانی عمومی است و هر کسی که آن را بداند صفحه را می‌بیند؛ مخزن سایت هم عمومی است. برای دادهٔ محرمانه از فایل کاری بیرون از این مخزن استفاده کن.</div></section>';
  return s;
 }
-const VIEWS={overview:renderOverview,tasks:renderTasks,data:renderData,findings:renderFindings,branches:renderBranches,log:renderLog,delivery:renderDelivery,publish:renderPublish};
+function renderMenu(){
+ const m=d.menuBoard||{};
+ const groups=[];A(m.items).forEach(i=>{if(!groups.includes(i.group))groups.push(i.group)});
+ let s='<div class="heading"><div><h2>منو و بازدید</h2><p>آنچه روی منو و در سالن هست، پیش از هر تحلیل.</p></div></div>';
+ s+='<section class="box"><h3>منوی فعلی</h3><p class="small muted">'+H(m.source||"")+'</p>';
+ for(const g of groups){
+  s+='<div class="phase"><div><h3>'+H(g)+'</h3></div></div>'
+   +'<div class="table-scroll"><table><thead><tr><th>آیتم</th><th>اندازه</th><th>مشخصات</th><th>قیمت</th></tr></thead><tbody>'
+   +A(m.items).filter(i=>i.group===g).map(i=>'<tr><td>'+H(i.fa)+'<div class="code">'+H(i.name)+'</div></td><td>'+H(i.size)+'</td><td>'+H(i.spec)+'</td><td>'+H(i.price)+'</td></tr>').join('')
+   +'</tbody></table></div>';
+ }
+ s+='<div class="note">'+H(m.note||"")+'</div></section>';
+ s+='<section class="box"><h3>پله‌های منو، همان‌طور که مشتری می‌بیند</h3>'
+  +'<div class="table-scroll"><table><thead><tr><th>پله</th><th>عدد</th><th>چه می‌گوید</th></tr></thead><tbody>'
+  +A(m.ladder).map(l=>'<tr><td>'+H(l.step)+'</td><td>'+H(l.math)+'</td><td>'+H(l.read)+'</td></tr>').join('')
+  +'</tbody></table></div></section>';
+ s+='<section class="box"><h3>پرسش‌های باز دربارهٔ منو</h3>'
+  +A(m.openQuestions).map(q=>'<div class="row"><strong>'+H(q)+'</strong></div>').join('')+'</section>';
+ s+='<section class="box"><h3>آنچه در بازدید دیده شد</h3><div class="cards">'
+  +A(d.siteNotes).map(n=>'<article class="card"><h4>'+H(n.title)+'</h4><p>'+H(n.note)+'</p><p class="small muted">منبع: '+H(n.source)+'</p></article>').join('')
+  +'</div></section>';
+ s+='<section class="box"><h3>شعبه‌ها</h3><div class="cards">'
+  +A(d.branches).map(b=>'<article class="card"><h4>'+H(b.name)+'</h4><p>'+H(b.address)+'</p>'
+   +'<p class="small muted">ساعت کار: '+H(b.hours||"نامعلوم")+' · ساعت اوج: '+H(b.peak||"نامعلوم")+' · ظرفیت نشستن: '+H(b.seats||"نامعلوم")+'</p>'
+   +'<p class="small muted">منبع نشانی: '+H(b.source)+'</p><div class="note">'+H(b.notes)+'</div></article>').join('')
+  +'</div></section>';
+ return s;
+}
+function renderCampaigns(){
+ let s='<div class="heading"><div><h2>کمپین‌های فصلی و موضوعی</h2><p>تقویم فروش سال؛ هر کمپین پیش از اعلام، سقف تخفیف و شاخص موفقیت می‌خواهد.</p></div></div>';
+ const seasons=[];A(d.campaigns).forEach(c=>{if(!seasons.includes(c.season))seasons.push(c.season)});
+ for(const sn of seasons){
+  s+='<div class="phase"><div><h3>'+H(sn)+'</h3></div><b>'+A(d.campaigns).filter(c=>c.season===sn).length+' کمپین</b></div>';
+  s+='<div class="cards">'+A(d.campaigns).filter(c=>c.season===sn).map(c=>
+   '<article class="card"><h4>'+H(c.title)+'</h4>'
+   +'<p>'+tag(c.status)+' <span class="tag">'+H(c.type)+'</span></p>'
+   +'<p class="small muted">زمان: '+H(c.when)+' · '+H(c.branch)+'</p>'
+   +'<p>'+H(c.note)+'</p></article>').join('')+'</div>';
+ }
+ return s;
+}
+function renderTeam(){
+ let s='<div class="heading"><div><h2>تیم و هماهنگی</h2><p>هر تغییر منو و کمپین، هم‌زمان در شعبه، صندوق و فضای مجازی اجرا می‌شود؛ پس نقش‌ها باید روشن باشند.</p></div></div>';
+ s+='<div class="table-scroll"><table><thead><tr><th>نقش</th><th>حوزه</th><th>مسئولیت</th><th>وضعیت</th></tr></thead><tbody>'
+  +A(d.stakeholders).map(x=>'<tr><td>'+H(x.name)+'</td><td>'+H(x.role)+'</td><td>'+H(x.scope)+'</td><td>'+H(x.status)+'</td></tr>').join('')
+  +'</tbody></table></div>';
+ s+='<div class="note">راه تماس شخصی هیچ‌کس در این صفحهٔ مشترک ثبت نمی‌شود.</div>';
+ const co=A(d.tasks).filter(t=>t.phase==="P8");
+ s+='<section class="box"><h3>کارهای هماهنگی آی‌تی و رسانه‌های اجتماعی</h3>'+co.map(taskCard).join('')+'</section>';
+ return s;
+}
+const VIEWS={overview:renderOverview,tasks:renderTasks,data:renderData,menu:renderMenu,findings:renderFindings,campaigns:renderCampaigns,team:renderTeam,log:renderLog,delivery:renderDelivery,publish:renderPublish};
 function chrome(){
  document.getElementById("hmeta").innerHTML='<span>'+H(d.metadata.client)+'</span><span>به‌روزرسانی: '+H(d.metadata.updatedJalali||d.metadata.updated)+'</span>';
  document.getElementById("htitle").textContent=d.metadata.projectFa||d.metadata.project;
