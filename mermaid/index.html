@@ -37,7 +37,7 @@ header{background:var(--ink);color:#fff}header .wrap{display:flex;justify-conten
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
 .stat{border:1px solid var(--border);border-radius:15px;background:var(--panel);padding:14px 17px;box-shadow:var(--shadow)}
 .stat small{display:block;color:var(--muted);font-size:11px}.stat strong{display:block;font-size:23px;font-weight:800;line-height:1.7}
-.stat em{font-style:normal;color:var(--muted);font-size:11px}.stat.a{background:var(--red-soft);border-color:#f3cdcd}.box.star{border-color:#f0cfcf;background:linear-gradient(180deg,#fff,#fdf6f5)}.goal{font:800 19px Vazirmatn,sans-serif;color:var(--red-dark);margin:0 0 6px}.tag.have{background:#dcf0e2;color:#2a7245}.tag.partial{background:#fbf1dd;color:#8a6b2c}.tag.gap{background:#fbdcdc;color:#a81a20}.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.gal figure{margin:0;background:#fff;border:1px solid var(--border);border-radius:14px;overflow:hidden}.gal img{width:100%;height:200px;object-fit:cover;display:block;background:#f0ece6}.gal.wide img{height:auto;object-fit:contain}.gal figcaption{padding:10px 12px;font-size:11px;color:#625c55;line-height:1.9}.wave{background:#fff;border:1px solid var(--border);border-right:4px solid var(--red);border-radius:14px;padding:16px 18px;margin-bottom:12px}.wave.b{border-right-color:#141416}.qrow{background:#fff;border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-bottom:8px}.qrow h4{margin:0;font-size:13px;line-height:1.9}.qrow .why{margin:4px 0 0;font-size:11px;color:var(--muted)}.qrow input{width:100%;margin-top:8px;border:1px dashed #ded5c8;border-radius:8px;padding:7px 10px;font-size:12px;background:#fffdf9}.qrow.answered{background:#f6faf6;border-color:#cde5d3}
+.stat em{font-style:normal;color:var(--muted);font-size:11px}.stat.a{background:var(--red-soft);border-color:#f3cdcd}.box.star{border-color:#f0cfcf;background:linear-gradient(180deg,#fff,#fdf6f5)}.goal{font:800 19px Vazirmatn,sans-serif;color:var(--red-dark);margin:0 0 6px}.tag.have{background:#dcf0e2;color:#2a7245}.tag.partial{background:#fbf1dd;color:#8a6b2c}.tag.gap{background:#fbdcdc;color:#a81a20}.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.gal figure{margin:0;background:#fff;border:1px solid var(--border);border-radius:14px;overflow:hidden}.gal img{width:100%;height:200px;object-fit:cover;display:block;background:#f0ece6}.gal.wide img{height:auto;object-fit:contain}.gal figcaption{padding:10px 12px;font-size:11px;color:#625c55;line-height:1.9}.wave{background:#fff;border:1px solid var(--border);border-right:4px solid var(--red);border-radius:14px;padding:16px 18px;margin-bottom:12px}.wave.b{border-right-color:#141416}.qrow{background:#fff;border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-bottom:8px}.qrow h4{margin:0;font-size:13px;line-height:1.9}.qrow .why{margin:4px 0 0;font-size:11px;color:var(--muted)}.qrow input{width:100%;margin-top:8px;border:1px dashed #ded5c8;border-radius:8px;padding:7px 10px;font-size:12px;background:#fffdf9}.qrow.answered{background:#f6faf6;border-color:#cde5d3}.qrow textarea{width:100%;margin-top:8px;border:1px dashed #ded5c8;border-radius:8px;padding:8px 10px;font:12px/1.9 Vazirmatn,Tahoma,sans-serif;background:#fffdf9;resize:vertical;min-height:40px;overflow:hidden}.qrow textarea:focus{outline:2px solid var(--red);outline-offset:1px;background:#fff}.formbar{background:#fff;border:1px solid var(--border);border-radius:16px;padding:16px 18px;margin-bottom:16px;box-shadow:var(--shadow)}.formbar .who{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}.saved{font-size:11px;color:#2a7245;background:#e9f6ec;border-radius:30px;padding:4px 11px;display:inline-block}.saved.off{color:var(--muted);background:#f1ede7}@media print{.formbar .toolbar,.qrow textarea::placeholder{display:none}.qrow textarea{border:0;background:#fff;height:auto!important;overflow:visible!important;resize:none}}@media(max-width:650px){.formbar .who{grid-template-columns:1fr}}
 .columns{display:grid;grid-template-columns:1.35fr 1fr;gap:16px}
 .box{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:19px;margin-bottom:16px;box-shadow:var(--shadow);min-width:0}
 .box h3{font-size:16px;margin:0 0 12px}.box p{margin:7px 0}
@@ -329,21 +329,56 @@ function renderMenu(){
 }
 function renderQuestions(){
  const qs=A(d.menuQuestions),ans=draft.answers||{};
- const done=qs.filter(x=>ans[x.id]&&ans[x.id].trim()).length;
- let s='<div class="heading"><div><h2>پرسش‌های اصلاح منو</h2><p>'+qs.length+' پرسش؛ بدون پاسخ این‌ها، مهندسی منو حدس است. پاسخ‌ها را همین‌جا بنویسید.</p></div></div>';
- s+='<div class="stats"><div class="stat a"><small>پاسخ داده‌شده</small><strong>'+done+'</strong><em>از '+qs.length+' پرسش</em></div>'
-  +'<div class="stat"><small>بازدارندهٔ موج اول</small><strong>'+qs.filter(x=>x.blocksWave1&&!(ans[x.id]||"").trim()).length+'</strong><em>تا پاسخ نگیرند، موج اول کامل بسته نمی‌شود</em></div>'
+ const filled=x=>((ans[x.id]||"").trim().length>0);
+ const done=qs.filter(filled).length;
+ const blocking=qs.filter(x=>x.blocksWave1&&!filled(x)).length;
+ let s='<div class="heading"><div><h2>پرسش‌های اصلاح منو</h2><p>'+qs.length+' پرسش. پاسخ‌ها همین‌جا در مرورگر خودتان ذخیره می‌شود؛ در پایان فایلش را بگیرید و بفرستید.</p></div></div>';
+ s+='<div class="formbar"><div class="who">'
+  +'<input class="field" id="who-name" value="'+H(draft.respondent||"")+'" placeholder="پاسخ‌دهنده: نام و نقش">'
+  +'<input class="field" id="who-date" value="'+H(draft.respondedAt||"")+'" placeholder="تاریخ تکمیل">'
+  +'</div>'
+  +'<div class="toolbar" style="margin:0">'
+  +'<span class="saved'+(done?'':' off')+'" id="savedflag">'+(done?('پاسخ‌های شما ذخیره شده است — '+done+' از '+qs.length):'هنوز پاسخی ذخیره نشده')+'</span>'
+  +'<button class="btn primary" id="dl-txt">دانلود فایل پاسخ‌ها</button>'
+  +'<button class="btn" id="cp-txt">کپی برای تلگرام</button>'
+  +'<button class="btn" id="dl-json">فایل داده (JSON)</button>'
+  +'<button class="btn" id="pr">چاپ یا ذخیرهٔ PDF</button>'
+  +'<a class="btn ghost" href="https://t.me/nimaafsharnaderi" target="_blank" rel="noopener noreferrer">فرستادن برای نیما</a>'
+  +'</div>'
+  +'<p class="small muted" style="margin:10px 0 0">پاسخ هر پرسش به‌محض نوشتن ذخیره می‌شود. اگر مرورگر یا دستگاه را عوض کنید، پاسخ‌ها منتقل نمی‌شوند؛ پس در پایان حتماً فایل را بگیرید.</p></div>';
+ s+='<div class="stats"><div class="stat a"><small>پاسخ داده‌شده</small><strong id="stat-done">'+done+'</strong><em>از '+qs.length+' پرسش</em></div>'
+  +'<div class="stat"><small>بازدارندهٔ موج اول</small><strong id="stat-block">'+blocking+'</strong><em>تا پاسخ نگیرند، موج اول کامل بسته نمی‌شود</em></div>'
   +'<div class="stat"><small>گروه‌ها</small><strong>'+[...new Set(qs.map(x=>x.group))].length+'</strong><em>از رسپی تا تصمیم</em></div>'
   +'<div class="stat"><small>اولویت</small><strong>منو</strong><em>پیش از فودکاست</em></div></div>';
  const groups=[];qs.forEach(x=>{if(!groups.includes(x.group))groups.push(x.group)});
  for(const g of groups){
   const list=qs.filter(x=>x.group===g);
-  s+='<div class="phase"><div><h3>'+H(g)+'</h3></div><b>'+list.filter(x=>(ans[x.id]||"").trim()).length+' از '+list.length+' پاسخ</b></div>';
-  s+=list.map(x=>'<div class="qrow '+((ans[x.id]||"").trim()?"answered":"")+'"><h4>'+H(x.q)+(x.blocksWave1?' <span class="tag gap">لازم برای موج ۱</span>':'')+'</h4>'
+  s+='<div class="phase"><div><h3>'+H(g)+'</h3></div><b>'+list.filter(filled).length+' از '+list.length+' پاسخ</b></div>';
+  s+=list.map(x=>'<div class="qrow '+(filled(x)?"answered":"")+'"><h4>'+H(x.q)+(x.blocksWave1?' <span class="tag gap">لازم برای موج ۱</span>':'')+'</h4>'
    +'<p class="why">'+H(x.why)+'</p>'
-   +'<input data-ans="'+H(x.id)+'" value="'+H(ans[x.id]||"")+'" placeholder="پاسخ…"></div>').join('');
+   +'<textarea data-ans="'+H(x.id)+'" rows="1" placeholder="پاسخ…">'+H(ans[x.id]||"")+'</textarea></div>').join('');
  }
  return s;
+}
+function answersText(){
+ const qs=A(d.menuQuestions),ans=draft.answers||{};
+ let out="پاسخ‌های پرسش‌نامهٔ اصلاح منو — مرمید\n";
+ out+="پاسخ‌دهنده: "+(draft.respondent||"—")+"\nتاریخ: "+(draft.respondedAt||new Date().toLocaleDateString("fa-IR"))+"\n";
+ out+="تکمیل‌شده: "+qs.filter(x=>(ans[x.id]||"").trim()).length+" از "+qs.length+"\n";
+ let g="";
+ for(const x of qs){
+  if(x.group!==g){g=x.group;out+="\n\n— "+g+" —\n";}
+  out+="\n"+x.q+"\n"+((ans[x.id]||"").trim()||"(بی‌پاسخ)")+"\n";
+ }
+ return out;
+}
+function download(name,text,type){
+ try{
+  const blob=new Blob([text],{type:type||"text/plain;charset=utf-8"});
+  const url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(url);a.remove()},1500);return true;
+ }catch(e){return false}
 }
 function renderCampaigns(){
  let s='<div class="heading"><div><h2>کمپین‌های فصلی و موضوعی</h2><p>تقویم فروش سال؛ هر کمپین پیش از اعلام، سقف تخفیف و شاخص موفقیت می‌خواهد.</p></div></div>';
@@ -385,6 +420,10 @@ function render(){
  });
  bind();
 }
+function fallbackCopy(t,done){
+ const a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";
+ document.body.appendChild(a);a.select();try{document.execCommand("copy");done()}catch(e){}a.remove();
+}
 function bind(){
  const fp=document.getElementById("fp"),fs=document.getElementById("fs"),q=document.getElementById("q");
  if(fp)fp.onchange=e=>{fPhase=e.target.value;render()};
@@ -397,6 +436,21 @@ function bind(){
   else{document.execCommand("copy");done()}};
  const clear=document.getElementById("clear");
  if(clear)clear.onclick=()=>{if(confirm("همهٔ تغییرهای ثبت‌نشدهٔ این مرورگر پاک شود؟")){draft={tasks:{},notes:{},dataRequests:{},answers:{},meetings:[],decisions:[]};save();render()}};
+ const wn=document.getElementById("who-name"),wd=document.getElementById("who-date");
+ if(wn)wn.oninput=e=>{draft.respondent=e.target.value;save()};
+ if(wd)wd.oninput=e=>{draft.respondedAt=e.target.value;save()};
+ document.querySelectorAll("textarea[data-ans]").forEach(t=>{t.style.height="auto";t.style.height=(t.scrollHeight+2)+"px"});
+ const stamp=()=>{const f=document.getElementById("savedflag");if(f){f.className="saved";f.textContent="ذخیره شد — "+new Date().toLocaleTimeString("fa-IR")}};
+ const dt=document.getElementById("dl-txt");
+ if(dt)dt.onclick=()=>{const ok=download("Mermaid-Menu-Answers.txt",answersText());if(!ok)alert("دانلود در این مرورگر ممکن نشد؛ از دکمهٔ «کپی برای تلگرام» استفاده کنید.")};
+ const dj=document.getElementById("dl-json");
+ if(dj)dj.onclick=()=>{download("Mermaid-Menu-Answers.json",JSON.stringify({respondent:draft.respondent||"",date:draft.respondedAt||"",answers:draft.answers||{}},null,1),"application/json");};
+ const cp=document.getElementById("cp-txt");
+ if(cp)cp.onclick=()=>{const t=answersText();
+  const done=()=>{cp.textContent="کپی شد"};
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(done,()=>fallbackCopy(t,done));else fallbackCopy(t,done)};
+ const pr=document.getElementById("pr");
+ if(pr)pr.onclick=()=>window.print();
  const madd=document.getElementById("m-add");
  if(madd)madd.onclick=()=>{
   const g=id=>document.getElementById(id).value.trim();
@@ -413,14 +467,21 @@ document.getElementById("main").addEventListener("change",e=>{
  if(t){draft.tasks[t.dataset.task]=t.value;save();render();return}
  const r=e.target.closest("[data-req]");
  if(r){draft.dataRequests[r.dataset.req]=r.value;save();render();return}
- const a=e.target.closest("[data-ans]");
- if(a){draft.answers[a.dataset.ans]=a.value;save();render()}
+
 });
 document.getElementById("main").addEventListener("input",e=>{
  const n=e.target.closest("[data-note]");
  if(n){draft.notes[n.dataset.note]=n.value;save();return}
  const a=e.target.closest("[data-ans]");
- if(a){draft.answers[a.dataset.ans]=a.value;save()}
+ if(a){draft.answers[a.dataset.ans]=a.value;save();
+  a.style.height="auto";a.style.height=(a.scrollHeight+2)+"px";
+  const row=a.closest(".qrow");if(row)row.classList.toggle("answered",a.value.trim().length>0);
+  const qs=A(d.menuQuestions),ans=draft.answers||{},has=x=>((ans[x.id]||"").trim().length>0);
+  const sd=document.getElementById("stat-done"),sb=document.getElementById("stat-block");
+  if(sd)sd.textContent=qs.filter(has).length;
+  if(sb)sb.textContent=qs.filter(x=>x.blocksWave1&&!has(x)).length;
+  const f=document.getElementById("savedflag");
+  if(f){f.className="saved";f.textContent="ذخیره شد — "+new Date().toLocaleTimeString("fa-IR")}}
 });
 document.getElementById("nav").addEventListener("click",e=>{
  const b=e.target.closest("button[data-tab]");if(!b)return;
