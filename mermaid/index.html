@@ -17,7 +17,7 @@ a{color:var(--red-dark)}button,input,select,textarea{font:inherit}button{cursor:
 button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .wrap{max-width:1180px;padding:0 22px;margin:auto}
 header{background:var(--ink);color:#fff}header .wrap{display:flex;justify-content:space-between;align-items:center;gap:18px;min-height:78px;flex-wrap:wrap}
-.identity strong{font:900 27px Vazirmatn,sans-serif;display:block;line-height:1.3;letter-spacing:2px}
+.identity{display:flex;flex-direction:column;gap:5px}.wordmark{width:208px;height:56px;display:block}.deskline{font-size:10px;color:#b9b4ad;letter-spacing:1.6px}
 .identity small{font-size:11px;color:#b9b4ad;letter-spacing:1.6px}
 .header-meta{display:flex;gap:9px;align-items:center;flex-wrap:wrap;font-size:12px}
 .header-meta span{border:1px solid #42413f;padding:4px 11px;border-radius:40px;color:#ece7e0}
@@ -37,7 +37,7 @@ header{background:var(--ink);color:#fff}header .wrap{display:flex;justify-conten
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
 .stat{border:1px solid var(--border);border-radius:15px;background:var(--panel);padding:14px 17px;box-shadow:var(--shadow)}
 .stat small{display:block;color:var(--muted);font-size:11px}.stat strong{display:block;font-size:23px;font-weight:800;line-height:1.7}
-.stat em{font-style:normal;color:var(--muted);font-size:11px}.stat.a{background:var(--red-soft);border-color:#f3cdcd}
+.stat em{font-style:normal;color:var(--muted);font-size:11px}.stat.a{background:var(--red-soft);border-color:#f3cdcd}.box.star{border-color:#f0cfcf;background:linear-gradient(180deg,#fff,#fdf6f5)}.goal{font:800 19px Vazirmatn,sans-serif;color:var(--red-dark);margin:0 0 6px}.tag.have{background:#dcf0e2;color:#2a7245}.tag.partial{background:#fbf1dd;color:#8a6b2c}.tag.gap{background:#fbdcdc;color:#a81a20}.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.gal figure{margin:0;background:#fff;border:1px solid var(--border);border-radius:14px;overflow:hidden}.gal img{width:100%;height:200px;object-fit:cover;display:block;background:#f0ece6}.gal.wide img{height:auto;object-fit:contain}.gal figcaption{padding:10px 12px;font-size:11px;color:#625c55;line-height:1.9}.wave{background:#fff;border:1px solid var(--border);border-right:4px solid var(--red);border-radius:14px;padding:16px 18px;margin-bottom:12px}.wave.b{border-right-color:#141416}.qrow{background:#fff;border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-bottom:8px}.qrow h4{margin:0;font-size:13px;line-height:1.9}.qrow .why{margin:4px 0 0;font-size:11px;color:var(--muted)}.qrow input{width:100%;margin-top:8px;border:1px dashed #ded5c8;border-radius:8px;padding:7px 10px;font-size:12px;background:#fffdf9}.qrow.answered{background:#f6faf6;border-color:#cde5d3}
 .columns{display:grid;grid-template-columns:1.35fr 1fr;gap:16px}
 .box{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:19px;margin-bottom:16px;box-shadow:var(--shadow);min-width:0}
 .box h3{font-size:16px;margin:0 0 12px}.box p{margin:7px 0}
@@ -94,7 +94,7 @@ th{background:#f4f0ea;color:#3d3933}tbody tr:last-child td{border-bottom:0}td:fi
 </head>
 <body>
 <header><div class="wrap">
-<div class="identity"><strong>MERMAID</strong><small>PROJECT DESK · NIMA DINER</small></div>
+<div class="identity"><svg class="wordmark" viewBox="0 0 560 150" role="img" aria-label="MERMAID"><text style="direction:ltr;unicode-bidi:isolate" x="0" y="96" textLength="400" lengthAdjust="spacingAndGlyphs" font-family="'Archivo Black','Helvetica Neue','Arial Narrow',Arial,sans-serif" font-weight="900" font-size="104" fill="#fff">MERMAID</text><text style="direction:ltr;unicode-bidi:isolate" x="2" y="126" textLength="396" lengthAdjust="spacing" font-family="Arial,Helvetica,sans-serif" font-weight="600" font-size="17" fill="#cfcac4">HAMBURGERS · DONUTS · COFFEE · ICE-CREAM</text><rect x="424" y="10" width="126" height="126" fill="#fff"/><rect x="424" y="10" width="21" height="21" fill="#d7262c"/><rect x="466" y="10" width="21" height="21" fill="#d7262c"/><rect x="508" y="10" width="21" height="21" fill="#d7262c"/><rect x="445" y="31" width="21" height="21" fill="#d7262c"/><rect x="487" y="31" width="21" height="21" fill="#d7262c"/><rect x="529" y="31" width="21" height="21" fill="#d7262c"/><rect x="424" y="52" width="21" height="21" fill="#d7262c"/><rect x="466" y="52" width="21" height="21" fill="#d7262c"/><rect x="508" y="52" width="21" height="21" fill="#d7262c"/><rect x="445" y="73" width="21" height="21" fill="#d7262c"/><rect x="487" y="73" width="21" height="21" fill="#d7262c"/><rect x="529" y="73" width="21" height="21" fill="#d7262c"/><rect x="424" y="94" width="21" height="21" fill="#d7262c"/><rect x="466" y="94" width="21" height="21" fill="#d7262c"/><rect x="508" y="94" width="21" height="21" fill="#d7262c"/><rect x="445" y="115" width="21" height="21" fill="#d7262c"/><rect x="487" y="115" width="21" height="21" fill="#d7262c"/><rect x="529" y="115" width="21" height="21" fill="#d7262c"/></svg><small class="deskline">PROJECT DESK · NIMA DINER</small></div>
 <div class="header-meta" id="hmeta"></div>
 </div></header>
 <div class="checker" aria-hidden="true"></div>
@@ -109,6 +109,7 @@ th{background:#f4f0ea;color:#3d3933}tbody tr:last-child td{border-bottom:0}td:fi
 <button data-tab="tasks">فازها و کارها</button>
 <button data-tab="data">دادهٔ لازم</button>
 <button data-tab="menu">منو و بازدید</button>
+<button data-tab="questions">پرسش‌های منو</button>
 <button data-tab="findings">یافته‌ها</button>
 <button data-tab="campaigns">کمپین‌ها</button>
 <button data-tab="team">تیم و هماهنگی</button>
@@ -129,10 +130,11 @@ const KEY="mermaid-desk-draft-v1";
 const H=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const A=x=>Array.isArray(x)?x:[];
 const STATUS={unknown:"نامشخص",not_started:"شروع نشده",in_progress:"در حال انجام",done:"انجام شد",blocked:"مانع‌دار"};
+const GAP={have:'داریم',partial:'نیمه‌کاره',gap:'فاصله داریم',unknown:'نامعلوم'};
 const CONF={high:"تأییدشده",medium:"نیازمند راستی‌آزمایی",low:"فرضیه"};
 const IMPACT={high:"اثر بالا",medium:"اثر متوسط",low:"اثر کم"};
 let d=null,tab="overview",fPhase="all",fStatus="all",search="";
-let draft={tasks:{},notes:{},dataRequests:{},meetings:[],decisions:[]};
+let draft={tasks:{},notes:{},dataRequests:{},answers:{},meetings:[],decisions:[]};
 try{const raw=localStorage.getItem(KEY);if(raw)draft=Object.assign(draft,JSON.parse(raw));}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(draft));}catch(e){}};
 const tStatus=t=>draft.tasks[t.id]||t.status;
@@ -140,7 +142,7 @@ const tNote=t=>draft.notes[t.id]!==undefined?draft.notes[t.id]:(t.notes||"");
 const dStatus=r=>draft.dataRequests[r.id]||r.status;
 const allMeetings=()=>A(d.meetings).concat(A(draft.meetings));
 const allDecisions=()=>A(d.decisions).concat(A(draft.decisions));
-const dirty=()=>Object.keys(draft.tasks).length+Object.keys(draft.notes).length+Object.keys(draft.dataRequests).length+draft.meetings.length+draft.decisions.length;
+const dirty=()=>Object.keys(draft.tasks).length+Object.keys(draft.notes).length+Object.keys(draft.answers||{}).length+Object.keys(draft.dataRequests).length+draft.meetings.length+draft.decisions.length;
 const fdate=s=>s||"—";
 const tag=(k,map)=>'<span class="tag '+H(k)+'">'+H((map||STATUS)[k]||k)+'</span>';
 const none=(t,s)=>'<div class="empty"><strong>'+H(t)+'</strong><span class="small">'+H(s||"")+'</span></div>';
@@ -174,6 +176,10 @@ function renderOverview(){
    '<div class="phase"><div><h3>'+H(r.p.id+' · '+r.p.title)+'</h3><p>'+H(r.p.goal)+'</p></div><b>'+r.done+'/'+r.list.length+'</b></div>'
    +'<div class="progress-track"><i style="width:'+r.pct+'%"></i></div>').join('')+'</section>';
  s+='</div><div>';
+ s+='<section class="box star"><h3>هدف پروژه</h3><p class="goal">'+H(d.northStar.goal)+'</p><p>'+H(d.northStar.statement)+'</p>'
+  +'<div class="table-scroll" style="margin-top:12px"><table><thead><tr><th>اصل</th><th>در In-N-Out</th><th>در مرمید امروز</th><th>وضعیت</th></tr></thead><tbody>'
+  +A(d.northStar.principles).map(g=>'<tr><td>'+H(g.title)+'</td><td>'+H(g.inout)+'</td><td>'+H(g.mermaid)+'</td><td>'+tag(g.status,GAP)+'</td></tr>').join('')
+  +'</tbody></table></div></section>';
  s+='<section class="box"><h3>چطور این صفحه را بخوانیم</h3>'+A(d.howToUse).map(x=>'<div class="row"><strong>'+H(x)+'</strong></div>').join('')
   +(d.metadata.links&&d.metadata.links.instagram?'<p class="small" style="margin-top:10px">صفحهٔ اینستاگرام مرمید: <a href="'+H(d.metadata.links.instagram)+'" target="_blank" rel="noopener noreferrer">Mermaid_burger</a></p>':'')+'</section>';
  s+='<section class="box"><h3>ریسک‌ها</h3>'+(A(d.risks).length?A(d.risks).map(r=>
@@ -263,6 +269,7 @@ function merged(){
  out.tasks=A(out.tasks).map(t=>Object.assign({},t,{status:tStatus(t),notes:tNote(t)}));
  out.dataRequests=A(out.dataRequests).map(r=>Object.assign({},r,{status:dStatus(r)}));
  out.meetings=allMeetings();out.decisions=allDecisions();
+ out.menuQuestions=A(out.menuQuestions).map(q=>Object.assign({},q,{answer:(draft.answers||{})[q.id]||q.answer||""}));
  out.metadata=Object.assign({},out.metadata,{updated:new Date().toISOString().slice(0,10)});
  return JSON.stringify(out,null,1)+"\n";
 }
@@ -295,6 +302,12 @@ function renderMenu(){
    +'</tbody></table></div>';
  }
  s+='<div class="note">'+H(m.note||"")+'</div></section>';
+ s+='<section class="box"><h3>تصویر منوی فعلی</h3><div class="gal wide">'
+  +A(d.gallery).filter(g=>g.kind==="menu").map(g=>'<figure><img loading="lazy" src="assets/'+H(g.file)+'" alt="'+H(g.alt)+'"><figcaption>'+H(g.caption)+'</figcaption></figure>').join('')
+  +'</div></section>';
+ s+='<section class="box"><h3>دو موج اصلاح منو</h3><p class="small muted">اولویت اول پروژه همین است. موج اول به فودکاست نیاز ندارد و امروز شروع می‌شود.</p>'
+  +A(d.menuWaves).map((w,i)=>'<div class="wave '+(i?"b":"")+'"><h4 style="margin:0 0 4px">'+H(w.title)+'</h4><p class="small muted" style="margin:0 0 8px">'+H(w.note)+'</p>'
+   +A(w.items).map(x=>'<div class="row"><strong>'+H(x)+'</strong></div>').join('')+'</div>').join('')+'</section>';
  s+='<section class="box"><h3>پله‌های منو، همان‌طور که مشتری می‌بیند</h3>'
   +'<div class="table-scroll"><table><thead><tr><th>پله</th><th>عدد</th><th>چه می‌گوید</th></tr></thead><tbody>'
   +A(m.ladder).map(l=>'<tr><td>'+H(l.step)+'</td><td>'+H(l.math)+'</td><td>'+H(l.read)+'</td></tr>').join('')
@@ -304,11 +317,32 @@ function renderMenu(){
  s+='<section class="box"><h3>آنچه در بازدید دیده شد</h3><div class="cards">'
   +A(d.siteNotes).map(n=>'<article class="card"><h4>'+H(n.title)+'</h4><p>'+H(n.note)+'</p><p class="small muted">منبع: '+H(n.source)+'</p></article>').join('')
   +'</div></section>';
+ s+='<section class="box"><h3>گالری بازدید</h3><div class="gal">'
+  +A(d.gallery).filter(g=>g.kind!=="menu").map(g=>'<figure><img loading="lazy" src="assets/'+H(g.file)+'" alt="'+H(g.alt)+'"><figcaption>'+H(g.caption)+'</figcaption></figure>').join('')
+  +'</div></section>';
  s+='<section class="box"><h3>شعبه‌ها</h3><div class="cards">'
   +A(d.branches).map(b=>'<article class="card"><h4>'+H(b.name)+'</h4><p>'+H(b.address)+'</p>'
    +'<p class="small muted">ساعت کار: '+H(b.hours||"نامعلوم")+' · ساعت اوج: '+H(b.peak||"نامعلوم")+' · ظرفیت نشستن: '+H(b.seats||"نامعلوم")+'</p>'
    +'<p class="small muted">منبع نشانی: '+H(b.source)+'</p><div class="note">'+H(b.notes)+'</div></article>').join('')
   +'</div></section>';
+ return s;
+}
+function renderQuestions(){
+ const qs=A(d.menuQuestions),ans=draft.answers||{};
+ const done=qs.filter(x=>ans[x.id]&&ans[x.id].trim()).length;
+ let s='<div class="heading"><div><h2>پرسش‌های اصلاح منو</h2><p>'+qs.length+' پرسش؛ بدون پاسخ این‌ها، مهندسی منو حدس است. پاسخ‌ها را همین‌جا بنویسید.</p></div></div>';
+ s+='<div class="stats"><div class="stat a"><small>پاسخ داده‌شده</small><strong>'+done+'</strong><em>از '+qs.length+' پرسش</em></div>'
+  +'<div class="stat"><small>بازدارندهٔ موج اول</small><strong>'+qs.filter(x=>x.blocksWave1&&!(ans[x.id]||"").trim()).length+'</strong><em>تا پاسخ نگیرند، موج اول کامل بسته نمی‌شود</em></div>'
+  +'<div class="stat"><small>گروه‌ها</small><strong>'+[...new Set(qs.map(x=>x.group))].length+'</strong><em>از رسپی تا تصمیم</em></div>'
+  +'<div class="stat"><small>اولویت</small><strong>منو</strong><em>پیش از فودکاست</em></div></div>';
+ const groups=[];qs.forEach(x=>{if(!groups.includes(x.group))groups.push(x.group)});
+ for(const g of groups){
+  const list=qs.filter(x=>x.group===g);
+  s+='<div class="phase"><div><h3>'+H(g)+'</h3></div><b>'+list.filter(x=>(ans[x.id]||"").trim()).length+' از '+list.length+' پاسخ</b></div>';
+  s+=list.map(x=>'<div class="qrow '+((ans[x.id]||"").trim()?"answered":"")+'"><h4>'+H(x.q)+(x.blocksWave1?' <span class="tag gap">لازم برای موج ۱</span>':'')+'</h4>'
+   +'<p class="why">'+H(x.why)+'</p>'
+   +'<input data-ans="'+H(x.id)+'" value="'+H(ans[x.id]||"")+'" placeholder="پاسخ…"></div>').join('');
+ }
  return s;
 }
 function renderCampaigns(){
@@ -334,7 +368,7 @@ function renderTeam(){
  s+='<section class="box"><h3>کارهای هماهنگی آی‌تی و رسانه‌های اجتماعی</h3>'+co.map(taskCard).join('')+'</section>';
  return s;
 }
-const VIEWS={overview:renderOverview,tasks:renderTasks,data:renderData,menu:renderMenu,findings:renderFindings,campaigns:renderCampaigns,team:renderTeam,log:renderLog,delivery:renderDelivery,publish:renderPublish};
+const VIEWS={overview:renderOverview,tasks:renderTasks,menu:renderMenu,questions:renderQuestions,data:renderData,findings:renderFindings,campaigns:renderCampaigns,team:renderTeam,log:renderLog,delivery:renderDelivery,publish:renderPublish};
 function chrome(){
  document.getElementById("hmeta").innerHTML='<span>'+H(d.metadata.client)+'</span><span>به‌روزرسانی: '+H(d.metadata.updatedJalali||d.metadata.updated)+'</span>';
  document.getElementById("htitle").textContent=d.metadata.projectFa||d.metadata.project;
@@ -362,7 +396,7 @@ function bind(){
   if(navigator.clipboard)navigator.clipboard.writeText(t.value).then(done,()=>{document.execCommand("copy");done()});
   else{document.execCommand("copy");done()}};
  const clear=document.getElementById("clear");
- if(clear)clear.onclick=()=>{if(confirm("همهٔ تغییرهای ثبت‌نشدهٔ این مرورگر پاک شود؟")){draft={tasks:{},notes:{},dataRequests:{},meetings:[],decisions:[]};save();render()}};
+ if(clear)clear.onclick=()=>{if(confirm("همهٔ تغییرهای ثبت‌نشدهٔ این مرورگر پاک شود؟")){draft={tasks:{},notes:{},dataRequests:{},answers:{},meetings:[],decisions:[]};save();render()}};
  const madd=document.getElementById("m-add");
  if(madd)madd.onclick=()=>{
   const g=id=>document.getElementById(id).value.trim();
@@ -378,11 +412,15 @@ document.getElementById("main").addEventListener("change",e=>{
  const t=e.target.closest("[data-task]");
  if(t){draft.tasks[t.dataset.task]=t.value;save();render();return}
  const r=e.target.closest("[data-req]");
- if(r){draft.dataRequests[r.dataset.req]=r.value;save();render()}
+ if(r){draft.dataRequests[r.dataset.req]=r.value;save();render();return}
+ const a=e.target.closest("[data-ans]");
+ if(a){draft.answers[a.dataset.ans]=a.value;save();render()}
 });
 document.getElementById("main").addEventListener("input",e=>{
  const n=e.target.closest("[data-note]");
- if(n){draft.notes[n.dataset.note]=n.value;save()}
+ if(n){draft.notes[n.dataset.note]=n.value;save();return}
+ const a=e.target.closest("[data-ans]");
+ if(a){draft.answers[a.dataset.ans]=a.value;save()}
 });
 document.getElementById("nav").addEventListener("click",e=>{
  const b=e.target.closest("button[data-tab]");if(!b)return;
