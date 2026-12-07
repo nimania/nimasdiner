@@ -1,0 +1,895 @@
+{
+ "version": 1,
+ "metadata": {
+  "project": "Mermaid",
+  "projectFa": "ساماندهی فست‌فود مرمید",
+  "client": "مرمید (دو شعبه، تهران)",
+  "consultant": "نیما افشارنادری — نیما داینر",
+  "public": true,
+  "viewerAccess": "عمومی با نشانی مستقیم، بدون لینک از سایت و با noindex",
+  "editPolicy": "ویرایش پیش‌نویس در مرورگر هر کاربر؛ انتشار فقط با دسترسی نوشتن در مخزن nimania/nimasdiner",
+  "updated": "2026-12-07",
+  "updatedJalali": "۱۶ آذر ۱۴۰۵",
+  "currency": "تومان",
+  "timezone": "Asia/Tehran",
+  "confidentiality": "فقط دادهٔ قابل‌انتشار؛ عدد فروش، فودکاست، اجاره، قرارداد و اطلاعات شخصی در این پورتال ثبت نشود",
+  "dataStatus": "چارچوب اولیهٔ پروژه؛ بیشتر داده‌ها هنوز دریافت و راستی‌آزمایی نشده‌اند"
+ },
+ "branches": [
+  {
+   "id": "B1",
+   "name": "شعبهٔ شریعتی",
+   "address": "خیابان شریعتی، پایین‌تر از قدس",
+   "source": "اعلام کارفرما",
+   "hours": null,
+   "peak": null,
+   "seats": null,
+   "notes": "متراژ، ظرفیت نشستن، ساعت کار و ساعت اوج هنوز ثبت نشده است."
+  },
+  {
+   "id": "B2",
+   "name": "شعبهٔ پارک دانشجو",
+   "address": "روبروی پارک دانشجو",
+   "source": "اعلام کارفرما",
+   "hours": null,
+   "peak": null,
+   "seats": null,
+   "notes": "متراژ، ظرفیت نشستن، ساعت کار و ساعت اوج هنوز ثبت نشده است."
+  }
+ ],
+ "scope": {
+  "engagement": "ساماندهی عملیات، منو و تجربهٔ مشتری در دو شعبه",
+  "summary": "کار از تشخیص با داده شروع می‌شود، به منو و استانداردهای عملیاتی می‌رسد و با آموزش تیم و اندازه‌گیری اثر تمام می‌شود.",
+  "status": "دامنهٔ کار نهایی و با کارفرما مکتوب نشده است.",
+  "outOfScope": [
+   "توسعهٔ رسپی و آشپزی تخصصی (کار شف است)",
+   "طراحی گرافیکی برند و لوگو",
+   "خرید تجهیزات و پیمانکاری ساخت",
+   "امور مالی، مالیاتی و حقوقی"
+  ]
+ },
+ "phases": [
+  {
+   "id": "P0",
+   "title": "شروع و چارچوب",
+   "goal": "تثبیت دامنهٔ کار، تصمیم‌گیر و دسترسی به داده‌ها پیش از هر تحلیل."
+  },
+  {
+   "id": "P1",
+   "title": "تشخیص",
+   "goal": "دیدن وضعیت واقعی دو شعبه با داده و بازدید میدانی، نه با حدس."
+  },
+  {
+   "id": "P2",
+   "title": "منو و قیمت",
+   "goal": "منوی روشن با ساختار، نام‌گذاری و پلهٔ قیمتی درست و فودکاست هدف."
+  },
+  {
+   "id": "P3",
+   "title": "عملیات و استانداردسازی",
+   "goal": "یکسان شدن محصول و سرعت در هر دو شعبه با استاندارد نوشته‌شده."
+  },
+  {
+   "id": "P4",
+   "title": "تجربهٔ مشتری و بازگشت",
+   "goal": "تبدیل مشتری بار اول به مشتری تکراری."
+  },
+  {
+   "id": "P5",
+   "title": "تیم و استقرار",
+   "goal": "اجرای واقعی تغییرها به‌دست تیم هر شعبه، نه روی کاغذ."
+  },
+  {
+   "id": "P6",
+   "title": "اندازه‌گیری و تحویل",
+   "goal": "سنجش اثر تغییرها با خط پایه و تحویل مستند به مالک."
+  }
+ ],
+ "tasks": [
+  {
+   "id": "T01",
+   "phase": "P0",
+   "title": "تثبیت دامنهٔ کار، تحویل‌دادنی‌ها و زمان‌بندی با کارفرما",
+   "status": "in_progress",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T02",
+   "phase": "P0",
+   "title": "تعیین تصمیم‌گیر نهایی و نقطهٔ تماس در مرمید",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T03",
+   "phase": "P0",
+   "title": "توافق بر تاریخ شروع رسمی و پایان فاز تشخیص",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T04",
+   "phase": "P0",
+   "title": "دریافت دسترسی به دادهٔ فروش صندوق (POS) هر دو شعبه",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T05",
+   "phase": "P0",
+   "title": "دریافت فایل و عکس منوی فعلی هر دو شعبه",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T06",
+   "phase": "P0",
+   "title": "دریافت فهرست رسپی و وزن پرس‌های فعلی",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T07",
+   "phase": "P0",
+   "title": "دریافت فهرست تأمین‌کننده و قیمت خرید اقلام کلیدی",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T08",
+   "phase": "P0",
+   "title": "توافق بر محرمانگی: چه چیزی در این پورتال عمومی ثبت می‌شود و چه چیزی نه",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T09",
+   "phase": "P1",
+   "title": "بازدید میدانی شعبهٔ شریعتی در ساعت اوج",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T10",
+   "phase": "P1",
+   "title": "بازدید میدانی شعبهٔ پارک دانشجو در ساعت اوج",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T11",
+   "phase": "P1",
+   "title": "زمان‌سنجی از ثبت سفارش تا تحویل در اوج، در هر دو شعبه",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T12",
+   "phase": "P1",
+   "title": "خرید ناشناس و ثبت تجربهٔ مشتری بار اول",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T13",
+   "phase": "P1",
+   "title": "مقایسهٔ یکسانی محصول بین دو شعبه: وزن، دما، ظاهر، مزه",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T14",
+   "phase": "P1",
+   "title": "استخراج آمیزهٔ فروش هر شعبه به تفکیک آیتم و ساعت",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T15",
+   "phase": "P1",
+   "title": "محاسبهٔ فودکاست واقعی آیتم‌های پرفروش",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T16",
+   "phase": "P1",
+   "title": "دسته‌بندی نظرهای عمومی مشتری‌ها و استخراج الگوی شکایت",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T17",
+   "phase": "P1",
+   "title": "بررسی منو از نگاه مشتری: نام‌گذاری، ترتیب، لنگر قیمت",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T18",
+   "phase": "P1",
+   "title": "بررسی تطابق تصویرهای تبلیغاتی با پرس واقعی",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T19",
+   "phase": "P1",
+   "title": "بررسی رقبای مستقیم هر شعبه در شعاع پیاده",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T20",
+   "phase": "P1",
+   "title": "گزارش تشخیص و ارائهٔ آن به کارفرما",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T21",
+   "phase": "P2",
+   "title": "بازطراحی ساختار و دسته‌بندی منو",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T22",
+   "phase": "P2",
+   "title": "یکسان‌سازی نام و برچسب آیتم‌ها در منو، تابلو و فضای مجازی",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T23",
+   "phase": "P2",
+   "title": "بازبینی ساختار کمبو و اندازه‌های قابل انتخاب",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T24",
+   "phase": "P2",
+   "title": "بازبینی پلهٔ قیمتی میان اندازه‌ها و نسخهٔ دوبل",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T25",
+   "phase": "P2",
+   "title": "کارت قیمت‌گذاری هر آیتم بر پایهٔ فودکاست هدف",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T26",
+   "phase": "P2",
+   "title": "جای‌گذاری آیتم‌ها در ماتریس منو و تصمیم برای هر خانه",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T27",
+   "phase": "P2",
+   "title": "تصمیم دربارهٔ حذف، بازسازی یا جابه‌جایی آیتم‌های کم‌فروش",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T28",
+   "phase": "P2",
+   "title": "تأیید فایل نهایی منو برای چاپ و نسخهٔ دیجیتال",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T29",
+   "phase": "P3",
+   "title": "کارت رسپی استاندارد برای هر آیتم منو",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T30",
+   "phase": "P3",
+   "title": "استاندارد وزن و پرس‌بندی",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T31",
+   "phase": "P3",
+   "title": "چک‌لیست آماده‌سازی روزانهٔ هر شعبه",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T32",
+   "phase": "P3",
+   "title": "بازبینی چیدمان ایستگاه‌ها و مسیر حرکت در ساعت اوج",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T33",
+   "phase": "P3",
+   "title": "استاندارد سرخ‌کن: دما، دورهٔ تعویض روغن و ثبت آن",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T34",
+   "phase": "P3",
+   "title": "استاندارد بسته‌بندی سفارش بیرون‌بر و دلیوری",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T35",
+   "phase": "P3",
+   "title": "راه‌اندازی ثبت روزانهٔ ضایعات",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T36",
+   "phase": "P3",
+   "title": "شمارش موجودی هفتگی و تعیین سطح پار اقلام",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T37",
+   "phase": "P4",
+   "title": "طراحی لحظهٔ ورود و سفارش",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T38",
+   "phase": "P4",
+   "title": "طراحی پایان تجربه برای ماندن در خاطر",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T39",
+   "phase": "P4",
+   "title": "طراحی مسیر بازگشت مشتری بار اول",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T40",
+   "phase": "P4",
+   "title": "هم‌تراز کردن وعدهٔ تبلیغات با تجربهٔ واقعی مشتری",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T41",
+   "phase": "P4",
+   "title": "بازبینی صفحهٔ اینستاگرام و محتوای دو شعبه",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T42",
+   "phase": "P4",
+   "title": "بازبینی حضور و منو در اپ‌های سفارش غذا",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T43",
+   "phase": "P5",
+   "title": "شرح وظیفهٔ هر پست کاری در ساعت اوج",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T44",
+   "phase": "P5",
+   "title": "جلسهٔ آموزش منوی تازه برای تیم هر دو شعبه",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T45",
+   "phase": "P5",
+   "title": "آموزش ثبت درست سفارش در صندوق",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T46",
+   "phase": "P5",
+   "title": "چک‌لیست شیفت و تحویل شیفت",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T47",
+   "phase": "P5",
+   "title": "تعیین مسئول پیگیری تغییرها در هر شعبه",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T48",
+   "phase": "P6",
+   "title": "تثبیت خط پایهٔ شاخص‌ها پیش از اجرای تغییرها",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T49",
+   "phase": "P6",
+   "title": "داشبورد هفتگی هفت‌عددی برای مالک",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T50",
+   "phase": "P6",
+   "title": "اندازه‌گیری اثر تغییر منو پس از چهار هفته",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T51",
+   "phase": "P6",
+   "title": "جلسهٔ تحویل و مستندسازی کارها",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  },
+  {
+   "id": "T52",
+   "phase": "P6",
+   "title": "برنامهٔ بازبینی سه‌ماهه",
+   "status": "unknown",
+   "owner": null,
+   "due": null,
+   "notes": "",
+   "evidenceUrl": null
+  }
+ ],
+ "dataRequests": [
+  {
+   "id": "D01",
+   "title": "خروجی فروش صندوق سه ماه گذشته، به تفکیک آیتم و شعبه",
+   "why": "بدون آمیزهٔ فروش، تصمیم دربارهٔ منو حدس است.",
+   "from": "کارفرما",
+   "status": "not_started"
+  },
+  {
+   "id": "D02",
+   "title": "فایل منوی فعلی هر دو شعبه با قیمت‌های امروز",
+   "why": "مبنای بازبینی ساختار، نام‌گذاری و پله‌های قیمتی.",
+   "from": "کارفرما",
+   "status": "not_started"
+  },
+  {
+   "id": "D03",
+   "title": "رسپی و وزن پرس آیتم‌های پرفروش",
+   "why": "محاسبهٔ فودکاست واقعی و استاندارد یکسان بین دو شعبه.",
+   "from": "آشپزخانه",
+   "status": "not_started"
+  },
+  {
+   "id": "D04",
+   "title": "فاکتور خرید اقلام کلیدی (نان، گوشت، سیب‌زمینی، پنیر، سس، روغن)",
+   "why": "قیمت واحد مصرف برای فودکاست.",
+   "from": "تدارکات",
+   "status": "not_started"
+  },
+  {
+   "id": "D05",
+   "title": "برنامهٔ شیفت و تعداد نفرات در ساعت اوج هر شعبه",
+   "why": "سنجش سرعت تحویل و هزینهٔ نیروی کار.",
+   "from": "کارفرما",
+   "status": "not_started"
+  },
+  {
+   "id": "D06",
+   "title": "ساعت کار، ساعت اوج و ظرفیت نشستن هر شعبه",
+   "why": "برنامهٔ بازدید میدانی و تحلیل ظرفیت.",
+   "from": "کارفرما",
+   "status": "not_started"
+  },
+  {
+   "id": "D07",
+   "title": "آمار سفارش‌های اپ‌های دلیوری به تفکیک شعبه",
+   "why": "سهم فروش بیرون‌بر و اثر آن بر بسته‌بندی و منو.",
+   "from": "کارفرما",
+   "status": "not_started"
+  },
+  {
+   "id": "D08",
+   "title": "دسترسی به صفحهٔ اینستاگرام و آرشیو تصویرهای تبلیغاتی",
+   "why": "هم‌ترازی وعدهٔ تبلیغ با پرس واقعی.",
+   "from": "کارفرما",
+   "status": "not_started"
+  }
+ ],
+ "findings": [
+  {
+   "id": "F01",
+   "title": "مدل ذهنی مالکان In-N-Out است",
+   "source": "گفتهٔ کارفرما",
+   "confidence": "high",
+   "note": "این مدل بر منوی کوتاه، یکسانی محصول و سرعت تکیه دارد؛ فاصلهٔ وضعیت فعلی با آن باید اندازه‌گیری شود."
+  },
+  {
+   "id": "F02",
+   "title": "فاصلهٔ ادراک اندازهٔ پرس با عرف برگر تهران",
+   "source": "نظرهای عمومی مشتری‌ها",
+   "confidence": "medium",
+   "note": "فرضیه است؛ با وزن‌کشی پرس و مقایسه با رقبای هم‌قیمت راستی‌آزمایی شود."
+  },
+  {
+   "id": "F03",
+   "title": "کمبو تنها با کوچک‌ترین اندازهٔ برگر بسته می‌شود",
+   "source": "منوی منتشرشده",
+   "confidence": "medium",
+   "note": "با منوی به‌روز هر دو شعبه تأیید شود."
+  },
+  {
+   "id": "F04",
+   "title": "ناهمسانی نام و برچسب آیتم‌ها در منو",
+   "source": "منوی منتشرشده",
+   "confidence": "medium",
+   "note": "باید دید این ناهمسانی بین دو شعبه هم تکرار می‌شود یا نه."
+  },
+  {
+   "id": "F05",
+   "title": "پلهٔ قیمتی ضعیف برای نسخهٔ دوبل",
+   "source": "منوی منتشرشده",
+   "confidence": "medium",
+   "note": "پس از محاسبهٔ فودکاست، اثر پله بر میانگین فاکتور بررسی شود."
+  },
+  {
+   "id": "F06",
+   "title": "تصویرهای تبلیغاتی ساختهٔ هوش مصنوعی، پرس را بزرگ‌تر از واقع نشان می‌دهند",
+   "source": "صفحهٔ اینستاگرام",
+   "confidence": "medium",
+   "note": "فاصلهٔ انتظار و واقعیت، مستقیم روی نظر بار اول اثر می‌گذارد."
+  },
+  {
+   "id": "F07",
+   "title": "الگوی «جذب خوب بار اول، بازگشت ناقص»",
+   "source": "خواندن نظرهای عمومی",
+   "confidence": "low",
+   "note": "فرضیهٔ اصلی پروژه است و تا دیدن دادهٔ خرید تکراری تأیید نمی‌شود."
+  }
+ ],
+ "kpis": [
+  {
+   "id": "K1",
+   "name": "میانگین مبلغ فاکتور",
+   "unit": "تومان",
+   "baseline": null,
+   "target": null,
+   "status": "needs_data"
+  },
+  {
+   "id": "K2",
+   "name": "سهم فروش نسخهٔ دوبل",
+   "unit": "درصد",
+   "baseline": null,
+   "target": null,
+   "status": "needs_data"
+  },
+  {
+   "id": "K3",
+   "name": "فودکاست کل",
+   "unit": "درصد",
+   "baseline": null,
+   "target": null,
+   "status": "needs_data"
+  },
+  {
+   "id": "K4",
+   "name": "زمان ثبت تا تحویل سفارش در اوج",
+   "unit": "دقیقه",
+   "baseline": null,
+   "target": null,
+   "status": "needs_data"
+  },
+  {
+   "id": "K5",
+   "name": "سهم فروش کمبو",
+   "unit": "درصد",
+   "baseline": null,
+   "target": null,
+   "status": "needs_data"
+  },
+  {
+   "id": "K6",
+   "name": "ضایعات روزانه",
+   "unit": "درصد فروش",
+   "baseline": null,
+   "target": null,
+   "status": "needs_data"
+  },
+  {
+   "id": "K7",
+   "name": "امتیاز و تعداد نظر گوگل‌مپ هر شعبه",
+   "unit": "امتیاز",
+   "baseline": null,
+   "target": null,
+   "status": "needs_data"
+  },
+  {
+   "id": "K8",
+   "name": "اختلاف وزن پرس بین دو شعبه",
+   "unit": "گرم",
+   "baseline": null,
+   "target": null,
+   "status": "needs_data"
+  }
+ ],
+ "deliverables": [
+  {
+   "id": "V1",
+   "title": "گزارش تشخیص دو شعبه",
+   "phase": "P1",
+   "format": "PDF",
+   "status": "not_started",
+   "url": null
+  },
+  {
+   "id": "V2",
+   "title": "منوی بازطراحی‌شده با قیمت‌گذاری",
+   "phase": "P2",
+   "format": "فایل چاپ و دیجیتال",
+   "status": "not_started",
+   "url": null
+  },
+  {
+   "id": "V3",
+   "title": "کارت‌های رسپی و استاندارد پرس",
+   "phase": "P3",
+   "format": "PDF",
+   "status": "not_started",
+   "url": null
+  },
+  {
+   "id": "V4",
+   "title": "چک‌لیست‌های عملیاتی روزانه و شیفت",
+   "phase": "P3",
+   "format": "PDF",
+   "status": "not_started",
+   "url": null
+  },
+  {
+   "id": "V5",
+   "title": "داشبورد هفت‌عددی هفتگی",
+   "phase": "P6",
+   "format": "فایل کاری",
+   "status": "not_started",
+   "url": null
+  },
+  {
+   "id": "V6",
+   "title": "سند آموزش و استقرار برای تیم",
+   "phase": "P5",
+   "format": "PDF",
+   "status": "not_started",
+   "url": null
+  },
+  {
+   "id": "V7",
+   "title": "گزارش اثر چهار هفته پس از اجرا",
+   "phase": "P6",
+   "format": "PDF",
+   "status": "not_started",
+   "url": null
+  }
+ ],
+ "risks": [
+  {
+   "id": "R1",
+   "title": "اجرای تغییرها در یک شعبه و رهاکردن شعبهٔ دیگر",
+   "impact": "high",
+   "mitigation": "هر تغییر با مسئول پیگیری مشخص در هر دو شعبه بسته شود.",
+   "status": "open"
+  },
+  {
+   "id": "R2",
+   "title": "نبود دادهٔ دقیق فروش در صندوق",
+   "impact": "high",
+   "mitigation": "اگر خروجی صندوق کامل نباشد، دو هفته ثبت دستی آمیزهٔ فروش جایگزین شود.",
+   "status": "open"
+  },
+  {
+   "id": "R3",
+   "title": "مقاومت تیم آشپزخانه در برابر استانداردها",
+   "impact": "medium",
+   "mitigation": "استاندارد با حضور خود تیم نوشته شود، نه برای تیم.",
+   "status": "open"
+  },
+  {
+   "id": "R4",
+   "title": "تورم و تغییر قیمت خرید در میانهٔ پروژه",
+   "impact": "medium",
+   "mitigation": "قیمت‌گذاری بر پایهٔ فودکاست هدف بسته شود، نه عدد ثابت.",
+   "status": "open"
+  },
+  {
+   "id": "R5",
+   "title": "وابستگی همهٔ تصمیم‌ها به حضور مالک",
+   "impact": "medium",
+   "mitigation": "تصمیم‌گیر جانشین و حدود اختیار هر شعبه مشخص شود.",
+   "status": "open"
+  }
+ ],
+ "meetings": [],
+ "decisions": [],
+ "updates": [
+  {
+   "date": "2026-12-03",
+   "title": "یادداشت «هفت نقطهٔ مرمید» برای کارفرما فرستاده شد",
+   "note": "تشخیص اولیه بر پایهٔ منو و نظرهای عمومی، بدون دسترسی به دادهٔ درون کسب‌وکار."
+  },
+  {
+   "date": "2026-12-07",
+   "title": "کار ساماندهی به نیما داینر سپرده شد",
+   "note": "دو شعبه: خیابان شریعتی پایین‌تر از قدس، و روبروی پارک دانشجو. این پورتال برای مدیریت همین کار ساخته شد."
+  }
+ ],
+ "publicDisclaimer": "این صفحه میز کار پروژه است، نه سند قرارداد. یافته‌های نشان‌دار «فرضیه» تا راستی‌آزمایی میدانی قطعی نیستند و هیچ عدد مالی مرمید در این صفحه منتشر نمی‌شود."
+}

@@ -351,7 +351,7 @@ const out=path.join(root,"site-dist");
 fs.rmSync(out,{recursive:true,force:true});
 fs.mkdirSync(out,{recursive:true});
 for(const file of ["site-global.css","download.html","privacy.html","style.css","app.js","site-v2.css","site-v2.js","article-calculators.js","persian-digits.js","journal.mjs","journal-model.mjs",".nojekyll"]){fs.copyFileSync(path.join(root,file),path.join(out,file));}
-for(const dir of ["assets","consulting","advisor","app","investment","sarvino","menu-lab"]){fs.cpSync(path.join(root,dir),path.join(out,dir),{recursive:true});}
+for(const dir of ["assets","consulting","advisor","app","investment","sarvino","mermaid","menu-lab"]){fs.cpSync(path.join(root,dir),path.join(out,dir),{recursive:true});}
 const data=JSON.parse(fs.readFileSync(path.join(root,"content/catalog.json"),"utf8"));
 data.bookPricing=JSON.parse(fs.readFileSync(path.join(root,"content/book-pricing.json"),"utf8"));
 data.bookSamples=JSON.parse(fs.readFileSync(path.join(root,"content/book-samples.json"),"utf8"));
@@ -406,12 +406,17 @@ function finishHTML(dir){
   if(!entry.name.endsWith(".html"))continue;
   // Sarvino is intentionally a separate public-but-unlisted project workspace.
   if(path.relative(out,full).startsWith("sarvino"+path.sep))continue;
+  // Client project desks keep their own shell and stay out of site navigation,
+  // but still receive the shared Persian numeral localization below.
+  const clientDesk=path.relative(out,full).startsWith("mermaid"+path.sep);
   let html=fs.readFileSync(full,"utf8");
-  const stylesheet='<link rel="stylesheet" href="/nimasdiner/site-global.css">';
-  if(!html.includes('site-global.css'))html=html.replace(/<\/head>/i,stylesheet+'</head>');
-  // The generated page shell already has complete top-level navigation.
-  if(!html.includes('aria-label="ناوبری اصلی"')&&!html.includes('class="diner-global-nav"')){
-   html=html.replace(/<body([^>]*)>/i,(match,attrs)=>'<body'+attrs+'>'+sharedNav);
+  if(!clientDesk){
+   const stylesheet='<link rel="stylesheet" href="/nimasdiner/site-global.css">';
+   if(!html.includes('site-global.css'))html=html.replace(/<\/head>/i,stylesheet+'</head>');
+   // The generated page shell already has complete top-level navigation.
+   if(!html.includes('aria-label="ناوبری اصلی"')&&!html.includes('class="diner-global-nav"')){
+    html=html.replace(/<body([^>]*)>/i,(match,attrs)=>'<body'+attrs+'>'+sharedNav);
+   }
   }
   // Browser-side localization catches results generated after page load.
   if(!html.includes('src="/nimasdiner/persian-digits.js"')){

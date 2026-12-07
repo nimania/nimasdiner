@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#10474f">
+<meta name="description" content="میز کار پروژهٔ ساماندهی فست‌فود مرمید — نیما داینر">
+<title>مرمید | میز کار پروژهٔ ساماندهی</title>
+<link rel="icon" href="../assets/favicon.svg">
+<style>
+@font-face{font-family:Vazirmatn;src:url('../assets/Vazirmatn-Regular.ttf') format('truetype');font-display:swap;font-weight:100 600}
+@font-face{font-family:Vazirmatn;src:url('../assets/Vazirmatn-Bold.ttf') format('truetype');font-display:swap;font-weight:700 900}
+:root{--text:#23302f;--sea:#10474f;--sea2:#1a6b73;--accent:#d2552d;--sand:#fdf7ee;--panel:#fff;--border:#e7ddcd;--muted:#7a7268;--shadow:0 8px 28px #10474f12}
+*{box-sizing:border-box}body{font:14px/1.95 Vazirmatn,Tahoma,sans-serif;color:var(--text);background:var(--sand);margin:0}
+a{color:var(--sea2)}button,input,select,textarea{font:inherit}button{cursor:pointer}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1180px;padding:0 22px;margin:auto}
+header{background:var(--sea);color:#fff}header .wrap{display:flex;justify-content:space-between;align-items:center;gap:18px;min-height:78px;flex-wrap:wrap}
+.identity strong{font:800 25px Vazirmatn,sans-serif;display:block;line-height:1.3;letter-spacing:.5px}
+.identity small{font-size:11px;color:#a8cbce;letter-spacing:1px}
+.header-meta{display:flex;gap:9px;align-items:center;flex-wrap:wrap;font-size:12px}
+.header-meta span{border:1px solid #3d7a80;padding:4px 11px;border-radius:40px}
+.hero{background:linear-gradient(130deg,#10474f,#0b3238);color:#fff;padding:26px 0}
+.hero h1{font-size:26px;margin:4px 0 8px;line-height:1.6}
+.hero p{margin:0;color:#cfe2e1;font-size:13px;max-width:70ch}
+.overline{font:700 12px Vazirmatn,sans-serif;letter-spacing:1.2px;color:#eab38f}
+.hero-labels{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.hero-labels span{padding:5px 11px;background:#ffffff14;border:1px solid #ffffff2b;border-radius:40px;font-size:12px}
+.nav{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:5;box-shadow:0 4px 14px #10474f0d}
+.nav .wrap{display:flex;gap:2px;overflow:auto}
+.nav button{border:0;background:none;color:#6b7a79;white-space:nowrap;padding:14px 15px;border-bottom:3px solid transparent;font-weight:700}
+.nav button.active{border-color:var(--accent);color:var(--sea);background:#f7fbfa}
+.main{min-height:460px;padding:22px 0 70px}
+.heading{margin:4px 0 16px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.heading h2{margin:0;font-size:20px}.heading p{margin:0;color:var(--muted);font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.stat{border:1px solid var(--border);border-radius:15px;background:var(--panel);padding:14px 17px;box-shadow:var(--shadow)}
+.stat small{display:block;color:var(--muted);font-size:11px}.stat strong{display:block;font-size:23px;font-weight:800;line-height:1.7}
+.stat em{font-style:normal;color:var(--muted);font-size:11px}.stat.a{background:#e8f2f0}
+.columns{display:grid;grid-template-columns:1.35fr 1fr;gap:16px}
+.box{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:19px;margin-bottom:16px;box-shadow:var(--shadow);min-width:0}
+.box h3{font-size:16px;margin:0 0 12px}.box p{margin:7px 0}
+.muted{color:var(--muted)}.small{font-size:12px}
+.note{background:#eef5f3;border-right:3px solid var(--sea2);border-radius:10px;padding:12px 14px;margin:12px 0;font-size:12px}
+.note.warn{background:#fdf1e7;border-right-color:var(--accent)}
+.row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:1px solid #f2ede4;padding:9px 0}
+.row:last-child{border:0}.row strong{font-size:13px;font-weight:700}.row span{color:var(--muted);font-size:12px;white-space:nowrap}
+.tag{display:inline-block;background:#edf3f2;color:#2f5f5c;border-radius:30px;padding:3px 10px;font-size:11px;white-space:nowrap}
+.tag.unknown{background:#fbf1dd;color:#8a6b2c}.tag.not_started{background:#f0efea;color:#6f6a60}
+.tag.in_progress{background:#dde9f6;color:#2f5e8e}.tag.done{background:#dcf0e2;color:#2a7245}
+.tag.blocked{background:#fae0da;color:#9c3c30}.tag.needs_data{background:#fbf1dd;color:#8a6b2c}
+.tag.high{background:#fae0da;color:#9c3c30}.tag.medium{background:#fbf1dd;color:#8a6b2c}.tag.low{background:#f0efea;color:#6f6a60}
+.progress-track{height:8px;border-radius:20px;background:#eae3d7;overflow:hidden;margin:10px 0}
+.progress-track i{display:block;height:100%;background:var(--sea2)}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:15px}
+.field{min-height:38px;padding:7px 12px;border:1px solid #ddd3c4;background:#fff;border-radius:9px;color:var(--text);max-width:100%}
+.field.search{min-width:210px;flex:1}
+.phase{margin:22px 0 10px;border-bottom:1px solid var(--border);padding-bottom:8px;display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.phase h3{margin:0;font-size:16px}.phase p{margin:2px 0 0;font-size:12px;color:var(--muted)}
+.phase b{font-size:12px;color:var(--sea2)}
+.task{display:flex;align-items:flex-start;gap:12px;background:#fff;border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+.task.done{background:#f6fbf7}.task .t-body{flex:1;min-width:0}
+.task h4{margin:0;font-size:13px;font-weight:700;line-height:1.8}
+.task .t-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:5px;font-size:11px;color:var(--muted)}
+.task select{min-height:34px;padding:4px 8px;border:1px solid #ddd3c4;border-radius:8px;background:#fff;font-size:12px}
+.task .code{font:11px/1.6 monospace;color:#9a9285;direction:ltr}
+.t-note{width:100%;margin-top:7px;border:1px dashed #ddd3c4;border-radius:8px;padding:6px 9px;font-size:12px;background:#fffdf9}
+.empty{padding:26px;text-align:center;border:1px dashed #d8cfbf;border-radius:13px;color:var(--muted);background:#fffdf8}
+.empty strong{display:block;color:var(--text)}
+.table-scroll{border:1px solid var(--border);border-radius:13px;overflow:auto;background:#fff;margin-bottom:16px}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:12px}
+th,td{border-bottom:1px solid #f1ebe1;text-align:right;padding:10px 12px;vertical-align:top}
+th{background:#eef4f2;color:#33605c}tbody tr:last-child td{border-bottom:0}td:first-child{font-weight:700}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:16px;box-shadow:var(--shadow)}
+.card h4{margin:0 0 6px;font-size:14px}.card p{margin:4px 0;font-size:12px;color:#5f6b69}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.btn{border:1px solid #cfdad7;background:#fff;color:var(--sea);border-radius:10px;padding:8px 14px;font-weight:700;font-size:12px}
+.btn.primary{background:var(--sea);color:#fff;border-color:var(--sea)}
+.btn.ghost{background:#fff;color:#9a5338;border-color:#e4cab9}
+.out{width:100%;min-height:150px;border:1px solid var(--border);border-radius:12px;padding:11px;font:11px/1.7 monospace;direction:ltr;background:#fbfaf6}
+.form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-bottom:9px}
+.activity{margin:0;padding:0;list-style:none}
+.activity li{border-right:2px solid #d7e4e1;padding:2px 17px 13px 0;margin-right:7px;position:relative}
+.activity li:before{content:'';position:absolute;right:-7px;top:7px;height:10px;width:10px;background:var(--sea2);border:2px solid #fff;border-radius:50%}
+.activity strong{display:block}.activity small{color:var(--muted)}.activity p{margin:0;color:#636f6d;font-size:12px}
+.footer{background:var(--sea);color:#c3dbda;padding:18px 0;font-size:11px}
+.footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}.footer a{color:#eab38f}
+@media(max-width:900px){.columns,.cards,.form-grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.wrap{padding:0 13px}.hero h1{font-size:21px}.header-meta span{display:none}.nav button{padding:11px 12px;font-size:12px}.box{padding:15px}}
+@media print{.nav,.toolbar,.filters,.footer,.header-meta{display:none!important}.hero{background:#fff;color:#000}.hero p,.overline{color:#333}.box,.stat,.task,.card{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="identity"><strong>MERMAID</strong><small>PROJECT DESK · NIMA DINER</small></div>
+<div class="header-meta" id="hmeta"></div>
+</div></header>
+<section class="hero"><div class="wrap">
+<p class="overline">میز کار پروژه</p>
+<h1 id="htitle">ساماندهی فست‌فود مرمید</h1>
+<p id="hsub"></p>
+<div class="hero-labels" id="hlabels"></div>
+</div></section>
+<nav class="nav" aria-label="ناوبری میز کار"><div class="wrap" id="nav">
+<button data-tab="overview">مرور</button>
+<button data-tab="tasks">فازها و کارها</button>
+<button data-tab="data">دادهٔ لازم</button>
+<button data-tab="findings">یافته‌ها</button>
+<button data-tab="branches">شعبه‌ها</button>
+<button data-tab="log">جلسه‌ها و تصمیم‌ها</button>
+<button data-tab="delivery">تحویل و شاخص‌ها</button>
+<button data-tab="publish">انتشار تغییرها</button>
+</div></nav>
+<main class="main"><div class="wrap" id="main"><p class="muted">در حال بارگذاری دادهٔ پروژه…</p></div></main>
+<footer class="footer"><div class="wrap">
+<span>نیما داینر · <a href="https://nimania.net">nimania.net</a></span>
+<span id="fnote"></span>
+</div></footer>
+<script>
+(()=>{
+"use strict";
+const KEY="mermaid-desk-draft-v1";
+const H=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const A=x=>Array.isArray(x)?x:[];
+const STATUS={unknown:"نامشخص",not_started:"شروع نشده",in_progress:"در حال انجام",done:"انجام شد",blocked:"مانع‌دار"};
+const CONF={high:"تأییدشده",medium:"نیازمند راستی‌آزمایی",low:"فرضیه"};
+const IMPACT={high:"اثر بالا",medium:"اثر متوسط",low:"اثر کم"};
+let d=null,tab="overview",fPhase="all",fStatus="all",search="";
+let draft={tasks:{},notes:{},dataRequests:{},meetings:[],decisions:[]};
+try{const raw=localStorage.getItem(KEY);if(raw)draft=Object.assign(draft,JSON.parse(raw));}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(draft));}catch(e){}};
+const tStatus=t=>draft.tasks[t.id]||t.status;
+const tNote=t=>draft.notes[t.id]!==undefined?draft.notes[t.id]:(t.notes||"");
+const dStatus=r=>draft.dataRequests[r.id]||r.status;
+const allMeetings=()=>A(d.meetings).concat(A(draft.meetings));
+const allDecisions=()=>A(d.decisions).concat(A(draft.decisions));
+const dirty=()=>Object.keys(draft.tasks).length+Object.keys(draft.notes).length+Object.keys(draft.dataRequests).length+draft.meetings.length+draft.decisions.length;
+const fdate=s=>s||"—";
+const tag=(k,map)=>'<span class="tag '+H(k)+'">'+H((map||STATUS)[k]||k)+'</span>';
+const none=(t,s)=>'<div class="empty"><strong>'+H(t)+'</strong><span class="small">'+H(s||"")+'</span></div>';
+
+function counts(){
+ const t=A(d.tasks),c={unknown:0,not_started:0,in_progress:0,done:0,blocked:0};
+ t.forEach(x=>{c[tStatus(x)]=(c[tStatus(x)]||0)+1});
+ return {total:t.length,...c};
+}
+function phaseRows(){
+ return A(d.phases).map(p=>{
+  const list=A(d.tasks).filter(t=>t.phase===p.id);
+  const done=list.filter(t=>tStatus(t)==="done").length;
+  return {p,list,done,pct:list.length?Math.round(done*100/list.length):0};
+ });
+}
+function renderOverview(){
+ const c=counts(),pct=c.total?Math.round(c.done*100/c.total):0;
+ const dataLeft=A(d.dataRequests).filter(r=>dStatus(r)!=="done").length;
+ let s='<div class="stats">'
+ +'<div class="stat a"><small>پیشرفت کارها</small><strong>'+pct+'٪</strong><em>'+c.done+' از '+c.total+' کار</em></div>'
+ +'<div class="stat"><small>در حال انجام</small><strong>'+c.in_progress+'</strong><em>کار باز روی میز</em></div>'
+ +'<div class="stat"><small>وضعیت نامشخص</small><strong>'+c.unknown+'</strong><em>هنوز بررسی نشده</em></div>'
+ +'<div class="stat"><small>دادهٔ دریافت‌نشده</small><strong>'+dataLeft+'</strong><em>از '+A(d.dataRequests).length+' قلم</em></div></div>';
+ s+='<div class="columns"><div>';
+ s+='<section class="box"><h3>دامنهٔ کار</h3><p>'+H(d.scope.engagement)+'</p><p class="small muted">'+H(d.scope.summary)+'</p>'
+  +'<div class="note warn">'+H(d.scope.status)+'</div>'
+  +'<h3 style="margin-top:16px">بیرون از دامنهٔ کار</h3>'
+  +A(d.scope.outOfScope).map(x=>'<div class="row"><strong>'+H(x)+'</strong></div>').join('')+'</section>';
+ s+='<section class="box"><h3>فازها</h3>'+phaseRows().map(r=>
+   '<div class="phase"><div><h3>'+H(r.p.id+' · '+r.p.title)+'</h3><p>'+H(r.p.goal)+'</p></div><b>'+r.done+'/'+r.list.length+'</b></div>'
+   +'<div class="progress-track"><i style="width:'+r.pct+'%"></i></div>').join('')+'</section>';
+ s+='</div><div>';
+ s+='<section class="box"><h3>ریسک‌ها</h3>'+(A(d.risks).length?A(d.risks).map(r=>
+   '<div class="row"><div><strong>'+H(r.title)+'</strong><p class="small muted" style="margin:3px 0 0">'+H(r.mitigation)+'</p></div>'+tag(r.impact,IMPACT)+'</div>').join(''):none("ریسکی ثبت نشده"))+'</section>';
+ s+='<section class="box"><h3>گزارش کار</h3><ul class="activity">'+A(d.updates).slice().reverse().map(u=>
+   '<li><strong>'+H(u.title)+'</strong><small>'+H(fdate(u.date))+'</small><p>'+H(u.note||"")+'</p></li>').join('')+'</ul>'
+   +'<div class="note">'+H(d.publicDisclaimer)+'</div></section>';
+ s+='</div></div>';
+ return s;
+}
+function taskCard(t){
+ const st=tStatus(t);
+ return '<div class="task '+(st==="done"?"done":"")+'"><div class="t-body">'
+ +'<h4>'+H(t.title)+'</h4>'
+ +'<div class="t-meta"><span class="code">'+H(t.id)+'</span>'+tag(st)
+ +'<span>مسئول: '+H(t.owner||"تعیین نشده")+'</span><span>مهلت: '+H(t.due||"تعیین نشده")+'</span></div>'
+ +'<input class="t-note" data-note="'+H(t.id)+'" value="'+H(tNote(t))+'" placeholder="یادداشت کوتاه این کار…">'
+ +'</div><select data-task="'+H(t.id)+'" aria-label="وضعیت کار '+H(t.id)+'">'
+ +Object.keys(STATUS).map(k=>'<option value="'+k+'"'+(k===st?" selected":"")+'>'+H(STATUS[k])+'</option>').join('')
+ +'</select></div>';
+}
+function renderTasks(){
+ let s='<div class="heading"><div><h2>فازها و کارها</h2><p>وضعیت را همین‌جا عوض کن؛ تغییرها در مرورگر خودت می‌ماند تا در بخش «انتشار تغییرها» منتشر شود.</p></div></div>';
+ s+='<div class="filters"><select class="field" id="fp"><option value="all">همهٔ فازها</option>'
+  +A(d.phases).map(p=>'<option value="'+p.id+'"'+(fPhase===p.id?" selected":"")+'>'+H(p.id+' · '+p.title)+'</option>').join('')+'</select>'
+  +'<select class="field" id="fs"><option value="all">همهٔ وضعیت‌ها</option>'
+  +Object.keys(STATUS).map(k=>'<option value="'+k+'"'+(fStatus===k?" selected":"")+'>'+H(STATUS[k])+'</option>').join('')+'</select>'
+  +'<input class="field search" id="q" value="'+H(search)+'" placeholder="جست‌وجو در کارها…"></div>';
+ let shown=0;
+ for(const r of phaseRows()){
+  if(fPhase!=="all"&&r.p.id!==fPhase)continue;
+  const list=r.list.filter(t=>(fStatus==="all"||tStatus(t)===fStatus)&&(!search||t.title.includes(search)||t.id.includes(search)));
+  if(!list.length)continue;
+  shown+=list.length;
+  s+='<div class="phase"><div><h3>'+H(r.p.id+' · '+r.p.title)+'</h3><p>'+H(r.p.goal)+'</p></div><b>'+r.done+' از '+r.list.length+' انجام شد</b></div>';
+  s+='<div class="progress-track"><i style="width:'+r.pct+'%"></i></div>';
+  s+=list.map(taskCard).join('');
+ }
+ if(!shown)s+=none("کاری با این فیلترها نیست","فیلتر فاز، وضعیت یا متن جست‌وجو را عوض کن.");
+ return s;
+}
+function renderData(){
+ let s='<div class="heading"><div><h2>دادهٔ لازم از کارفرما</h2><p>تا این اقلام نرسد، تحلیل منو و فودکاست حدس است.</p></div></div>';
+ s+=A(d.dataRequests).map(r=>'<div class="task"><div class="t-body"><h4>'+H(r.title)+'</h4>'
+  +'<div class="t-meta"><span class="code">'+H(r.id)+'</span>'+tag(dStatus(r))+'<span>از: '+H(r.from)+'</span></div>'
+  +'<p class="small muted" style="margin:5px 0 0">'+H(r.why)+'</p></div>'
+  +'<select data-req="'+H(r.id)+'" aria-label="وضعیت دریافت '+H(r.id)+'">'
+  +Object.keys(STATUS).map(k=>'<option value="'+k+'"'+(k===dStatus(r)?" selected":"")+'>'+H(STATUS[k])+'</option>').join('')+'</select></div>').join('');
+ return s;
+}
+function renderFindings(){
+ let s='<div class="heading"><div><h2>یافته‌های تشخیص</h2><p>هر یافته با منبع و درجهٔ اطمینانش ثبت شده است. فرضیه را به‌جای واقعیت به کارفرما نگو.</p></div></div>';
+ s+='<div class="cards">'+A(d.findings).map(f=>'<article class="card"><h4>'+H(f.title)+'</h4>'
+  +'<p>'+tag(f.confidence,CONF)+' <span class="small muted">منبع: '+H(f.source)+'</span></p>'
+  +'<p>'+H(f.note)+'</p></article>').join('')+'</div>';
+ return s;
+}
+function renderBranches(){
+ let s='<div class="heading"><div><h2>شعبه‌ها</h2><p>نشانی‌ها به اعلام کارفرما ثبت شده‌اند؛ باقی مشخصات در بازدید میدانی پر می‌شود.</p></div></div>';
+ s+='<div class="cards">'+A(d.branches).map(b=>'<article class="card"><h4>'+H(b.name)+'</h4>'
+  +'<p>'+H(b.address)+'</p>'
+  +'<p class="small muted">ساعت کار: '+H(b.hours||"نامعلوم")+' · ساعت اوج: '+H(b.peak||"نامعلوم")+' · ظرفیت نشستن: '+H(b.seats||"نامعلوم")+'</p>'
+  +'<p class="small muted">منبع نشانی: '+H(b.source)+'</p>'
+  +'<div class="note">'+H(b.notes)+'</div></article>').join('')+'</div>';
+ return s;
+}
+function renderLog(){
+ let s='<div class="heading"><div><h2>جلسه‌ها و تصمیم‌ها</h2><p>هر تصمیم با تاریخ ثبت شود تا بعداً محل اختلاف نباشد.</p></div></div>';
+ s+='<div class="columns"><div><section class="box"><h3>افزودن جلسه</h3>'
+  +'<div class="form-grid"><input class="field" id="m-date" placeholder="تاریخ (۱۴۰۵/۰۹/۱۶)"><input class="field" id="m-title" placeholder="موضوع جلسه"><input class="field" id="m-who" placeholder="حاضران"></div>'
+  +'<input class="field" style="width:100%" id="m-sum" placeholder="خلاصه و قرار بعدی">'
+  +'<div class="toolbar"><button class="btn primary" id="m-add">ثبت جلسه در پیش‌نویس</button></div>'
+  +(allMeetings().length?allMeetings().map(m=>'<div class="row"><div><strong>'+H(m.title)+'</strong><p class="small muted" style="margin:3px 0 0">'+H(m.who||"")+(m.summary?" — "+H(m.summary):"")+'</p></div><span>'+H(fdate(m.date))+'</span></div>').join(''):none("جلسه‌ای ثبت نشده"))
+  +'</section></div><div><section class="box"><h3>افزودن تصمیم</h3>'
+  +'<div class="form-grid" style="grid-template-columns:1fr 1fr"><input class="field" id="x-date" placeholder="تاریخ"><input class="field" id="x-by" placeholder="تصمیم‌گیر"></div>'
+  +'<input class="field" style="width:100%;margin-bottom:9px" id="x-title" placeholder="تصمیم">'
+  +'<input class="field" style="width:100%" id="x-note" placeholder="توضیح">'
+  +'<div class="toolbar"><button class="btn primary" id="x-add">ثبت تصمیم در پیش‌نویس</button></div>'
+  +(allDecisions().length?allDecisions().map(x=>'<div class="row"><div><strong>'+H(x.title)+'</strong><p class="small muted" style="margin:3px 0 0">'+H(x.note||"")+'</p></div><span>'+H(fdate(x.date))+'</span></div>').join(''):none("تصمیم قطعی ثبت نشده","تاریخ‌های برنامه را با تصمیم نهایی اشتباه نگیر."))
+  +'</section></div></div>';
+ return s;
+}
+function renderDelivery(){
+ let s='<div class="heading"><div><h2>تحویل‌دادنی‌ها و شاخص‌ها</h2><p>شاخص‌ها پیش از اجرای تغییرها باید خط پایه بگیرند، وگرنه اثر کار قابل اثبات نیست.</p></div></div>';
+ s+='<div class="table-scroll"><table><thead><tr><th>تحویل‌دادنی</th><th>فاز</th><th>قالب</th><th>وضعیت</th></tr></thead><tbody>'
+  +A(d.deliverables).map(v=>'<tr><td>'+H(v.title)+'</td><td>'+H(v.phase)+'</td><td>'+H(v.format)+'</td><td>'+tag(v.status)+'</td></tr>').join('')
+  +'</tbody></table></div>';
+ s+='<div class="table-scroll"><table><thead><tr><th>شاخص</th><th>واحد</th><th>خط پایه</th><th>هدف</th><th>وضعیت</th></tr></thead><tbody>'
+  +A(d.kpis).map(k=>'<tr><td>'+H(k.name)+'</td><td>'+H(k.unit)+'</td><td>'+H(k.baseline==null?"—":k.baseline)+'</td><td>'+H(k.target==null?"—":k.target)+'</td><td>'+tag(k.status)+'</td></tr>').join('')
+  +'</tbody></table></div>';
+ s+='<div class="note warn">عدد فروش، فودکاست و هر رقم مالی مرمید در این صفحهٔ عمومی نوشته نمی‌شود؛ خط پایه در فایل کاری خارج از این مخزن نگه داشته می‌شود.</div>';
+ return s;
+}
+function merged(){
+ const out=JSON.parse(JSON.stringify(d));
+ out.tasks=A(out.tasks).map(t=>Object.assign({},t,{status:tStatus(t),notes:tNote(t)}));
+ out.dataRequests=A(out.dataRequests).map(r=>Object.assign({},r,{status:dStatus(r)}));
+ out.meetings=allMeetings();out.decisions=allDecisions();
+ out.metadata=Object.assign({},out.metadata,{updated:new Date().toISOString().slice(0,10)});
+ return JSON.stringify(out,null,1)+"\n";
+}
+function renderPublish(){
+ const n=dirty();
+ let s='<div class="heading"><div><h2>انتشار تغییرها</h2><p>این صفحه سرور ندارد؛ تغییرها تا زمانی که در مخزن ثبت نشوند فقط در مرورگر خودت هستند.</p></div></div>';
+ s+='<section class="box"><h3>وضعیت پیش‌نویس</h3><p>'+(n?('<strong>'+n+' تغییر ثبت‌نشده</strong> در این مرورگر داری.'):'تغییر ثبت‌نشده‌ای نداری.')+'</p>'
+ +'<div class="toolbar"><button class="btn primary" id="copy">کپی دادهٔ آمادهٔ انتشار</button>'
+ +'<a class="btn" href="https://github.com/nimania/nimasdiner/edit/main/mermaid/data.json" target="_blank" rel="noopener noreferrer">باز کردن data.json در گیت‌هاب</a>'
+ +'<button class="btn ghost" id="clear">پاک‌کردن تغییرهای محلی</button></div>'
+ +'<ol class="small muted" style="padding-right:18px"><li>«کپی دادهٔ آمادهٔ انتشار» را بزن.</li><li>فایل <span class="code">mermaid/data.json</span> را در گیت‌هاب باز کن و محتوایش را با متن کپی‌شده عوض کن.</li><li>Commit کن؛ انتشار سایت خودکار انجام می‌شود.</li><li>پیش از ویرایش از دستگاه دیگر، صفحه را تازه کن تا تغییر دیگران از دست نرود.</li></ol>'
+ +'<textarea class="out" id="json" readonly data-keep-latin-digits>'+H(merged())+'</textarea></section>';
+ s+='<section class="box"><h3>چه چیزی در این صفحه نوشته نمی‌شود</h3>'
+ +'<div class="row"><strong>عدد فروش، فودکاست، اجاره و سود</strong></div>'
+ +'<div class="row"><strong>قرارداد، مبلغ حق‌الزحمه و شرایط پرداخت</strong></div>'
+ +'<div class="row"><strong>نام، شماره و اطلاعات شخصی کارکنان</strong></div>'
+ +'<div class="row"><strong>عکس و اسکن مدارک</strong></div>'
+ +'<div class="note warn">این نشانی عمومی است و هر کسی که آن را بداند صفحه را می‌بیند؛ مخزن سایت هم عمومی است. برای دادهٔ محرمانه از فایل کاری بیرون از این مخزن استفاده کن.</div></section>';
+ return s;
+}
+const VIEWS={overview:renderOverview,tasks:renderTasks,data:renderData,findings:renderFindings,branches:renderBranches,log:renderLog,delivery:renderDelivery,publish:renderPublish};
+function chrome(){
+ document.getElementById("hmeta").innerHTML='<span>'+H(d.metadata.client)+'</span><span>به‌روزرسانی: '+H(d.metadata.updatedJalali||d.metadata.updated)+'</span>';
+ document.getElementById("htitle").textContent=d.metadata.projectFa||d.metadata.project;
+ document.getElementById("hsub").textContent=d.metadata.dataStatus;
+ document.getElementById("hlabels").innerHTML=A(d.branches).map(b=>'<span>'+H(b.name)+'</span>').join('')
+  +'<span>'+H(d.metadata.consultant)+'</span>';
+ document.getElementById("fnote").textContent=d.metadata.viewerAccess;
+}
+function render(){
+ if(!d)return;
+ document.getElementById("main").innerHTML=VIEWS[tab]();
+ document.querySelectorAll("[data-tab]").forEach(b=>{
+  const on=b.dataset.tab===tab;b.classList.toggle("active",on);b.setAttribute("aria-current",on?"page":"false");
+ });
+ bind();
+}
+function bind(){
+ const fp=document.getElementById("fp"),fs=document.getElementById("fs"),q=document.getElementById("q");
+ if(fp)fp.onchange=e=>{fPhase=e.target.value;render()};
+ if(fs)fs.onchange=e=>{fStatus=e.target.value;render()};
+ if(q)q.oninput=e=>{search=e.target.value;const at=e.target.selectionStart;render();const n=document.getElementById("q");if(n){n.focus();n.setSelectionRange(at,at)}};
+ const copy=document.getElementById("copy");
+ if(copy)copy.onclick=()=>{const t=document.getElementById("json");t.select();
+  const done=()=>{copy.textContent="کپی شد"};
+  if(navigator.clipboard)navigator.clipboard.writeText(t.value).then(done,()=>{document.execCommand("copy");done()});
+  else{document.execCommand("copy");done()}};
+ const clear=document.getElementById("clear");
+ if(clear)clear.onclick=()=>{if(confirm("همهٔ تغییرهای ثبت‌نشدهٔ این مرورگر پاک شود؟")){draft={tasks:{},notes:{},dataRequests:{},meetings:[],decisions:[]};save();render()}};
+ const madd=document.getElementById("m-add");
+ if(madd)madd.onclick=()=>{
+  const g=id=>document.getElementById(id).value.trim();
+  if(!g("m-title"))return alert("موضوع جلسه را بنویس.");
+  draft.meetings.push({id:"M"+(draft.meetings.length+1),date:g("m-date"),title:g("m-title"),who:g("m-who"),summary:g("m-sum")});save();render()};
+ const xadd=document.getElementById("x-add");
+ if(xadd)xadd.onclick=()=>{
+  const g=id=>document.getElementById(id).value.trim();
+  if(!g("x-title"))return alert("متن تصمیم را بنویس.");
+  draft.decisions.push({id:"X"+(draft.decisions.length+1),date:g("x-date"),title:g("x-title"),by:g("x-by"),note:g("x-note")});save();render()};
+}
+document.getElementById("main").addEventListener("change",e=>{
+ const t=e.target.closest("[data-task]");
+ if(t){draft.tasks[t.dataset.task]=t.value;save();render();return}
+ const r=e.target.closest("[data-req]");
+ if(r){draft.dataRequests[r.dataset.req]=r.value;save();render()}
+});
+document.getElementById("main").addEventListener("input",e=>{
+ const n=e.target.closest("[data-note]");
+ if(n){draft.notes[n.dataset.note]=n.value;save()}
+});
+document.getElementById("nav").addEventListener("click",e=>{
+ const b=e.target.closest("button[data-tab]");if(!b)return;
+ tab=b.dataset.tab;history.replaceState(null,"","#"+tab);render();window.scrollTo({top:120,behavior:"smooth"});
+});
+fetch("./data.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("دادهٔ پروژه بارگذاری نشد: "+r.status);return r.json()})
+ .then(v=>{d=v;const want=location.hash.slice(1);if(VIEWS[want])tab=want;chrome();render()})
+ .catch(e=>{document.getElementById("main").innerHTML='<div class="note warn">'+H(e.message)+'؛ صفحه را دوباره باز کن.</div>'});
+})();
+</script>
+</body></html>
