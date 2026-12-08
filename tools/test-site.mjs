@@ -25,6 +25,29 @@ assert.ok(!fs.existsSync(path.join(dist,"jan-kalam/merchandise/index.html")),"Un
 assert.match(read("index.html"),/href="\/media\/"/,"Diner must expose a restrained link to personal works");
 console.log("Personal media archive routes, draft exclusion, canonical, sitemap and Diner footer passed");
 
+const mediaLaunchRoutes=[
+ "jan-kalam/araghchi-tucker-carlson/","jan-kalam/motaharnia-feshar-taghyir/",
+ "jan-e-majara/","jan-e-majara/bimarestanha-dar-jang/",
+ "noktehaye-nima/","noktehaye-nima/baraye-emrooz-ham-are/",
+ "reading/restaurant-ordering-hours-check/"
+];
+for(const url of mediaLaunchRoutes){
+ const html=read(url+"index.html");
+ assert.ok(html.includes('rel="canonical" href="https://nimania.net/'+url+'"'),url+" canonical");
+ assert.ok(read("sitemap.xml").includes("https://nimania.net/"+url+"</loc>"),url+" sitemap");
+}
+for(const group of ["jan-e-majara","noktehaye-nima"]){
+ assert.ok(personalHome.includes('href="/'+group+'/"'));
+ assert.ok(!read("reading/index.html").includes('href="/'+group+'/"'));
+}
+for(const key of ["hospital","motaharnia","araghchi-tucker","nima-today","diner-hours"]){
+ const f=path.join(dist,"assets","nima-media",key+".webp");
+ assert.ok(fs.statSync(f).size<80000,key+" must be optimized");
+}
+assert.match(read("reading/restaurant-ordering-hours-check/index.html"),/href="\/library\/04\/"/);
+assert.match(read("jan-e-majara/bimarestanha-dar-jang/index.html"),/عکس یک حادثهٔ واقعی نیست/);
+
+
 const photoRoutes=["photography/index.html","photography/blog/index.html","photography/collections/index.html","photography/archive/index.html"];
 for(const filename of photoRoutes)assert.ok(fs.existsSync(path.join(dist,filename)),"Missing photography route: "+filename);
 const photohome=read("photography/index.html");
