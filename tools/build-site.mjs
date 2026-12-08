@@ -16,7 +16,7 @@ import {renderPersonalMediaPages} from "./personal-media-pages.mjs";
 import {renderPhotographyPages} from "./photography-pages.mjs";
 
 // Generated pages are the source of deployed HTML. Do not edit site-dist by hand.
-function renderSite(data, editorial = {articles: []}, keywordMap = {targets: {}}, reviews = {reviews: []}, mediaCatalog = {schemaVersion:1,episodes:[]}, photoCatalog = {schemaVersion:1,entries:[]}) {
+function renderSite(data, editorial = {articles: []}, keywordMap = {targets: {}}, reviews = {reviews: []}, mediaCatalog = {schemaVersion:1,episodes:[]}, photoCatalog = {schemaVersion:1,entries:[]}, personalCollections = {schemaVersion:1,items:[]}) {
   const BASE="/nimasdiner/";
   const ORIGIN="https://nimania.github.io/nimasdiner";
   const esc=(s)=>String(s??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
@@ -319,10 +319,12 @@ function renderSite(data, editorial = {articles: []}, keywordMap = {targets: {}}
     const sourceLinks=(a.sources||[]).map(x=>`<li><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.title)}</a></li>`).join("");
     const relatedTitles={"magazine/02/":"شماره دوم ماهنامه داینر؛ مطالعه رایگان","reviews/shooka-cafe/":"آرشیو ۱۳۸۵: میهمانی دانگی در کافه شوکا","reviews/shooka-cafe-1405/":"کافه شوکا، بیست سال بعد","reviews/gandhi-shopping-center/":"پرونده مرکز خرید گاندی"};
     const links=(a.related||[]).map(u=>`<a href="${link(u)}">${esc((relatedTitles[u]||{"tools/":"محاسبه‌گرهای داینر","journal/":"ژورنال مدیر","magazine/01/":"مجلهٔ کرواسان"}[u]||data.guides.find(g=>"guides/"+g.slug+"/"===u)?.title||"مطالعهٔ مرتبط"))}</a>`).join("");
+    const relatedBook=bs.find(b=>b.n===a.relatedBook);
+    const relatedBookCard=relatedBook?`<aside class="source-note" aria-label="کتاب مرتبط">${bookThumb(relatedBook)}<h2>برای ادامه: «${esc(relatedBook.title)}»</h2><p>برای تبدیل دیده‌شدن در اینستاگرام به مراجعهٔ واقعی مشتری.</p><a class="textlink" href="${link(bookURL(relatedBook))}">معرفی کتاب ←</a></aside>`:"";
     const body=`<section class="pagehead wrap">${crumbs([["خواندنی‌ها","reading/"],[a.type==="news"?"رادار صنعت":"تحلیل و تجربه",a.type==="news"?"reading/news/":"reading/analysis/"],[a.title,null]])}<p class="eyebrow">${esc(a.type==="news"?"خبر و تفسیر برای مدیران":"تحلیل کسب‌وکار غذا")} · ${esc(a.topic)}</p><h1>${esc(a.title)}</h1><p class="lead">${esc(a.excerpt)}</p><div class="chips"><span class="chip">تدوین: ${esc(a.byline)}</span><span class="chip">انتشار در داینر: <time datetime="${esc(a.publishedAt)}">${esc(a.publishedAt)}</time></span>${a.sourcePublishedAt?`<span class="chip">تاریخ خبر اصلی: <time datetime="${esc(a.sourcePublishedAt)}">${esc(a.sourcePublishedAt)}</time></span>`:""}</div></section>
     <article class="article wrap knowledge-layout">${articleSidebar}<div class="article-body">${a.heroImage?`<figure class="review-photo"><img src="${esc(a.heroImage)}" alt="${esc(a.heroAlt||a.title)}" loading="eager" decoding="async"><figcaption>${esc(a.heroCaption||"تصویر آرشیوی کافه شوکا")}</figcaption></figure>`:""}${a.instagramReel?instagramEmbed(a.instagramReel):""}${a.slug==="yarali-pourmoghadam-shooka-cafe-management"?`<section class="magazine-article-banner"><h2>شماره دوم ماهنامه داینر؛ یارعلی و شوکا</h2><p>روایت مصور ۱۶صفحه‌ای کافه شوکا، رایگان و کامل.</p><a class="button button-dark" href="${link("magazine/02/")}">مطالعه آنلاین ماهنامه ←</a><a class="button button-outline" href="https://nimania.net/assets/magazine/02.pdf" target="_blank" rel="noopener noreferrer">دریافت PDF رایگان ←</a></section>`:""}${a.sections.map((s,i)=>`<section id="section-${i+1}"><h2>${esc(s.h)}</h2>${s.p.map(p=>`<p>${esc(p)}</p>`).join("")}</section>`).join("")}
     <aside class="source-note"><strong>منابع و شیوه تدوین</strong><p>${a.type==="news"?"گزارش خبری بر پایه منبع اصلی و تحلیل عملی داینر تهیه شده است. دامنه جغرافیایی داده‌ها در متن مشخص است.":"این یادداشت تحلیلی و آموزشی است. مثال‌های عددی فرضی هستند و نباید داده مشاهده‌شده از بازار تلقی شوند."}</p>${sourceLinks?`<ul class="source-links">${sourceLinks}</ul>`:"<p>روش: تحلیل مفهومی و مثال محاسباتی؛ بدون ادعای انجام پژوهش میدانی.</p>"}</aside>
-    <div class="related"><h2>مطالعه و ابزار مرتبط</h2>${links}${brandTopic.articleLinks(a)}</div>${calcArticle(a.slug)}${articleTools[a.slug]?`<p><a class="button button-outline" href="${link("tools/"+articleTools[a.slug][0]+"/")}">صفحه مستقل این محاسبه‌گر ←</a></p>`:""}${sourceBooks(a.bookSources||[])}${articleBookAd()}${comment(a.title)}</div></article>`;
+    <div class="related"><h2>مطالعه و ابزار مرتبط</h2>${links}${brandTopic.articleLinks(a)}</div>${calcArticle(a.slug)}${articleTools[a.slug]?`<p><a class="button button-outline" href="${link("tools/"+articleTools[a.slug][0]+"/")}">صفحه مستقل این محاسبه‌گر ←</a></p>`:""}${sourceBooks(a.bookSources||[])}${relatedBookCard||articleBookAd()}${comment(a.title)}</div></article>`;
     const articleSchema={"@context":"https://schema.org","@type":a.type==="news"?"NewsArticle":"Article",headline:a.title,description:a.excerpt,datePublished:a.publishedAt,author:{"@type":a.byline==="نیما افشارنادری"?"Person":"Organization",name:a.byline},publisher:{"@type":"Organization",name:"نیما داینر",logo:{"@type":"ImageObject",url:ORIGIN+"/assets/logo-512.png"}},inLanguage:"fa",mainEntityOfPage:ORIGIN+"/"+artPath(a)};
     const about=brandTopic.about(a);
     if(about.length)articleSchema.about=about;
@@ -332,7 +334,7 @@ function renderSite(data, editorial = {articles: []}, keywordMap = {targets: {}}
 
   add("menu-engineering/index.html","مهندسی منوی رستوران | آزمایشگاه منو داینر","تحلیل فودکاست، حاشیه مشارکت، فروش آیتم‌ها و سناریوهای قیمت‌گذاری برای رستوران‌ها.",`<section class="pagehead wrap"><p class="eyebrow">DINER MENU LAB</p><h1>مهندسی منوی رستوران</h1><p class="lead">منوی سودده فقط فهرست غذا و قیمت نیست. هزینه متغیر هر پرس، محبوبیت غذا و حاشیه مشارکت را کنار هم قرار دهید و پیش از تغییر قیمت، سناریوهای مختلف را مقایسه کنید.</p><div class="actions"><a class="button button-dark" href="${link("menu-lab/")}">ورود به آزمایشگاه منو</a><a class="button button-outline" href="https://t.me/nimaafsharnaderi" rel="noopener noreferrer">درخواست مشاوره تخصصی</a></div><p class="muted">نسخه آزمایشی مشاور: پردازش محلی، پشتیبان رمزگذاری‌شده؛ بدون حساب مشتری یا همگام‌سازی ابری.</p></section><section class="block wrap"><h2>از تشخیص تا اصلاح منو</h2><p>ابتدا صورت هزینه و فروش را تطبیق دهید. سپس آیتم‌ها را در گروه‌های قابل مقایسه بر اساس تعداد فروش و حاشیه مشارکت بررسی کنید. سناریوی قیمت‌گذاری ابزار مقایسه فرضیات است، نه پیش‌بینی قطعی تقاضا.</p><p><a href="${link("guides/menu-engineering/")}">راهنمای مهندسی منو</a> · <a href="${link("library/05/")}">کتاب منوی سودده</a></p></section>`);
   renderPromptPages({add,esc,link,crumbs});
-  renderPersonalMediaPages({pages,catalog:mediaCatalog});
+  renderPersonalMediaPages({pages,catalog:mediaCatalog,collections:personalCollections});
   renderPhotographyPages({pages,catalog:photoCatalog});
 
   // No separate indexable pages for keywords without complete content.
@@ -381,6 +383,9 @@ for(const file of brandLessonFiles){
 const seo=JSON.parse(fs.readFileSync(path.join(root,"content/seo-keywords.json"),"utf8"));
 const known=new Set(data.guides.map(g=>g.slug));
 for(const g of extended.guides){if(known.has(g.slug))throw Error("Duplicate SEO guide slug: "+g.slug);known.add(g.slug);data.guides.push(g);}
+const dinerMedia=JSON.parse(fs.readFileSync(path.join(root,"content/diner-media.json"),"utf8"));
+if(dinerMedia.schemaVersion!==1||!Array.isArray(dinerMedia.articles))throw Error("Invalid Diner media catalog");
+editorial.articles.push(...dinerMedia.articles);
 const activeSlugs=new Set();
 for(const a of editorial.articles.filter(a=>a.status==="published")){
  if(activeSlugs.has(a.slug))throw Error("Duplicate article slug: "+a.slug);
@@ -392,7 +397,8 @@ const mediaCatalog=JSON.parse(fs.readFileSync(path.join(root,"content/jan-kalam.
 const photoCatalog=JSON.parse(fs.readFileSync(path.join(root,"content/photography.json"),"utf8"));
 const reviewSlugs=new Set();
 for(const r of reviews.reviews){if(reviewSlugs.has(r.slug))throw Error("Duplicate review slug: "+r.slug);reviewSlugs.add(r.slug);}
-const result=renderSite(data,editorial,seo,reviews,mediaCatalog,photoCatalog);
+const personalCollections=JSON.parse(fs.readFileSync(path.join(root,"content/media-collections.json"),"utf8"));
+const result=renderSite(data,editorial,seo,reviews,mediaCatalog,photoCatalog,personalCollections);
 for(const item of result.generated){const target=path.join(out,item.path);fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,item.content,"utf8");}
 
 // Keep typography and navigation consistent on every deployed HTML page.
