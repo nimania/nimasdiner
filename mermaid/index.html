@@ -30,7 +30,7 @@ header{background:var(--ink);color:#fff}header .wrap{display:flex;justify-conten
 .nav{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:5;box-shadow:0 4px 14px #1414160d}
 .nav .wrap{display:flex;gap:2px;overflow:auto}
 .nav button{border:0;background:none;color:#6f6a64;white-space:nowrap;padding:14px 15px;border-bottom:3px solid transparent;font-weight:700}
-.nav button.active{border-color:var(--red);color:var(--red-dark);background:var(--red-soft)}
+.nav .engineering-link{white-space:nowrap;display:flex;align-items:center;text-decoration:none;padding:14px 15px;color:#a81a20;font-weight:700;background:#fdecec;border-bottom:3px solid #d7262c}.nav button.active{border-color:var(--red);color:var(--red-dark);background:var(--red-soft)}
 .main{min-height:460px;padding:22px 0 70px}
 .heading{margin:4px 0 16px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .heading h2{margin:0;font-size:20px}.heading p{margin:0;color:var(--muted);font-size:12px}
@@ -109,6 +109,7 @@ th{background:#f4f0ea;color:#3d3933}tbody tr:last-child td{border-bottom:0}td:fi
 <button data-tab="tasks">فازها و کارها</button>
 <button data-tab="data">دادهٔ لازم</button>
 <button data-tab="menu">منو و بازدید</button>
+<a class="engineering-link" href="./menu-engineering/">آزمایشگاه مهندسی منو ↗</a>
 <button data-tab="questions">پرسش‌های منو</button>
 <button data-tab="findings">یافته‌ها</button>
 <button data-tab="campaigns">کمپین‌ها</button>
@@ -167,6 +168,7 @@ function renderOverview(){
  +'<div class="stat"><small>در حال انجام</small><strong>'+c.in_progress+'</strong><em>کار باز روی میز</em></div>'
  +'<div class="stat"><small>وضعیت نامشخص</small><strong>'+c.unknown+'</strong><em>هنوز بررسی نشده</em></div>'
  +'<div class="stat"><small>دادهٔ دریافت‌نشده</small><strong>'+dataLeft+'</strong><em>از '+A(d.dataRequests).length+' قلم</em></div></div>';
+ s+='<section class="box star"><h3>فاز فعال | اقتصاد منو</h3><p>قیمت و بهای اولیه ۱۵ محصول ثبت شده است. تحلیل سایزبندی، کمبو، سناریوی اصلاح قیمت و شبیه‌ساز آماده بررسی است.</p><p class="small muted">اطلاعات اولیه و قیمت پیشنهادی تأیید نهایی نشده‌اند؛ گزارش فروش صندوق همچنان لازم است.</p><a class="btn primary" style="text-decoration:none" href="./menu-engineering/">ورود به آزمایشگاه مهندسی منو</a></section>';
  s+='<div class="columns"><div>';
  s+='<section class="box"><h3>دامنهٔ کار</h3><p>'+H(d.scope.engagement)+'</p><p class="small muted">'+H(d.scope.summary)+'</p>'
   +'<div class="note warn">'+H(d.scope.status)+'</div>'
@@ -222,7 +224,7 @@ function renderTasks(){
  return s;
 }
 function renderData(){
- let s='<div class="heading"><div><h2>دادهٔ لازم از کارفرما</h2><p>تا این اقلام نرسد، تحلیل منو و فودکاست حدس است.</p></div></div>';
+ let s='<div class="heading"><div><h2>دادهٔ لازم از کارفرما</h2><p>بخشی از داده هزینه دریافت شده؛ اقلام باز برای تأیید تحلیل و تصمیم نهایی ضروری‌اند.</p></div></div>';
  s+=A(d.dataRequests).map(r=>'<div class="task"><div class="t-body"><h4>'+H(r.title)+'</h4>'
   +'<div class="t-meta"><span class="code">'+H(r.id)+'</span>'+tag(dStatus(r))+'<span>از: '+H(r.from)+'</span></div>'
   +'<p class="small muted" style="margin:5px 0 0">'+H(r.why)+'</p></div>'
@@ -261,7 +263,7 @@ function renderDelivery(){
  s+='<div class="table-scroll"><table><thead><tr><th>شاخص</th><th>واحد</th><th>خط پایه</th><th>هدف</th><th>وضعیت</th></tr></thead><tbody>'
   +A(d.kpis).map(k=>'<tr><td>'+H(k.name)+'</td><td>'+H(k.unit)+'</td><td>'+H(k.baseline==null?"—":k.baseline)+'</td><td>'+H(k.target==null?"—":k.target)+'</td><td>'+tag(k.status)+'</td></tr>').join('')
   +'</tbody></table></div>';
- s+='<div class="note warn">عدد فروش، فودکاست و هر رقم مالی مرمید در این صفحهٔ عمومی نوشته نمی‌شود؛ خط پایه در فایل کاری خارج از این مخزن نگه داشته می‌شود.</div>';
+ s+='<div class="note warn">اطلاعات مالی مرحله مهندسی منو با اجازه نیما در آزمایشگاه منتشر شده‌اند؛ سایر اطلاعات مالی، خط پایه تأییدنشده و داده‌های شخصی مطابق دامنه مجاز نگهداری شوند.</div>';
  return s;
 }
 function merged(){
@@ -283,11 +285,11 @@ function renderPublish(){
  +'<ol class="small muted" style="padding-right:18px"><li>«کپی دادهٔ آمادهٔ انتشار» را بزن.</li><li>فایل <span class="code">mermaid/data.json</span> را در گیت‌هاب باز کن و محتوایش را با متن کپی‌شده عوض کن.</li><li>Commit کن؛ انتشار سایت خودکار انجام می‌شود.</li><li>پیش از ویرایش از دستگاه دیگر، صفحه را تازه کن تا تغییر دیگران از دست نرود.</li></ol>'
  +'<textarea class="out" id="json" readonly data-keep-latin-digits>'+H(merged())+'</textarea></section>';
  s+='<section class="box"><h3>چه چیزی در این صفحه نوشته نمی‌شود</h3>'
- +'<div class="row"><strong>عدد فروش، فودکاست، اجاره و سود</strong></div>'
+ +'<div class="row"><strong>ارقام مالی خارج از دامنه انتشار مجاز این مرحله</strong></div>'
  +'<div class="row"><strong>قرارداد، مبلغ حق‌الزحمه و شرایط پرداخت</strong></div>'
  +'<div class="row"><strong>نام، شماره و اطلاعات شخصی کارکنان</strong></div>'
  +'<div class="row"><strong>عکس و اسکن مدارک</strong></div>'
- +'<div class="note warn">این نشانی عمومی است و هر کسی که آن را بداند صفحه را می‌بیند؛ مخزن سایت هم عمومی است. برای دادهٔ محرمانه از فایل کاری بیرون از این مخزن استفاده کن.</div></section>';
+ +'<div class="note warn">این نشانی و مخزن عمومی‌اند. داده‌های هزینه و تحلیل منوی این مرحله با اجازه نیما منتشر شده‌اند؛ برای سایر داده‌های محرمانه از فایل کاری بیرون از مخزن استفاده کن.</div></section>';
  return s;
 }
 function renderMenu(){
@@ -305,7 +307,7 @@ function renderMenu(){
  s+='<section class="box"><h3>تصویر منوی فعلی</h3><div class="gal wide">'
   +A(d.gallery).filter(g=>g.kind==="menu").map(g=>'<figure><img loading="lazy" src="assets/'+H(g.file)+'" alt="'+H(g.alt)+'"><figcaption>'+H(g.caption)+'</figcaption></figure>').join('')
   +'</div></section>';
- s+='<section class="box"><h3>دو موج اصلاح منو</h3><p class="small muted">اولویت اول پروژه همین است. موج اول به فودکاست نیاز ندارد و امروز شروع می‌شود.</p>'
+ s+='<section class="box"><h3>دو موج اصلاح منو</h3><p class="small muted">اولویت اول پروژه همین است. موج اول ساختاری و موج دوم اقتصادی است؛ سناریوی قیمت‌گذاری اولیه آماده بررسی است.</p>'
   +A(d.menuWaves).map((w,i)=>'<div class="wave '+(i?"b":"")+'"><h4 style="margin:0 0 4px">'+H(w.title)+'</h4><p class="small muted" style="margin:0 0 8px">'+H(w.note)+'</p>'
    +A(w.items).map(x=>'<div class="row"><strong>'+H(x)+'</strong></div>').join('')+'</div>').join('')+'</section>';
  s+='<section class="box"><h3>پله‌های منو، همان‌طور که مشتری می‌بیند</h3>'
@@ -349,7 +351,7 @@ function renderQuestions(){
  s+='<div class="stats"><div class="stat a"><small>پاسخ داده‌شده</small><strong id="stat-done">'+done+'</strong><em>از '+qs.length+' پرسش</em></div>'
   +'<div class="stat"><small>بازدارندهٔ موج اول</small><strong id="stat-block">'+blocking+'</strong><em>تا پاسخ نگیرند، موج اول کامل بسته نمی‌شود</em></div>'
   +'<div class="stat"><small>گروه‌ها</small><strong>'+[...new Set(qs.map(x=>x.group))].length+'</strong><em>از رسپی تا تصمیم</em></div>'
-  +'<div class="stat"><small>اولویت</small><strong>منو</strong><em>پیش از فودکاست</em></div></div>';
+  +'<div class="stat"><small>اولویت</small><strong>منو</strong><em>هم‌زمان با تحلیل هزینه</em></div></div>';
  const groups=[];qs.forEach(x=>{if(!groups.includes(x.group))groups.push(x.group)});
  for(const g of groups){
   const list=qs.filter(x=>x.group===g);
