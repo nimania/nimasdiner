@@ -1,3 +1,4 @@
+import {addMermaidGate} from "./mermaid-gate.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import {renderReviews} from "./review-pages.mjs";
@@ -430,6 +431,7 @@ function finishHTML(dir){
   }
   // Render crawled/static HTML text in Persian; leave markup, IDs, links, data and JS intact.
   html=persianizeHTML(html);
+  if(clientDesk)html=addMermaidGate(html);
   fs.writeFileSync(full,html,"utf8");
  }
 }
