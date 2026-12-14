@@ -1,0 +1,1129 @@
+{
+ "schemaVersion": 1,
+ "generated": "2026-12-14",
+ "author": "Claude",
+ "currency": "toman",
+ "sources": "Mermaid printed menu 1405-09-22; Eatpal (10-59 days old); saved Snappfood pages 1405-09-22",
+ "items": [
+  {
+   "item": "مدیوم برگر کلاسیک",
+   "meat_g": 90,
+   "current": 460000,
+   "market_min": 365000,
+   "market_median": 791500.0,
+   "market_max": 860000,
+   "n": 4,
+   "scenarios": [
+    490000,
+    490000,
+    540000
+   ]
+  },
+  {
+   "item": "مدیوم چیزبرگر",
+   "meat_g": 90,
+   "current": 520000,
+   "market_min": 420000,
+   "market_median": 420000,
+   "market_max": 420000,
+   "n": 1,
+   "scenarios": [
+    550000,
+    550000,
+    610000
+   ]
+  },
+  {
+   "item": "لارج برگر کلاسیک",
+   "meat_g": 120,
+   "current": 550000,
+   "market_min": 670000,
+   "market_median": 989000,
+   "market_max": 1058000,
+   "n": 3,
+   "scenarios": [
+    610000,
+    640000,
+    720000
+   ]
+  },
+  {
+   "item": "لارج چیزبرگر",
+   "meat_g": 120,
+   "current": 600000,
+   "market_min": 685000,
+   "market_median": 879250.0,
+   "market_max": 1305000,
+   "n": 8,
+   "scenarios": [
+    660000,
+    690000,
+    790000
+   ]
+  },
+  {
+   "item": "ماشروم برگر",
+   "meat_g": 120,
+   "current": 700000,
+   "market_min": 710000,
+   "market_median": 906750.0,
+   "market_max": 1098000,
+   "n": 4,
+   "scenarios": [
+    750000,
+    780000,
+    850000
+   ]
+  },
+  {
+   "item": "بیکن برگر",
+   "meat_g": 120,
+   "current": 850000,
+   "market_min": 820000,
+   "market_median": 1019000.0,
+   "market_max": 1899000,
+   "n": 4,
+   "scenarios": [
+    890000,
+    920000,
+    990000
+   ]
+  },
+  {
+   "item": "لارج دبل برگر",
+   "meat_g": 240,
+   "current": 1080000,
+   "market_min": 1289000,
+   "market_median": 1289000,
+   "market_max": 1289000,
+   "n": 1,
+   "scenarios": [
+    1120000,
+    1090000,
+    1190000
+   ]
+  },
+  {
+   "item": "لارج دبل چیزبرگر",
+   "meat_g": 240,
+   "current": 1180000,
+   "market_min": 1066500,
+   "market_median": 1349000,
+   "market_max": 1598000,
+   "n": 3,
+   "scenarios": [
+    1220000,
+    1190000,
+    1290000
+   ]
+  },
+  {
+   "item": "چیکن برگر",
+   "meat_g": 250,
+   "current": 650000,
+   "market_min": 610000,
+   "market_median": 720000,
+   "market_max": 890000,
+   "n": 9,
+   "scenarios": [
+    690000,
+    720000,
+    750000
+   ]
+  },
+  {
+   "item": "سیب‌زمینی سرخ‌شده",
+   "meat_g": null,
+   "current": 240000,
+   "market_min": 300000,
+   "market_median": 335000.0,
+   "market_max": 580000,
+   "n": 8,
+   "scenarios": [
+    260000,
+    270000,
+    290000
+   ]
+  },
+  {
+   "item": "سیب‌زمینی با سس قارچ",
+   "meat_g": null,
+   "current": 360000,
+   "market_min": 380000,
+   "market_median": 520500.0,
+   "market_max": 780000,
+   "n": 4,
+   "scenarios": [
+    380000,
+    390000,
+    430000
+   ]
+  },
+  {
+   "item": "نوشابه لیوانی لارج",
+   "meat_g": null,
+   "current": 120000,
+   "market_min": 79785,
+   "market_median": 93000,
+   "market_max": 107000,
+   "n": 11,
+   "scenarios": [
+    120000,
+    120000,
+    130000
+   ]
+  },
+  {
+   "item": "نوشابه لیوانی اکسترا لارج",
+   "meat_g": null,
+   "current": 150000,
+   "market_min": null,
+   "market_median": null,
+   "market_max": null,
+   "n": 0,
+   "scenarios": [
+    150000,
+    160000,
+    170000
+   ]
+  },
+  {
+   "item": "کامبو برگر (کمبو ۱)",
+   "meat_g": null,
+   "current": 740000,
+   "market_min": 849000,
+   "market_median": 849000,
+   "market_max": 849000,
+   "n": 1,
+   "scenarios": [
+    790000,
+    780000,
+    870000
+   ]
+  },
+  {
+   "item": "کامبو چیزبرگر (کمبو ۲)",
+   "meat_g": null,
+   "current": 790000,
+   "market_min": 849000,
+   "market_median": 849000,
+   "market_max": 849000,
+   "n": 1,
+   "scenarios": [
+    850000,
+    840000,
+    940000
+   ]
+  }
+ ],
+ "competitors": [
+  {
+   "mermaid_item": "مدیوم برگر کلاسیک",
+   "restaurant": "هایم",
+   "area": "نیاوران",
+   "item": "کلاسیک جونیور",
+   "meat_g": null,
+   "fries_included": false,
+   "price": 829000,
+   "source": "ایت‌پال، ~۱۰ روز پیش"
+  },
+  {
+   "mermaid_item": "مدیوم برگر کلاسیک",
+   "restaurant": "برگر هاش",
+   "area": "کریمخان",
+   "item": "اسلایدر کلاسیک برگر",
+   "meat_g": 80,
+   "fries_included": false,
+   "price": 365000,
+   "source": "اسنپ‌فود، ۲۲ آذر ۱۴۰۵"
+  },
+  {
+   "mermaid_item": "مدیوم برگر کلاسیک",
+   "restaurant": "بیف لاین",
+   "area": "تجریش",
+   "item": "کلاسیک اسمش",
+   "meat_g": 120,
+   "fries_included": false,
+   "price": 754000,
+   "source": "ایت‌پال، ~۵۳ روز پیش"
+  },
+  {
+   "mermaid_item": "مدیوم برگر کلاسیک",
+   "restaurant": "برگر استیشن",
+   "area": "دادمان",
+   "item": "پاریس (تک‌لایه)",
+   "meat_g": 90,
+   "fries_included": false,
+   "price": 860000,
+   "source": "ایت‌پال، تاریخ نامشخص"
+  },
+  {
+   "mermaid_item": "لارج برگر کلاسیک",
+   "restaurant": "هایم",
+   "area": "نیاوران",
+   "item": "همبرگر",
+   "meat_g": 120,
+   "fries_included": false,
+   "price": 989000,
+   "source": "ایت‌پال، ~۱۰ روز پیش"
+  },
+  {
+   "mermaid_item": "لارج برگر کلاسیک",
+   "restaurant": "تاپاس",
+   "area": "تجریش",
+   "item": "اسمش برگر کلاسیک",
+   "meat_g": 150,
+   "fries_included": false,
+   "price": 1058000,
+   "source": "ایت‌پال، ~۵۲ روز پیش"
+  },
+  {
+   "mermaid_item": "لارج برگر کلاسیک",
+   "restaurant": "برگر ۱۳۵۸",
+   "area": "اباذر",
+   "item": "همبرگر",
+   "meat_g": 170,
+   "fries_included": false,
+   "price": 670000,
+   "source": "ایت‌پال، ~۵۹ روز پیش"
+  },
+  {
+   "mermaid_item": "لارج برگر کلاسیک",
+   "restaurant": "برگر هاش",
+   "area": "کریمخان",
+   "item": "برگر کلاسیک",
+   "meat_g": 160,
+   "fries_included": true,
+   "price": 840000,
+   "source": "اسنپ‌فود، ۲۲ آذر ۱۴۰۵"
+  },
+  {
+   "mermaid_item": "لارج برگر کلاسیک",
+   "restaurant": "ژین برگر",
+   "area": "فلسطین",
+   "item": "کلاسیک برگر",
+   "meat_g": 150,
+   "fries_included": true,
+   "price": 798000,
+   "source": "اسنپ‌فود، ۲۲ آذر ۱۴۰۵"
+  },
+  {
+   "mermaid_item": "لارج چیزبرگر",
+   "restaurant": "هایم",
+   "area": "نیاوران",
+   "item": "چیزبرگر",
+   "meat_g": 120,
+   "fries_included": false,
+   "price": 1049000,
+   "source": "ایت‌پال، ~۱۰ روز پیش"
+  },
+  {
+   "mermaid_item": "لارج چیزبرگر",
+   "restaurant": "بیف لاین",
+   "area": "تجریش",
+   "item": "آمریکانا برگر",
+   "meat_g": 170,
+   "fries_included": false,
+   "price": 891000,
+   "source": "ایت‌پال، ~۵۳ روز پیش"
+  },
+  {
+   "mermaid_item": "لارج چیزبرگر",
+   "restaurant": "تاپاس",
+   "area": "تجریش",
+   "item": "اسمش برگر چیزی",
+   "meat_g": 150,
+   "fries_included": false,
+   "price": 1098000,
+   "source": "ایت‌پال، ~۵۲ روز پیش"
+  },
+  {
+   "mermaid_item": "لارج چیزبرگر",
+   "restaurant": "دان‌تان",
+   "area": "نیاوران",
+   "item": "چیزتان برگر",
+   "meat_g": 150,
+   "fries_included": false,
+   "price": 867500,
+   "source": "ایت‌پال، ~۵۳ روز پیش"
+  },
+  {
+   "mermaid_item": "لارج چیزبرگر",
+   "restaurant": "برگر ۱۳۵۸",
+   "area": "اباذر",
+   "item": "چیز برگر",
+   "meat_g": 170,
+   "fries_included": false,
+   "price": 685000,
+   "source": "ایت‌پال، ~۵۹ روز پیش"
+  },
+  {
+   "mermaid_item": "لارج چیزبرگر",
+   "restaurant": "برگر استیشن",
+   "area": "دادمان",
+   "item": "کالیفرنیا",
+   "meat_g": 180,
+   "fries_included": false,
+   "price": 800000,
+   "source": "ایت‌پال، تاریخ نامشخص"
+  },
+  {
+   "mermaid_item": "لارج چیزبرگر",
+   "restaurant": "ژین برگر",
+   "area": "فلسطین",
+   "item": "چیز برگر",
+   "meat_g": 150,
+   "fries_included": false,
+   "price": 828000,
+   "source": "اسنپ‌فود، ۲۲ آذر ۱۴۰۵"
+  },
+  {
+   "mermaid_item": "لارج چیزبرگر",
+   "restaurant": "فرسکو",
+   "area": "شیخ بهایی",
+   "item": "چیز برگر (بدون فرایز)",
+   "meat_g": 200,
+   "fries_included": false,
+   "price": 1305000,
+   "source": "اسنپ‌فود، ۲۲ آذر ۱۴۰۵"
+  },
+  {
+   "mermaid_item": "لارج چیزبرگر",
+   "restaurant": "مایونز",
+   "area": "قیطریه",
+   "item": "چیز برگر سینگل",
+   "meat_g": 150,
+   "fries_included": true,
+   "price": 933000,
+   "source": "ایت‌پال، ~۵۱ روز پیش"
+  },
+  {
+   "mermaid_item": "لارج چیزبرگر",
+   "restaurant": "بان بادیز",
+   "area": "میرزای شیرازی",
+   "item": "چیزبرگر آل امریکن",
+   "meat_g": 150,
+   "fries_included": true,
+   "price": 1098500,
+   "source": "ایت‌پال، ~۵۲ روز پیش"
+  },
+  {
+   "mermaid_item": "لارج چیزبرگر",
+   "restaurant": "برگر هاش",
+   "area": "کریمخان",
+   "item": "چیز برگر",
+   "meat_g": 160,
+   "fries_included": true,
+   "price": 895000,
+   "source": "اسنپ‌فود، ۲۲ آذر ۱۴۰۵"
+  },
+  {
+   "mermaid_item": "لارج چیزبرگر",
+   "restaurant": "فرسکو",
+   "area": "شیخ بهایی",
+   "item": "چیز برگر (با فرایز)",
+   "meat_g": 200,
+   "fries_included": true,
+   "price": 1460000,
+   "source": "اسنپ‌فود، ۲۲ آذر ۱۴۰۵"
+  },
+  {
+   "mermaid_item": "ماشروم برگر",
+   "restaurant": "بیف لاین",
+   "area": "تجریش",
+   "item": "ماشروم اند چیز برگر",
+   "meat_g": 170,
+   "fries_included": false,
+   "price": 929000,
+   "source": "ایت‌پال، ~۵۳ روز پیش"
+  },
+  {
+   "mermaid_item": "ماشروم برگر",
+   "restaurant": "تاپاس",
+   "area": "تجریش",
+   "item": "بیف برگر کرم قارچ",
+   "meat_g": 160,
+   "fries_included": false,
+   "price": 1098000,
+   "source": "ایت‌پال، ~۵۲ روز پیش"
+  },
+  {
+   "mermaid_item": "ماشروم برگر",
+   "restaurant": "دان‌تان",
+   "area": "نیاوران",
+   "item": "دان تان برگر (قارچ)",
+   "meat_g": 150,
+   "fries_included": false,
+   "price": 884500,
+   "source": "ایت‌پال، ~۵۳ روز پیش"
+  },
+  {
+   "mermaid_item": "ماشروم برگر",
+   "restaurant": "برگر ۱۳۵۸",
+   "area": "اباذر",
+   "item": "قارچ برگر",
+   "meat_g": 170,
+   "fries_included": false,
+   "price": 710000,
+   "source": "ایت‌پال، ~۵۹ روز پیش"
+  },
+  {
+   "mermaid_item": "ماشروم برگر",
+   "restaurant": "بان بادیز",
+   "area": "میرزای شیرازی",
+   "item": "چیزبرگر سوئیسی با قارچ",
+   "meat_g": 150,
+   "fries_included": true,
+   "price": 1143600,
+   "source": "ایت‌پال، ~۵۲ روز پیش"
+  },
+  {
+   "mermaid_item": "ماشروم برگر",
+   "restaurant": "برگر هاش",
+   "area": "کریمخان",
+   "item": "ماشروم برگر",
+   "meat_g": 160,
+   "fries_included": true,
+   "price": 898000,
+   "source": "اسنپ‌فود، ۲۲ آذر ۱۴۰۵"
+  },
+  {
+   "mermaid_item": "ماشروم برگر",
+   "restaurant": "ژین برگر",
+   "area": "فلسطین",
+   "item": "ماشروم برگر",
+   "meat_g": 150,
+   "fries_included": true,
+   "price": 828000,
+   "source": "اسنپ‌فود، ۲۲ آذر ۱۴۰۵"
+  },
+  {
+   "mermaid_item": "بیکن برگر",
+   "restaurant": "هایم",
+   "area": "نیاوران",
+   "item": "بیکن جم",
+   "meat_g": 120,
+   "fries_included": false,
+   "price": 1899000,
+   "source": "ایت‌پال، ~۱۰ روز پیش"
+  },
+  {
+   "mermaid_item": "بیکن برگر",
+   "restaurant": "تاپاس",
+   "area": "تجریش",
+   "item": "بیف بیکن برگر",
+   "meat_g": 160,
+   "fries_included": false,
+   "price": 1188000,
+   "source": "ایت‌پال، ~۵۲ روز پیش"
+  },
+  {
+   "mermaid_item": "بیکن برگر",
+   "restaurant": "برگر ۱۳۵۸",
+   "area": "اباذر",
+   "item": "کریسپی برگر",
+   "meat_g": 170,
+   "fries_included": false,
+   "price": 820000,
+   "source": "ایت‌پال، ~۵۹ روز پیش"
+  },
+  {
+   "mermaid_item": "بیکن برگر",
+   "restaurant": "برگر استیشن",
+   "area": "دادمان",
+   "item": "تگزاس",
+   "meat_g": 180,
+   "fries_included": false,
+   "price": 850000,
+   "source": "ایت‌پال، تاریخ نامشخص"
+  },
+  {
+   "mermaid_item": "بیکن برگر",
+   "restaurant": "مایونز",
+   "area": "قیطریه",
+   "item": "تگزاس برگر سینگل",
+   "meat_g": 150,
+   "fries_included": true,
+   "price": 1090000,
+   "source": "ایت‌پال، ~۵۱ روز پیش"
+  },
+  {
+   "mermaid_item": "بیکن برگر",
+   "restaurant": "بان بادیز",
+   "area": "میرزای شیرازی",
+   "item": "هالوپینو بیکن بان",
+   "meat_g": 150,
+   "fries_included": true,
+   "price": 1164500,
+   "source": "ایت‌پال، ~۵۲ روز پیش"
+  },
+  {
+   "mermaid_item": "بیکن برگر",
+   "restaurant": "برگر هاش",
+   "area": "کریمخان",
+   "item": "بیکن برگر",
+   "meat_g": 160,
+   "fries_included": true,
+   "price": 980000,
+   "source": "اسنپ‌فود، ۲۲ آذر ۱۴۰۵"
+  },
+  {
+   "mermaid_item": "لارج دبل برگر",
+   "restaurant": "هایم",
+   "area": "نیاوران",
+   "item": "دبل برگر",
+   "meat_g": 240,
+   "fries_included": false,
+   "price": 1289000,
+   "source": "ایت‌پال، ~۱۰ روز پیش"
+  },
+  {
+   "mermaid_item": "لارج دبل برگر",
+   "restaurant": "بان بادیز",
+   "area": "میرزای شیرازی",
+   "item": "دبل آل امریکن",
+   "meat_g": 300,
+   "fries_included": true,
+   "price": 1343600,
+   "source": "ایت‌پال، ~۵۲ روز پیش"
+  },
+  {
+   "mermaid_item": "لارج دبل چیزبرگر",
+   "restaurant": "هایم",
+   "area": "نیاوران",
+   "item": "دبل چیز برگر",
+   "meat_g": 240,
+   "fries_included": false,
+   "price": 1349000,
+   "source": "ایت‌پال، ~۱۰ روز پیش"
+  },
+  {
+   "mermaid_item": "لارج دبل چیزبرگر",
+   "restaurant": "تاپاس",
+   "area": "تجریش",
+   "item": "اسمش برگر دبل",
+   "meat_g": 300,
+   "fries_included": false,
+   "price": 1598000,
+   "source": "ایت‌پال، ~۵۲ روز پیش"
+  },
+  {
+   "mermaid_item": "لارج دبل چیزبرگر",
+   "restaurant": "دان‌تان",
+   "area": "نیاوران",
+   "item": "بیگ چیز تان برگر",
+   "meat_g": 225,
+   "fries_included": false,
+   "price": 1066500,
+   "source": "ایت‌پال، ~۵۳ روز پیش"
+  },
+  {
+   "mermaid_item": "لارج دبل چیزبرگر",
+   "restaurant": "برگر هاش",
+   "area": "کریمخان",
+   "item": "دوبل برگر",
+   "meat_g": 320,
+   "fries_included": true,
+   "price": 1325000,
+   "source": "اسنپ‌فود، ۲۲ آذر ۱۴۰۵"
+  },
+  {
+   "mermaid_item": "لارج دبل چیزبرگر",
+   "restaurant": "مایونز",
+   "area": "قیطریه",
+   "item": "چیز برگر دبل",
+   "meat_g": null,
+   "fries_included": true,
+   "price": 1177000,
+   "source": "ایت‌پال، ~۵۱ روز پیش"
+  },
+  {
+   "mermaid_item": "چیکن برگر",
+   "restaurant": "هایم",
+   "area": "نیاوران",
+   "item": "کریسپی چیکن",
+   "meat_g": 120,
+   "fries_included": false,
+   "price": 799000,
+   "source": "ایت‌پال، ~۱۰ روز پیش"
+  },
+  {
+   "mermaid_item": "چیکن برگر",
+   "restaurant": "هایم",
+   "area": "نیاوران",
+   "item": "نشویل هات چیکن برگر",
+   "meat_g": 120,
+   "fries_included": false,
+   "price": 807000,
+   "source": "ایت‌پال، ~۱۰ روز پیش"
+  },
+  {
+   "mermaid_item": "چیکن برگر",
+   "restaurant": "دان‌تان",
+   "area": "نیاوران",
+   "item": "چیکن سوخاری برگر",
+   "meat_g": 130,
+   "fries_included": false,
+   "price": 694500,
+   "source": "ایت‌پال، ~۵۳ روز پیش"
+  },
+  {
+   "mermaid_item": "چیکن برگر",
+   "restaurant": "دان‌تان",
+   "area": "نیاوران",
+   "item": "چیکن برگر (گریل)",
+   "meat_g": 130,
+   "fries_included": false,
+   "price": 684500,
+   "source": "ایت‌پال، ~۵۳ روز پیش"
+  },
+  {
+   "mermaid_item": "چیکن برگر",
+   "restaurant": "تاپاس",
+   "area": "تجریش",
+   "item": "چیکن برگر گریل",
+   "meat_g": 200,
+   "fries_included": false,
+   "price": 890000,
+   "source": "ایت‌پال، ~۵۲ روز پیش"
+  },
+  {
+   "mermaid_item": "چیکن برگر",
+   "restaurant": "بیف لاین",
+   "area": "تجریش",
+   "item": "ساندویچ رست چیکن",
+   "meat_g": 150,
+   "fries_included": false,
+   "price": 720000,
+   "source": "ایت‌پال، ~۵۳ روز پیش"
+  },
+  {
+   "mermaid_item": "چیکن برگر",
+   "restaurant": "برگر ۱۳۵۸",
+   "area": "اباذر",
+   "item": "ساندویچ چیزی کریسپی چیکن",
+   "meat_g": null,
+   "fries_included": false,
+   "price": 610000,
+   "source": "ایت‌پال، ~۵۹ روز پیش"
+  },
+  {
+   "mermaid_item": "چیکن برگر",
+   "restaurant": "برگر استیشن",
+   "area": "دادمان",
+   "item": "کلرادو",
+   "meat_g": 180,
+   "fries_included": false,
+   "price": 790000,
+   "source": "ایت‌پال، تاریخ نامشخص"
+  },
+  {
+   "mermaid_item": "چیکن برگر",
+   "restaurant": "ژین برگر",
+   "area": "فلسطین",
+   "item": "ساندویچ فیله مرغ",
+   "meat_g": 150,
+   "fries_included": false,
+   "price": 668000,
+   "source": "اسنپ‌فود، ۲۲ آذر ۱۴۰۵"
+  },
+  {
+   "mermaid_item": "سیب‌زمینی سرخ‌شده",
+   "restaurant": "هایم",
+   "area": "نیاوران",
+   "item": "سیب زمینی سرخ شده",
+   "meat_g": null,
+   "fries_included": false,
+   "price": 499000,
+   "source": "ایت‌پال، ~۱۰ روز پیش"
+  },
+  {
+   "mermaid_item": "سیب‌زمینی سرخ‌شده",
+   "restaurant": "بیف لاین",
+   "area": "تجریش",
+   "item": "سیمپل فرایز",
+   "meat_g": null,
+   "fries_included": false,
+   "price": 320000,
+   "source": "ایت‌پال، ~۵۳ روز پیش"
+  },
+  {
+   "mermaid_item": "سیب‌زمینی سرخ‌شده",
+   "restaurant": "تاپاس",
+   "area": "تجریش",
+   "item": "سیب زمینی ساده",
+   "meat_g": null,
+   "fries_included": false,
+   "price": 580000,
+   "source": "ایت‌پال، ~۵۲ روز پیش"
+  },
+  {
+   "mermaid_item": "سیب‌زمینی سرخ‌شده",
+   "restaurant": "دان‌تان",
+   "area": "نیاوران",
+   "item": "فرایز",
+   "meat_g": null,
+   "fries_included": false,
+   "price": 319500,
+   "source": "ایت‌پال، ~۵۳ روز پیش"
+  },
+  {
+   "mermaid_item": "سیب‌زمینی سرخ‌شده",
+   "restaurant": "برگر ۱۳۵۸",
+   "area": "اباذر",
+   "item": "فرنچ فرایز",
+   "meat_g": null,
+   "fries_included": false,
+   "price": 300000,
+   "source": "ایت‌پال، ~۵۹ روز پیش"
+  },
+  {
+   "mermaid_item": "سیب‌زمینی سرخ‌شده",
+   "restaurant": "برگر استیشن",
+   "area": "دادمان",
+   "item": "سیب زمینی سرخ شده",
+   "meat_g": null,
+   "fries_included": false,
+   "price": 300000,
+   "source": "ایت‌پال، تاریخ نامشخص"
+  },
+  {
+   "mermaid_item": "سیب‌زمینی سرخ‌شده",
+   "restaurant": "برگر هاش",
+   "area": "کریمخان",
+   "item": "فرنچ فرایز",
+   "meat_g": null,
+   "fries_included": false,
+   "price": 350000,
+   "source": "اسنپ‌فود، ۲۲ آذر ۱۴۰۵"
+  },
+  {
+   "mermaid_item": "سیب‌زمینی سرخ‌شده",
+   "restaurant": "وینگز",
+   "area": "گاندی",
+   "item": "سیب زمینی وینگز",
+   "meat_g": null,
+   "fries_included": false,
+   "price": 499000,
+   "source": "اسنپ‌فود، ۲۲ آذر ۱۴۰۵"
+  },
+  {
+   "mermaid_item": "نوشابه لیوانی لارج",
+   "restaurant": "هایم",
+   "area": "نیاوران",
+   "item": "نوشابه قوطی",
+   "meat_g": null,
+   "fries_included": false,
+   "price": 93000,
+   "source": "ایت‌پال، ~۱۰ روز پیش"
+  },
+  {
+   "mermaid_item": "نوشابه لیوانی لارج",
+   "restaurant": "بیف لاین",
+   "area": "تجریش",
+   "item": "نوشابه قوطی",
+   "meat_g": null,
+   "fries_included": false,
+   "price": 79785,
+   "source": "ایت‌پال، ~۵۳ روز پیش"
+  },
+  {
+   "mermaid_item": "نوشابه لیوانی لارج",
+   "restaurant": "تاپاس",
+   "area": "تجریش",
+   "item": "نوشابه قوطی",
+   "meat_g": null,
+   "fries_included": false,
+   "price": 95000,
+   "source": "ایت‌پال، ~۵۲ روز پیش"
+  },
+  {
+   "mermaid_item": "نوشابه لیوانی لارج",
+   "restaurant": "دان‌تان",
+   "area": "نیاوران",
+   "item": "نوشابه قوطی",
+   "meat_g": null,
+   "fries_included": false,
+   "price": 92550,
+   "source": "ایت‌پال، ~۵۳ روز پیش"
+  },
+  {
+   "mermaid_item": "نوشابه لیوانی لارج",
+   "restaurant": "مایونز",
+   "area": "قیطریه",
+   "item": "نوشابه قوطی",
+   "meat_g": null,
+   "fries_included": false,
+   "price": 90000,
+   "source": "ایت‌پال، ~۵۱ روز پیش"
+  },
+  {
+   "mermaid_item": "نوشابه لیوانی لارج",
+   "restaurant": "بان بادیز",
+   "area": "میرزای شیرازی",
+   "item": "نوشابه قوطی",
+   "meat_g": null,
+   "fries_included": false,
+   "price": 95000,
+   "source": "ایت‌پال، ~۵۲ روز پیش"
+  },
+  {
+   "mermaid_item": "نوشابه لیوانی لارج",
+   "restaurant": "برگر ۱۳۵۸",
+   "area": "اباذر",
+   "item": "نوشابه قوطی",
+   "meat_g": null,
+   "fries_included": false,
+   "price": 92500,
+   "source": "ایت‌پال، ~۵۹ روز پیش"
+  },
+  {
+   "mermaid_item": "نوشابه لیوانی لارج",
+   "restaurant": "برگر استیشن",
+   "area": "دادمان",
+   "item": "نوشابه قوطی",
+   "meat_g": null,
+   "fries_included": false,
+   "price": 95000,
+   "source": "ایت‌پال، تاریخ نامشخص"
+  },
+  {
+   "mermaid_item": "نوشابه لیوانی لارج",
+   "restaurant": "کای برگر",
+   "area": "نیاوران",
+   "item": "نوشابه قوطی",
+   "meat_g": null,
+   "fries_included": false,
+   "price": 93000,
+   "source": "ایت‌پال، تاریخ نامشخص"
+  },
+  {
+   "mermaid_item": "نوشابه لیوانی لارج",
+   "restaurant": "بنفشی",
+   "area": "گاندی",
+   "item": "نوشابه قوطی",
+   "meat_g": null,
+   "fries_included": false,
+   "price": 98000,
+   "source": "اسنپ‌فود، ۲۲ آذر ۱۴۰۵"
+  },
+  {
+   "mermaid_item": "نوشابه لیوانی لارج",
+   "restaurant": "وینگز",
+   "area": "گاندی",
+   "item": "نوشابه قوطی",
+   "meat_g": null,
+   "fries_included": false,
+   "price": 107000,
+   "source": "اسنپ‌فود، ۲۲ آذر ۱۴۰۵"
+  },
+  {
+   "mermaid_item": "آب معدنی کوچک",
+   "restaurant": "هایم",
+   "area": "نیاوران",
+   "item": "آب معدنی",
+   "meat_g": null,
+   "fries_included": false,
+   "price": 20000,
+   "source": "ایت‌پال، ~۱۰ روز پیش"
+  },
+  {
+   "mermaid_item": "آب معدنی کوچک",
+   "restaurant": "بیف لاین",
+   "area": "تجریش",
+   "item": "آب معدنی",
+   "meat_g": null,
+   "fries_included": false,
+   "price": 18182,
+   "source": "ایت‌پال، ~۵۳ روز پیش"
+  },
+  {
+   "mermaid_item": "آب معدنی کوچک",
+   "restaurant": "دان‌تان",
+   "area": "نیاوران",
+   "item": "آب معدنی",
+   "meat_g": null,
+   "fries_included": false,
+   "price": 20000,
+   "source": "ایت‌پال، ~۵۳ روز پیش"
+  },
+  {
+   "mermaid_item": "آب معدنی کوچک",
+   "restaurant": "مایونز",
+   "area": "قیطریه",
+   "item": "آب معدنی",
+   "meat_g": null,
+   "fries_included": false,
+   "price": 20000,
+   "source": "ایت‌پال، ~۵۱ روز پیش"
+  },
+  {
+   "mermaid_item": "آب معدنی کوچک",
+   "restaurant": "بان بادیز",
+   "area": "میرزای شیرازی",
+   "item": "آب معدنی",
+   "meat_g": null,
+   "fries_included": false,
+   "price": 20000,
+   "source": "ایت‌پال، ~۵۲ روز پیش"
+  },
+  {
+   "mermaid_item": "آب معدنی کوچک",
+   "restaurant": "برگر استیشن",
+   "area": "دادمان",
+   "item": "آب معدنی",
+   "meat_g": null,
+   "fries_included": false,
+   "price": 30000,
+   "source": "ایت‌پال، تاریخ نامشخص"
+  },
+  {
+   "mermaid_item": "آب معدنی کوچک",
+   "restaurant": "بنفشی",
+   "area": "گاندی",
+   "item": "آب معدنی",
+   "meat_g": null,
+   "fries_included": false,
+   "price": 30000,
+   "source": "اسنپ‌فود، ۲۲ آذر ۱۴۰۵"
+  },
+  {
+   "mermaid_item": "مدیوم چیزبرگر",
+   "restaurant": "برگر هاش",
+   "area": "کریمخان",
+   "item": "اسلایدر چیز برگر",
+   "meat_g": 75,
+   "fries_included": false,
+   "price": 420000,
+   "source": "اسنپ‌فود، ۲۲ آذر ۱۴۰۵"
+  },
+  {
+   "mermaid_item": "سیب‌زمینی با سس قارچ",
+   "restaurant": "بیف لاین",
+   "area": "تجریش",
+   "item": "ماشروم چیز فرایز",
+   "meat_g": null,
+   "fries_included": false,
+   "price": 493000,
+   "source": "ایت‌پال، ~۵۳ روز پیش"
+  },
+  {
+   "mermaid_item": "سیب‌زمینی با سس قارچ",
+   "restaurant": "تاپاس",
+   "area": "تجریش",
+   "item": "سیب زمینی با سس قارچ",
+   "meat_g": null,
+   "fries_included": false,
+   "price": 780000,
+   "source": "ایت‌پال، ~۵۲ روز پیش"
+  },
+  {
+   "mermaid_item": "سیب‌زمینی با سس قارچ",
+   "restaurant": "برگر هاش",
+   "area": "کریمخان",
+   "item": "ماشروم فرایز",
+   "meat_g": null,
+   "fries_included": false,
+   "price": 380000,
+   "source": "اسنپ‌فود، ۲۲ آذر ۱۴۰۵"
+  },
+  {
+   "mermaid_item": "سیب‌زمینی با سس قارچ",
+   "restaurant": "ژین برگر",
+   "area": "فلسطین",
+   "item": "سیب زمینی با قارچ و پنیر",
+   "meat_g": null,
+   "fries_included": false,
+   "price": 548000,
+   "source": "اسنپ‌فود، ۲۲ آذر ۱۴۰۵"
+  },
+  {
+   "mermaid_item": "کامبو برگر (کمبو ۱)",
+   "restaurant": "هایم",
+   "area": "نیاوران",
+   "item": "کمبو کلاسیک جونیور",
+   "meat_g": null,
+   "fries_included": false,
+   "price": 849000,
+   "source": "ایت‌پال، ~۱۰ روز پیش"
+  },
+  {
+   "mermaid_item": "کامبو چیزبرگر (کمبو ۲)",
+   "restaurant": "هایم",
+   "area": "نیاوران",
+   "item": "کمبو کلاسیک جونیور",
+   "meat_g": null,
+   "fries_included": false,
+   "price": 849000,
+   "source": "ایت‌پال، ~۱۰ روز پیش"
+  }
+ ],
+ "baskets": [
+  {
+   "restaurant": "مرماید – لارج جدا",
+   "area": "تجریش و دانشجو",
+   "burger": "لارج چیزبرگر + سیب روزانه + نوشابه لارج",
+   "total": 960000
+  },
+  {
+   "restaurant": "مرماید – کامبو چیزبرگر",
+   "area": "تجریش و دانشجو",
+   "burger": "مدیوم چیزبرگر + سیب + نوشابه بزرگ (قیمت کل)",
+   "total": 790000
+  },
+  {
+   "restaurant": "هایم",
+   "area": "نیاوران",
+   "burger": "چیزبرگر",
+   "total": 1641000
+  },
+  {
+   "restaurant": "هایم (سیب جونیور)",
+   "area": "نیاوران",
+   "burger": "چیزبرگر",
+   "total": 1301000
+  },
+  {
+   "restaurant": "بیف لاین",
+   "area": "تجریش",
+   "burger": "آمریکانا برگر",
+   "total": 1290785
+  },
+  {
+   "restaurant": "تاپاس",
+   "area": "تجریش",
+   "burger": "اسمش برگر چیزی",
+   "total": 1773000
+  },
+  {
+   "restaurant": "دان‌تان",
+   "area": "نیاوران",
+   "burger": "چیزتان برگر",
+   "total": 1279550
+  },
+  {
+   "restaurant": "مایونز",
+   "area": "قیطریه",
+   "burger": "چیز برگر سینگل (سیب داخل)",
+   "total": 1023000
+  },
+  {
+   "restaurant": "بان بادیز",
+   "area": "میرزای شیرازی",
+   "burger": "آل امریکن (سیب داخل)",
+   "total": 1193500
+  },
+  {
+   "restaurant": "برگر ۱۳۵۸",
+   "area": "اباذر",
+   "burger": "چیز برگر",
+   "total": 1077500
+  },
+  {
+   "restaurant": "برگر استیشن",
+   "area": "دادمان",
+   "burger": "کالیفرنیا",
+   "total": 1195000
+  }
+ ]
+}
