@@ -449,4 +449,8 @@ function migrateDomain(dir){
  }
 }
 migrateDomain(out);
+// Restore the canonical menu-engineering URL without removing its legacy alias.
+const menuLegacy = path.join(out, "menu-engineering", "index.htmlindex.html");
+const menuCanonical = path.join(out, "menu-engineering", "index.html");
+fs.copyFileSync(menuLegacy, menuCanonical, fs.constants.COPYFILE_EXCL);
 console.log("Built",result.generated.length,"files,",result.count,"indexable pages");
