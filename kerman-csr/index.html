@@ -29,11 +29,11 @@ p{margin:0 0 1em;max-width:68ch}a{color:inherit}
 .top{background:var(--deep);color:#dbe4ef;font-size:13px;padding-inline:max(5vw,16px)}
 .top .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;min-height:34px;align-items:center}
 .mast{background:var(--bg);border-bottom:1px solid var(--line);padding:18px max(5vw,16px)}
-.mast .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.mast .wrap{display:flex;align-items:center;gap:18px 24px;flex-wrap:wrap}
 .logos{display:flex;gap:12px;align-items:center}
 .seal{height:76px;width:auto;display:block}
 .logo{width:64px;height:64px;border:1px dashed var(--soft);display:grid;place-items:center;text-align:center;font-size:11px;line-height:1.4;color:var(--soft);padding:4px}
-.mast h1{font-size:clamp(20px,2.6vw,28px);font-weight:800;margin:0;color:var(--teal)}
+.mast h1{font-size:clamp(19px,2.4vw,27px);font-weight:800;margin:0;color:var(--teal);line-height:1.5}.mast h1 span{display:block}
 .mast p{margin:0;color:var(--soft);font-size:15px}
 nav{position:sticky;top:0;z-index:5;background:var(--teal);color:#fff;padding-inline:max(5vw,16px);box-shadow:0 2px 0 var(--deep)}
 nav .wrap{display:flex;align-items:center;gap:0;min-height:48px}
@@ -43,7 +43,7 @@ nav .btn{min-height:36px;padding:0 14px;font-size:14px;background:#fff;color:var
 .draft{background:light-dark(#fff8e1,#2a2410);color:light-dark(#6b5200,#f0d78a);text-align:center;font-size:13px;padding:4px 16px;border-bottom:1px solid var(--line)}
 .hero{padding:24px max(5vw,16px)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px}
-.banner{background:var(--teal);color:#fff;padding:clamp(22px,3vw,36px);border-radius:4px;display:flex;flex-direction:column;justify-content:center;min-height:300px;border-bottom:6px solid var(--deep)}
+.banner{background:var(--teal);color:#fff;padding:clamp(22px,3vw,36px);border-radius:4px;display:flex;flex-direction:column;justify-content:center;min-height:240px;border-bottom:6px solid var(--deep)}
 .banner small{opacity:.85;font-size:15px}
 .banner h2{font-size:clamp(24px,3.2vw,36px);font-weight:800;margin:6px 0 14px;line-height:1.35}
 .banner dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0 0 20px;font-size:16px}.banner dt{opacity:.8}.banner dd{margin:0;font-weight:600}
@@ -54,10 +54,10 @@ nav .btn{min-height:36px;padding:0 14px;font-size:14px;background:#fff;color:var
 .news time{display:block;font-size:13px;color:var(--soft)}.news .hot{color:var(--red);font-weight:700}
 @media(max-width:820px){.hero .wrap{grid-template-columns:1fr}}
 </style>
-<div class="top"><div class="wrap"><span id="today"></span><span>دبیرخانهٔ سمپوزیوم — استان کرمان</span></div></div>
+<div class="top"><div class="wrap"><span id="today"></span></div></div>
 <div class="mast"><div class="wrap">
   <div class="logos"><img class="seal" src="assets/logo-ostandari-kerman.png" width="240" height="240" alt="لوگوی استانداری کرمان"><img class="seal" src="assets/logo-otagh-iran.png" width="240" height="231" alt="لوگوی اتاق بازرگانی، صنایع، معادن و کشاورزی ایران"><img class="seal" src="assets/logo-symposium.png" width="230" height="240" alt="لوگوی نخستین سمپوزیوم ملی مسئولیت اجتماعی و حاکمیت شرکتی"></div>
-  <div><h1>نخستین سمپوزیوم ملی مسئولیت اجتماعی و حاکمیت شرکتی در صنایع و معادن</h1><p>کرمان، ۱۴ و ۱۵ بهمن ۱۴۰۵</p></div>
+  <h1><span>نخستین سمپوزیوم ملی مسئولیت اجتماعی</span><span>و حاکمیت شرکتی در صنایع و معادن</span></h1>
 </div></div>
 <nav><div class="wrap">
   <div class="links"><a href="#about">دربارهٔ سمپوزیوم</a><a href="#program">برنامه</a><a href="#speakers">سخنرانان</a><a href="#workshops">کارگاه‌ها</a><a href="#visit">بازدید</a><a href="#expo">نمایشگاه</a><a href="#panel">دبیرخانه</a></div>
@@ -66,10 +66,10 @@ nav .btn{min-height:36px;padding:0 14px;font-size:14px;background:#fff;color:var
 <div class="draft">نسخهٔ نمونه برای بررسی — متن‌ها از پروپوزال است؛ ظرفیت‌ها، آمار و اطلاعیه‌ها نمونه‌اند</div>
 <header class="hero"><div class="wrap">
   <div class="banner">
-    <small>فراخوان شرکت در</small>
-    <h2>نخستین سمپوزیوم ملی مسئولیت اجتماعی و حاکمیت شرکتی در صنایع و معادن</h2>
-    <dl><dt>زمان</dt><dd>چهارشنبه و پنجشنبه، ۱۴ و ۱۵ بهمن ۱۴۰۵</dd><dt>مکان</dt><dd>کرمان (محل دقیق متعاقباً اعلام می‌شود)</dd><dt>برنامه</dt><dd>ارائه‌های تخصصی، شش کارگاه، بازدید میدانی و نمایشگاه</dd><dt>هزینه</dt><dd>رایگان، با تأیید دبیرخانه</dd></dl>
-    <a class="btn" href="#register">ثبت‌نام در سمپوزیوم</a>
+    <small>فراخوان شرکت</small>
+    <h2>کرمان، ۱۴ و ۱۵ بهمن ۱۴۰۵</h2>
+    <dl><dt>برنامه</dt><dd>ارائه‌های تخصصی، شش کارگاه، بازدید میدانی و نمایشگاه</dd><dt>هزینه</dt><dd>رایگان، با تأیید دبیرخانه</dd></dl>
+    <a class="btn" href="#register">ثبت‌نام</a>
   </div>
   <div class="box"><h3>اطلاعیه‌ها</h3><ul class="news">
     <li><time>۲۹ آذر ۱۴۰۵</time>آغاز ثبت‌نام شرکت‌کنندگان و غرفه‌داران</li>
