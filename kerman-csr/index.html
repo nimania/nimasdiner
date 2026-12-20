@@ -2,6 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="only light">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>سمپوزیوم مسئولیت اجتماعی کرمان</title>
 <meta name="robots" content="noindex,nofollow,noarchive">
@@ -9,8 +10,7 @@
 <style>
 @font-face{font-family:Vazirmatn;src:url("../assets/Vazirmatn-Regular.ttf") format("truetype");font-display:swap;font-weight:100 600}
 @font-face{font-family:Vazirmatn;src:url("../assets/Vazirmatn-Bold.ttf") format("truetype");font-display:swap;font-weight:700 900}
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1722);--ink:light-dark(#1b2430,#e8edf3);--soft:light-dark(#5b6675,#9aa7b6);--teal:#1d4f91;--deep:#0f2e57;--sand:light-dark(#f2f5f9,#16202d);--cu:#1d4f91;--red:#b3261e;--card:light-dark(#fff,#141e2b);--line:light-dark(#d5dce5,#2a3747)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:only light;--bg:#ffffff;--ink:#1b2430;--soft:#5b6675;--teal:#1d4f91;--deep:#0f2e57;--sand:#f2f5f9;--cu:#1d4f91;--red:#b3261e;--card:#fff;--line:#d5dce5}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 Vazirmatn,Tahoma,sans-serif;overflow-x:clip}
@@ -98,7 +98,7 @@ nav .btn{min-height:36px;padding:0 14px;font-size:14px;background:#fff;color:var
 <style>
 .prog .days{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:20px}
 .day{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:20px}
-.day h3{color:var(--teal);background:var(--sand);margin:-20px -20px 8px;padding:10px 20px;border-bottom:2px solid var(--teal)}:root[data-theme=dark] .day h3{color:#7fd0c8}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .day h3{color:#7fd0c8}}
+.day h3{color:var(--teal);background:var(--sand);margin:-20px -20px 8px;padding:10px 20px;border-bottom:2px solid var(--teal)}
 .slot{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line)}
 .slot time{font-weight:700;color:var(--cu)}
 @media(max-width:760px){.prog .days{grid-template-columns:1fr}}
@@ -169,7 +169,7 @@ nav .btn{min-height:36px;padding:0 14px;font-size:14px;background:#fff;color:var
 .steps span.on{border-color:var(--cu);color:var(--ink);font-weight:700}
 .types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .opt{display:flex;gap:10px;align-items:flex-start;border:2px solid var(--line);border-radius:4px;padding:14px;cursor:pointer}
-.opt:has(input:checked){border-color:var(--cu);background:light-dark(#eef3fa,#1a2a40)}
+.opt:has(input:checked){border-color:var(--cu);background:#eef3fa}
 .opt input{margin-top:6px;accent-color:#1d4f91;width:18px;height:18px}
 .opt small{display:block;color:var(--soft);font-size:13px;line-height:1.6}
 .opt.full{opacity:.5;cursor:not-allowed}
