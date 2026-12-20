@@ -338,6 +338,8 @@ function renderSite(data, editorial = {articles: []}, keywordMap = {targets: {}}
   renderPhotographyPages({pages,catalog:photoCatalog});
 
   // No separate indexable pages for keywords without complete content.
+  // Standalone Persian type specimen; add only its new canonical page to search and sitemap.
+  pages.push({path:"kuhbar/index.html",content:fs.readFileSync(new URL("../kuhbar/index.html",import.meta.url),"utf8"),index:true,title:"کوهبار | آزمایش آنلاین فونت فارسی",description:"فونت فارسی نمایشی کوهبار را آنلاین با رنگ و اندازه دلخواه امتحان کنید.",lastmod:"2026-12-20",searchText:"فونت فارسی تایپوگرافی کوهبار تایپ پوستر بسته‌بندی"});
   const indexed=pages.filter(x=>x.index);
   const searchIndex=indexed.map(x=>({title:x.title,description:x.description,url:BASE+x.path.replace(/index\.html$/,""),body:x.searchText||""}));
   const sitemap=`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexed.map(x=>`  <url><loc>${esc(ORIGIN+"/"+x.path.replace(/index\.html$/,""))}</loc><lastmod>${esc(x.lastmod||BUILD_DATE)}</lastmod></url>`).join("\n")}\n</urlset>\n`;

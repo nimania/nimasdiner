@@ -700,3 +700,11 @@ assert.ok(read("index.html").includes("/academy/"),"Homepage lacks academy entry
 assert.ok(read("library/01/index.html").includes("/academy/restaurant-management-101/"),"Yellow book lacks course entry");
 assert.ok(read("assets/academy.css").includes(".academy-video"),"Academy styling missing from output");
 console.log("Academy course, lesson, SEO, availability, and cross-links passed");
+
+// Kuhbar is an additive public route, with an embedded WOFF and canonical entry.
+const kuhbarPage=read("kuhbar/index.html");
+assert.match(kuhbarPage,/rel="canonical" href="https:\/\/nimania\.net\/kuhbar\/"/);
+assert.match(kuhbarPage,/data:font\/woff;base64,d09GRg/);
+assert.match(kuhbarPage,/id="entry"/);
+assert.match(read("sitemap.xml"),/https:\/\/nimania\.net\/kuhbar\/<\/loc>/);
+assert.ok(JSON.parse(read("search-index.json")).some(x=>x.url==="/kuhbar/"));
