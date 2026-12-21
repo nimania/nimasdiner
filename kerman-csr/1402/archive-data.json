@@ -1,12 +1,12 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "edition": 2,
   "year": 1402,
   "title": "دومین همایش توسعهٔ پایدار در صنعت معدن‌کاری",
   "subtitle": "دریچه‌ای نو به مسئولیت اجتماعی شرکتی",
   "dates": "۱۰ و ۱۱ بهمن ۱۴۰۲",
   "venue": "اتاق بازرگانی ایران، ساختمان اصلی، طبقهٔ دهم، سالن همایش‌ها؛ روز دوم آنلاین در اسکای‌روم",
-  "evidence": "پوسترهای اعلام برنامه؛ نه صورت‌جلسه، نه تأیید حضور یا متن سخنان",
+  "evidence": "تصاویر مرجع اعلام برنامه؛ نه صورت‌جلسه، نه تأیید حضور یا متن سخنان",
   "sessions": [
     {
       "id": "opening",
@@ -17,6 +17,7 @@
           "name": "مهندس محمدرضا بهرامن",
           "role": "نایب‌رئیس اتاق ایران و رئیس خانهٔ معدن ایران",
           "id": "mohammadreza-bahraman",
+          "photo": "media/portraits/mohammadreza-bahraman.webp",
           "session": "opening",
           "kind": "person",
           "affiliations": [
@@ -35,6 +36,7 @@
           "name": "مهندس صمد حسن‌زاده",
           "role": "رئیس اتاق بازرگانی، صنایع، معادن و کشاورزی ایران",
           "id": "samad-hassanzadeh",
+          "photo": "media/portraits/samad-hassanzadeh.webp",
           "session": "opening",
           "kind": "person",
           "affiliations": [
@@ -52,6 +54,7 @@
           "name": "دکتر محمود اولیایی",
           "role": "رئیس کمیسیون مسئولیت اجتماعی و حاکمیت شرکتی اتاق ایران",
           "id": "mahmoud-oliai",
+          "photo": "media/portraits/mahmoud-oliai.webp",
           "session": "opening",
           "kind": "person",
           "affiliations": [
@@ -69,6 +72,7 @@
           "name": "دکتر بهرام شکوری",
           "role": "رئیس کمیسیون معدن و صنایع معدنی اتاق ایران",
           "id": "bahram-shakouri",
+          "photo": "media/portraits/bahram-shakouri.webp",
           "session": "opening",
           "kind": "person",
           "affiliations": [
@@ -86,6 +90,7 @@
           "name": "دکتر احمد میدری",
           "role": "اقتصاددان",
           "id": "ahmad-meydari",
+          "photo": "media/portraits/ahmad-meydari.webp",
           "session": "opening",
           "kind": "person",
           "affiliations": [],
@@ -102,7 +107,7 @@
       "mode": "حضوری",
       "type": "افتتاحیه",
       "short": "افتتاحیه و سخنرانی‌های کلیدی",
-      "analysis": "افتتاحیه، نقطهٔ مشترک آغاز برنامه با حضور اعلام‌شدهٔ نمایندگان اتاق ایران، خانهٔ معدن و یک اقتصاددان بود. عنوان‌های جداگانهٔ سخنرانی‌ها در پوستر نیامده است.",
+      "analysis": "افتتاحیه، نقطهٔ مشترک آغاز برنامه با حضور اعلام‌شدهٔ نمایندگان اتاق ایران، خانهٔ معدن و یک اقتصاددان بود. عنوان‌های جداگانهٔ سخنرانی‌ها در تصویر مرجع نیامده است.",
       "keywords": [
         "افتتاحیه",
         "اقتصاد",
@@ -121,6 +126,7 @@
           "name": "مهندس سجاد غرقی",
           "role": "نایب‌رئیس کمیسیون معدن و صنایع معدنی اتاق ایران",
           "id": "sajjad-gharaghi",
+          "photo": "media/portraits/sajjad-gharaghi.webp",
           "session": "law",
           "kind": "person",
           "affiliations": [
@@ -138,6 +144,7 @@
           "name": "دکتر داوود پیرانی",
           "role": "مسئول حوزهٔ مسئولیت اجتماعی شرکتی در وزارت بهداشت، درمان و آموزش پزشکی",
           "id": "davoud-pirani",
+          "photo": "media/portraits/davoud-pirani.webp",
           "session": "law",
           "kind": "person",
           "affiliations": [
@@ -155,6 +162,7 @@
           "name": "دکتر محمد ضرغام افشار",
           "role": "مدیر گروه تعاون و مشارکت‌های مردمی مرکز پژوهش‌های مجلس شورای اسلامی",
           "id": "mohammad-zargham-afshar",
+          "photo": "media/portraits/mohammad-zargham-afshar.webp",
           "session": "law",
           "kind": "person",
           "affiliations": [
@@ -172,6 +180,7 @@
           "name": "دکتر محمدمهدی جعفری",
           "role": "مدیرعامل بنیاد تعالی اجتماعی زندگی",
           "id": "mohammadmehdi-jafari",
+          "photo": "media/portraits/mohammadmehdi-jafari.webp",
           "session": "law",
           "kind": "person",
           "affiliations": [
@@ -209,6 +218,7 @@
           "name": "دکتر مهدیه پورشاد",
           "role": "رئیس کمیتهٔ کارآفرینی اجتماعی اتاق ایران",
           "id": "mahdieh-pourshad",
+          "photo": "media/portraits/mahdieh-pourshad.webp",
           "session": "community",
           "kind": "person",
           "affiliations": [
@@ -226,6 +236,7 @@
           "name": "امین شول سیرجانی",
           "role": "سردبیر روزنامهٔ پیام ما و رئیس کمیتهٔ ترویج مسئولیت اجتماعی اتاق ایران",
           "id": "amin-shoul-sirjani",
+          "photo": "media/portraits/amin-shoul-sirjani.webp",
           "session": "community",
           "kind": "person",
           "affiliations": [
@@ -244,6 +255,7 @@
           "name": "دکتر نفیسه آزاد",
           "role": "جامعه‌شناس",
           "id": "nafiseh-azad",
+          "photo": "media/portraits/nafiseh-azad.webp",
           "session": "community",
           "kind": "person",
           "affiliations": [],
@@ -259,6 +271,7 @@
           "name": "گروه معدنی متما",
           "role": "نمایندهٔ دفتر مسئولیت اجتماعی",
           "id": "matma-representative",
+          "photo": "media/portraits/matma-representative.webp",
           "session": "community",
           "kind": "organization-representative",
           "affiliations": [
@@ -296,6 +309,7 @@
           "name": "طاهره خارستانی",
           "role": "رئیس کمیتهٔ مسئولیت اجتماعی اتاق ایران",
           "id": "tahereh-kharestani",
+          "photo": "media/portraits/tahereh-kharestani.webp",
           "session": "organization",
           "kind": "person",
           "affiliations": [
@@ -313,6 +327,7 @@
           "name": "شوذب جباری",
           "role": "عضو کمیسیون معدن و صنایع معدنی اتاق ایران",
           "id": "shouzab-jabari",
+          "photo": "media/portraits/shouzab-jabari.webp",
           "session": "organization",
           "kind": "person",
           "affiliations": [
@@ -330,6 +345,7 @@
           "name": "دکتر سعید عسکرزاده",
           "role": "دبیرکل انجمن سنگ‌آهن ایران",
           "id": "saeed-askarzadeh",
+          "photo": "media/portraits/saeed-askarzadeh.webp",
           "session": "organization",
           "kind": "person",
           "affiliations": [
@@ -347,6 +363,7 @@
           "name": "برزین بهروج",
           "role": "نمایندهٔ شرکت توسعهٔ آهن و فولاد گل‌گهر",
           "id": "barzin-behrouj",
+          "photo": "media/portraits/barzin-behrouj.webp",
           "session": "organization",
           "kind": "person",
           "affiliations": [
@@ -384,6 +401,7 @@
           "name": "حمیدرضا میرزاده",
           "role": "کارشناس و روزنامه‌نگار محیط‌زیست",
           "id": "hamidreza-mirzadeh",
+          "photo": "media/portraits/hamidreza-mirzadeh.webp",
           "session": "nature",
           "kind": "person",
           "affiliations": [],
@@ -399,6 +417,7 @@
           "name": "تورج فتحی",
           "role": "معاون دفتر آب و خاک سازمان حفاظت محیط‌زیست",
           "id": "touraj-fathi",
+          "photo": "media/portraits/touraj-fathi.webp",
           "session": "nature",
           "kind": "person",
           "affiliations": [
@@ -416,6 +435,7 @@
           "name": "علی رنجبران",
           "role": "فعال محیط‌زیست و کارشناس معدن",
           "id": "ali-ranjbaran",
+          "photo": "media/portraits/ali-ranjbaran.webp",
           "session": "nature",
           "kind": "person",
           "affiliations": [],
@@ -431,6 +451,7 @@
           "name": "محمدصادق فرهادی‌نیا",
           "role": "اکولوژیست و استاد دانشگاه کنت لندن",
           "id": "mohammadsadegh-farhadinia",
+          "photo": "media/portraits/mohammadsadegh-farhadinia.webp",
           "session": "nature",
           "kind": "person",
           "affiliations": [
@@ -468,6 +489,7 @@
           "name": "سمیه چشمی",
           "role": "رئیس آزمایشگاه فناوری‌های پیشرفتهٔ فناپ",
           "id": "somayeh-cheshmi",
+          "photo": "media/portraits/somayeh-cheshmi.webp",
           "session": "technology",
           "kind": "person",
           "affiliations": [
@@ -485,6 +507,7 @@
           "name": "علی سیامکی",
           "role": "مدیر توسعهٔ کسب‌وکار شرکت GKM Consultants",
           "id": "ali-siamaki",
+          "photo": "media/portraits/ali-siamaki.webp",
           "session": "technology",
           "kind": "person",
           "affiliations": [
@@ -502,6 +525,7 @@
           "name": "رضا بهاالدینی",
           "role": "رئیس تحقیق و توسعهٔ شرکت توسعهٔ آهن و فولاد گل‌گهر",
           "id": "reza-bahaeddini",
+          "photo": "media/portraits/reza-bahaeddini.webp",
           "session": "technology",
           "kind": "person",
           "affiliations": [
@@ -539,6 +563,7 @@
           "name": "دکتر علی حاجی‌مرادی",
           "role": "مدیر اجرایی اندیشکدهٔ آب و محیط‌زیست دانشگاه شریف",
           "id": "ali-hajimoradi",
+          "photo": "media/portraits/ali-hajimoradi.webp",
           "session": "water",
           "kind": "person",
           "affiliations": [
@@ -556,6 +581,7 @@
           "name": "مهندس محمدباقر کریمی",
           "role": "عضو هیئت‌مدیرهٔ فدراسیون صنعت آب ایران",
           "id": "mohammadbagher-karimi",
+          "photo": "media/portraits/mohammadbagher-karimi.webp",
           "session": "water",
           "kind": "person",
           "affiliations": [
@@ -573,6 +599,7 @@
           "name": "محمدرضا صادقی",
           "role": "مدیر انرژی شرکت معدنی و صنعتی گهرزمین",
           "id": "mohammadreza-sadeghi",
+          "photo": "media/portraits/mohammadreza-sadeghi.webp",
           "session": "water",
           "kind": "person",
           "affiliations": [
@@ -606,118 +633,152 @@
     {
       "id": "payamema",
       "name": "روزنامهٔ پیام ما",
-      "role": "برگزارکننده"
+      "role": "برگزارکننده",
+      "logo": "media/logos/payamema.webp"
     },
     {
       "id": "csr-commission",
       "name": "کمیسیون مسئولیت اجتماعی و حاکمیت شرکتی اتاق ایران",
-      "role": "برگزارکننده"
+      "role": "برگزارکننده",
+      "logo": "media/logos/csr-commission.webp"
     },
     {
       "id": "golgohar",
       "name": "شرکت معدنی و صنعتی گل‌گهر",
-      "role": "حامی"
+      "role": "حامی",
+      "logo": "media/logos/golgohar.webp"
     },
     {
       "id": "goharzamin",
       "name": "شرکت سنگ‌آهن گهرزمین",
-      "role": "حامی"
+      "role": "حامی",
+      "logo": "media/logos/goharzamin.webp"
     },
     {
       "id": "gohar-steel",
       "name": "شرکت توسعهٔ آهن و فولاد گل‌گهر",
-      "role": "حامی"
+      "role": "حامی",
+      "logo": "media/logos/gohar-steel.webp"
     },
     {
       "id": "iran-chamber",
       "name": "اتاق بازرگانی، صنایع، معادن و کشاورزی ایران",
-      "role": "همراه"
+      "role": "همراه",
+      "logo": "media/logos/iran-chamber.webp"
     },
     {
       "id": "mine-house",
       "name": "خانهٔ معدن ایران",
-      "role": "همراه"
+      "role": "همراه",
+      "logo": "media/logos/mine-house.webp"
     },
     {
       "id": "mining-commission",
       "name": "کمیسیون معدن و صنایع معدنی اتاق ایران",
-      "role": "همراه"
+      "role": "همراه",
+      "logo": "media/logos/mining-commission.webp"
     },
     {
       "id": "social-excellence-foundation",
       "name": "بنیاد تعالی اجتماعی زندگی",
-      "role": "همراه"
+      "role": "همراه",
+      "logo": "media/logos/social-excellence-foundation.webp"
     },
     {
       "id": "unknown-partner",
-      "name": "نشان سبزرنگ در پوستر همراهان (نام نیازمند تأیید)",
-      "role": "همراه"
+      "name": "نشان سبزرنگ در تصویر مرجع همراهان (نام نیازمند تأیید)",
+      "role": "همراه",
+      "logo": "media/logos/unknown-partner.webp"
     },
     {
       "id": "health-ministry",
       "name": "وزارت بهداشت، درمان و آموزش پزشکی",
-      "role": "وابستگی اعلام‌شدهٔ فرد"
+      "role": "وابستگی اعلام‌شدهٔ فرد",
+      "logo": null
     },
     {
       "id": "majlis-research",
       "name": "مرکز پژوهش‌های مجلس شورای اسلامی",
-      "role": "وابستگی اعلام‌شدهٔ فرد"
+      "role": "وابستگی اعلام‌شدهٔ فرد",
+      "logo": null
     },
     {
       "id": "social-entrepreneurship",
       "name": "کمیتهٔ کارآفرینی اجتماعی اتاق ایران",
-      "role": "وابستگی اعلام‌شدهٔ فرد"
+      "role": "وابستگی اعلام‌شدهٔ فرد",
+      "logo": null
     },
     {
       "id": "csr-promotion",
       "name": "کمیتهٔ ترویج مسئولیت اجتماعی اتاق ایران",
-      "role": "وابستگی اعلام‌شدهٔ فرد"
+      "role": "وابستگی اعلام‌شدهٔ فرد",
+      "logo": null
     },
     {
       "id": "matma",
       "name": "گروه معدنی متما",
-      "role": "معرفی نماینده در پنل"
+      "role": "معرفی نماینده در پنل",
+      "logo": "media/logos/matma.webp"
     },
     {
       "id": "csr-committee",
       "name": "کمیتهٔ مسئولیت اجتماعی اتاق ایران",
-      "role": "وابستگی اعلام‌شدهٔ فرد"
+      "role": "وابستگی اعلام‌شدهٔ فرد",
+      "logo": null
     },
     {
       "id": "iron-ore-association",
       "name": "انجمن سنگ‌آهن ایران",
-      "role": "وابستگی اعلام‌شدهٔ فرد"
+      "role": "وابستگی اعلام‌شدهٔ فرد",
+      "logo": null
     },
     {
       "id": "doe",
       "name": "سازمان حفاظت محیط‌زیست",
-      "role": "وابستگی اعلام‌شدهٔ فرد"
+      "role": "وابستگی اعلام‌شدهٔ فرد",
+      "logo": null
     },
     {
       "id": "kent",
       "name": "دانشگاه کنت لندن",
-      "role": "وابستگی اعلام‌شدهٔ فرد"
+      "role": "وابستگی اعلام‌شدهٔ فرد",
+      "logo": null
     },
     {
       "id": "fanap",
       "name": "فناپ",
-      "role": "وابستگی اعلام‌شدهٔ فرد"
+      "role": "وابستگی اعلام‌شدهٔ فرد",
+      "logo": null
     },
     {
       "id": "gkm",
       "name": "GKM Consultants",
-      "role": "وابستگی اعلام‌شدهٔ فرد"
+      "role": "وابستگی اعلام‌شدهٔ فرد",
+      "logo": null
     },
     {
       "id": "sharif-water",
       "name": "اندیشکدهٔ آب و محیط‌زیست دانشگاه شریف",
-      "role": "وابستگی اعلام‌شدهٔ فرد"
+      "role": "وابستگی اعلام‌شدهٔ فرد",
+      "logo": null
     },
     {
       "id": "water-federation",
       "name": "فدراسیون صنعت آب ایران",
-      "role": "وابستگی اعلام‌شدهٔ فرد"
+      "role": "وابستگی اعلام‌شدهٔ فرد",
+      "logo": null
     }
+  ],
+  "source_images": [
+    "cover.webp",
+    "opening.webp",
+    "law.webp",
+    "community.webp",
+    "organization.webp",
+    "nature.webp",
+    "technology.webp",
+    "water.webp",
+    "partners.webp"
   ],
   "documents": [
     "cover.webp",

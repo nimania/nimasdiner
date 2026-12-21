@@ -11,3 +11,12 @@ python3 tools/kerman-csr-archive/build.py
 ```
 
 This generates the edition landing page, five directories (program, people, topics, organizations, documents), seven session pages, 27 person/representative dossiers and structured JSON. Change source records and generating metadata together; stable IDs are referenced by existing links. CSS and search JS live under the existing archive route. Design and local fonts follow the 1405 symposium workbench. The 1402 route and historic fragment IDs are preserved; noindex remains in force. For additional editions, create a sibling year route after obtaining primary evidence.
+
+## Source-only reference images and extracted assets
+The nine submitted images are working references, not festival posters for display. Visitor pages show actual individual portrait crops and organization marks extracted from those references (no redrawing or AI face reconstruction). Raw references remain at their prior file URLs for provenance; no full reference sheet is embedded or linked in visitor HTML. The documents directory presents extracted records and methodology. ImageMagick deterministic crops can be reproduced after building with:
+
+```sh
+python3 tools/kerman-csr-archive/crop_assets.py
+```
+
+The quality of portraits and logo marks is limited by the source resolution. The unnamed green mark remains unassigned pending confirmation. The organizer marks in the historical masthead are Payam Ma and the CSR/corporate governance commission of the Iran Chamber.
