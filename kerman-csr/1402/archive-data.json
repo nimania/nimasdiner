@@ -790,5 +790,72 @@
     "technology.webp",
     "water.webp",
     "partners.webp"
+  ],
+  "public_sources": [
+    {
+      "id": "official",
+      "title": "صفحهٔ رسمی همایش",
+      "url": "https://payamema.ir/about-event/",
+      "kind": "ناشر"
+    },
+    {
+      "id": "special",
+      "title": "ویژه‌نامهٔ شمارهٔ ۲۷۷۴",
+      "url": "https://payamema.ir/payam/pub/99176/",
+      "kind": "ویژه‌نامه"
+    },
+    {
+      "id": "special-pdf",
+      "title": "ویژه‌نامهٔ کامل شمارهٔ ۲۷۷۴ (PDF)",
+      "url": "https://payamema.ir/pubfiles/2024/02/%D9%BE%DB%8C%D8%A7%D9%85-%D9%85%D8%A7-%E2%80%8C%D9%88%DB%8C%DA%98%D9%87%E2%80%8C%D9%86%D8%A7%D9%85%D9%87-%DB%B2%DB%B7%DB%B7%DB%B4-Web.pdf",
+      "kind": "PDF"
+    },
+    {
+      "id": "report",
+      "title": "در جست‌وجوی الگوی معدن‌کاری مسئولانه",
+      "url": "https://payamema.ir/payam/98895/%D8%AF%D8%B1-%D8%AC%D8%B3%D8%AA%D8%AC%D9%88%DB%8C-%D8%A7%D9%84%DA%AF%D9%88%DB%8C-%D9%85%D8%B9%D8%AF%D9%86%DA%A9%D8%A7%D8%B1%DB%8C-%D9%85%D8%B3%D8%A6%D9%88%D9%84%D8%A7%D9%86%D9%87/",
+      "kind": "گزارش برگزاری"
+    },
+    {
+      "id": "print-2775",
+      "title": "شمارهٔ ۲۷۷۵، صفحهٔ ۶",
+      "url": "https://payamema.ir/pubfiles/2024/01/2775.pdf.web_.pdf#page=6",
+      "kind": "چاپ"
+    },
+    {
+      "id": "panel-program",
+      "title": "صفحهٔ پوسترهای پنل‌ها",
+      "url": "https://payamema.ir/?p=98648",
+      "kind": "برنامه؛ عنوان صفحه ناسازگار"
+    },
+    {
+      "id": "panel-1",
+      "title": "چالش‌های حقوقی و قانونی مسئولیت اجتماعی",
+      "url": "https://payamema.ir/pubfiles/2024/01/%D9%BE%D8%B3%D8%AA-%D9%87%D9%85%D8%A7%DB%8C%D8%B4-%D9%BE%DB%8C%D8%A7%D9%85-%D9%85%D8%A7.png",
+      "kind": "پوستر اعلام برنامه"
+    },
+    {
+      "id": "panel-2",
+      "title": "مسئولیت اجتماعی شرکتی و تعامل با جامعه",
+      "url": "https://payamema.ir/pubfiles/2024/01/%D9%BE%D8%B3%D8%AA-%D9%87%D9%85%D8%A7%DB%8C%D8%B4-%D9%BE%DB%8C%D8%A7%D9%85-%D9%85%D8%A7-3.png",
+      "kind": "پوستر اعلام برنامه"
+    },
+    {
+      "id": "panel-3",
+      "title": "مسئولیت‌پذیری سازمانی در قبال تنوع زیستی و محیط‌زیست",
+      "url": "https://payamema.ir/pubfiles/2024/01/%D9%BE%D8%B3%D8%AA-%D9%87%D9%85%D8%A7%DB%8C%D8%B4-%D9%BE%DB%8C%D8%A7%D9%85-%D9%85%D8%A7-4.png",
+      "kind": "پوستر اعلام برنامه"
+    },
+    {
+      "id": "panel-4",
+      "title": "الزامات درون‌سازمانی مسئولیت اجتماعی در صنعت معدن‌کاری",
+      "url": "https://payamema.ir/pubfiles/2024/01/%D9%BE%D8%B3%D8%AA-%D9%87%D9%85%D8%A7%DB%8C%D8%B4-%D9%BE%DB%8C%D8%A7%D9%85-%D9%85%D8%A7-2.png",
+      "kind": "پوستر اعلام برنامه"
+    }
+  ],
+  "source_notes": [
+    "صفحهٔ پوسترهای پنل‌ها عنوان «نخستین همایش» دارد، اما پوسترهای پیوندشده بر اساس نشان و مشخصات دوره به دورهٔ دوم مربوط‌اند.",
+    "ویژه‌نامهٔ شمارهٔ ۲۷۷۴ در صفحات ۵ و ۶، مباحث دورهٔ ۱۴۰۰ را نیز مرور می‌کند.",
+    "پوستر اعلام برنامه به‌تنهایی حضور یا محتوای اظهارات اشخاص را اثبات نمی‌کند."
   ]
 }
