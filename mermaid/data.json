@@ -1997,6 +1997,204 @@
     "یافته‌ها برچسب اطمینان دارند: فرضیه تا راستی‌آزمایی میدانی، واقعیت نیست.",
     "تغییری که در این صفحه بزنید فقط در مرورگر خودتان می‌ماند؛ ثبت نهایی با مشاور است."
   ],
+  "burgerCatalog": {
+    "source": "Burger-Menu.pdf",
+    "date": "2026-12-21",
+    "status": "draft",
+    "note": "فهرست طراحی منو • ۳۰ آذر ۱۴۰۵. نام انگلیسی پیشنهادی است. قیمت، وزن، ترکیبات و عرضه در شعب هنوز برای این فهرست تأیید نشده‌اند.",
+    "items": [
+      {
+        "id": "MER-B01",
+        "order": 1,
+        "fa": "کلاسیک برگر",
+        "en": "CLASSIC BURGER",
+        "relatedLegacyCodes": [
+          101,
+          1101
+        ],
+        "priceToman": null,
+        "weightGrams": null,
+        "ingredients": null,
+        "photo": null
+      },
+      {
+        "id": "MER-B02",
+        "order": 2,
+        "fa": "چیز برگر",
+        "en": "CHEESE BURGER",
+        "relatedLegacyCodes": [
+          102,
+          1102
+        ],
+        "priceToman": null,
+        "weightGrams": null,
+        "ingredients": null,
+        "photo": null
+      },
+      {
+        "id": "MER-B03",
+        "order": 3,
+        "fa": "چیکن برگر",
+        "en": "CHICKEN BURGER",
+        "relatedLegacyCodes": [
+          1103
+        ],
+        "priceToman": null,
+        "weightGrams": null,
+        "ingredients": null,
+        "photo": null
+      },
+      {
+        "id": "MER-B04",
+        "order": 4,
+        "fa": "باتر ماشروم برگر",
+        "en": "BUTTER MUSHROOM BURGER",
+        "relatedLegacyCodes": [],
+        "priceToman": null,
+        "weightGrams": null,
+        "ingredients": null,
+        "photo": null
+      },
+      {
+        "id": "MER-B05",
+        "order": 5,
+        "fa": "وایت ماشروم برگر",
+        "en": "WHITE MUSHROOM BURGER",
+        "relatedLegacyCodes": [],
+        "priceToman": null,
+        "weightGrams": null,
+        "ingredients": null,
+        "photo": null
+      },
+      {
+        "id": "MER-B06",
+        "order": 6,
+        "fa": "بیکن برگر",
+        "en": "BACON BURGER",
+        "relatedLegacyCodes": [
+          1107
+        ],
+        "priceToman": null,
+        "weightGrams": null,
+        "ingredients": null,
+        "photo": null
+      },
+      {
+        "id": "MER-B07",
+        "order": 7,
+        "fa": "دبل برگر",
+        "en": "DOUBLE BURGER",
+        "relatedLegacyCodes": [
+          1105
+        ],
+        "priceToman": null,
+        "weightGrams": null,
+        "ingredients": null,
+        "photo": null
+      },
+      {
+        "id": "MER-B08",
+        "order": 8,
+        "fa": "دبل چیزبرگر",
+        "en": "DOUBLE CHEESE BURGER",
+        "relatedLegacyCodes": [
+          1106
+        ],
+        "priceToman": null,
+        "weightGrams": null,
+        "ingredients": null,
+        "photo": null
+      },
+      {
+        "id": "MER-B09",
+        "order": 9,
+        "fa": "هات برگر",
+        "en": "HOT BURGER",
+        "relatedLegacyCodes": [],
+        "priceToman": null,
+        "weightGrams": null,
+        "ingredients": null,
+        "photo": null
+      },
+      {
+        "id": "MER-B10",
+        "order": 10,
+        "fa": "اسلاید بیف برگر",
+        "en": "SLIDE BEEF BURGER",
+        "relatedLegacyCodes": [],
+        "priceToman": null,
+        "weightGrams": null,
+        "ingredients": null,
+        "photo": null
+      },
+      {
+        "id": "MER-B11",
+        "order": 11,
+        "fa": "بیف استراناگوف برگر",
+        "en": "BEEF STROGANOFF BURGER",
+        "relatedLegacyCodes": [],
+        "priceToman": null,
+        "weightGrams": null,
+        "ingredients": null,
+        "photo": null
+      },
+      {
+        "id": "MER-B12",
+        "order": 12,
+        "fa": "چیکن استراناگوف برگر",
+        "en": "CHICKEN STROGANOFF BURGER",
+        "relatedLegacyCodes": [],
+        "priceToman": null,
+        "weightGrams": null,
+        "ingredients": null,
+        "photo": null
+      },
+      {
+        "id": "MER-B13",
+        "order": 13,
+        "fa": "میکس استک برگر",
+        "en": "MIX STACK BURGER",
+        "relatedLegacyCodes": [],
+        "priceToman": null,
+        "weightGrams": null,
+        "ingredients": null,
+        "photo": null
+      },
+      {
+        "id": "MER-B14",
+        "order": 14,
+        "fa": "سالامی برگر",
+        "en": "SALAMI BURGER",
+        "relatedLegacyCodes": [],
+        "priceToman": null,
+        "weightGrams": null,
+        "ingredients": null,
+        "photo": null
+      },
+      {
+        "id": "MER-B15",
+        "order": 15,
+        "fa": "سوپر میت",
+        "en": "SUPER MEAT",
+        "relatedLegacyCodes": [],
+        "priceToman": null,
+        "weightGrams": null,
+        "ingredients": null,
+        "photo": null
+      },
+      {
+        "id": "MER-B16",
+        "order": 16,
+        "fa": "اتر برگر",
+        "en": "ETER BURGER",
+        "relatedLegacyCodes": [],
+        "priceToman": null,
+        "weightGrams": null,
+        "ingredients": null,
+        "photo": null
+      }
+    ]
+  },
   "menuBoard": {
     "source": "فایل منوی فعلی، دریافت از کارفرما — ۱۶ آذر ۱۴۰۵",
     "note": "عددها همان‌طور که روی منو آمده ثبت شده‌اند. منو روی دو تابلوی جدا پخش شده: یک تابلو لارج‌ها، یک تابلو مدیوم‌ها و دبل‌ها.",
