@@ -13,44 +13,225 @@
   "sessions": [
     {
       "id": "opening",
+      "title": "افتتاحیهٔ نخستین همایش",
       "day": 1,
-      "title": "افتتاحیه و سخنرانی‌ها",
-      "roles": [
-        {
-          "name": "علی سیامکی",
-          "role": "دبیر علمی"
-        },
-        {
-          "name": "امین شول سیرجانی",
-          "role": "دبیر اجرایی"
-        }
-      ],
-      "talk_ids": [
-        "reza-maknoun",
-        "majid-vafaeifard",
-        "hamid-zohrabi",
-        "shina-ansari",
-        "azizollah-assari",
-        "rana-norouzi",
-        "ali-soufsetaei",
-        "mohsen-yahyaei",
-        "hooman-farzami",
-        "shwan-sadrghazi",
-        "mohammad-ataei"
-      ],
-      "evidence": "پیش‌خبر، گزارش روز اول و فهرست ویدئوها"
+      "kind": "افتتاحیه",
+      "description": "روایت گزارش روز اول از اهداف همایش و چالش‌های اجتماعی و محیط‌زیستی معدن‌کاری.",
+      "source": "https://payamema.ir/payam/articlerelation/62423/",
+      "participants": [
+        [
+          "amin-shol-sirjani",
+          "دبیر اجرایی و سخنران افتتاحیه"
+        ],
+        [
+          "ali-siamaki",
+          "دبیر علمی و سخنران افتتاحیه"
+        ]
+      ]
+    },
+    {
+      "id": "keynotes",
+      "title": "سخنرانی‌ها و ارائه‌های روز اول",
+      "day": 1,
+      "kind": "سخنرانی",
+      "description": "یازده سخنرانی دارای فایل و پیوند آپارات. ترتیب نمایش در بایگانی ترتیب قطعی اجرا نیست.",
+      "source": "https://payamema.ir/payam/articlerelation/62381/",
+      "participants": [
+        [
+          "reza-maknoun",
+          "سخنران"
+        ],
+        [
+          "majid-vafaeifard",
+          "سخنران"
+        ],
+        [
+          "hamid-zohrabi",
+          "سخنران"
+        ],
+        [
+          "shina-ansari",
+          "سخنران"
+        ],
+        [
+          "azizollah-assari",
+          "سخنران"
+        ],
+        [
+          "rana-norouzi",
+          "سخنران"
+        ],
+        [
+          "ali-soufsetaei",
+          "سخنران"
+        ],
+        [
+          "mohsen-yahyaei",
+          "سخنران"
+        ],
+        [
+          "hooman-farzami",
+          "سخنران"
+        ],
+        [
+          "shwan-sadrghazi",
+          "سخنران"
+        ],
+        [
+          "mohammad-ataei",
+          "سخنران"
+        ]
+      ]
+    },
+    {
+      "id": "transparency",
+      "title": "پنل شفافیت و گزارش‌دهی",
+      "day": 2,
+      "kind": "پنل",
+      "description": "مستند به ویژه‌نامهٔ همایش. فهرست نام‌ها محدود به شواهد در دسترس است و به معنای فهرست کامل حاضران نیست.",
+      "source": "https://payamema.ir/pubfiles/2022/03/%D9%88%DB%8C%DA%98%D9%87-%D9%86%D8%A7%D9%85%D9%87-%D8%AA%D9%88%D8%B3%D8%B9%D9%87_%D9%BE%D8%A7%DB%8C%D8%AF%D8%A7%D8%B1-%D8%AF%D8%B1-%D9%85%D8%B9%D8%A7%D8%AF%D9%86-1400.pdf#page=8",
+      "participants": [
+        [
+          "ali-siamaki",
+          "دبیر پنل و سخنران",
+          "تجربهٔ شرکت‌های معدنی جهان در گزارش‌دهی"
+        ],
+        [
+          "milad-soleimani",
+          "سخنران",
+          "شفافیت و تجارت بر مبنای بلاک‌چین"
+        ],
+        [
+          "mohsen-yahyaei",
+          "سخنران",
+          "بررسی چالش‌های شفافیت اطلاعات"
+        ],
+        [
+          "ehsan-namazizadeh",
+          "سخنران",
+          ""
+        ]
+      ]
     },
     {
       "id": "environment-panel",
-      "day": 2,
       "title": "پنل محیط‌زیست",
-      "evidence": "گزارش روز دوم"
+      "day": 2,
+      "kind": "پنل",
+      "description": "مستند به ویژه‌نامهٔ همایش. فهرست نام‌ها محدود به شواهد در دسترس است و به معنای فهرست کامل حاضران نیست.",
+      "source": "https://payamema.ir/pubfiles/2022/03/%D9%88%DB%8C%DA%98%D9%87-%D9%86%D8%A7%D9%85%D9%87-%D8%AA%D9%88%D8%B3%D8%B9%D9%87_%D9%BE%D8%A7%DB%8C%D8%AF%D8%A7%D8%B1-%D8%AF%D8%B1-%D9%85%D8%B9%D8%A7%D8%AF%D9%86-1400.pdf#page=9",
+      "participants": [
+        [
+          "hamidreza-mirzadeh",
+          "دبیر پنل و سخنران",
+          "ملاحظاتی دربارهٔ گزارش‌دهی پایداری و حفظ محیط‌زیست"
+        ],
+        [
+          "habibollah-fattahi",
+          "سخنران",
+          "موانع و مشکلات برای ارتقای وضعیت محیط‌زیستی صنایع؛ وضعیت استانداردهای محیط‌زیستی صنایع؛ گروه‌بندی موضوعی گزارش"
+        ],
+        [
+          "mahta-fouladi",
+          "سخنران",
+          "اهمیت بررسی آلاینده‌های موجود در هوا در توسعهٔ پایدار واحدهای صنعتی و معدن؛ نام کوچک در ویژه‌نامه «مهتا» و در گزارش وب روز دوم «مهتاب» ثبت شده است.؛ تعارض توسعهٔ پایدار و صنایع معدنی؛ نام کوچک در ویژه‌نامه «مهتا» و در گزارش وب «مهتاب» ثبت شده؛ گروه‌بندی موضوعی گزارش"
+        ],
+        [
+          "fatemeh-sharifi",
+          "سخنران",
+          "مجتمع مس سرچشمهٔ رفسنجان در مسیر توسعهٔ پایدار"
+        ]
+      ]
     },
     {
       "id": "water-panel",
-      "day": 2,
       "title": "پنل آب",
-      "evidence": "گزارش روز دوم"
+      "day": 2,
+      "kind": "پنل",
+      "description": "مستند به ویژه‌نامهٔ همایش. فهرست نام‌ها محدود به شواهد در دسترس است و به معنای فهرست کامل حاضران نیست.",
+      "source": "https://payamema.ir/pubfiles/2022/03/%D9%88%DB%8C%DA%98%D9%87-%D9%86%D8%A7%D9%85%D9%87-%D8%AA%D9%88%D8%B3%D8%B9%D9%87_%D9%BE%D8%A7%DB%8C%D8%AF%D8%A7%D8%B1-%D8%AF%D8%B1-%D9%85%D8%B9%D8%A7%D8%AF%D9%86-1400.pdf#page=11",
+      "participants": [
+        [
+          "sina-ghanbarpour",
+          "دبیر پنل",
+          ""
+        ],
+        [
+          "reza-hajikarim",
+          "سخنران",
+          "فناوری‌های آب در صنایع معدنی؛ بازتخصیص منابع آب در صنایع؛ گروه‌بندی موضوعی گزارش"
+        ],
+        [
+          "ali-hajimoradi",
+          "سخنران",
+          "ملاحظاتی دربارهٔ مصرف آب در بخش معدن؛ جانمایی معادن در مناطق کم‌آب؛ گروه‌بندی موضوعی گزارش"
+        ],
+        [
+          "behrouz-karimi",
+          "سخنران",
+          "نقش ممیزی آب در توسعهٔ پایدار واحدهای صنعتی و معدنی"
+        ]
+      ]
+    },
+    {
+      "id": "economy",
+      "title": "پنل اقتصاد",
+      "day": 2,
+      "kind": "پنل",
+      "description": "مستند به ویژه‌نامهٔ همایش. فهرست نام‌ها محدود به شواهد در دسترس است و به معنای فهرست کامل حاضران نیست.",
+      "source": "https://payamema.ir/pubfiles/2022/03/%D9%88%DB%8C%DA%98%D9%87-%D9%86%D8%A7%D9%85%D9%87-%D8%AA%D9%88%D8%B3%D8%B9%D9%87_%D9%BE%D8%A7%DB%8C%D8%AF%D8%A7%D8%B1-%D8%AF%D8%B1-%D9%85%D8%B9%D8%A7%D8%AF%D9%86-1400.pdf#page=12",
+      "participants": [
+        [
+          "amirbijan-yasrebi",
+          "دبیر پنل",
+          ""
+        ],
+        [
+          "tayebeh-salehi",
+          "سخنران",
+          "شهرکاوی و بستن چرخهٔ مواد"
+        ],
+        [
+          "aminollah-mousavi",
+          "سخنران",
+          "مدیریت باطله‌ها در معادن روباز"
+        ],
+        [
+          "alireza-shojaei",
+          "سخنران",
+          "بازیگران و بازیگردانان در اقتصاد معدن"
+        ]
+      ]
+    },
+    {
+      "id": "community",
+      "title": "پنل جامعه",
+      "day": 2,
+      "kind": "پنل",
+      "description": "مستند به ویژه‌نامهٔ همایش. فهرست نام‌ها محدود به شواهد در دسترس است و به معنای فهرست کامل حاضران نیست.",
+      "source": "https://payamema.ir/pubfiles/2022/03/%D9%88%DB%8C%DA%98%D9%87-%D9%86%D8%A7%D9%85%D9%87-%D8%AA%D9%88%D8%B3%D8%B9%D9%87_%D9%BE%D8%A7%DB%8C%D8%AF%D8%A7%D8%B1-%D8%AF%D8%B1-%D9%85%D8%B9%D8%A7%D8%AF%D9%86-1400.pdf#page=14",
+      "participants": [
+        [
+          "mahsa-alibeigi",
+          "دبیر پنل",
+          ""
+        ],
+        [
+          "mina-kamran",
+          "سخنران",
+          "تأثیر پروژه‌های معدنی بر توسعهٔ جوامع محلی"
+        ],
+        [
+          "tayebeh-abbaslou",
+          "سخنران",
+          "ارتباط معدن و جامعه؛ مهارت‌های تسهیلگری در جوامع محلی"
+        ],
+        [
+          "amin-shol-sirjani",
+          "سخنران",
+          "ارتباط مسئولانهٔ صنعت با جامعه؛ مروری بر خطاهای رایج ارتباطی"
+        ]
+      ]
     }
   ],
   "talks": [
@@ -63,7 +244,8 @@
       "day": 1,
       "aparat_id": "7VSz5",
       "url": "https://www.aparat.com/v/7VSz5",
-      "source": "پیوند معرفی‌شده برای ویدئوی سخنرانی؛ روز اول بر پایهٔ برنامهٔ منتشرشده"
+      "source": "پیوند معرفی‌شده برای ویدئوی سخنرانی؛ روز اول بر پایهٔ برنامهٔ منتشرشده",
+      "embed_url": "https://www.aparat.com/video/video/embed/videohash/7VSz5/vt/frame"
     },
     {
       "id": "majid-vafaeifard",
@@ -74,7 +256,8 @@
       "day": 1,
       "aparat_id": "m951i8s",
       "url": "https://www.aparat.com/v/m951i8s",
-      "source": "پیوند معرفی‌شده برای ویدئوی سخنرانی؛ روز اول بر پایهٔ برنامهٔ منتشرشده"
+      "source": "پیوند معرفی‌شده برای ویدئوی سخنرانی؛ روز اول بر پایهٔ برنامهٔ منتشرشده",
+      "embed_url": "https://www.aparat.com/video/video/embed/videohash/m951i8s/vt/frame"
     },
     {
       "id": "hamid-zohrabi",
@@ -85,7 +268,8 @@
       "day": 1,
       "aparat_id": "a091a48",
       "url": "https://www.aparat.com/v/a091a48",
-      "source": "پیوند معرفی‌شده برای ویدئوی سخنرانی؛ روز اول بر پایهٔ برنامهٔ منتشرشده"
+      "source": "پیوند معرفی‌شده برای ویدئوی سخنرانی؛ روز اول بر پایهٔ برنامهٔ منتشرشده",
+      "embed_url": "https://www.aparat.com/video/video/embed/videohash/a091a48/vt/frame"
     },
     {
       "id": "shina-ansari",
@@ -96,7 +280,8 @@
       "day": 1,
       "aparat_id": "a86vj62",
       "url": "https://www.aparat.com/v/a86vj62",
-      "source": "پیوند معرفی‌شده برای ویدئوی سخنرانی؛ روز اول بر پایهٔ برنامهٔ منتشرشده"
+      "source": "پیوند معرفی‌شده برای ویدئوی سخنرانی؛ روز اول بر پایهٔ برنامهٔ منتشرشده",
+      "embed_url": "https://www.aparat.com/video/video/embed/videohash/a86vj62/vt/frame"
     },
     {
       "id": "azizollah-assari",
@@ -107,7 +292,8 @@
       "day": 1,
       "aparat_id": "LYihZ",
       "url": "https://www.aparat.com/v/LYihZ",
-      "source": "پیوند معرفی‌شده برای ویدئوی سخنرانی؛ روز اول بر پایهٔ برنامهٔ منتشرشده"
+      "source": "پیوند معرفی‌شده برای ویدئوی سخنرانی؛ روز اول بر پایهٔ برنامهٔ منتشرشده",
+      "embed_url": "https://www.aparat.com/video/video/embed/videohash/LYihZ/vt/frame"
     },
     {
       "id": "rana-norouzi",
@@ -118,7 +304,8 @@
       "day": 1,
       "aparat_id": "3vf41",
       "url": "https://www.aparat.com/v/3vf41",
-      "source": "پیوند معرفی‌شده برای ویدئوی سخنرانی؛ روز اول بر پایهٔ برنامهٔ منتشرشده"
+      "source": "پیوند معرفی‌شده برای ویدئوی سخنرانی؛ روز اول بر پایهٔ برنامهٔ منتشرشده",
+      "embed_url": "https://www.aparat.com/video/video/embed/videohash/3vf41/vt/frame"
     },
     {
       "id": "ali-soufsetaei",
@@ -129,7 +316,8 @@
       "day": 1,
       "aparat_id": "h71700y",
       "url": "https://www.aparat.com/v/h71700y",
-      "source": "پیوند معرفی‌شده برای ویدئوی سخنرانی؛ روز اول بر پایهٔ برنامهٔ منتشرشده"
+      "source": "پیوند معرفی‌شده برای ویدئوی سخنرانی؛ روز اول بر پایهٔ برنامهٔ منتشرشده",
+      "embed_url": "https://www.aparat.com/video/video/embed/videohash/h71700y/vt/frame"
     },
     {
       "id": "mohsen-yahyaei",
@@ -140,7 +328,8 @@
       "day": 1,
       "aparat_id": "y72hd39",
       "url": "https://www.aparat.com/v/y72hd39",
-      "source": "پیوند معرفی‌شده برای ویدئوی سخنرانی؛ روز اول بر پایهٔ برنامهٔ منتشرشده"
+      "source": "پیوند معرفی‌شده برای ویدئوی سخنرانی؛ روز اول بر پایهٔ برنامهٔ منتشرشده",
+      "embed_url": "https://www.aparat.com/video/video/embed/videohash/y72hd39/vt/frame"
     },
     {
       "id": "hooman-farzami",
@@ -151,7 +340,8 @@
       "day": 1,
       "aparat_id": "j20o5lt",
       "url": "https://www.aparat.com/v/j20o5lt",
-      "source": "پیوند معرفی‌شده برای ویدئوی سخنرانی؛ روز اول بر پایهٔ برنامهٔ منتشرشده"
+      "source": "پیوند معرفی‌شده برای ویدئوی سخنرانی؛ روز اول بر پایهٔ برنامهٔ منتشرشده",
+      "embed_url": "https://www.aparat.com/video/video/embed/videohash/j20o5lt/vt/frame"
     },
     {
       "id": "shwan-sadrghazi",
@@ -162,7 +352,8 @@
       "day": 1,
       "aparat_id": "y41xy61",
       "url": "https://www.aparat.com/v/y41xy61",
-      "source": "پیوند معرفی‌شده برای ویدئوی سخنرانی؛ روز اول بر پایهٔ برنامهٔ منتشرشده"
+      "source": "پیوند معرفی‌شده برای ویدئوی سخنرانی؛ روز اول بر پایهٔ برنامهٔ منتشرشده",
+      "embed_url": "https://www.aparat.com/video/video/embed/videohash/y41xy61/vt/frame"
     },
     {
       "id": "mohammad-ataei",
@@ -173,7 +364,8 @@
       "day": 1,
       "aparat_id": "n03lt14",
       "url": "https://www.aparat.com/v/n03lt14",
-      "source": "پیوند معرفی‌شده برای ویدئوی سخنرانی؛ روز اول بر پایهٔ برنامهٔ منتشرشده"
+      "source": "پیوند معرفی‌شده برای ویدئوی سخنرانی؛ روز اول بر پایهٔ برنامهٔ منتشرشده",
+      "embed_url": "https://www.aparat.com/video/video/embed/videohash/n03lt14/vt/frame"
     }
   ],
   "sources": [
@@ -225,5 +417,417 @@
       "url": "https://payamema.ir/pubfiles/2022/01/final-print-payamema-2209.pdf#page=5",
       "kind": "چاپ"
     }
-  ]
+  ],
+  "people": [
+    {
+      "id": "ali-siamaki",
+      "name": "علی سیامکی",
+      "role": "دبیر علمی همایش و مدیرعامل وقت پایش معدن هوشمند",
+      "source": "https://payamema.ir/payam/articlerelation/62381/",
+      "sessions": [
+        {
+          "id": "opening",
+          "as": "دبیر علمی و سخنران افتتاحیه",
+          "evidence": ""
+        },
+        {
+          "id": "transparency",
+          "as": "دبیر پنل و سخنران",
+          "evidence": "تجربهٔ شرکت‌های معدنی جهان در گزارش‌دهی"
+        }
+      ]
+    },
+    {
+      "id": "amin-shol-sirjani",
+      "name": "امین شول سیرجانی",
+      "role": "دبیر اجرایی همایش",
+      "source": "https://payamema.ir/payam/articlerelation/62423/",
+      "sessions": [
+        {
+          "id": "opening",
+          "as": "دبیر اجرایی و سخنران افتتاحیه",
+          "evidence": ""
+        },
+        {
+          "id": "community",
+          "as": "سخنران",
+          "evidence": "ارتباط مسئولانهٔ صنعت با جامعه؛ مروری بر خطاهای رایج ارتباطی"
+        }
+      ]
+    },
+    {
+      "id": "reza-maknoun",
+      "name": "رضا مکنون",
+      "role": "عضو شورای عالی محیط‌زیست و استاد دانشگاه صنعتی امیرکبیر",
+      "source": "https://www.aparat.com/v/7VSz5",
+      "sessions": [
+        {
+          "id": "keynotes",
+          "as": "سخنران",
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "id": "majid-vafaeifard",
+      "name": "مجید وفایی‌فرد",
+      "role": "مدیر مرکز تحقیقات فرآوری مواد معدنی ایران",
+      "source": "https://www.aparat.com/v/m951i8s",
+      "sessions": [
+        {
+          "id": "keynotes",
+          "as": "سخنران",
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "id": "hamid-zohrabi",
+      "name": "حمید ظهرابی",
+      "role": "مدیرکل محیط‌زیست فارس و معاون اسبق سازمان محیط‌زیست",
+      "source": "https://www.aparat.com/v/a091a48",
+      "sessions": [
+        {
+          "id": "keynotes",
+          "as": "سخنران",
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "id": "shina-ansari",
+      "name": "شینا انصاری",
+      "role": "مدیرکل محیط‌زیست و توسعهٔ پایدار شهرداری تهران",
+      "source": "https://www.aparat.com/v/a86vj62",
+      "sessions": [
+        {
+          "id": "keynotes",
+          "as": "سخنران",
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "id": "azizollah-assari",
+      "name": "عزیزالله عصاری",
+      "role": "مدیرعامل اسبق شرکت سرمایه‌گذاری توسعهٔ معادن و فلزات",
+      "source": "https://www.aparat.com/v/LYihZ",
+      "sessions": [
+        {
+          "id": "keynotes",
+          "as": "سخنران",
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "id": "rana-norouzi",
+      "name": "رعنا نوروزی",
+      "role": "متخصص محیط‌زیست و مدیر توسعهٔ پایدار اداره‌کل محیط‌زیست شهرداری تهران",
+      "source": "https://www.aparat.com/v/3vf41",
+      "sessions": [
+        {
+          "id": "keynotes",
+          "as": "سخنران",
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "id": "ali-soufsetaei",
+      "name": "علی سوفسطایی",
+      "role": "مدیر هوش مصنوعی شرکت Vale",
+      "source": "https://www.aparat.com/v/h71700y",
+      "sessions": [
+        {
+          "id": "keynotes",
+          "as": "سخنران",
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "id": "mohsen-yahyaei",
+      "name": "محسن یحیایی",
+      "role": "استاد دانشگاه کوئینزلند استرالیا",
+      "source": "https://www.aparat.com/v/y72hd39",
+      "sessions": [
+        {
+          "id": "keynotes",
+          "as": "سخنران",
+          "evidence": ""
+        },
+        {
+          "id": "transparency",
+          "as": "سخنران",
+          "evidence": "بررسی چالش‌های شفافیت اطلاعات"
+        }
+      ]
+    },
+    {
+      "id": "hooman-farzami",
+      "name": "هومن فرزامی",
+      "role": "آینده‌پژوه و مدیر پژوهش و نوآوری شرکت نوآفرینان اکسیر",
+      "source": "https://www.aparat.com/v/j20o5lt",
+      "sessions": [
+        {
+          "id": "keynotes",
+          "as": "سخنران",
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "id": "shwan-sadrghazi",
+      "name": "شوان صدرقاضی",
+      "role": "مشاور بین‌المللی نوآوری و توسعه در دانشگاه سازمان ملل",
+      "source": "https://www.aparat.com/v/y41xy61",
+      "sessions": [
+        {
+          "id": "keynotes",
+          "as": "سخنران",
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "id": "mohammad-ataei",
+      "name": "محمد عطایی",
+      "role": "استاد دانشگاه صنعتی شاهرود",
+      "source": "https://www.aparat.com/v/n03lt14",
+      "sessions": [
+        {
+          "id": "keynotes",
+          "as": "سخنران",
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "id": "milad-soleimani",
+      "name": "میلاد سلیمانی",
+      "role": "رئیس دپارتمان هوش فناوری شرکت نوآفرینان اکسیر",
+      "source": "https://payamema.ir/pubfiles/2022/03/%D9%88%DB%8C%DA%98%D9%87-%D9%86%D8%A7%D9%85%D9%87-%D8%AA%D9%88%D8%B3%D8%B9%D9%87_%D9%BE%D8%A7%DB%8C%D8%AF%D8%A7%D8%B1-%D8%AF%D8%B1-%D9%85%D8%B9%D8%A7%D8%AF%D9%86-1400.pdf#page=8",
+      "sessions": [
+        {
+          "id": "transparency",
+          "as": "سخنران",
+          "evidence": "شفافیت و تجارت بر مبنای بلاک‌چین"
+        }
+      ]
+    },
+    {
+      "id": "ehsan-namazizadeh",
+      "name": "احسان نمازی‌زاده",
+      "role": "رئیس اندیشکدهٔ سیاست‌گذاری و مطالعات صنعت و معدن",
+      "source": "https://payamema.ir/pubfiles/2022/03/%D9%88%DB%8C%DA%98%D9%87-%D9%86%D8%A7%D9%85%D9%87-%D8%AA%D9%88%D8%B3%D8%B9%D9%87_%D9%BE%D8%A7%DB%8C%D8%AF%D8%A7%D8%B1-%D8%AF%D8%B1-%D9%85%D8%B9%D8%A7%D8%AF%D9%86-1400.pdf#page=8",
+      "sessions": [
+        {
+          "id": "transparency",
+          "as": "سخنران",
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "id": "hamidreza-mirzadeh",
+      "name": "حمیدرضا میرزاده",
+      "role": "دبیر پنل محیط‌زیست",
+      "source": "https://payamema.ir/pubfiles/2022/03/%D9%88%DB%8C%DA%98%D9%87-%D9%86%D8%A7%D9%85%D9%87-%D8%AA%D9%88%D8%B3%D8%B9%D9%87_%D9%BE%D8%A7%DB%8C%D8%AF%D8%A7%D8%B1-%D8%AF%D8%B1-%D9%85%D8%B9%D8%A7%D8%AF%D9%86-1400.pdf#page=9",
+      "sessions": [
+        {
+          "id": "environment-panel",
+          "as": "دبیر پنل و سخنران",
+          "evidence": "ملاحظاتی دربارهٔ گزارش‌دهی پایداری و حفظ محیط‌زیست"
+        }
+      ]
+    },
+    {
+      "id": "habibollah-fattahi",
+      "name": "حبیب‌الله فتاحی",
+      "role": "کارشناس محیط‌زیست شهرداری تهران",
+      "source": "https://payamema.ir/payam/articlerelation/62506/",
+      "sessions": [
+        {
+          "id": "environment-panel",
+          "as": "سخنران",
+          "evidence": "موانع و مشکلات برای ارتقای وضعیت محیط‌زیستی صنایع؛ وضعیت استانداردهای محیط‌زیستی صنایع؛ گروه‌بندی موضوعی گزارش"
+        }
+      ]
+    },
+    {
+      "id": "mahta-fouladi",
+      "name": "مهتا فولادی",
+      "role": "کارشناس محیط‌زیست و پسماند مرکز تحقیقات فرآوری مواد معدنی ایران",
+      "source": "https://payamema.ir/payam/articlerelation/62506/",
+      "sessions": [
+        {
+          "id": "environment-panel",
+          "as": "سخنران",
+          "evidence": "اهمیت بررسی آلاینده‌های موجود در هوا در توسعهٔ پایدار واحدهای صنعتی و معدن؛ نام کوچک در ویژه‌نامه «مهتا» و در گزارش وب روز دوم «مهتاب» ثبت شده است.؛ تعارض توسعهٔ پایدار و صنایع معدنی؛ نام کوچک در ویژه‌نامه «مهتا» و در گزارش وب «مهتاب» ثبت شده؛ گروه‌بندی موضوعی گزارش"
+        }
+      ]
+    },
+    {
+      "id": "fatemeh-sharifi",
+      "name": "فاطمه شریفی",
+      "role": "نمایندهٔ مس سرچشمهٔ رفسنجان",
+      "source": "https://payamema.ir/pubfiles/2022/03/%D9%88%DB%8C%DA%98%D9%87-%D9%86%D8%A7%D9%85%D9%87-%D8%AA%D9%88%D8%B3%D8%B9%D9%87_%D9%BE%D8%A7%DB%8C%D8%AF%D8%A7%D8%B1-%D8%AF%D8%B1-%D9%85%D8%B9%D8%A7%D8%AF%D9%86-1400.pdf#page=9",
+      "sessions": [
+        {
+          "id": "environment-panel",
+          "as": "سخنران",
+          "evidence": "مجتمع مس سرچشمهٔ رفسنجان در مسیر توسعهٔ پایدار"
+        }
+      ]
+    },
+    {
+      "id": "sina-ghanbarpour",
+      "name": "سینا قنبرپور",
+      "role": "روزنامه‌نگار و دبیر پنل آب",
+      "source": "https://payamema.ir/pubfiles/2022/03/%D9%88%DB%8C%DA%98%D9%87-%D9%86%D8%A7%D9%85%D9%87-%D8%AA%D9%88%D8%B3%D8%B9%D9%87_%D9%BE%D8%A7%DB%8C%D8%AF%D8%A7%D8%B1-%D8%AF%D8%B1-%D9%85%D8%B9%D8%A7%D8%AF%D9%86-1400.pdf#page=11",
+      "sessions": [
+        {
+          "id": "water-panel",
+          "as": "دبیر پنل",
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "id": "reza-hajikarim",
+      "name": "رضا حاجی‌کریم",
+      "role": "عضو هیئت‌مدیرهٔ فدراسیون صنعت آب ایران",
+      "source": "https://payamema.ir/payam/articlerelation/62506/",
+      "sessions": [
+        {
+          "id": "water-panel",
+          "as": "سخنران",
+          "evidence": "فناوری‌های آب در صنایع معدنی؛ بازتخصیص منابع آب در صنایع؛ گروه‌بندی موضوعی گزارش"
+        }
+      ]
+    },
+    {
+      "id": "ali-hajimoradi",
+      "name": "علی حاجی‌مرادی",
+      "role": "کارشناس مدیریت منابع آب",
+      "source": "https://payamema.ir/payam/articlerelation/62506/",
+      "sessions": [
+        {
+          "id": "water-panel",
+          "as": "سخنران",
+          "evidence": "ملاحظاتی دربارهٔ مصرف آب در بخش معدن؛ جانمایی معادن در مناطق کم‌آب؛ گروه‌بندی موضوعی گزارش"
+        }
+      ]
+    },
+    {
+      "id": "behrouz-karimi",
+      "name": "بهروز کریمی",
+      "role": "مدیر آزمایشگاه‌ها، محیط‌زیست و توسعهٔ پایدار مرکز تحقیقات فرآوری مواد معدنی ایران",
+      "source": "https://payamema.ir/pubfiles/2022/03/%D9%88%DB%8C%DA%98%D9%87-%D9%86%D8%A7%D9%85%D9%87-%D8%AA%D9%88%D8%B3%D8%B9%D9%87_%D9%BE%D8%A7%DB%8C%D8%AF%D8%A7%D8%B1-%D8%AF%D8%B1-%D9%85%D8%B9%D8%A7%D8%AF%D9%86-1400.pdf#page=11",
+      "sessions": [
+        {
+          "id": "water-panel",
+          "as": "سخنران",
+          "evidence": "نقش ممیزی آب در توسعهٔ پایدار واحدهای صنعتی و معدنی"
+        }
+      ]
+    },
+    {
+      "id": "amirbijan-yasrebi",
+      "name": "امیربیژن یثربی",
+      "role": "مدیرعامل شرکت صنعتی معادن و فلزات ایده‌پردازان شریف",
+      "source": "https://payamema.ir/pubfiles/2022/03/%D9%88%DB%8C%DA%98%D9%87-%D9%86%D8%A7%D9%85%D9%87-%D8%AA%D9%88%D8%B3%D8%B9%D9%87_%D9%BE%D8%A7%DB%8C%D8%AF%D8%A7%D8%B1-%D8%AF%D8%B1-%D9%85%D8%B9%D8%A7%D8%AF%D9%86-1400.pdf#page=12",
+      "sessions": [
+        {
+          "id": "economy",
+          "as": "دبیر پنل",
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "id": "tayebeh-salehi",
+      "name": "طیبه صالحی",
+      "role": "فعال حوزهٔ پایداری و مدیرعامل شرکت نوآفرینان اکسیر",
+      "source": "https://payamema.ir/pubfiles/2022/03/%D9%88%DB%8C%DA%98%D9%87-%D9%86%D8%A7%D9%85%D9%87-%D8%AA%D9%88%D8%B3%D8%B9%D9%87_%D9%BE%D8%A7%DB%8C%D8%AF%D8%A7%D8%B1-%D8%AF%D8%B1-%D9%85%D8%B9%D8%A7%D8%AF%D9%86-1400.pdf#page=12",
+      "sessions": [
+        {
+          "id": "economy",
+          "as": "سخنران",
+          "evidence": "شهرکاوی و بستن چرخهٔ مواد"
+        }
+      ]
+    },
+    {
+      "id": "aminollah-mousavi",
+      "name": "امین‌اله موسوی",
+      "role": "استاد دانشگاه تربیت مدرس",
+      "source": "https://payamema.ir/pubfiles/2022/03/%D9%88%DB%8C%DA%98%D9%87-%D9%86%D8%A7%D9%85%D9%87-%D8%AA%D9%88%D8%B3%D8%B9%D9%87_%D9%BE%D8%A7%DB%8C%D8%AF%D8%A7%D8%B1-%D8%AF%D8%B1-%D9%85%D8%B9%D8%A7%D8%AF%D9%86-1400.pdf#page=12",
+      "sessions": [
+        {
+          "id": "economy",
+          "as": "سخنران",
+          "evidence": "مدیریت باطله‌ها در معادن روباز"
+        }
+      ]
+    },
+    {
+      "id": "alireza-shojaei",
+      "name": "علیرضا شجاعی",
+      "role": "معاون آموزش سازمان مدیریت صنعتی",
+      "source": "https://payamema.ir/pubfiles/2022/03/%D9%88%DB%8C%DA%98%D9%87-%D9%86%D8%A7%D9%85%D9%87-%D8%AA%D9%88%D8%B3%D8%B9%D9%87_%D9%BE%D8%A7%DB%8C%D8%AF%D8%A7%D8%B1-%D8%AF%D8%B1-%D9%85%D8%B9%D8%A7%D8%AF%D9%86-1400.pdf#page=12",
+      "sessions": [
+        {
+          "id": "economy",
+          "as": "سخنران",
+          "evidence": "بازیگران و بازیگردانان در اقتصاد معدن"
+        }
+      ]
+    },
+    {
+      "id": "mahsa-alibeigi",
+      "name": "مهسا علی‌بیگی",
+      "role": "پژوهشگر مسئولیت اجتماعی شرکتی",
+      "source": "https://payamema.ir/pubfiles/2022/03/%D9%88%DB%8C%DA%98%D9%87-%D9%86%D8%A7%D9%85%D9%87-%D8%AA%D9%88%D8%B3%D8%B9%D9%87_%D9%BE%D8%A7%DB%8C%D8%AF%D8%A7%D8%B1-%D8%AF%D8%B1-%D9%85%D8%B9%D8%A7%D8%AF%D9%86-1400.pdf#page=14",
+      "sessions": [
+        {
+          "id": "community",
+          "as": "دبیر پنل",
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "id": "mina-kamran",
+      "name": "مینا کامران",
+      "role": "مدیر پلتفرم توسعهٔ پایدار روستایی روستاتیش",
+      "source": "https://payamema.ir/pubfiles/2022/03/%D9%88%DB%8C%DA%98%D9%87-%D9%86%D8%A7%D9%85%D9%87-%D8%AA%D9%88%D8%B3%D8%B9%D9%87_%D9%BE%D8%A7%DB%8C%D8%AF%D8%A7%D8%B1-%D8%AF%D8%B1-%D9%85%D8%B9%D8%A7%D8%AF%D9%86-1400.pdf#page=14",
+      "sessions": [
+        {
+          "id": "community",
+          "as": "سخنران",
+          "evidence": "تأثیر پروژه‌های معدنی بر توسعهٔ جوامع محلی"
+        }
+      ]
+    },
+    {
+      "id": "tayebeh-abbaslou",
+      "name": "طیبه عباسلو",
+      "role": "تسهیلگر اجتماعی و پژوهشگر جامعه‌شناسی",
+      "source": "https://payamema.ir/pubfiles/2022/03/%D9%88%DB%8C%DA%98%D9%87-%D9%86%D8%A7%D9%85%D9%87-%D8%AA%D9%88%D8%B3%D8%B9%D9%87_%D9%BE%D8%A7%DB%8C%D8%AF%D8%A7%D8%B1-%D8%AF%D8%B1-%D9%85%D8%B9%D8%A7%D8%AF%D9%86-1400.pdf#page=14",
+      "sessions": [
+        {
+          "id": "community",
+          "as": "سخنران",
+          "evidence": "ارتباط معدن و جامعه؛ مهارت‌های تسهیلگری در جوامع محلی"
+        }
+      ]
+    }
+  ],
+  "person_count": 30,
+  "teaser": {
+    "url": "/kerman-csr/1400/media/teaser.mp4",
+    "kind": "نسخهٔ نمایشی از تیزر اصلی"
+  }
 }

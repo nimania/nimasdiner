@@ -857,5 +857,236 @@
     "صفحهٔ پوسترهای پنل‌ها عنوان «نخستین همایش» دارد، اما پوسترهای پیوندشده بر اساس نشان و مشخصات دوره به دورهٔ دوم مربوط‌اند.",
     "ویژه‌نامهٔ شمارهٔ ۲۷۷۴ در صفحات ۵ و ۶، مباحث دورهٔ ۱۴۰۰ را نیز مرور می‌کند.",
     "پوستر اعلام برنامه به‌تنهایی حضور یا محتوای اظهارات اشخاص را اثبات نمی‌کند."
-  ]
+  ],
+  "gallery": {
+    "path": "/kerman-csr/1402/gallery/",
+    "count": 32,
+    "scope": "edition",
+    "photos": [
+      {
+        "path": "/kerman-csr/1402/gallery/media/1402-4496.webp",
+        "group": "سالن اصلی",
+        "alt": "نمای باز سالن اصلی و پردهٔ ارائه",
+        "width": 1400,
+        "height": 933
+      },
+      {
+        "path": "/kerman-csr/1402/gallery/media/1402-4507.webp",
+        "group": "سالن اصلی",
+        "alt": "نمای کناری حاضران در سالن همایش",
+        "width": 1400,
+        "height": 933
+      },
+      {
+        "path": "/kerman-csr/1402/gallery/media/1402-4514.webp",
+        "group": "سالن اصلی",
+        "alt": "سخنرانی در سالن اصلی و تصویر روی پرده",
+        "width": 1400,
+        "height": 933
+      },
+      {
+        "path": "/kerman-csr/1402/gallery/media/1402-4517.webp",
+        "group": "سالن اصلی",
+        "alt": "سخنران پشت تریبون در سالن اصلی",
+        "width": 1400,
+        "height": 933
+      },
+      {
+        "path": "/kerman-csr/1402/gallery/media/1402-4519.webp",
+        "group": "سالن اصلی",
+        "alt": "نمای سالن و عنوان همایش روی پرده",
+        "width": 1400,
+        "height": 933
+      },
+      {
+        "path": "/kerman-csr/1402/gallery/media/1402-4526.webp",
+        "group": "سالن اصلی",
+        "alt": "نمای باز سخنرانی از راهروی میانی",
+        "width": 1400,
+        "height": 933
+      },
+      {
+        "path": "/kerman-csr/1402/gallery/media/1402-4530.webp",
+        "group": "سالن اصلی",
+        "alt": "نمای روبه‌روی تریبون و پردهٔ سالن",
+        "width": 1400,
+        "height": 933
+      },
+      {
+        "path": "/kerman-csr/1402/gallery/media/1402-4533.webp",
+        "group": "سالن اصلی",
+        "alt": "پرترهٔ آرشیوی در کنار نشان دورهٔ دوم",
+        "width": 1400,
+        "height": 933
+      },
+      {
+        "path": "/kerman-csr/1402/gallery/media/1402-4534.webp",
+        "group": "سالن اصلی",
+        "alt": "اسلاید ارائه روی پردهٔ سالن اصلی",
+        "width": 1400,
+        "height": 933
+      },
+      {
+        "path": "/kerman-csr/1402/gallery/media/1402-4536.webp",
+        "group": "سالن اصلی",
+        "alt": "نمای نزدیک تریبون در سالن همایش",
+        "width": 1400,
+        "height": 933
+      },
+      {
+        "path": "/kerman-csr/1402/gallery/media/1402-4539.webp",
+        "group": "فضای همایش",
+        "alt": "آمدوشد حاضران در فضای ورودی همایش",
+        "width": 1400,
+        "height": 933
+      },
+      {
+        "path": "/kerman-csr/1402/gallery/media/1402-4541.webp",
+        "group": "فضای همایش",
+        "alt": "غرفه‌ها در فضای ورودی همایش",
+        "width": 1400,
+        "height": 933
+      },
+      {
+        "path": "/kerman-csr/1402/gallery/media/1402-4543.webp",
+        "group": "فضای همایش",
+        "alt": "نمای کلی فضای غرفه‌ها و حاضران",
+        "width": 1400,
+        "height": 933
+      },
+      {
+        "path": "/kerman-csr/1402/gallery/media/1402-4555.webp",
+        "group": "نشست‌های تخصصی",
+        "alt": "نمای گستردهٔ میز نشست تخصصی",
+        "width": 1400,
+        "height": 933
+      },
+      {
+        "path": "/kerman-csr/1402/gallery/media/1402-4559.webp",
+        "group": "نشست‌های تخصصی",
+        "alt": "حاضران در دو سوی میز نشست",
+        "width": 1400,
+        "height": 933
+      },
+      {
+        "path": "/kerman-csr/1402/gallery/media/1402-4561.webp",
+        "group": "نشست‌های تخصصی",
+        "alt": "ترکیب میزبانان در میز نشست",
+        "width": 1400,
+        "height": 933
+      },
+      {
+        "path": "/kerman-csr/1402/gallery/media/1402-4564.webp",
+        "group": "نشست‌های تخصصی",
+        "alt": "نمای نزدیک حاضران در صدر میز",
+        "width": 1400,
+        "height": 933
+      },
+      {
+        "path": "/kerman-csr/1402/gallery/media/1402-4566.webp",
+        "group": "نشست‌های تخصصی",
+        "alt": "نمای روبه‌روی سالن نشست تخصصی",
+        "width": 1400,
+        "height": 933
+      },
+      {
+        "path": "/kerman-csr/1402/gallery/media/1402-4570.webp",
+        "group": "نشست‌های تخصصی",
+        "alt": "لحظه‌ای از گفت‌وگو در میز تخصصی",
+        "width": 1400,
+        "height": 933
+      },
+      {
+        "path": "/kerman-csr/1402/gallery/media/1402-4573.webp",
+        "group": "نشست‌های تخصصی",
+        "alt": "نمای طولی اتاق و حاضران نشست",
+        "width": 1400,
+        "height": 933
+      },
+      {
+        "path": "/kerman-csr/1402/gallery/media/1402-4574.webp",
+        "group": "نشست‌های تخصصی",
+        "alt": "دید حاضران به میز سخنرانان",
+        "width": 1400,
+        "height": 933
+      },
+      {
+        "path": "/kerman-csr/1402/gallery/media/1402-4577.webp",
+        "group": "نشست‌های تخصصی",
+        "alt": "نمای روبه‌روی میز تخصصی در هنگام ارائه",
+        "width": 1400,
+        "height": 933
+      },
+      {
+        "path": "/kerman-csr/1402/gallery/media/1402-4579.webp",
+        "group": "نشست‌های تخصصی",
+        "alt": "نمای کلی چیدمان اتاق نشست",
+        "width": 1400,
+        "height": 933
+      },
+      {
+        "path": "/kerman-csr/1402/gallery/media/1402-4582.webp",
+        "group": "نشست‌های تخصصی",
+        "alt": "نمای نزدیک گفت‌وگو در صدر میز",
+        "width": 1400,
+        "height": 933
+      },
+      {
+        "path": "/kerman-csr/1402/gallery/media/1402-4588.webp",
+        "group": "نشست‌های تخصصی",
+        "alt": "اعضای نشست در دو سوی میز",
+        "width": 1400,
+        "height": 933
+      },
+      {
+        "path": "/kerman-csr/1402/gallery/media/1402-4597.webp",
+        "group": "نشست‌های تخصصی",
+        "alt": "گفت‌وگو در کنار نشان پنل تخصصی",
+        "width": 1400,
+        "height": 933
+      },
+      {
+        "path": "/kerman-csr/1402/gallery/media/1402-4600.webp",
+        "group": "نشست‌های تخصصی",
+        "alt": "نمای حاضران و تصویربرداری نشست",
+        "width": 1400,
+        "height": 933
+      },
+      {
+        "path": "/kerman-csr/1402/gallery/media/1402-4602.webp",
+        "group": "نشست‌های تخصصی",
+        "alt": "نمای نزدیک ارائه در نشست تخصصی",
+        "width": 1400,
+        "height": 933
+      },
+      {
+        "path": "/kerman-csr/1402/gallery/media/1402-4608.webp",
+        "group": "نشست‌های تخصصی",
+        "alt": "نمای گستردهٔ حاضران در نشست",
+        "width": 1400,
+        "height": 933
+      },
+      {
+        "path": "/kerman-csr/1402/gallery/media/1402-4609.webp",
+        "group": "نشست‌های تخصصی",
+        "alt": "گفت‌وگو در میز نشست تخصصی",
+        "width": 1400,
+        "height": 933
+      },
+      {
+        "path": "/kerman-csr/1402/gallery/media/1402-4617.webp",
+        "group": "نشست‌های تخصصی",
+        "alt": "نمای گوشهٔ سالن از میز تخصصی",
+        "width": 1400,
+        "height": 933
+      },
+      {
+        "path": "/kerman-csr/1402/gallery/media/1402-4627.webp",
+        "group": "نشست‌های تخصصی",
+        "alt": "نمای روبه‌روی حاضران در میز تخصصی",
+        "width": 1400,
+        "height": 933
+      }
+    ]
+  }
 }
