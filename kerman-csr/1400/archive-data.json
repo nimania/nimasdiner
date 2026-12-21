@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "edition": 1,
+  "year": 1400,
+  "title": "نخستین همایش توسعهٔ پایدار در معادن و صنایع معدنی ایران",
+  "dates": "۲۸ و ۲۹ دی ۱۴۰۰",
+  "date_evidence": "ویژه‌نامهٔ دورهٔ اول، صفحهٔ ۱؛ متن پیش‌خبر در رقم روز با تاریخ چاپ و ویژه‌نامه ناسازگار است.",
+  "venue": "دانشگاه صنعتی امیرکبیر، تهران؛ حضوری و مجازی",
+  "organizers": [
+    "روزنامه پیام ما",
+    "شرکت پایش معدن هوشمند"
+  ],
+  "sessions": [
+    {
+      "id": "opening",
+      "day": 1,
+      "title": "افتتاحیه و سخنرانی‌ها",
+      "roles": [
+        {
+          "name": "علی سیامکی",
+          "role": "دبیر علمی"
+        },
+        {
+          "name": "امین شول سیرجانی",
+          "role": "دبیر اجرایی"
+        }
+      ],
+      "talk_ids": [
+        "reza-maknoun",
+        "majid-vafaeifard",
+        "hamid-zohrabi",
+        "shina-ansari",
+        "azizollah-assari",
+        "rana-norouzi",
+        "ali-soufsetaei",
+        "mohsen-yahyaei",
+        "hooman-farzami",
+        "shwan-sadrghazi",
+        "mohammad-ataei"
+      ],
+      "evidence": "پیش‌خبر، گزارش روز اول و فهرست ویدئوها"
+    },
+    {
+      "id": "environment-panel",
+      "day": 2,
+      "title": "پنل محیط‌زیست",
+      "evidence": "گزارش روز دوم"
+    },
+    {
+      "id": "water-panel",
+      "day": 2,
+      "title": "پنل آب",
+      "evidence": "گزارش روز دوم"
+    }
+  ],
+  "talks": [
+    {
+      "id": "reza-maknoun",
+      "speaker": "رضا مکنون",
+      "topic": "حکمرانی محیط‌زیست و معدن",
+      "duration": "39:54",
+      "track": "محیط‌زیست و حکمرانی",
+      "day": 1,
+      "aparat_id": "7VSz5",
+      "url": "https://www.aparat.com/v/7VSz5",
+      "source": "پیوند معرفی‌شده برای ویدئوی سخنرانی؛ روز اول بر پایهٔ برنامهٔ منتشرشده"
+    },
+    {
+      "id": "majid-vafaeifard",
+      "speaker": "مجید وفایی‌فرد",
+      "topic": "فرآوری مواد معدنی و توسعهٔ پایدار",
+      "duration": "35:20",
+      "track": "فناوری و صنعت",
+      "day": 1,
+      "aparat_id": "m951i8s",
+      "url": "https://www.aparat.com/v/m951i8s",
+      "source": "پیوند معرفی‌شده برای ویدئوی سخنرانی؛ روز اول بر پایهٔ برنامهٔ منتشرشده"
+    },
+    {
+      "id": "hamid-zohrabi",
+      "speaker": "حمید ظهرابی",
+      "topic": "تعارض معدن‌کاوی و محیط‌زیست",
+      "duration": "33:11",
+      "track": "محیط‌زیست و حکمرانی",
+      "day": 1,
+      "aparat_id": "a091a48",
+      "url": "https://www.aparat.com/v/a091a48",
+      "source": "پیوند معرفی‌شده برای ویدئوی سخنرانی؛ روز اول بر پایهٔ برنامهٔ منتشرشده"
+    },
+    {
+      "id": "shina-ansari",
+      "speaker": "شینا انصاری",
+      "topic": "تعارض معدن‌کاوی و محیط‌زیست",
+      "duration": "19:40",
+      "track": "محیط‌زیست و حکمرانی",
+      "day": 1,
+      "aparat_id": "a86vj62",
+      "url": "https://www.aparat.com/v/a86vj62",
+      "source": "پیوند معرفی‌شده برای ویدئوی سخنرانی؛ روز اول بر پایهٔ برنامهٔ منتشرشده"
+    },
+    {
+      "id": "azizollah-assari",
+      "speaker": "عزیزالله عصاری",
+      "topic": "فناوری‌های پیشرفته در معادن",
+      "duration": "20:34",
+      "track": "فناوری و صنعت",
+      "day": 1,
+      "aparat_id": "LYihZ",
+      "url": "https://www.aparat.com/v/LYihZ",
+      "source": "پیوند معرفی‌شده برای ویدئوی سخنرانی؛ روز اول بر پایهٔ برنامهٔ منتشرشده"
+    },
+    {
+      "id": "rana-norouzi",
+      "speaker": "رعنا نوروزی",
+      "topic": "بازسازی اکوسیستم‌ها و کاهش انتشار کربن",
+      "duration": "20:25",
+      "track": "محیط‌زیست و حکمرانی",
+      "day": 1,
+      "aparat_id": "3vf41",
+      "url": "https://www.aparat.com/v/3vf41",
+      "source": "پیوند معرفی‌شده برای ویدئوی سخنرانی؛ روز اول بر پایهٔ برنامهٔ منتشرشده"
+    },
+    {
+      "id": "ali-soufsetaei",
+      "speaker": "علی سوفسطایی",
+      "topic": "کاربرد هوش مصنوعی در کاهش انتشار معادن روباز",
+      "duration": "25:29",
+      "track": "فناوری و صنعت",
+      "day": 1,
+      "aparat_id": "h71700y",
+      "url": "https://www.aparat.com/v/h71700y",
+      "source": "پیوند معرفی‌شده برای ویدئوی سخنرانی؛ روز اول بر پایهٔ برنامهٔ منتشرشده"
+    },
+    {
+      "id": "mohsen-yahyaei",
+      "speaker": "محسن یحیایی",
+      "topic": "تفکر سیستمی در توسعهٔ پایدار",
+      "duration": "25:03",
+      "track": "ارزیابی و نوآوری",
+      "day": 1,
+      "aparat_id": "y72hd39",
+      "url": "https://www.aparat.com/v/y72hd39",
+      "source": "پیوند معرفی‌شده برای ویدئوی سخنرانی؛ روز اول بر پایهٔ برنامهٔ منتشرشده"
+    },
+    {
+      "id": "hooman-farzami",
+      "speaker": "هومن فرزامی",
+      "topic": "آیندهٔ معادن و صنایع فلزی",
+      "duration": "27:07",
+      "track": "فناوری و صنعت",
+      "day": 1,
+      "aparat_id": "j20o5lt",
+      "url": "https://www.aparat.com/v/j20o5lt",
+      "source": "پیوند معرفی‌شده برای ویدئوی سخنرانی؛ روز اول بر پایهٔ برنامهٔ منتشرشده"
+    },
+    {
+      "id": "shwan-sadrghazi",
+      "speaker": "شوان صدرقاضی",
+      "topic": "نوآوری برای توسعهٔ پایدار",
+      "duration": "22:23",
+      "track": "ارزیابی و نوآوری",
+      "day": 1,
+      "aparat_id": "y41xy61",
+      "url": "https://www.aparat.com/v/y41xy61",
+      "source": "پیوند معرفی‌شده برای ویدئوی سخنرانی؛ روز اول بر پایهٔ برنامهٔ منتشرشده"
+    },
+    {
+      "id": "mohammad-ataei",
+      "speaker": "محمد عطایی",
+      "topic": "روش‌های ارزیابی توسعهٔ پایدار در معادن",
+      "duration": "30:09",
+      "track": "ارزیابی و نوآوری",
+      "day": 1,
+      "aparat_id": "n03lt14",
+      "url": "https://www.aparat.com/v/n03lt14",
+      "source": "پیوند معرفی‌شده برای ویدئوی سخنرانی؛ روز اول بر پایهٔ برنامهٔ منتشرشده"
+    }
+  ],
+  "sources": [
+    {
+      "id": "special",
+      "title": "ویژه‌نامهٔ دورهٔ اول",
+      "url": "https://payamema.ir/payam/articlerelation/65195/",
+      "kind": "ویژه‌نامه"
+    },
+    {
+      "id": "special-pdf",
+      "title": "ویژه‌نامهٔ کامل دورهٔ اول (PDF)",
+      "url": "https://payamema.ir/pubfiles/2022/03/%D9%88%DB%8C%DA%98%D9%87-%D9%86%D8%A7%D9%85%D9%87-%D8%AA%D9%88%D8%B3%D8%B9%D9%87_%D9%BE%D8%A7%DB%8C%D8%AF%D8%A7%D8%B1-%D8%AF%D8%B1-%D9%85%D8%B9%D8%A7%D8%AF%D9%86-1400.pdf",
+      "kind": "PDF"
+    },
+    {
+      "id": "preview",
+      "title": "هم‌اندیشی پژوهشگران دربارهٔ نسبت توسعهٔ پایدار و معدن‌کاری",
+      "url": "https://payamema.ir/payam/articlerelation/62381/",
+      "kind": "معرفی و برنامه"
+    },
+    {
+      "id": "print-2207",
+      "title": "شمارهٔ ۲۲۰۷، صفحهٔ ۵",
+      "url": "https://payamema.ir/pubfiles/2022/01/final-print-payamema-2207.pdf#page=5",
+      "kind": "چاپ"
+    },
+    {
+      "id": "day-1",
+      "title": "محیط‌زیست مغلوب معدن‌کاری ناپایدار",
+      "url": "https://payamema.ir/payam/articlerelation/62423/",
+      "kind": "گزارش روز اول"
+    },
+    {
+      "id": "print-2208",
+      "title": "شمارهٔ ۲۲۰۸، صفحهٔ ۵",
+      "url": "https://payamema.ir/pubfiles/2022/01/final-print-payamma-2208-.pdf#page=5",
+      "kind": "چاپ"
+    },
+    {
+      "id": "day-2",
+      "title": "لزوم بازتخصیص منابع آب در بخش صنعت و معدن",
+      "url": "https://payamema.ir/payam/articlerelation/62506/",
+      "kind": "گزارش روز دوم"
+    },
+    {
+      "id": "print-2209",
+      "title": "شمارهٔ ۲۲۰۹، صفحهٔ ۵",
+      "url": "https://payamema.ir/pubfiles/2022/01/final-print-payamema-2209.pdf#page=5",
+      "kind": "چاپ"
+    }
+  ]
+}
