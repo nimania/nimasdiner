@@ -327,6 +327,13 @@ function renderMenu(){
  const m=d.menuBoard||{};
  const groups=[];A(m.items).forEach(i=>{if(!groups.includes(i.group))groups.push(i.group)});
  let s='<div class="heading"><div><h2>منو و بازدید</h2><p>آنچه روی منو و در سالن هست، پیش از هر تحلیل.</p></div></div>';
+ const catalog=d.burgerCatalog;
+ if(catalog && A(catalog.items).length){
+  s+='<section class="box"><h3>برگرها | پیش‌نویس منو</h3><p class="small muted">'+H(catalog.note)+'</p>'
+   +'<div class="table-scroll"><table><thead><tr><th>ردیف</th><th>نام برگر</th><th>نام انگلیسی</th></tr></thead><tbody>'
+   +A(catalog.items).map(i=>'<tr><td>'+H(Number(i.order).toLocaleString("fa-IR"))+'</td><td>'+H(i.fa)+'</td><td dir="ltr">'+H(i.en)+'</td></tr>').join('')
+   +'</tbody></table></div></section>';
+ }
  s+='<section class="box"><h3>منوی فعلی</h3><p class="small muted">'+H(m.source||"")+'</p>';
  for(const g of groups){
   s+='<div class="phase"><div><h3>'+H(g)+'</h3></div></div>'
