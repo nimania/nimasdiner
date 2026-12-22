@@ -355,7 +355,7 @@ const out=path.join(root,"site-dist");
 fs.rmSync(out,{recursive:true,force:true});
 fs.mkdirSync(out,{recursive:true});
 for(const file of ["site-global.css","download.html","privacy.html","style.css","app.js","site-v2.css","site-v2.js","article-calculators.js","persian-digits.js","journal.mjs","journal-model.mjs",".nojekyll"]){fs.copyFileSync(path.join(root,file),path.join(out,file));}
-for(const dir of ["assets","consulting","advisor","app","investment","sarvino","mermaid","menu-lab","kerman-csr"]){fs.cpSync(path.join(root,dir),path.join(out,dir),{recursive:true});}
+for(const dir of ["assets","consulting","advisor","app","investment","sarvino","mermaid","menu-lab","kerman-csr","kerman"]){fs.cpSync(path.join(root,dir),path.join(out,dir),{recursive:true});}
 const data=JSON.parse(fs.readFileSync(path.join(root,"content/catalog.json"),"utf8"));
 data.bookPricing=JSON.parse(fs.readFileSync(path.join(root,"content/book-pricing.json"),"utf8"));
 data.bookSamples=JSON.parse(fs.readFileSync(path.join(root,"content/book-samples.json"),"utf8"));
@@ -416,7 +416,7 @@ function finishHTML(dir){
   if(path.relative(out,full).startsWith("sarvino"+path.sep))continue;
   // Client project desks keep their own shell and stay out of site navigation,
   // but still receive the shared Persian numeral localization below.
-  const clientDesk=["mermaid","kerman-csr"].some(d=>path.relative(out,full).startsWith(d+path.sep));
+  const clientDesk=["mermaid","kerman-csr","kerman"].some(d=>path.relative(out,full).startsWith(d+path.sep));
   let html=fs.readFileSync(full,"utf8");
   if(!clientDesk){
    const stylesheet='<link rel="stylesheet" href="/nimasdiner/site-global.css">';
