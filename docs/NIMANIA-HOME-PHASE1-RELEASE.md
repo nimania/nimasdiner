@@ -4,7 +4,7 @@
 
 ## Scope and evidence before preparation
 
-- Owner approved the V3 visual design and asked to put it on the homepage (Sentinel_88c5859aca1c8191841ea9fe077bd429). Prior explicit instruction: preserve SEO with real HTTP redirects for any later migration. This does not constitute a waiver of the SEO release gates.
+- Owner approved the V3 visual design and asked to put it on the homepage (25 December 2026). Prior explicit instruction: preserve SEO with real HTTP redirects for any later migration. This does not constitute a waiver of the SEO release gates.
 - Current live check: 2026-12-24 22:25 UTC, `https://nimania.net/` HTTP 200 (GitHub Pages), `https://nimania.net/diner/` HTTP 404. DNS/registrar unchanged. Domain renewal receipt remains unverified.
 - Recorded production preflight base `main`: `c32cd05f73a51b69e8b1e063541b064a962a2952`. Approved V3 preview: `ef15ebe762ac089532de43efe1417bf5789e9823`.
 - Locally generated V3 retains 500 old HTML routes and 272 existing sitemap URL entries, checks 17 internal home references and 107 Diner references, retains root Google verification, legacy `#get-book` links and a self-canonical (and new Diner self-canonical).
