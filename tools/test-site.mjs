@@ -708,3 +708,17 @@ assert.match(kuhbarPage,/data:font\/woff;base64,d09GRg/);
 assert.match(kuhbarPage,/id="entry"/);
 assert.match(read("sitemap.xml"),/https:\/\/nimania\.net\/kuhbar\/<\/loc>/);
 assert.ok(JSON.parse(read("search-index.json")).some(x=>x.url==="/kuhbar/"));
+
+// QR demo is opt-in by exact URL only; it must never enter navigation, the search index or sitemap.
+const qrDemo=read("diner/menu/mermaid/index.html");
+assert.match(qrDemo,/<meta name="robots" content="noindex,nofollow,noarchive">/);
+assert.match(qrDemo,/<link rel="canonical" href="https:\/\/nimania\.net\/diner\/menu\/mermaid\/">/);
+assert.match(qrDemo,/این یک نمونهٔ آزمایشی است، نه منوی رسمی یا امکان سفارش/);
+assert.match(qrDemo,/src="\/persian-digits\.js"/);
+assert.match(qrDemo,/data-branch="tajrish"/);
+assert.match(qrDemo,/data-branch="daneshjoo"/);
+assert.doesNotMatch(qrDemo,/diner-global-nav|aria-label="ناوبری اصلی"/);
+assert.doesNotMatch(read("sitemap.xml"),/\/diner\/menu\/mermaid\//);
+assert.ok(!JSON.parse(read("search-index.json")).some(x=>x.url==="/diner/menu/mermaid/"));
+assert.doesNotMatch(read("index.html"),/\/diner\/menu\/mermaid\//);
+console.log("Unlisted Mermaid QR demo route and isolation passed.");
