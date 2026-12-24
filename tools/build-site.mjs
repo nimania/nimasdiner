@@ -342,6 +342,7 @@ function renderSite(data, editorial = {articles: []}, keywordMap = {targets: {}}
   pages.push({path:"kuhbar/index.html",content:fs.readFileSync(new URL("../kuhbar/index.html",import.meta.url),"utf8"),index:true,title:"کوهبار | آزمایش آنلاین فونت فارسی",description:"فونت فارسی نمایشی کوهبار را آنلاین با رنگ و اندازه دلخواه امتحان کنید.",lastmod:"2026-12-20",searchText:"فونت فارسی تایپوگرافی کوهبار تایپ پوستر بسته‌بندی"});
   // Owner-approved unlisted QR demonstration: no public navigation or search/sitemap entry.
   pages.push({path:"diner/menu/mermaid/index.html",content:fs.readFileSync(new URL("../diner/menu/mermaid/index.html",import.meta.url),"utf8"),index:false});
+  for(const branch of ["tajrish","daneshjoo"]){pages.push({path:`diner/menu/mermaid/${branch}/index.html`,content:fs.readFileSync(new URL(`../diner/menu/mermaid/${branch}/index.html`,import.meta.url),"utf8"),index:false});}
   const indexed=pages.filter(x=>x.index);
   const searchIndex=indexed.map(x=>({title:x.title,description:x.description,url:BASE+x.path.replace(/index\.html$/,""),body:x.searchText||""}));
   const sitemap=`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexed.map(x=>`  <url><loc>${esc(ORIGIN+"/"+x.path.replace(/index\.html$/,""))}</loc><lastmod>${esc(x.lastmod||BUILD_DATE)}</lastmod></url>`).join("\n")}\n</urlset>\n`;
@@ -419,7 +420,7 @@ function finishHTML(dir){
   // Client project desks keep their own shell and stay out of site navigation,
   // but still receive the shared Persian numeral localization below.
   const clientDesk=["mermaid","kerman-csr","kerman"].some(d=>path.relative(out,full).startsWith(d+path.sep))
-    || path.relative(out,full)===path.join("diner","menu","mermaid","index.html");
+    || path.relative(out,full).startsWith(path.join("diner","menu","mermaid")+path.sep);
   let html=fs.readFileSync(full,"utf8");
   if(!clientDesk){
    const stylesheet='<link rel="stylesheet" href="/nimasdiner/site-global.css">';
