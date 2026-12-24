@@ -24,3 +24,7 @@ for(const [page,html] of [['root',root],['diner',diner]]){
  console.log(page+': '+refs.length+' internal paths verified');
 }
 console.log('Preview: personal-brand title, separate Diner entry, canonical, sitemap, legacy anchors, and local navigation passed.');
+assert.match(root,/Estedad-Variable\.ttf/);
+assert.ok(fs.existsSync(path.join(dist,'assets/Estedad-OFL.txt')));
+assert.doesNotMatch(root,/مطالعه و مشاهده|کارهایی بیرون از تحریریه|از دفتر کار و آرشیو/);
+console.log('Simplified front page and new licensed typeface verified.');
