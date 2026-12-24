@@ -715,10 +715,21 @@ assert.match(qrDemo,/<meta name="robots" content="noindex,nofollow,noarchive">/)
 assert.match(qrDemo,/<link rel="canonical" href="https:\/\/nimania\.net\/diner\/menu\/mermaid\/">/);
 assert.match(qrDemo,/این یک نمونهٔ آزمایشی است، نه منوی رسمی یا امکان سفارش/);
 assert.match(qrDemo,/src="\/persian-digits\.js"/);
-assert.match(qrDemo,/data-branch="tajrish"/);
-assert.match(qrDemo,/data-branch="daneshjoo"/);
+assert.match(qrDemo,/data-menu="tajrish"/);
+assert.match(qrDemo,/data-menu="daneshjoo"/);
+assert.match(qrDemo,/searchParams.get\('branch'\)/);
+for (const branch of ["tajrish","daneshjoo"]) {
+  const page=read(`diner/menu/mermaid/${branch}/index.html`);
+  assert.match(page,/<meta name="robots" content="noindex,nofollow,noarchive">/);
+  assert.ok(page.includes(`href="https://nimania.net/diner/menu/mermaid/${branch}/"`));
+  assert.ok(page.includes(`data-menu="${branch}"`));
+  assert.equal((page.match(/class="dish"/g)||[]).length,9);
+  assert.doesNotMatch(page,/class="branch"|data-branch=|انتخاب شعبه|diner-global-nav|aria-label="ناوبری اصلی"/);
+  assert.ok(!page.includes(`data-menu="${branch==="tajrish"?"daneshjoo":"tajrish"}"`));
+  assert.match(page,/src="\/persian-digits\.js"/);
+}
 assert.doesNotMatch(qrDemo,/diner-global-nav|aria-label="ناوبری اصلی"/);
 assert.doesNotMatch(read("sitemap.xml"),/\/diner\/menu\/mermaid\//);
-assert.ok(!JSON.parse(read("search-index.json")).some(x=>x.url==="/diner/menu/mermaid/"));
+assert.ok(!JSON.parse(read("search-index.json")).some(x=>x.url.startsWith("/diner/menu/mermaid/")));
 assert.doesNotMatch(read("index.html"),/\/diner\/menu\/mermaid\//);
 console.log("Unlisted Mermaid QR demo route and isolation passed.");
