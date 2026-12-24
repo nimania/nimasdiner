@@ -1,0 +1,26 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+const dist=path.resolve('site-dist');
+const read=p=>fs.readFileSync(path.join(dist,p),'utf8');
+const root=read('index.html'), diner=read('diner/index.html');
+assert.match(root,/<title>نیما افشارنادری \| روزنامه‌نگار و تحلیلگر رفتار و استراتژی<\/title>/);
+assert.match(root,/rel="canonical" href="https:\/\/nimania\.net\/"/);
+assert.match(diner,/rel="canonical" href="https:\/\/nimania\.net\/diner\/"/);
+assert.match(diner,/رستوران را با <em>عدد و سیستم<\/em>/);
+assert.match(diner,/class="hero-shelf"/);
+for(const id of ['main','get-book','author','inside'])assert.match(root,new RegExp('id="'+id+'"'));
+assert.equal((root.match(/<h1>/g)||[]).length,1);
+for(const p of ['/diner/','/library/','/consultation/','/media/','/jan-kalam/','/jan-e-majara/','/noktehaye-nima/','/photography/'])assert.ok(root.includes('href="'+p+'"'));
+const sitemap=read('sitemap.xml');
+for(const u of ['https://nimania.net/','https://nimania.net/diner/','https://nimania.net/library/','https://nimania.net/consultation/'])assert.ok(sitemap.includes('<loc>'+u+'</loc>'));
+assert.ok(!sitemap.includes('https://nimania.net/diner/menu/mermaid/'));
+for(const [page,html] of [['root',root],['diner',diner]]){
+ const refs=[...html.matchAll(/(?:href|src)="(\/[^"]*)"/g)].map(m=>m[1]).filter(x=>!x.startsWith('//'));
+ for(const ref of refs){
+  const p=ref.split(/[?#]/)[0];const local=path.join(dist,p,p.endsWith('/')?'index.html':'');
+  assert.ok(fs.existsSync(local),page+' missing local target '+ref);
+ }
+ console.log(page+': '+refs.length+' internal paths verified');
+}
+console.log('Preview: personal-brand title, separate Diner entry, canonical, sitemap, legacy anchors, and local navigation passed.');
