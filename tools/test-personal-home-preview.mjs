@@ -28,3 +28,7 @@ assert.match(root,/Estedad-Variable\.ttf/);
 assert.ok(fs.existsSync(path.join(dist,'assets/Estedad-OFL.txt')));
 assert.doesNotMatch(root,/مطالعه و مشاهده|کارهایی بیرون از تحریریه|از دفتر کار و آرشیو/);
 console.log('Simplified front page and new licensed typeface verified.');
+assert.match(root,/class="n-diner-strip" id="get-book"/);
+assert.equal((root.match(/id="get-book"/g)||[]).length,1);
+assert.match(root,/href="\/diner\/">ورود به نیما داینر/);
+console.log('Compact Diner, library and consultation entry verified.');
