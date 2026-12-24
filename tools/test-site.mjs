@@ -7,7 +7,7 @@ import path from "node:path";
 
 const dist=path.join(process.cwd(),"site-dist");
 const read=p=>fs.readFileSync(path.join(dist,p),"utf8");
-const mustExist=["index.html","get-book/index.html","library/index.html","library/01/index.html","library/02/index.html","library/03/index.html","magazine/index.html","magazine/01/index.html","guides/index.html","guides/food-cost/index.html","guides/menu-engineering/index.html","guides/restaurant-permits/index.html","tools/index.html","services/index.html","consultation/index.html","consulting/index.html","app/index.html","robots.txt","sitemap.xml","search-index.json"];
+const mustExist=["index.html","diner/index.html","get-book/index.html","library/index.html","library/01/index.html","library/02/index.html","library/03/index.html","magazine/index.html","magazine/01/index.html","guides/index.html","guides/food-cost/index.html","guides/menu-engineering/index.html","guides/restaurant-permits/index.html","tools/index.html","services/index.html","consultation/index.html","consulting/index.html","app/index.html","robots.txt","sitemap.xml","search-index.json"];
 for(const p of mustExist){assert.ok(fs.existsSync(path.join(dist,p)),p+" missing");}
 
 for(const p of ["media/index.html","jan-kalam/index.html"]){assert.ok(fs.existsSync(path.join(dist,p)),p+" missing");}
@@ -22,7 +22,7 @@ assert.match(janKalamHub,/rel="canonical" href="https:\/\/nimania\.net\/jan-kala
 assert.match(read("sitemap.xml"),/https:\/\/nimania\.net\/media\//);
 assert.match(read("sitemap.xml"),/https:\/\/nimania\.net\/jan-kalam\//);
 assert.ok(!fs.existsSync(path.join(dist,"jan-kalam/merchandise/index.html")),"Unverified draft must not publish");
-assert.match(read("index.html"),/href="\/media\/"/,"Diner must expose a restrained link to personal works");
+assert.match(read("diner/index.html"),/href="\/media\/"/,"Diner must expose a restrained link to personal works");
 console.log("Personal media archive routes, draft exclusion, canonical, sitemap and Diner footer passed");
 
 const mediaLaunchRoutes=[
@@ -182,7 +182,7 @@ for(const p of mustExist.filter(x=>x.endsWith("index.html")&&!x.startsWith("app/
 }
 const extraPages=["reading/index.html","reading/news/index.html","reading/analysis/index.html","reading/restaurant-technology-connected-2026/index.html","reading/menu-trends-value-comfort-2026/index.html","reading/why-top-selling-menu-items-may-not-be-profitable/index.html","about/index.html","feed.xml","guides/restaurant-management/index.html","guides/menu-pricing/index.html","guides/restaurant-profit/index.html"];
 for(const p of extraPages)assert.ok(fs.existsSync(path.join(dist,p)),"Editorial/SEO page missing: "+p);
-assert.match(read("index.html"),/href="\/reading\//,"reading link missing in homepage");
+assert.match(read("diner/index.html"),/href="\/reading\//,"reading link missing in homepage");
 assert.match(read("reading/index.html"),/رادار صنعت/,"reading archive missing");
 assert.match(read("reading/restaurant-technology-connected-2026/index.html"),/۲۰۲۶-۱۱-۰۵|2026-11-05/,"news source date must be visible");
 assert.match(read("reading/restaurant-technology-connected-2026/index.html"),/restaurant\.org/,"official source link missing");
@@ -201,7 +201,7 @@ console.log("Editorial tests passed:",extraPages.length,"additional pages,",mapp
 const reviews=JSON.parse(fs.readFileSync(path.join(process.cwd(),"content/reviews.json"),"utf8"));
 assert.ok(fs.existsSync(path.join(dist,"reviews/index.html")),"Reviews archive must exist");
 assert.match(read("reviews/index.html"),/نقدهای نیما/,"Archive title missing");
-assert.match(read("index.html"),/href="\/reviews\//,"Review link missing on homepage");
+assert.match(read("diner/index.html"),/href="\/reviews\//,"Review link missing on homepage");
 if(!reviews.reviews.some(r=>r.status==="published")){
   assert.match(read("reviews/index.html"),/noindex,follow/,"Unpopulated archive must not be indexed");
   assert.doesNotMatch(read("sitemap.xml"),/\/reviews\//,"Empty archive should not enter sitemap");
@@ -348,7 +348,7 @@ assert.match(brandView,/۴ مطلب منتشرشده/,"Brand article counts must
 assert.match(brandView,/href="\/reading\/brands\/starbucks\/"/,"Internal URLs must remain ASCII and stable");
 const liveArticle=read("reading/starbucks-closed-stores-barista-training-lesson/index.html");
 assert.match(liveArticle,/<time datetime="2026-11-16">۲۰۲۶-۱۱-۱۶<\/time>/,"Visible article dates should be Persian while ISO datetime remains machine-readable");
-for(const page of ["index.html","reading/index.html","reading/brand-lessons/index.html","reading/brands/starbucks/index.html","tools/index.html","consultation/index.html","app/index.html"]){
+for(const page of ["index.html","diner/index.html","reading/index.html","reading/brand-lessons/index.html","reading/brands/starbucks/index.html","tools/index.html","consultation/index.html","app/index.html"]){
   const html=read(page);
   assert.match(html,/<script defer src="\/persian-digits\.js"><\/script>/,"Missing live number localization on "+page);
 }
@@ -442,6 +442,7 @@ console.log("Standalone tools and consultations checked:",standaloneTools.length
 
 assert.match(read("index.html"), /https:\/\/nimania\.net/);
 assert.doesNotMatch(read("index.html"), /["\']\/nimasdiner\//);
+assert.doesNotMatch(read("diner/index.html"), /["\']\/nimasdiner\//);
 
 const bookPrices=JSON.parse(fs.readFileSync(path.join(process.cwd(),"content/book-pricing.json"),"utf8"));
 assert.equal(bookPrices.single.print,1000000);
@@ -477,7 +478,7 @@ for(const n of ["01","02","03","04","05"]){
  assert.match(detail,/چه چیزی به دست می‌آورید/);
 }
 
-const bookingActions=read("index.html");
+const bookingActions=read("diner/index.html");
 assert.match(bookingActions,/class="header-actions"[^>]*><a class="get-link" href="\/library\/">سفارش کتاب<\/a><a class="get-link get-link-consultation" href="\/consultation\/">درخواست مشاوره<\/a>/,"Both booking buttons must appear in the global header");
 assert.match(read("library/index.html"),/get-link-consultation" href="\/consultation\/"/,"Consultation button should appear on library page as well");
 const consultation=read("consultation/index.html");
@@ -498,10 +499,10 @@ for(const deny of [/ChatGPT/i, /\bAI\b/i, /افزایش فروش تضمینی/])
 }
 
 // Primary navigation: the CTAs remain while two menu entries are hidden.
-const topNav=read("index.html").split('<nav class="nav"')[1]?.split("</nav>")[0];
+const topNav=read("diner/index.html").split('<nav class="nav"')[1]?.split("</nav>")[0];
 assert.ok(topNav,"Primary top navigation must exist");
 assert.ok(!topNav.includes("مشاورهٔ ۹۰ دقیقه‌ای")&&!topNav.includes("مجله داینر"),"Keep consultation and magazine out of the primary menu");
-assert.ok(read("index.html").includes('class="get-link get-link-consultation" href="/consultation/"'),"Consultation CTA must remain in the header");
+assert.ok(read("diner/index.html").includes('class="get-link get-link-consultation" href="/consultation/"'),"Consultation CTA must remain in the header");
 assert.match(read("magazine/index.html"),/مجله/);
 
 
@@ -523,7 +524,7 @@ for(const [page,html] of [["guides/menu-engineering/",exampleGuide],["reading/st
 }
 assert.match(exampleCase,/href="\/reading\/brands\/starbucks\/"/,"Missing crawlable brand link in sidebar");
 assert.match(exampleGuide,/href="\/tools\/"/,"Missing related tools link");
-assert.doesNotMatch(read("index.html"),/class="knowledge-sidebar"/,"Home must remain full width");
+assert.doesNotMatch(read("diner/index.html"),/class="knowledge-sidebar"/,"Home must remain full width");
 assert.doesNotMatch(read("reading/brand-lessons/index.html"),/class="knowledge-sidebar"/,"Brand grid must remain full width");
 const densityStyles=read("site-v2.css");
 assert.match(densityStyles,/\.hero-inner\{min-height:410px/,"Compact desktop hero missing");
@@ -669,7 +670,7 @@ assert.match(dinerSearch,/id="diner-os-answer"/,"Source-grounded answer panel mi
 assert.match(dinerSearch,/data-diner-example="چطور فودکاست/,"Example controls missing");
 assert.match(dinerSearch,/noindex,follow/,"Search results route must stay noindex");
 assert.doesNotMatch(read("sitemap.xml"),/<loc>[^<]*\/search\//,"Search route must not appear in sitemap");
-assert.match(read("index.html"),/از داینر بپرس/,"Global navigation must expose new search");
+assert.match(read("diner/index.html"),/از داینر بپرس/,"Global navigation must expose new search");
 assert.match(read("site-v2.js"),/const ranked=\(pages,q\)/,"Ranking script missing");
 assert.match(read("site-v2.js"),/answerSummary\.textContent=best\.description/,"Answer must come from published descriptions");
 assert.match(read("site-v2.js"),/search-index\.json/,"Existing local search index must remain");
@@ -696,7 +697,7 @@ assert.match(academyLessonOne,/www.aparat.com\/v\/rstd525/);
 assert.match(academyLessonOne,/قوانین ۱ تا ۱۵/);
 assert.match(academyLessonOne,/مرجع جامع مدیریت رستوران/);
 assert.ok(!fs.existsSync(path.join(dist,"academy/restaurant-management-101/lesson-02/index.html")),"Unreleased lesson should not create a thin page");
-assert.ok(read("index.html").includes("/academy/"),"Homepage lacks academy entry");
+assert.ok(read("diner/index.html").includes("/academy/"),"Homepage lacks academy entry");
 assert.ok(read("library/01/index.html").includes("/academy/restaurant-management-101/"),"Yellow book lacks course entry");
 assert.ok(read("assets/academy.css").includes(".academy-video"),"Academy styling missing from output");
 console.log("Academy course, lesson, SEO, availability, and cross-links passed");
@@ -732,4 +733,9 @@ assert.doesNotMatch(qrDemo,/diner-global-nav|aria-label="ناوبری اصلی"/
 assert.doesNotMatch(read("sitemap.xml"),/\/diner\/menu\/mermaid\//);
 assert.ok(!JSON.parse(read("search-index.json")).some(x=>x.url.startsWith("/diner/menu/mermaid/")));
 assert.doesNotMatch(read("index.html"),/\/diner\/menu\/mermaid\//);
+assert.doesNotMatch(read("diner/index.html"),/\/diner\/menu\/mermaid\//);
 console.log("Unlisted Mermaid QR demo route and isolation passed.");
+
+// Add the approved V3 root and separate Diner assertions to the existing suite.
+// This complements, and does not replace, the URL-stability CI gate.
+await import('./test-personal-home-preview.mjs');

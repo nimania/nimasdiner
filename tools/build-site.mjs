@@ -344,7 +344,9 @@ function renderSite(data, editorial = {articles: []}, keywordMap = {targets: {}}
   // Owner-approved unlisted QR demonstration: no public navigation or search/sitemap entry.
   pages.push({path:"diner/menu/mermaid/index.html",content:fs.readFileSync(new URL("../diner/menu/mermaid/index.html",import.meta.url),"utf8"),index:false});
   for(const branch of ["tajrish","daneshjoo"]){pages.push({path:`diner/menu/mermaid/${branch}/index.html`,content:fs.readFileSync(new URL(`../diner/menu/mermaid/${branch}/index.html`,import.meta.url),"utf8"),index:false});}
-  if(process.env.NIMANIA_PERSONAL_PREVIEW==="1")stagePersonalHome(pages,mediaCatalog,personalCollections,BUILD_DATE);
+  // Phase 1 candidate: personal homepage at /, legacy Diner entry at /diner/.
+  // Draft PR must not be merged until the documented SEO release gate passes.
+  stagePersonalHome(pages,mediaCatalog,personalCollections,BUILD_DATE);
   const indexed=pages.filter(x=>x.index);
   const searchIndex=indexed.map(x=>({title:x.title,description:x.description,url:BASE+x.path.replace(/index\.html$/,""),body:x.searchText||""}));
   const sitemap=`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexed.map(x=>`  <url><loc>${esc(ORIGIN+"/"+x.path.replace(/index\.html$/,""))}</loc><lastmod>${esc(x.lastmod||BUILD_DATE)}</lastmod></url>`).join("\n")}\n</urlset>\n`;
