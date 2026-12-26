@@ -746,7 +746,25 @@ for(const id of ["american-diner","burger-shop","modern-cafe","fine-dining","lat
  assert.ok(soundLab.includes('id="'+id+'"'),"Missing Sound Lab style: "+id);
 }
 assert.equal((soundLab.match(/href="https:\/\/open\.spotify\.com\/playlist\/[a-zA-Z0-9]+"/g)||[]).length,8);
-assert.ok((soundLab.match(/href="https:\/\/music\.youtube\.com\/playlist\?list=[a-zA-Z0-9_-]+"/g)||[]).length>=2);
+const soundCatalog=JSON.parse(fs.readFileSync(path.join(process.cwd(),"content/sound-lab.json"),"utf8"));
+const publicYouTube=soundCatalog.stations.filter(x=>x.youtubePublicId);
+const toFaSound=x=>String(x).replace(/[0-9]/g,n=>"۰۱۲۳۴۵۶۷۸۹"[Number(n)]);
+assert.equal((soundLab.match(/href="https:\/\/music\.youtube\.com\/playlist\?list=[a-zA-Z0-9_-]+"/g)||[]).length,publicYouTube.length);
+assert.equal((soundLab.match(/href="https:\/\/www\.youtube\.com\/playlist\?list=[a-zA-Z0-9_-]+"/g)||[]).length,publicYouTube.length);
+assert.equal((soundLab.match(/<span class="dsl-pending"/g)||[]).length,8-publicYouTube.length);
+assert.ok(soundLab.includes(toFaSound(soundCatalog.stations.reduce((n,x)=>n+x.spotifyCount,0))+" انتخاب موسیقی در ۸ ایستگاه"),"Sound Lab count should reflect actual Spotify placements only");
+assert.ok(soundLab.includes(toFaSound(publicYouTube.length)+" از ۸ ایستگاه در YouTube Music"));
+assert.doesNotMatch(soundLab,/\{\{SOUND_LAB_/);
+for(const x of soundCatalog.stations){
+ const card=soundLab.match(new RegExp('<article class="dsl-card" id="'+x.id+'">[\\s\\S]+?<\\/article>'))?.[0];
+ assert.ok(card&&card.includes("https://open.spotify.com/playlist/"+x.spotifyId),x.id+" exact Spotify");
+ if(x.youtubePublicId){
+   assert.ok(card.includes("https://music.youtube.com/playlist?list="+x.youtubePublicId),x.id+" exact YTM");
+   assert.ok(card.includes("https://www.youtube.com/playlist?list="+x.youtubePublicId),x.id+" same public YouTube playlist");
+ }else{
+   assert.ok(card.includes("به‌زودی")&&!card.includes("youtube.com/playlist?list="),x.id+" pending destination must remain nonclickable");
+ }
+}
 assert.match(soundLab,/شلوغ‌ترین و خلوت‌ترین بازهٔ روزتان/);
 assert.match(soundLab,/به‌روزرسانی هفتگی/);
 assert.match(soundLab,/هر هفته با قطعه‌های تازه تکمیل و بازچینی می‌شوند/);

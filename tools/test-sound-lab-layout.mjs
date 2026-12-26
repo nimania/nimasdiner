@@ -20,7 +20,7 @@ const server=http.createServer(async(req,res)=>{
     document.querySelector("iframe").addEventListener("load",async()=>{
       const f=document.querySelector("iframe").contentWindow,d=f.document;
       await d.fonts.ready;
-      const cards=[...d.querySelectorAll(".dsl-card")], links=[...d.querySelectorAll("a.dsl-link")], grid=d.querySelector(".dsl-grid");
+      const cards=[...d.querySelectorAll(".dsl-card")], links=[...d.querySelectorAll("a.dsl-link,a.dsl-yt-link")], grid=d.querySelector(".dsl-grid");
       const data={width:f.innerWidth,client:d.documentElement.clientWidth,scrollWidth:d.documentElement.scrollWidth,columns:f.getComputedStyle(grid).gridTemplateColumns.split(" ").length,cards:cards.length,links:links.length,minLink:Math.min(...links.map(a=>a.getBoundingClientRect().height)),allCardsFit:cards.every(c=>c.getBoundingClientRect().left>=-1&&c.getBoundingClientRect().right<=f.innerWidth+1),font:d.fonts.check("16px Vazirmatn")};
       document.querySelector("#result").setAttribute("data-report",JSON.stringify(data).replaceAll('"',"'"));
     });</script>`);
