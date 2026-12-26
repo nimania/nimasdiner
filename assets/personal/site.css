@@ -128,5 +128,10 @@ figcaption{margin-top:8px;font-size:14px;color:var(--muted)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
+.logos{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin:0 0 16px;padding:0;list-style:none}
+.logos li,.prose .logos li{margin:0}
+.logos img{display:block;width:auto;height:48px;max-width:180px;object-fit:contain}
+.prose p+.logos{margin-top:14px}
+
 /* site-global.css forces Vazirmatn with !important on Diner pages. */
 body.nima-site,body.nima-site *{font-family:Estedad,Tahoma,sans-serif!important}
