@@ -13,14 +13,15 @@ VERIFY = '<meta name="google-site-verification" content="Dn8BoEITUIXrF7N1QXzz99m
 
 
 def convert(html, home):
+    html = html.replace('href="../#school"', 'href="/social-responsibility/#school"').replace('href="report-2010/"', 'href="/social-responsibility/report-2010/"')
     html = html.replace(OLD + "/about/", NEW + "/nima/").replace(OLD + "/assets/", NEW + "/assets/personal/").replace(OLD, NEW)
     # Absolute links to this site become root-relative; the bare domain meant the Diner home.
     html = re.sub(r'(<a [^>]*href=")https://nimania\.net/"', r'\1/diner/"', html)
     html = re.sub(r'(<a [^>]*href=")https://nimania\.net/', r'\1/', html)
-    html = re.sub(r'((?:href|src)=")(?:\.\./)?assets/', r'\1/assets/personal/', html)
-    html = re.sub(r'href="(?:\.\./)?about/"', 'href="/nima/"', html)
-    html = re.sub(r'href="(?:\.\./)?(social-responsibility|projects)/', r'href="/\1/', html)
-    html = re.sub(r'href="\.\.?/(#[^"]*)?"', lambda m: 'href="/%s"' % (m[1] or ""), html)
+    html = re.sub(r'((?:href|src)=")(?:\.\./)*assets/', r'\1/assets/personal/', html)
+    html = re.sub(r'href="(?:\.\./)*about/"', 'href="/nima/"', html)
+    html = re.sub(r'href="(?:\.\./)*(social-responsibility|projects)/', r'href="/\1/', html)
+    html = re.sub(r'href="(?:\./|(?:\.\./)+)(#[^"]*)?"', lambda m: 'href="/%s"' % (m[1] or ""), html)
     html = html.replace("<body>", '<body class="nima-site">')
     html = html.replace('<link rel="canonical"', '<meta name="robots" content="index,follow">\n<link rel="canonical"')
     if home:
@@ -37,6 +38,7 @@ out = root / "content/personal-home"; out.mkdir(exist_ok=True)
 (out / "nima.html").write_text(convert((src / "about/index.html").read_text("utf-8"), False), "utf-8")
 for page in ("social-responsibility", "projects"):
     (out / (page + ".html")).write_text(convert((src / page / "index.html").read_text("utf-8"), False), "utf-8")
+(out / "report-2010.html").write_text(convert((src / "social-responsibility/report-2010/index.html").read_text("utf-8"), False), "utf-8")
 assets = root / "assets/personal"
 shutil.rmtree(assets, ignore_errors=True); shutil.copytree(src / "assets", assets)
 css = assets / "site.css"

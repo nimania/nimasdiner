@@ -63,13 +63,24 @@ figcaption{margin-top:8px;font-size:14px;color:var(--muted)}
 
 .duo{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:center}
 .duo img,.shots img{width:100%;height:auto;border-radius:3px}
-.duo a:hover{text-decoration:none}
-.duo a:hover h3{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
-.duo h3{font-size:clamp(24px,2.6vw,32px);font-weight:720;margin-top:12px}
+.duo>a:hover{text-decoration:none}
+.duo>a:hover h3{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.duo>a h3{font-size:clamp(24px,2.6vw,32px);font-weight:720;margin-top:12px}
 .duo p{color:var(--muted)}
 .shots{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}
 .prose .shots li{margin:0}
 .shots .wide{grid-column:1/-1}
+
+.map{display:block;width:100%;max-width:520px;height:auto;margin:20px 0 8px}
+.map path{fill:#ebe5d8;stroke:#b9b19f;stroke-width:1.5}
+.map text{font-size:25px;font-weight:700;fill:var(--ink)}
+.map .sea text{font-size:17px;font-weight:500;fill:#6d7c86}
+.map circle{fill:var(--red)}
+.dots{list-style:disc;padding-inline-start:1.2em}
+.dots li+li{margin-top:12px}
+.page .intro a{color:var(--red);font-weight:600}
+.shops strong{display:inline-block;min-width:4em}
+.prose .shops li+li{margin-top:4px}
 
 .diner{background:var(--diner);padding:64px 0}
 .diner .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}

@@ -6,6 +6,7 @@
 - Base: `preview/personal-home-phase1-ci-20261225`; `main` was `c32cd05`.
 - Local result: build and test suite passed; URL stability passed (501 HTML paths, 273 sitemap URLs). `/b4/` and `/b5/` differ only in the home link.
 - Rollback before release: delete this branch. Nothing is live from it.
+- New test paths: `/projects/`, `/social-responsibility/`, `/social-responsibility/report-2010/`; two PDFs in `assets/personal/docs/` (UNESCO school journalism project report and workshop guide). Student photos and the report that names schools are not published.
 
 ## Release gate status (2026-12-26)
 
