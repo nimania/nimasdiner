@@ -49,7 +49,7 @@ assert.doesNotMatch(jadval.replaceAll('https://nimania.github.io/payamejadval/',
 for(const html of [jadval,nameh])assert.match(html,/src="\/assets\/personal\/site\.js\?v=[0-9a-f]{8}"/);
 
 // Videos, writings and single-project pages.
-for(const p of ['videos','writing','projects/retro','projects/pendar','projects/pishkhan']){
+for(const p of ['videos','writing','projects/retro','projects/pendar','projects/pishkhan','projects/graffiti','social-responsibility/unesco']){
  const html=read(p+'/index.html');
  assert.ok(html.includes('rel="canonical" href="https://nimania.net/'+p+'/"'),p+' canonical');
  assert.ok(sitemap.includes('<loc>https://nimania.net/'+p+'/</loc>'),p+' sitemap');
@@ -62,5 +62,7 @@ for(const p of ['videos','writing','projects/retro','projects/pendar','projects/
 }
 assert.ok((read('videos/index.html').match(/data-video="/g)||[]).length>=20,'Video archive is too short');
 assert.ok((read('writing/index.html').match(/<li data-k="/g)||[]).length>=20,'Writing archive is too short');
-assert.ok(root.includes('data-video="'));
+// Owner decision 2026-12-26: home videos open on YouTube; the archive keeps in-page playback.
+assert.ok((root.match(/href="https:\/\/www\.youtube\.com\/watch\?v=/g)||[]).length>=7,'Home must link its videos to YouTube');
+assert.doesNotMatch(root,/data-video="/);
 console.log('Videos, writings and project pages verified.');
