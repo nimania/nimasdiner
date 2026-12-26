@@ -13,6 +13,7 @@ VERIFY = '<meta name="google-site-verification" content="Dn8BoEITUIXrF7N1QXzz99m
 
 
 def convert(html, home):
+    html = html.replace('<meta name="robots" content="noindex">', "")
     html = html.replace('href="../#school"', 'href="/social-responsibility/#school"').replace('href="report-2010/"', 'href="/social-responsibility/report-2010/"')
     html = html.replace(OLD + "/about/", NEW + "/nima/").replace(OLD + "/assets/", NEW + "/assets/personal/").replace(OLD, NEW)
     # Absolute links to this site become root-relative; the bare domain meant the Diner home.
