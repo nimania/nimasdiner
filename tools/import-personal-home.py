@@ -39,8 +39,9 @@ out = root / "content/personal-home"; out.mkdir(exist_ok=True)
 (out / "nima.html").write_text(convert((src / "about/index.html").read_text("utf-8"), False), "utf-8")
 for page in ("social-responsibility", "projects", "jadval", "nameh", "videos", "writing"):
     (out / (page + ".html")).write_text(convert((src / page / "index.html").read_text("utf-8"), False), "utf-8")
-for page in ("retro", "pendar", "pishkhan"):
+for page in ("retro", "pendar", "pishkhan", "graffiti"):
     (out / f"project-{page}.html").write_text(convert((src / "projects" / page / "index.html").read_text("utf-8"), False), "utf-8")
+(out / "unesco.html").write_text(convert((src / "social-responsibility/unesco/index.html").read_text("utf-8"), False), "utf-8")
 (out / "report-2010.html").write_text(convert((src / "social-responsibility/report-2010/index.html").read_text("utf-8"), False), "utf-8")
 assets = root / "assets/personal"
 shutil.rmtree(assets, ignore_errors=True); shutil.copytree(src / "assets", assets)
