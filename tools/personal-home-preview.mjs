@@ -4,7 +4,7 @@ import fs from 'node:fs';
 const read=name=>fs.readFileSync(new URL('../content/personal-home/'+name,import.meta.url),'utf8');
 const pick=(html,re)=>{const m=html.match(re);if(!m)throw Error('Personal page metadata missing');return m[1];};
 function personalPages(date){
- return [['index.html','home.html'],['nima/index.html','nima.html'],['social-responsibility/index.html','social-responsibility.html'],['projects/index.html','projects.html'],['social-responsibility/report-2010/index.html','report-2010.html']].map(([path,file])=>{
+ return [['index.html','home.html'],['nima/index.html','nima.html'],['social-responsibility/index.html','social-responsibility.html'],['projects/index.html','projects.html'],['jadval/index.html','jadval.html'],['nameh/index.html','nameh.html'],['social-responsibility/report-2010/index.html','report-2010.html']].map(([path,file])=>{
   const content=read(file);
   return {path,content,index:true,lastmod:date,
    title:pick(content,/<title>([^<]+)<\/title>/),

@@ -137,5 +137,38 @@ figcaption{margin-top:8px;font-size:14px;color:var(--muted)}
 .withcover img{width:104px;height:auto;border-radius:2px;box-shadow:0 6px 16px #5a45003d}
 .prose .dots+p,.prose .shops+h3{margin-top:18px}
 
+.mini{margin-top:18px}
+.mini:not(.ready) .mini-grid,.mini:not(.ready) .actions{display:none}
+.mini-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;width:min(100%,320px);padding:2px;background:var(--ink)}
+.mini-grid input,.mini-grid .blk{aspect-ratio:1;width:100%;min-width:0;margin:0;border:0;border-radius:0}
+.mini-grid input{background:#fff;color:var(--ink);font:700 24px/1 inherit;font-family:inherit;font-size:24px;text-align:center;padding:0}
+.mini-grid input:focus{outline:3px solid var(--gold);outline-offset:-3px}
+.mini-grid .ok{background:#dcebd9}
+.mini-grid .bad{background:#f3d3d0}
+.mini-wrap{display:grid;grid-template-columns:320px 1fr;gap:24px 32px;align-items:start}
+.clues{list-style:none}
+.prose .clues li+li{margin-top:2px}
+.mini .actions,.form .actions{margin-top:18px}
+button.btn{border:0;font-family:inherit;cursor:pointer}
+button.btn.line{border:1px solid currentColor}
+button.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+.form{margin-top:8px}
+.form fieldset{border:0;margin:0 0 22px;padding:0;min-width:0}
+.form legend,.form .label{display:block;font-weight:700;margin-bottom:6px;padding:0}
+.form .opt{display:flex;gap:10px;align-items:flex-start;padding:5px 0;cursor:pointer}
+.form .opt input{width:20px;height:20px;margin:7px 0 0;flex:none;accent-color:var(--red)}
+.form .field{margin-bottom:18px}
+.form input[type=text],.form input[type=email],.form input[type=tel],.form select,.form textarea{display:block;width:100%;min-height:48px;padding:9px 12px;border:1px solid #8b877c;border-radius:4px;background:#fff;color:var(--ink);font-family:inherit;font-size:16px;line-height:1.8}
+.form input[dir=ltr]{text-align:left}
+.form :is(input,select,textarea):focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.form .hint{font-size:14px;color:var(--muted);font-weight:400}
+.form .err{color:var(--red);font-weight:650}
+.form [hidden]{display:none}
+.result{border-top:3px solid var(--ink);padding-top:16px;margin-top:24px}
+.offers li{border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:620px){.mini-wrap{grid-template-columns:1fr}}
+.prose .clues+h3,.prose .mini+h3{margin-top:20px}
+
 /* site-global.css forces Vazirmatn with !important on Diner pages. */
 body.nima-site,body.nima-site *{font-family:Estedad,Tahoma,sans-serif!important}
