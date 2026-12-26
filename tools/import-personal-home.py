@@ -21,7 +21,7 @@ def convert(html, home):
     html = re.sub(r'(<a [^>]*href=")https://nimania\.net/', r'\1/', html)
     html = re.sub(r'((?:href|src)=")(?:\.\./)*assets/', r'\1/assets/personal/', html)
     html = re.sub(r'href="(?:\.\./)*about/"', 'href="/nima/"', html)
-    html = re.sub(r'href="(?:\.\./)*(social-responsibility|projects|jadval|nameh)/', r'href="/\1/', html)
+    html = re.sub(r'href="(?:\.\./)*(social-responsibility|projects|jadval|nameh|videos|writing)/', r'href="/\1/', html)
     html = re.sub(r'href="(?:\./|(?:\.\./)+)(#[^"]*)?"', lambda m: 'href="/%s"' % (m[1] or ""), html)
     html = html.replace("<body>", '<body class="nima-site">')
     html = html.replace('<link rel="canonical"', '<meta name="robots" content="index,follow">\n<link rel="canonical"')
@@ -37,8 +37,10 @@ def convert(html, home):
 out = root / "content/personal-home"; out.mkdir(exist_ok=True)
 (out / "home.html").write_text(convert((src / "index.html").read_text("utf-8"), True), "utf-8")
 (out / "nima.html").write_text(convert((src / "about/index.html").read_text("utf-8"), False), "utf-8")
-for page in ("social-responsibility", "projects", "jadval", "nameh"):
+for page in ("social-responsibility", "projects", "jadval", "nameh", "videos", "writing"):
     (out / (page + ".html")).write_text(convert((src / page / "index.html").read_text("utf-8"), False), "utf-8")
+for page in ("retro", "pendar", "pishkhan"):
+    (out / f"project-{page}.html").write_text(convert((src / "projects" / page / "index.html").read_text("utf-8"), False), "utf-8")
 (out / "report-2010.html").write_text(convert((src / "social-responsibility/report-2010/index.html").read_text("utf-8"), False), "utf-8")
 assets = root / "assets/personal"
 shutil.rmtree(assets, ignore_errors=True); shutil.copytree(src / "assets", assets)

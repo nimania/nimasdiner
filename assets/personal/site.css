@@ -185,6 +185,47 @@ button.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .postal{margin-top:14px}
 @media(max-width:620px){.pair{grid-template-columns:1fr}}
 .form select{-webkit-appearance:none;appearance:none;padding-left:38px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%231c1d1f' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 14px center}
+.vfeat{display:grid;grid-template-columns:1.35fr 1fr;gap:40px;align-items:center}
+.vfeat:hover{text-decoration:none}
+.vfeat:hover strong{text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:1px}
+.vfeat img,.vgrid img{width:100%;height:auto;border-radius:3px;background:var(--line)}
+.vfeat strong{display:block;font-size:clamp(24px,3vw,36px);font-weight:720;line-height:1.6}
+.vfeat .note,.vfeat .meta{display:block;margin-top:8px}
+.sub{margin:44px 0 18px;font-size:20px;font-weight:700}
+.vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px 28px}
+.vgrid :is(h2,h3,h4){margin:10px 0 0;font-size:17px;font-weight:650;line-height:1.75}
+.list h2{padding:0;border:0}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 22px}
+.filters[hidden]{display:none}
+.filters button{min-height:44px;padding:6px 16px;border:1px solid #8b877c;border-radius:4px;background:none;color:var(--ink);font:600 15px/1.8 inherit;font-family:inherit;cursor:pointer}
+.filters button:hover{background:#ebe7dc}
+.filters [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.filters button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.list .about{margin:0 0 22px;color:var(--muted)}
+.vgrid,.wlist{margin-top:28px}
+.sub+.vgrid,.filters~.vgrid,.filters~.wlist{margin-top:0}
+.wlist{max-width:760px}
+.wlist li{border-top:1px solid var(--line);padding:18px 0}
+.wlist h2{font-size:20px;font-weight:680;line-height:1.7}
+.list li[hidden]{display:none}
+.wide-img,.lead-img{width:100%;height:auto;border-radius:3px}
+.wide-img{margin:28px 0 12px}
+.lead-img{margin:14px 0}
+@media(max-width:860px){.vfeat{grid-template-columns:1fr;gap:14px}.vgrid{grid-template-columns:repeat(2,1fr);gap:26px 18px}}
+@media(max-width:480px){.vgrid{grid-template-columns:1fr}}
+@media(max-width:480px){#videos .vgrid{grid-template-columns:repeat(2,1fr);gap:20px 14px}#videos .vgrid h4{font-size:15px}}
+[data-video] img{transition:opacity .15s}
+[data-video]:hover img{opacity:.88}
+.player{width:min(1040px,calc(100vw - 32px));max-height:none;margin:auto;padding:0;border:0;border-radius:4px;background:var(--night);color:#fff}
+.player::backdrop{background:#000c}
+.player iframe{display:block;width:100%;aspect-ratio:16/9;max-height:calc(100dvh - 190px);border:0;background:#000}
+.player .bar{padding:14px 20px 18px}
+.player h2{font-size:19px;font-weight:680;line-height:1.7}
+.player p{font-size:14px;color:#cfcfcd}
+.player .actions{margin-top:12px}
+.player button{border:0;font-family:inherit;cursor:pointer}
+.series{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:36px;padding-top:18px;border-top:1px solid var(--line)}
+.series a{font-weight:650;color:var(--red)}
 
 /* site-global.css forces Vazirmatn with !important on Diner pages. */
 body.nima-site,body.nima-site *{font-family:Estedad,Tahoma,sans-serif!important}

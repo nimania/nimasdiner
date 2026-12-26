@@ -144,4 +144,41 @@
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ta.value).then(ok, manual); else manual();
     });
   });
+
+  // دسته‌بندی ویدئوها و نوشته‌ها؛ انتخاب در نشانی صفحه می‌ماند.
+  document.querySelectorAll("[data-list]").forEach(function (box) {
+    var bar = box.querySelector(".filters"), btns = Array.from(bar.querySelectorAll("[data-filter]")), items = box.querySelectorAll("li[data-k]");
+    var show = function (k) {
+      if (!btns.some(function (b) { return b.dataset.filter === k; })) k = "";
+      btns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.filter === k)); });
+      items.forEach(function (li) { li.hidden = !!k && li.dataset.k !== k; });
+      box.querySelectorAll("[data-about]").forEach(function (p) { p.hidden = p.dataset.about !== k; });
+    };
+    bar.hidden = false;
+    btns.forEach(function (b) { b.addEventListener("click", function () { show(b.dataset.filter); history.replaceState(null, "", b.dataset.filter ? "#" + b.dataset.filter : location.pathname); }); });
+    window.addEventListener("hashchange", function () { show(location.hash.slice(1)); });
+    show(location.hash.slice(1));
+  });
+
+  // پخش ویدئو در همین صفحه. بدون جاوااسکریپت، یا با کلیک در برگهٔ تازه، لینک خود یوتیوب باز می‌شود.
+  var links = document.querySelectorAll("a[data-video]");
+  if (links.length && window.HTMLDialogElement) {
+    var dlg = document.createElement("dialog"); dlg.className = "player"; dlg.setAttribute("aria-labelledby", "player-title");
+    dlg.innerHTML = '<div class="frame"></div><div class="bar"><h2 id="player-title"></h2><p>ویدئو از یوتیوب پخش می‌شود و به دسترسی به یوتیوب نیاز دارد.</p><div class="actions"><button type="button" class="btn">بستن</button><a class="btn line" target="_blank" rel="noopener">باز کردن در یوتیوب</a></div></div>';
+    document.body.appendChild(dlg);
+    var frame = dlg.querySelector(".frame");
+    links.forEach(function (a) {
+      a.addEventListener("click", function (e) {
+        if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+        e.preventDefault();
+        var title = a.dataset.title || a.textContent.trim(), f = document.createElement("iframe");
+        f.src = "https://www.youtube-nocookie.com/embed/" + a.dataset.video + "?autoplay=1&rel=0&hl=fa";
+        f.title = title; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true; f.referrerPolicy = "strict-origin-when-cross-origin";
+        frame.replaceChildren(f); dlg.querySelector("h2").textContent = title; dlg.querySelector("a").href = a.href; dlg.showModal(); dlg.querySelector("button").focus();
+      });
+    });
+    dlg.querySelector("button").addEventListener("click", function () { dlg.close(); });
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener("close", function () { frame.replaceChildren(); });
+  }
 })();

@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Rebuild the personal pages with the newest video and writing lists.
+# Design and text stay at the approved commit in content/personal-home/SOURCE; only data comes from main.
+# On any failure the committed pages are restored, so the site still deploys.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+trap 'echo "Refresh failed; using committed pages." >&2; git checkout -q -- content/personal-home assets/personal; git clean -fdq content/personal-home assets/personal' ERR
+sha=$(tr -d '[:space:]' < content/personal-home/SOURCE)
+[[ "$sha" =~ ^[0-9a-f]{40}$ ]]
+tmp=$(mktemp -d)
+git clone -q https://github.com/nimania/nimaafsharnaderi.git "$tmp/site"
+git -C "$tmp/site" checkout -q "$sha"
+git -C "$tmp/site" checkout -q origin/main -- content/videos.json content/writing.json assets/videos
+python3 "$tmp/site/build.py"
+python3 tools/import-personal-home.py "$tmp/site"
+rm -rf "$tmp"
