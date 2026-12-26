@@ -65,4 +65,13 @@ assert.ok((read('writing/index.html').match(/<li data-k="/g)||[]).length>=20,'Wr
 // Owner decision 2026-12-26: home videos open on YouTube; the archive keeps in-page playback.
 assert.ok((root.match(/href="https:\/\/www\.youtube\.com\/watch\?v=/g)||[]).length>=7,'Home must link its videos to YouTube');
 assert.doesNotMatch(root,/data-video="/);
+const find=read('jostoju/index.html');
+assert.match(find,/content="noindex,follow"/);
+assert.ok(!sitemap.includes('/jostoju/'));
+assert.doesNotMatch(find,/(?:href|src)="(?!https:|\/|#|mailto:)|github\.io/,'search has an unconverted link');
+for(const [,ref] of find.matchAll(/(?:href|src)="(\/[^"]*)"/g)){
+ const q=ref.split(/[?#]/)[0];assert.ok(fs.existsSync(path.join(dist,q,q.endsWith('/')?'index.html':'')),'search missing local target '+ref);
+}
+assert.ok((find.match(/<li data-t="/g)||[]).length>=60,'Search list is too short');
+assert.ok(root.includes('href="/jostoju/"'));
 console.log('Videos, writings and project pages verified.');

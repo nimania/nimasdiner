@@ -160,6 +160,35 @@
     show(location.hash.slice(1));
   });
 
+  // جست‌وجو؛ املای عربی و فارسی، نیم‌فاصله، اعراب و رقم‌ها یکی حساب می‌شوند.
+  var norm = function (t) {
+    return t.toLowerCase().replace(/[يى]/g, "ی").replace(/ك/g, "ک").replace(/[أإآٱ]/g, "ا").replace(/ؤ/g, "و").replace(/ئ/g, "ی").replace(/[ةۀ]/g, "ه").replace(/[\u064b-\u065f\u0670ٔ]/g, "")
+      .replace(/[۰-۹]/g, function (d) { return "۰۱۲۳۴۵۶۷۸۹".indexOf(d); }).replace(/[٠-٩]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".indexOf(d); }).replace(/[\u200c\u200f\s\-ـ]+/g, " ").trim();
+  };
+  document.querySelectorAll("[data-search]").forEach(function (box) {
+    var q = box.querySelector("#q"), list = box.querySelector("ul"), st = box.querySelector("[role=status]"), dl = box.querySelector(".diner-find a"), base = dl.getAttribute("href");
+    var rows = Array.from(list.children).map(function (li, i) {
+      var t = norm(li.querySelector("h2").textContent), all = t + " " + norm(li.textContent + " " + li.dataset.t);
+      return { li: li, i: i, t: t, tj: t.replace(/ /g, ""), all: all, aj: all.replace(/ /g, "") };
+    });
+    var run = function () {
+      var raw = q.value.trim(), words = norm(raw).split(" ").filter(Boolean), hits = [];
+      rows.forEach(function (r) {
+        var ok = words.length && (words.every(function (w) { return r.all.indexOf(w) > -1; }) || r.aj.indexOf(words.join("")) > -1);
+        r.li.hidden = !ok;
+        if (ok) hits.push({ r: r, s: r.tj.indexOf(words.join("")) > -1 ? 2 : words.every(function (w) { return r.t.indexOf(w) > -1; }) ? 1 : 0 });
+      });
+      hits.sort(function (a, b) { return b.s - a.s || a.r.i - b.r.i; }).forEach(function (h) { list.appendChild(h.r.li); });
+      st.textContent = !words.length ? "" : hits.length ? hits.length.toLocaleString("fa-IR") + " نتیجه" : "چیزی پیدا نشد. واژهٔ کوتاه‌تری بنویسید یا در نیما داینر بگردید.";
+      dl.href = base + (raw ? "?q=" + encodeURIComponent(raw) : "");
+      history.replaceState(null, "", raw ? "?q=" + encodeURIComponent(raw) : location.pathname);
+    };
+    q.value = new URLSearchParams(location.search).get("q") || "";
+    q.addEventListener("input", run);
+    q.form.addEventListener("submit", function (e) { e.preventDefault(); run(); });
+    run(); q.focus();
+  });
+
   // پخش ویدئو در همین صفحه. بدون جاوااسکریپت، یا با کلیک در برگهٔ تازه، لینک خود یوتیوب باز می‌شود.
   var links = document.querySelectorAll("a[data-video]");
   if (links.length && window.HTMLDialogElement) {
