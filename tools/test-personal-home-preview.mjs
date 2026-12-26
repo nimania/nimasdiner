@@ -1,0 +1,49 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+const dist=path.resolve('site-dist');
+const read=p=>fs.readFileSync(path.join(dist,p),'utf8');
+const root=read('index.html'), diner=read('diner/index.html'), nima=read('nima/index.html'), social=read('social-responsibility/index.html'), projects=read('projects/index.html'), report=read('social-responsibility/report-2010/index.html'), jadval=read('jadval/index.html'), nameh=read('nameh/index.html');
+assert.match(root,/<title>نیما افشارنادری \| روزنامه‌نگار و تحلیلگر رفتار و استراتژی<\/title>/);
+assert.match(root,/rel="canonical" href="https:\/\/nimania\.net\/"/);
+assert.match(diner,/rel="canonical" href="https:\/\/nimania\.net\/diner\/"/);
+assert.match(diner,/رستوران را با <em>عدد و سیستم<\/em>/);
+assert.match(diner,/class="hero-shelf"/);
+for(const id of ['main','get-book','author','inside'])assert.match(root,new RegExp('id="'+id+'"'));
+assert.equal((root.match(/<h1>/g)||[]).length,1);
+for(const p of ['/diner/','/library/','/consultation/','/media/','/jan-kalam/','/jan-e-majara/','/noktehaye-nima/','/photography/'])assert.ok(root.includes('href="'+p+'"'));
+const sitemap=read('sitemap.xml');
+for(const u of ['https://nimania.net/','https://nimania.net/diner/','https://nimania.net/library/','https://nimania.net/consultation/'])assert.ok(sitemap.includes('<loc>'+u+'</loc>'));
+assert.ok(!sitemap.includes('https://nimania.net/diner/menu/mermaid/'));
+for(const [page,html] of [['root',root],['nima',nima],['social',social],['projects',projects],['jadval',jadval],['nameh',nameh],['report',report],['diner',diner]]){
+ const refs=[...html.matchAll(/(?:href|src)="(\/[^"]*)"/g)].map(m=>m[1]).filter(x=>!x.startsWith('//'));
+ for(const ref of refs){
+  const p=ref.split(/[?#]/)[0];const local=path.join(dist,p,p.endsWith('/')?'index.html':'');
+  assert.ok(fs.existsSync(local),page+' missing local target '+ref);
+ }
+ console.log(page+': '+refs.length+' internal paths verified');
+}
+console.log('Preview: personal-brand title, separate Diner entry, canonical, sitemap, legacy anchors, and local navigation passed.');
+assert.match(root,/\/assets\/personal\/Estedad\.woff2/);
+assert.ok(fs.existsSync(path.join(dist,'assets/personal/Estedad-OFL.txt')));
+assert.doesNotMatch(root,/مطالعه و مشاهده|کارهایی بیرون از تحریریه|از دفتر کار و آرشیو/);
+console.log('Simplified front page and new licensed typeface verified.');
+assert.match(root,/class="diner" id="diner"/);
+assert.equal((root.match(/id="get-book"/g)||[]).length,1);
+assert.match(root,/href="\/diner\/">سایت نیما داینر/);
+console.log('Compact Diner, library and consultation entry verified.');
+assert.match(nima,/rel="canonical" href="https:\/\/nimania\.net\/nima\/"/);
+assert.ok(sitemap.includes('<loc>https://nimania.net/nima/</loc>'));
+assert.match(read('about/index.html'),/درباره نیما داینر/,'Existing Diner /about/ must stay');
+assert.match(root,/google-site-verification/);
+for(const html of [root,nima,social,projects,nameh,report])assert.doesNotMatch(html,/github\.io/);
+console.log('V4 home and /nima/ verified; Diner /about/ preserved.');
+assert.match(social,/rel="canonical" href="https:\/\/nimania\.net\/social-responsibility\/"/);
+assert.ok(sitemap.includes('<loc>https://nimania.net/social-responsibility/</loc>'));
+assert.match(projects,/rel="canonical" href="https:\/\/nimania\.net\/projects\/"/);
+assert.ok(sitemap.includes('<loc>https://nimania.net/projects/</loc>'));
+for(const [n,html] of [['root',root],['nima',nima],['social',social],['projects',projects],['jadval',jadval],['nameh',nameh],['report',report]])assert.doesNotMatch(html,/(?:href|src)="(?!https:|\/|#|mailto:)/,n+' has an unconverted relative link');
+assert.ok(sitemap.includes('<loc>https://nimania.net/social-responsibility/report-2010/</loc>'));
+for(const p of ['jadval','nameh'])assert.ok(sitemap.includes('<loc>https://nimania.net/'+p+'/</loc>'));
+assert.doesNotMatch(jadval.replaceAll('https://nimania.github.io/payamejadval/',''),/github\.io/);
+for(const html of [jadval,nameh])assert.match(html,/src="\/assets\/personal\/site\.js"/);

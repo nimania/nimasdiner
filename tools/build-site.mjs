@@ -14,6 +14,7 @@ import {renderWorldBooks} from "./world-books.mjs";
 import {renderCoursePages} from "./course-pages.mjs";
 import {renderPersonalMediaPages} from "./personal-media-pages.mjs";
 import {renderPhotographyPages} from "./photography-pages.mjs";
+import {stagePersonalHome} from "./personal-home-preview.mjs";
 
 // Generated pages are the source of deployed HTML. Do not edit site-dist by hand.
 function renderSite(data, editorial = {articles: []}, keywordMap = {targets: {}}, reviews = {reviews: []}, mediaCatalog = {schemaVersion:1,episodes:[]}, photoCatalog = {schemaVersion:1,entries:[]}, personalCollections = {schemaVersion:1,items:[]}) {
@@ -366,6 +367,8 @@ function renderSite(data, editorial = {articles: []}, keywordMap = {targets: {}}
   }
   if(soundHTML.includes("{{SOUND_LAB_"))throw new Error("Unresolved Sound Lab catalog token");
   pages.push({path:"diner/music/index.html",content:soundHTML,index:true,title:"آزمایشگاه صدا | موسیقی و هویت رستوران | نیما داینر",description:"هشت فضای صوتی برای الهام از هویت رستوران و کافه؛ پلی‌لیست‌های نیما داینر در Spotify و YouTube Music، همراه با راهنمای انتخاب و حجم صدا.",lastmod:"2026-12-26",searchText:"آزمایشگاه صدا نیما داینر موسیقی رستوران کافه پلی لیست اسپاتیفای فودکورت برگرشاپ فاین داینینگ هویت صوتی"});
+  // Personal homepage at /, Diner landing at /diner/. Runs last, after every other page is in place.
+  stagePersonalHome(pages,mediaCatalog,personalCollections,BUILD_DATE);
   const indexed=pages.filter(x=>x.index);
   const searchIndex=indexed.map(x=>({title:x.title,description:x.description,url:BASE+x.path.replace(/index\.html$/,""),body:x.searchText||""}));
   const sitemap=`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexed.map(x=>`  <url><loc>${esc(ORIGIN+"/"+x.path.replace(/index\.html$/,""))}</loc><lastmod>${esc(x.lastmod||BUILD_DATE)}</lastmod></url>`).join("\n")}\n</urlset>\n`;
