@@ -63,6 +63,17 @@ jobs:
           git worktree add --detach "$BASE_DIR" "$BASE_SHA"
           (cd "$BASE_DIR" && node tools/build-site.mjs)
           node tools/check-url-stability.mjs "$BASE_DIR/site-dist" "$PWD/site-dist"
+      - name: Check Sound Lab desktop and mobile layout
+        if: github.event_name == 'pull_request'
+        env:
+          SOUND_LAB_PREVIEW_DIR: ${{ runner.temp }}/sound-lab-preview
+        run: node tools/test-sound-lab-layout.mjs
+      - name: Upload Sound Lab visual QA
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: diner-sound-lab-screenshots
+          path: ${{ runner.temp }}/sound-lab-preview
       - name: Upload preview artifact
         if: github.event_name == 'pull_request'
         uses: actions/upload-artifact@v4

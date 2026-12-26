@@ -733,3 +733,28 @@ assert.doesNotMatch(read("sitemap.xml"),/\/diner\/menu\/mermaid\//);
 assert.ok(!JSON.parse(read("search-index.json")).some(x=>x.url.startsWith("/diner/menu/mermaid/")));
 assert.doesNotMatch(read("index.html"),/\/diner\/menu\/mermaid\//);
 console.log("Unlisted Mermaid QR demo route and isolation passed.");
+
+
+// Sound Lab: isolated additive route, real outbound playlist URLs, safe licensing terms.
+const soundLab=read("diner/music/index.html");
+assert.match(soundLab,/<html lang="fa" dir="rtl">/);
+assert.match(soundLab,/<link rel="canonical" href="https:\/\/nimania\.net\/diner\/music\/">/);
+assert.match(soundLab,/<meta name="robots" content="index,follow">/);
+assert.match(soundLab,/src="\/persian-digits\.js"/);
+assert.equal((soundLab.match(/<article class="dsl-card"/g)||[]).length,8);
+for(const id of ["american-diner","burger-shop","modern-cafe","fine-dining","late-night","persian","food-court","arabian"]){
+ assert.ok(soundLab.includes('id="'+id+'"'),"Missing Sound Lab style: "+id);
+}
+assert.equal((soundLab.match(/href="https:\/\/open\.spotify\.com\/playlist\/[a-zA-Z0-9]+"/g)||[]).length,8);
+assert.ok((soundLab.match(/href="https:\/\/music\.youtube\.com\/playlist\?list=[a-zA-Z0-9_-]+"/g)||[]).length>=2);
+assert.match(soundLab,/شلوغ‌ترین و خلوت‌ترین بازهٔ روزتان/);
+assert.match(soundLab,/href="https:\/\/music\.youtube\.com\/playlist\?list=PLW9tuozEWkuk"/);
+assert.match(soundLab,/href="https:\/\/music\.youtube\.com\/playlist\?list=PLNV8pWeZlFbg"/);
+assert.doesNotMatch(soundLab,/<audio\b|<video\b|<iframe\b|autoplay\s*=/i);
+assert.match(soundLab,/حساب عادی Spotify/);
+assert.match(soundLab,/مجوزهای لازم برای اجرای عمومی موسیقی/);
+assert.match(soundLab,/href="\/consultation\/"/);
+assert.ok(read("sitemap.xml").includes("https://nimania.net/diner/music/</loc>"));
+assert.ok(JSON.parse(read("search-index.json")).some(x=>x.url==="/diner/music/"));
+assert.doesNotMatch(read("index.html"),/\/diner\/music\//,"Homepage must not be changed by this addition");
+console.log("Diner Sound Lab standalone routes, legal guidance, playlist links, RTL and SEO checks passed");
