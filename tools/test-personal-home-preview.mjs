@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 const dist=path.resolve('site-dist');
 const read=p=>fs.readFileSync(path.join(dist,p),'utf8');
-const root=read('index.html'), diner=read('diner/index.html'), nima=read('nima/index.html');
+const root=read('index.html'), diner=read('diner/index.html'), nima=read('nima/index.html'), social=read('social-responsibility/index.html');
 assert.match(root,/<title>نیما افشارنادری \| روزنامه‌نگار و تحلیلگر رفتار و استراتژی<\/title>/);
 assert.match(root,/rel="canonical" href="https:\/\/nimania\.net\/"/);
 assert.match(diner,/rel="canonical" href="https:\/\/nimania\.net\/diner\/"/);
@@ -15,7 +15,7 @@ for(const p of ['/diner/','/library/','/consultation/','/media/','/jan-kalam/','
 const sitemap=read('sitemap.xml');
 for(const u of ['https://nimania.net/','https://nimania.net/diner/','https://nimania.net/library/','https://nimania.net/consultation/'])assert.ok(sitemap.includes('<loc>'+u+'</loc>'));
 assert.ok(!sitemap.includes('https://nimania.net/diner/menu/mermaid/'));
-for(const [page,html] of [['root',root],['nima',nima],['diner',diner]]){
+for(const [page,html] of [['root',root],['nima',nima],['social',social],['diner',diner]]){
  const refs=[...html.matchAll(/(?:href|src)="(\/[^"]*)"/g)].map(m=>m[1]).filter(x=>!x.startsWith('//'));
  for(const ref of refs){
   const p=ref.split(/[?#]/)[0];const local=path.join(dist,p,p.endsWith('/')?'index.html':'');
@@ -36,5 +36,7 @@ assert.match(nima,/rel="canonical" href="https:\/\/nimania\.net\/nima\/"/);
 assert.ok(sitemap.includes('<loc>https://nimania.net/nima/</loc>'));
 assert.match(read('about/index.html'),/درباره نیما داینر/,'Existing Diner /about/ must stay');
 assert.match(root,/google-site-verification/);
-for(const html of [root,nima])assert.doesNotMatch(html,/github\.io/);
+for(const html of [root,nima,social])assert.doesNotMatch(html,/github\.io/);
 console.log('V4 home and /nima/ verified; Diner /about/ preserved.');
+assert.match(social,/rel="canonical" href="https:\/\/nimania\.net\/social-responsibility\/"/);
+assert.ok(sitemap.includes('<loc>https://nimania.net/social-responsibility/</loc>'));

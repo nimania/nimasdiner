@@ -56,6 +56,11 @@ h2{font-size:clamp(25px,2.8vw,34px);font-weight:720;line-height:1.5}
 .pieces li+li{border-top:1px solid var(--line);margin-top:22px;padding-top:20px}
 .pieces h3{font-size:20px;font-weight:680;line-height:1.7}
 
+.bookrow{display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:56px;align-items:center}
+.bookrow img{width:100%;height:auto;border-radius:3px}
+figcaption{margin-top:8px;font-size:14px;color:var(--muted)}
+.pieces .big{font-size:clamp(26px,3vw,36px);font-weight:720;line-height:1.6}
+
 .diner{background:var(--diner);padding:64px 0}
 .diner .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
 .diner p{margin-top:8px;max-width:30em;color:#3d361c}
@@ -77,12 +82,15 @@ h2{font-size:clamp(25px,2.8vw,34px);font-weight:720;line-height:1.5}
 .prose p+p{margin-top:14px}
 .prose li+li{margin-top:18px}
 .prose h3{font-size:18px;font-weight:700}
+.prose p+h3{margin-top:22px}
 .prose a{color:var(--red);font-weight:600}
 
 @media(max-width:860px){
  .programs,.programs.two{grid-template-columns:1fr;gap:28px}
  .writing,.diner .wrap{grid-template-columns:1fr;gap:36px}
  .page section{grid-template-columns:1fr}
+ .bookrow{grid-template-columns:1fr;gap:28px}
+ .bookrow figure{max-width:300px}
 }
 @media(max-width:620px){
  body{font-size:16px}
