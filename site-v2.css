@@ -400,6 +400,8 @@ select,textarea{border:1px solid #b9bfc3;background:#fff;border-radius:6px;paddi
 .top-inner .header-actions .get-link:hover,.top-inner .header-actions .get-link:focus-visible{background:#ffe06a;text-decoration:none}
 @media(max-width:1020px){.top-inner .header-actions{margin-right:auto}.top-inner .header-actions .get-link{margin-right:0}}
 @media(max-width:600px){.top-inner .brand{flex:1}.top-inner .header-actions{width:100%;margin:0;justify-content:stretch}.top-inner .header-actions .get-link{flex:1;min-width:0;white-space:normal;padding:10px 8px;font-size:13px}}
+@media(min-width:1021px){.top-inner{gap:14px}.top-inner .nav{gap:6px 11px}.top-inner .header-actions{gap:7px}.top-inner .header-actions .get-link{padding:9px 11px}}
+@media(max-width:600px){.top-inner .header-actions{align-items:stretch;gap:7px}.top-inner .header-actions .get-link{padding:10px 5px}}
 @media(prefers-reduced-motion:reduce){.top-inner .header-actions .get-link{transition:none}}
 
 
