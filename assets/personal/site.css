@@ -226,6 +226,20 @@ button.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .player button{border:0;font-family:inherit;cursor:pointer}
 .series{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:36px;padding-top:18px;border-top:1px solid var(--line)}
 .series a{font-weight:650;color:var(--red)}
+.dir{display:grid;grid-template-columns:repeat(3,1fr);gap:0 28px;margin-top:22px}
+.dir li{border-top:1px solid var(--line)}
+.dir a{display:block;height:100%;padding:18px 0 22px}
+.dir a:hover{text-decoration:none}
+.dir a:hover h3{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.dir h3{font-size:22px;font-weight:700;line-height:1.7}
+.dir p{font-size:16px;color:var(--muted)}
+.diner{padding:40px 0}
+.diner .wrap{grid-template-columns:auto auto;justify-content:space-between;gap:24px}
+.diner .actions{margin-top:0}
+.shelf{max-width:760px}
+.shelf+.intro{margin-top:20px}
+@media(max-width:860px){.dir{grid-template-columns:repeat(2,1fr);gap:0 18px}.diner .wrap{grid-template-columns:1fr}}
+@media(max-width:480px){.dir h3{font-size:19px}.dir p{font-size:14.5px;line-height:1.8}}
 
 /* site-global.css forces Vazirmatn with !important on Diner pages. */
 body.nima-site,body.nima-site *{font-family:Estedad,Tahoma,sans-serif!important}
