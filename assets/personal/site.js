@@ -80,7 +80,7 @@
       var ctl = new AbortController(), timer = setTimeout(function () { ctl.abort(); }, 25000);
       fetch(f.dataset.endpoint, { method: "POST", body: data, signal: ctl.signal })
         .then(function (res) { return res.json(); })
-        .then(function (res) { if (!res.ok) throw new Error(res.code); f.reset(); if (extra) extra.hidden = true; done.textContent = "عضو شدید. از نامهٔ اول برایتان می‌فرستم."; })
+        .then(function (res) { if (!res.ok) throw new Error(res.code); f.reset(); if (extra) extra.hidden = true; done.textContent = "ثبت شد. هر وقت نامه‌ها شروع شد، برایتان می‌فرستم."; })
         .catch(function () { done.textContent = "ثبت نشد. می‌توانید همین متن را در تلگرام برایم بفرستید."; telegram(); })
         .then(function () { clearTimeout(timer); btn.disabled = false; });
     });
