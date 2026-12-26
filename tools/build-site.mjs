@@ -344,7 +344,28 @@ function renderSite(data, editorial = {articles: []}, keywordMap = {targets: {}}
   pages.push({path:"diner/menu/mermaid/index.html",content:fs.readFileSync(new URL("../diner/menu/mermaid/index.html",import.meta.url),"utf8"),index:false});
   for(const branch of ["tajrish","daneshjoo"]){pages.push({path:`diner/menu/mermaid/${branch}/index.html`,content:fs.readFileSync(new URL(`../diner/menu/mermaid/${branch}/index.html`,import.meta.url),"utf8"),index:false});}
   // Standalone Diner Sound Lab; no changes to legacy routes, navigation or QR demo.
-  pages.push({path:"diner/music/index.html",content:fs.readFileSync(new URL("../diner/music/index.html",import.meta.url),"utf8"),index:true,title:"آزمایشگاه صدا | موسیقی و هویت رستوران | نیما داینر",description:"هشت فضای صوتی برای الهام از هویت رستوران و کافه؛ پلی‌لیست‌های نیما داینر در Spotify و YouTube Music، همراه با راهنمای انتخاب و حجم صدا.",lastmod:"2026-12-26",searchText:"آزمایشگاه صدا نیما داینر موسیقی رستوران کافه پلی لیست اسپاتیفای فودکورت برگرشاپ فاین داینینگ هویت صوتی"});
+  // Count actual Spotify playlist placements once; do not sum mirrored platform entries.
+  const soundData=JSON.parse(fs.readFileSync(new URL("../content/sound-lab.json",import.meta.url),"utf8"));
+  const soundStations=soundData.stations;
+  if(soundData.schemaVersion!==1||!Array.isArray(soundStations)||soundStations.length!==8||
+     new Set(soundStations.map(x=>x.id)).size!==8||
+     new Set(soundStations.map(x=>x.spotifyId)).size!==8||
+     new Set(soundStations.filter(x=>x.youtubePublicId).map(x=>x.youtubePublicId)).size!==soundStations.filter(x=>x.youtubePublicId).length||
+     soundStations.some(x=>!/^[a-z-]+$/.test(x.id)||!x.fa||!Number.isInteger(x.spotifyCount)||x.spotifyCount<1||
+       !/^[A-Za-z0-9]{22}$/.test(x.spotifyId)||(x.youtubePublicId!==null&&!/^PL[A-Za-z0-9_-]+$/.test(x.youtubePublicId))))throw new Error("Invalid Sound Lab catalog: source IDs and counts are required");
+  let soundHTML=fs.readFileSync(new URL("../diner/music/index.html",import.meta.url),"utf8");
+  soundHTML=soundHTML.replaceAll("{{SOUND_LAB_SPOTIFY_TOTAL}}",String(soundStations.reduce((n,x)=>n+x.spotifyCount,0)))
+    .replaceAll("{{SOUND_LAB_STATION_TOTAL}}",String(soundStations.length))
+    .replaceAll("{{SOUND_LAB_YTM_READY}}",String(soundStations.filter(x=>x.youtubePublicId).length));
+  for(const x of soundStations){
+    const token="{{SOUND_LAB_LINKS:"+x.id+"}}";
+    if(soundHTML.split(token).length!==2)throw new Error("Missing or repeated Sound Lab card token: "+x.id);
+    const spotify='<a class="dsl-link spotify" target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/playlist/'+x.spotifyId+'" aria-label="Spotify — '+esc(x.fa)+' (پیوند بیرونی)"><b lang="en" dir="ltr">Spotify</b><span>شنیدن ↗</span></a>';
+    const youtube=x.youtubePublicId?'<div class="dsl-video-row"><a class="dsl-link ytm" target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/playlist?list='+x.youtubePublicId+'" aria-label="YouTube Music — '+esc(x.fa)+' (پیوند بیرونی)"><b lang="en" dir="ltr">YouTube Music</b><span>شنیدن ↗</span></a><a class="dsl-yt-link" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/playlist?list='+x.youtubePublicId+'" aria-label="YouTube — '+esc(x.fa)+' (پیوند بیرونی)">یوتیوب ↗</a></div>':'<span class="dsl-pending"><b lang="en" dir="ltr">YouTube Music</b> <span>به‌زودی</span></span>';
+    soundHTML=soundHTML.replace(token,spotify+youtube);
+  }
+  if(soundHTML.includes("{{SOUND_LAB_"))throw new Error("Unresolved Sound Lab catalog token");
+  pages.push({path:"diner/music/index.html",content:soundHTML,index:true,title:"آزمایشگاه صدا | موسیقی و هویت رستوران | نیما داینر",description:"هشت فضای صوتی برای الهام از هویت رستوران و کافه؛ پلی‌لیست‌های نیما داینر در Spotify و YouTube Music، همراه با راهنمای انتخاب و حجم صدا.",lastmod:"2026-12-26",searchText:"آزمایشگاه صدا نیما داینر موسیقی رستوران کافه پلی لیست اسپاتیفای فودکورت برگرشاپ فاین داینینگ هویت صوتی"});
   const indexed=pages.filter(x=>x.index);
   const searchIndex=indexed.map(x=>({title:x.title,description:x.description,url:BASE+x.path.replace(/index\.html$/,""),body:x.searchText||""}));
   const sitemap=`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexed.map(x=>`  <url><loc>${esc(ORIGIN+"/"+x.path.replace(/index\.html$/,""))}</loc><lastmod>${esc(x.lastmod||BUILD_DATE)}</lastmod></url>`).join("\n")}\n</urlset>\n`;
