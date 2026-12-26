@@ -44,6 +44,7 @@ h2{font-size:clamp(25px,2.8vw,34px);font-weight:720;line-height:1.5}
 .more{font-size:15px;font-weight:650;color:var(--red)}
 
 .programs{display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px}
+.programs.two{grid-template-columns:repeat(2,1fr)}
 .programs li{border-top:3px solid var(--ink);padding-top:16px}
 .programs h3{font-size:24px;font-weight:700}
 .programs p{margin-top:4px;color:var(--muted);font-size:16px}
@@ -79,7 +80,7 @@ h2{font-size:clamp(25px,2.8vw,34px);font-weight:720;line-height:1.5}
 .prose a{color:var(--red);font-weight:600}
 
 @media(max-width:860px){
- .programs{grid-template-columns:1fr;gap:28px}
+ .programs,.programs.two{grid-template-columns:1fr;gap:28px}
  .writing,.diner .wrap{grid-template-columns:1fr;gap:36px}
  .page section{grid-template-columns:1fr}
 }
