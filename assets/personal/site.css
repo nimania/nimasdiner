@@ -178,6 +178,13 @@ button.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .form .done{font-weight:650}
 @media(max-width:620px){.groups{grid-template-columns:1fr}}
 .logos img.tall{height:76px}
+.pair{display:grid;grid-template-columns:repeat(2,1fr);gap:0 20px}
+.form .pair{margin-top:10px}
+.form .pair .field{margin-bottom:16px}
+.form select:disabled{background:#efede6;color:var(--muted)}
+.postal{margin-top:14px}
+@media(max-width:620px){.pair{grid-template-columns:1fr}}
+.form select{-webkit-appearance:none;appearance:none;padding-left:38px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%231c1d1f' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 14px center}
 
 /* site-global.css forces Vazirmatn with !important on Diner pages. */
 body.nima-site,body.nima-site *{font-family:Estedad,Tahoma,sans-serif!important}

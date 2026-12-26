@@ -1,8 +1,17 @@
 /* جدول آنلاین و فرم‌ها. فرم فقط وقتی data-endpoint دارد جایی ثبت می‌شود؛ وگرنه متنش را خود بازدیدکننده در تلگرام می‌فرستد. */
 (function () {
   "use strict";
+  var base = document.currentScript.src.replace(/[^\/]*$/, "");
   var fa = function (n) { return String(n).replace(/\d/g, function (d) { return "۰۱۲۳۴۵۶۷۸۹"[d]; }); };
   var norm = function (c) { return c.replace(/ي/g, "ی").replace(/ك/g, "ک").replace(/[آأإ]/g, "ا").replace(/ة/g, "ه"); };
+
+  var latin = function (v) { return v.replace(/[۰-۹]/g, function (d) { return "۰۱۲۳۴۵۶۷۸۹".indexOf(d); }).replace(/[٠-٩]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".indexOf(d); }); };
+  // لینک صفحه به نام کاربری کوتاه می‌شود؛ «وب‌سایت یا صفحهٔ دیگر» همان‌طور که هست می‌ماند.
+  var handle = function (el) {
+    var v = el.value.trim();
+    if (el.dataset.key === "site") return v;
+    return v.replace(/^(https?:\/\/)?((www|m|web|mobile)\.)?(instagram|t|telegram|x|twitter|youtube|facebook|fb|linkedin)\.(com|me)\//i, "").replace(/[?#].*$/, function (q) { return /^\?id=/.test(q) ? q : ""; }).replace(/\/+$/, "").replace(/^@/, "");
+  };
 
   document.querySelectorAll("[data-mini]").forEach(function (box) {
     var rows = box.dataset.mini.split("|"), n = rows.length, cells = {}, down = false;
@@ -50,7 +59,42 @@
 
   document.querySelectorAll("form[data-telegram]").forEach(function (f) {
     var paper = f.querySelector("[data-paper]"), extra = f.querySelector("[data-paper-fields]");
-    if (paper) { var t = function () { extra.hidden = !paper.checked; }; paper.addEventListener("change", t); t(); }
+    var prov = f.querySelector("#n-prov"), syncPaper = function () {};
+    if (paper) {
+      var city = f.querySelector("#n-city"), city2 = f.querySelector("#n-city2"), listBox = f.querySelector("[data-city-list]"), textBox = f.querySelector("[data-city-text]");
+      var name = f.querySelector("#n-name"), nameHint = f.querySelector("[data-optional]"), zip = f.querySelector("#n-zip"), cities = null, OTHER = "شهر دیگر";
+      syncPaper = function () {
+        extra.hidden = !paper.checked;
+        name.required = paper.checked; nameHint.textContent = paper.checked ? "برای نامهٔ کاغذی لازم است" : "اختیاری";
+        extra.querySelectorAll("[data-need]").forEach(function (el) { el.required = paper.checked && !el.closest("[hidden]"); });
+        if (!paper.checked) zip.setCustomValidity("");
+      };
+      var fill = function (names) {
+        city.innerHTML = ""; city.add(new Option(names ? "انتخاب کنید" : "اول استان را انتخاب کنید", ""));
+        (names || []).forEach(function (n) { city.add(new Option(n)); });
+        if (names) city.add(new Option(OTHER));
+        city.disabled = !names;
+      };
+      var showText = function (only) { listBox.hidden = only; textBox.hidden = !only && city.value !== OTHER; if (textBox.hidden) city2.value = ""; syncPaper(); };
+      var pick = function () {
+        city2.value = "";
+        if (!prov.value) { fill(null); showText(false); return; }
+        if (prov.value === "خارج از ایران") { fill(null); f.querySelector('label[for="n-city2"]').textContent = "کشور و شهر"; showText(true); return; }
+        f.querySelector('label[for="n-city2"]').textContent = "نام شهر";
+        if (cities) { fill(cities[prov.value]); showText(false); return; }
+        // اگر فهرست شهرها بار نشود، شهر دستی نوشته می‌شود.
+        fetch(base + "iran-cities.json").then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { cities = j; pick(); }).catch(function () { showText(true); });
+      };
+      prov.addEventListener("change", pick);
+      city.addEventListener("change", function () { showText(false); if (city.value === OTHER) city2.focus(); });
+      zip.addEventListener("input", function () {
+        var v = latin(zip.value).replace(/[\s-]/g, "");
+        zip.setCustomValidity(!v || prov.value === "خارج از ایران" || /^\d{10}$/.test(v) ? "" : "کد پستی باید ۱۰ رقم باشد.");
+      });
+      prov.addEventListener("change", function () { zip.dispatchEvent(new Event("input")); });
+      paper.addEventListener("change", syncPaper); fill(null); pick();
+      f.addEventListener("reset", function () { setTimeout(pick); });
+    }
     var out = f.querySelector(".result"), ta = f.querySelector("textarea[readonly]"), st = f.querySelector(".result [role=status]");
     f.addEventListener("submit", function (e) {
       e.preventDefault();
@@ -63,7 +107,7 @@
         seen[el.name] = 1;
         var v = el.type === "checkbox" || el.type === "radio"
           ? Array.from(f.querySelectorAll('[name="' + el.name + '"]:checked')).map(function (x) { return x.value; }).join("، ")
-          : el.value.trim();
+          : el.dataset.social !== undefined ? handle(el) : el.value.trim();
         if (v) lines.push(el.name + ": " + v);
       });
       ta.value = lines.join("\n");
@@ -74,13 +118,23 @@
       data.set("who", join("دربارهٔ من")); data.set("topics", join("موضوع‌ها")); data.set("website", f.elements.website.value);
       f.querySelectorAll("[data-key]").forEach(function (el) {
         if (el.closest("[hidden]")) return;
-        data.set(el.dataset.key, el.type === "checkbox" ? (el.checked ? "yes" : "") : el.value.trim());
+        var v = el.type === "checkbox" ? (el.checked ? "yes" : "") : el.dataset.social !== undefined ? handle(el) : el.value.trim();
+        data.set(el.dataset.key, el.type === "tel" || el.id === "n-zip" ? latin(v) : v);
       });
+      if (prov) {
+        // social و address نسخهٔ یک‌تکه‌اند: برای شیت فعلی و برای چاپ روی پاکت.
+        data.set("social", Array.from(f.querySelectorAll("[data-social]")).filter(function (el) { return el.value.trim(); }).map(function (el) { return el.dataset.key + ": " + handle(el); }).join(" | "));
+        if (paper.checked) {
+          var c = textBox.hidden ? city.value : city2.value.trim(), code = data.get("postal_code");
+          data.set("city", c);
+          data.set("address", [prov.value, c, data.get("street")].join("، ") + (code ? "، کد پستی " + code : ""));
+        }
+      }
       btn.disabled = true; out.hidden = true; done.textContent = "در حال ثبت…";
       var ctl = new AbortController(), timer = setTimeout(function () { ctl.abort(); }, 25000);
       fetch(f.dataset.endpoint, { method: "POST", body: data, signal: ctl.signal })
         .then(function (res) { return res.json(); })
-        .then(function (res) { if (!res.ok) throw new Error(res.code); f.reset(); if (extra) extra.hidden = true; done.textContent = "ثبت شد. هر وقت نامه‌ها شروع شد، برایتان می‌فرستم."; })
+        .then(function (res) { if (!res.ok) throw new Error(res.code); f.reset(); done.textContent = "ثبت شد. هر وقت نامه‌ها شروع شد، برایتان می‌فرستم."; })
         .catch(function () { done.textContent = "ثبت نشد. می‌توانید همین متن را در تلگرام برایم بفرستید."; telegram(); })
         .then(function () { clearTimeout(timer); btn.disabled = false; });
     });
