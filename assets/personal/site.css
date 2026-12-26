@@ -177,6 +177,7 @@ button.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .form .trap{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .form .done{font-weight:650}
 @media(max-width:620px){.groups{grid-template-columns:1fr}}
+.logos img.tall{height:76px}
 
 /* site-global.css forces Vazirmatn with !important on Diner pages. */
 body.nima-site,body.nima-site *{font-family:Estedad,Tahoma,sans-serif!important}
