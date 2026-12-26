@@ -1,0 +1,40 @@
+#!/usr/bin/env python3
+"""Import the personal site from a checkout of nimania/nimaafsharnaderi.
+
+Usage: python3 tools/import-personal-home.py <path-to-nimaafsharnaderi>
+Home -> /, about/ -> /nima/ (the existing /about/ belongs to Nima Diner and stays).
+"""
+import pathlib, re, shutil, sys
+
+src = pathlib.Path(sys.argv[1])
+root = pathlib.Path(__file__).resolve().parent.parent
+OLD, NEW = "https://nimania.github.io/nimaafsharnaderi", "https://nimania.net"
+VERIFY = '<meta name="google-site-verification" content="Dn8BoEITUIXrF7N1QXzz99mTvFvtI5sfz9t4YTVo38Q">'
+
+
+def convert(html, home):
+    html = html.replace(OLD + "/about/", NEW + "/nima/").replace(OLD + "/assets/", NEW + "/assets/personal/").replace(OLD, NEW)
+    # Absolute links to this site become root-relative; the bare domain meant the Diner home.
+    html = re.sub(r'(<a [^>]*href=")https://nimania\.net/"', r'\1/diner/"', html)
+    html = re.sub(r'(<a [^>]*href=")https://nimania\.net/', r'\1/', html)
+    html = re.sub(r'((?:href|src)=")(?:\.\./)?assets/', r'\1/assets/personal/', html)
+    html = re.sub(r'href="(?:\.\./)?about/"', 'href="/nima/"', html)
+    html = re.sub(r'href="\.\.?/(#[^"]*)?"', lambda m: 'href="/%s"' % (m[1] or ""), html)
+    html = html.replace("<body>", '<body class="nima-site">')
+    html = html.replace('<link rel="canonical"', '<meta name="robots" content="index,follow">\n<link rel="canonical"')
+    if home:
+        html = html.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + VERIFY)
+        # Anchors that earlier homepages exposed keep working.
+        html = html.replace('<section class="hero">', '<section class="hero" id="author">')
+        html = html.replace('<h2>ویدئوها</h2>', '<h2 id="inside">ویدئوها</h2>')
+        html = html.replace('<ul class="books">', '<ul class="books" id="get-book">')
+    return html
+
+
+out = root / "content/personal-home"; out.mkdir(exist_ok=True)
+(out / "home.html").write_text(convert((src / "index.html").read_text("utf-8"), True), "utf-8")
+(out / "nima.html").write_text(convert((src / "about/index.html").read_text("utf-8"), False), "utf-8")
+assets = root / "assets/personal"
+shutil.rmtree(assets, ignore_errors=True); shutil.copytree(src / "assets", assets)
+css = assets / "site.css"
+css.write_text(css.read_text("utf-8") + "\n/* site-global.css forces Vazirmatn with !important on Diner pages. */\nbody.nima-site,body.nima-site *{font-family:Estedad,Tahoma,sans-serif!important}\n", "utf-8")
