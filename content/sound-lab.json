@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "source": "Verified public native playlist metadata; Spotify counts represent playlist placements, not unique recordings or a cross-platform sum.",
+  "spotifyCountVerifiedOn": "2026-12-26",
+  "stations": [
+    {
+      "id": "american-diner",
+      "fa": "داینر کلاسیک آمریکایی",
+      "spotifyId": "1imLoYAA4rjx3cjj3Tfqs0",
+      "spotifyCount": 15,
+      "youtubePublicId": "PLW9tuozEWkuk"
+    },
+    {
+      "id": "burger-shop",
+      "fa": "برگرشاپ مدرن",
+      "spotifyId": "1BYeIckqxZBOK5ZzgR6VpJ",
+      "spotifyCount": 12,
+      "youtubePublicId": "PLGcVaabdwWY8"
+    },
+    {
+      "id": "modern-cafe",
+      "fa": "کافهٔ مدرن",
+      "spotifyId": "7bX7c4S66LEB8W27eHRHOr",
+      "spotifyCount": 12,
+      "youtubePublicId": "PLFtHJ2HeCBjM"
+    },
+    {
+      "id": "fine-dining",
+      "fa": "فاین‌داینینگ",
+      "spotifyId": "1aQIu8HrlVp7pys5ryBedZ",
+      "spotifyCount": 12,
+      "youtubePublicId": "PLAhMCzP_5E84"
+    },
+    {
+      "id": "late-night",
+      "fa": "شب‌نشینی",
+      "spotifyId": "1FugQvyAxA8YoOFw4jgef8",
+      "spotifyCount": 12,
+      "youtubePublicId": "PLTNnmDMcwl6s"
+    },
+    {
+      "id": "persian",
+      "fa": "رستوران سنتی ایرانی",
+      "spotifyId": "6trKgQWvODV9tqc22yCB1D",
+      "spotifyCount": 13,
+      "youtubePublicId": "PLQXvvW1tnVB4"
+    },
+    {
+      "id": "food-court",
+      "fa": "فودکورت",
+      "spotifyId": "50bNkLMtnyIM9tXW80RLga",
+      "spotifyCount": 12,
+      "youtubePublicId": "PLNV8pWeZlFbg"
+    },
+    {
+      "id": "arabian",
+      "fa": "رستوران عربی",
+      "spotifyId": "76Er5MmSZjaLf1U2Xd5FXk",
+      "spotifyCount": 12,
+      "youtubePublicId": "PLD5Tbfs9o99I"
+    }
+  ]
+}

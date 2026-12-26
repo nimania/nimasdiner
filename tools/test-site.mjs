@@ -736,6 +736,52 @@ assert.doesNotMatch(read("index.html"),/\/diner\/menu\/mermaid\//);
 assert.doesNotMatch(read("diner/index.html"),/\/diner\/menu\/mermaid\//);
 console.log("Unlisted Mermaid QR demo route and isolation passed.");
 
+
+// Sound Lab: isolated additive route, real outbound playlist URLs, safe licensing terms.
+const soundLab=read("diner/music/index.html");
+assert.match(soundLab,/<html lang="fa" dir="rtl">/);
+assert.match(soundLab,/<link rel="canonical" href="https:\/\/nimania\.net\/diner\/music\/">/);
+assert.match(soundLab,/<meta name="robots" content="index,follow">/);
+assert.match(soundLab,/src="\/persian-digits\.js"/);
+assert.equal((soundLab.match(/<article class="dsl-card"/g)||[]).length,8);
+for(const id of ["american-diner","burger-shop","modern-cafe","fine-dining","late-night","persian","food-court","arabian"]){
+ assert.ok(soundLab.includes('id="'+id+'"'),"Missing Sound Lab style: "+id);
+}
+assert.equal((soundLab.match(/href="https:\/\/open\.spotify\.com\/playlist\/[a-zA-Z0-9]+"/g)||[]).length,8);
+const soundCatalog=JSON.parse(fs.readFileSync(path.join(process.cwd(),"content/sound-lab.json"),"utf8"));
+const publicYouTube=soundCatalog.stations.filter(x=>x.youtubePublicId);
+const toFaSound=x=>String(x).replace(/[0-9]/g,n=>"۰۱۲۳۴۵۶۷۸۹"[Number(n)]);
+assert.equal((soundLab.match(/href="https:\/\/music\.youtube\.com\/playlist\?list=[a-zA-Z0-9_-]+"/g)||[]).length,publicYouTube.length);
+assert.equal((soundLab.match(/href="https:\/\/www\.youtube\.com\/playlist\?list=[a-zA-Z0-9_-]+"/g)||[]).length,publicYouTube.length);
+assert.equal((soundLab.match(/<span class="dsl-pending"/g)||[]).length,8-publicYouTube.length);
+assert.ok(soundLab.includes(toFaSound(soundCatalog.stations.reduce((n,x)=>n+x.spotifyCount,0))+" انتخاب موسیقی در ۸ ایستگاه"),"Sound Lab count should reflect actual Spotify placements only");
+assert.ok(soundLab.includes(toFaSound(publicYouTube.length)+" از ۸ ایستگاه در YouTube Music"));
+assert.doesNotMatch(soundLab,/\{\{SOUND_LAB_/);
+for(const x of soundCatalog.stations){
+ const card=soundLab.match(new RegExp('<article class="dsl-card" id="'+x.id+'">[\\s\\S]+?<\\/article>'))?.[0];
+ assert.ok(card&&card.includes("https://open.spotify.com/playlist/"+x.spotifyId),x.id+" exact Spotify");
+ if(x.youtubePublicId){
+   assert.ok(card.includes("https://music.youtube.com/playlist?list="+x.youtubePublicId),x.id+" exact YTM");
+   assert.ok(card.includes("https://www.youtube.com/playlist?list="+x.youtubePublicId),x.id+" same public YouTube playlist");
+ }else{
+   assert.ok(card.includes("به‌زودی")&&!card.includes("youtube.com/playlist?list="),x.id+" pending destination must remain nonclickable");
+ }
+}
+assert.match(soundLab,/شلوغ‌ترین و خلوت‌ترین بازهٔ روزتان/);
+assert.match(soundLab,/به‌روزرسانی هفتگی/);
+assert.match(soundLab,/هر هفته با قطعه‌های تازه تکمیل و بازچینی می‌شوند/);
+assert.match(soundLab,/هشت ایستگاه رادیویی با حال‌وهوای متفاوت/);
+assert.match(soundLab,/href="https:\/\/music\.youtube\.com\/playlist\?list=PLW9tuozEWkuk"/);
+assert.match(soundLab,/href="https:\/\/music\.youtube\.com\/playlist\?list=PLNV8pWeZlFbg"/);
+assert.doesNotMatch(soundLab,/<audio\b|<video\b|<iframe\b|autoplay\s*=/i);
+assert.match(soundLab,/حساب عادی Spotify/);
+assert.match(soundLab,/مجوزهای لازم برای اجرای عمومی موسیقی/);
+assert.match(soundLab,/href="\/consultation\/"/);
+assert.ok(read("sitemap.xml").includes("https://nimania.net/diner/music/</loc>"));
+assert.ok(JSON.parse(read("search-index.json")).some(x=>x.url==="/diner/music/"));
+assert.doesNotMatch(read("index.html"),/\/diner\/music\//,"Homepage must not be changed by this addition");
+console.log("Diner Sound Lab standalone routes, legal guidance, playlist links, RTL and SEO checks passed");
+
 // Add the approved V3 root and separate Diner assertions to the existing suite.
 // This complements, and does not replace, the URL-stability CI gate.
 await import('./test-personal-home-preview.mjs');
