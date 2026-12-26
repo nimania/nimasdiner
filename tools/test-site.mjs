@@ -745,7 +745,11 @@ assert.equal((soundLab.match(/<article class="dsl-card"/g)||[]).length,8);
 for(const id of ["american-diner","burger-shop","modern-cafe","fine-dining","late-night","persian","food-court","arabian"]){
  assert.ok(soundLab.includes('id="'+id+'"'),"Missing Sound Lab style: "+id);
 }
-assert.ok((soundLab.match(/href="https:\/\/open\.spotify\.com\/playlist\/[a-zA-Z0-9]+"/g)||[]).length>=6);
+assert.equal((soundLab.match(/href="https:\/\/open\.spotify\.com\/playlist\/[a-zA-Z0-9]+"/g)||[]).length,8);
+assert.ok((soundLab.match(/href="https:\/\/music\.youtube\.com\/playlist\?list=[a-zA-Z0-9_-]+"/g)||[]).length>=2);
+assert.match(soundLab,/شلوغ‌ترین و خلوت‌ترین بازهٔ روزتان/);
+assert.match(soundLab,/href="https:\/\/music\.youtube\.com\/playlist\?list=PLW9tuozEWkuk"/);
+assert.match(soundLab,/href="https:\/\/music\.youtube\.com\/playlist\?list=PLNV8pWeZlFbg"/);
 assert.doesNotMatch(soundLab,/<audio\b|<video\b|<iframe\b|autoplay\s*=/i);
 assert.match(soundLab,/حساب عادی Spotify/);
 assert.match(soundLab,/مجوزهای لازم برای اجرای عمومی موسیقی/);
