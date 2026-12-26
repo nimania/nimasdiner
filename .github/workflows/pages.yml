@@ -8,6 +8,8 @@ on:
   # Daily rebuild at 06:00 Tehran so scheduled glossary entries (publishOn) go live.
   schedule:
     - cron: '30 2 * * *'
+    # New YouTube videos on the personal pages, every four hours after the source repo fetches them.
+    - cron: '47 */4 * * *'
 permissions:
   contents: read
   pages: write
@@ -102,6 +104,9 @@ jobs:
           python-version: "3.12"
       - name: Install Persian PDF renderer
         run: python -m pip install --disable-pip-version-check "weasyprint==66.0"
+      - name: Refresh videos and writings on the personal pages
+        continue-on-error: true
+        run: bash tools/refresh-personal-data.sh
       - name: Build site, PDF book analyses and review cover photos
         run: |
           node --check tools/mirror-review-covers.mjs
@@ -109,6 +114,7 @@ jobs:
           python tools/build-world-book-pdfs.py
           python tools/build-world-book-epubs.py
           node tools/mirror-review-covers.mjs
+          node tools/test-personal-home-preview.mjs
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:

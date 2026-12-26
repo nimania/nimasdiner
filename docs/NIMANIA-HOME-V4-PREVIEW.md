@@ -27,3 +27,10 @@
 
 - Rollback: `git revert -m 1 <merge commit>` on a branch, then a PR through the same CI. This would remove the new paths above, so the URL check needs an explicit owner decision at that point. No DNS change is involved.
 - Monitor at 24 and 72 hours, 7 and 28 days: Search Console coverage and queries for `/` and `/diner/`, 404s, sitemap processing.
+
+
+## Videos, writings and project pages (2026-12-26)
+
+- New paths: `/videos/`, `/writing/`, `/projects/retro/`, `/projects/pendar/`, `/projects/pishkhan/`. No existing path, title, canonical or robots tag changed.
+- `content/personal-home/SOURCE` holds the approved commit of `nimania/nimaafsharnaderi`. Design and text come from that commit only. To release a new version: import with `tools/import-personal-home.py`, update SOURCE, open a PR.
+- Before each deploy, and every four hours, `tools/refresh-personal-data.sh` takes only the video and writing lists and the covers from that repository's main. If it fails, the committed pages are deployed.
