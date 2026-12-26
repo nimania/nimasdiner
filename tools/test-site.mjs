@@ -481,9 +481,10 @@ for(const n of ["01","02","03","04","05"]){
 const bookingActions=read("diner/index.html");
 assert.match(bookingActions,/class="header-actions"[^>]*><a class="get-link" href="\/library\/">سفارش کتاب<\/a><a class="get-link get-link-consultation" href="\/consultation\/">درخواست مشاوره<\/a>/,"Both booking buttons must appear in the global header");
 assert.match(read("library/index.html"),/get-link-consultation" href="\/consultation\/"/,"Consultation button should appear on library page as well");
-const advertising=read("advertising/index.html");
+const advertising=read("diner/advertising/index.html");
 for(const word of ["۵٬۰۰۰٬۰۰۰","۱۰٬۰۰۰٬۰۰۰","۱۵٬۰۰۰٬۰۰۰","۲۲٬۵۰۰٬۰۰۰","۴۴٬۰۰۰٬۰۰۰","توافقی","چند آگهی منظم","t.me/nimaafsharnaderi"])assert.ok(advertising.includes(word),"Advertising page missing "+word);
-assert.ok(read("sitemap.xml").includes("https://nimania.net/advertising/"));
+assert.ok(read("sitemap.xml").includes("https://nimania.net/diner/advertising/"));
+assert.match(read("advertising/index.html"),/http-equiv="refresh" content="0;url=\/diner\/advertising\/"/,"Old advertising address must lead to the new one");
 const consultation=read("consultation/index.html");
 for(const word of ["۹۰ دقیقه","۳۰٬۰۰۰٬۰۰۰","۵۰٬۰۰۰٬۰۰۰","۱۰٬۰۰۰٬۰۰۰","تعرفهٔ حمایتی","پیش از تأیید رزرو","پرسش‌های متداول"]){
  assert.ok(consultation.includes(word),"Consultation page missing "+word);

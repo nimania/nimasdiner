@@ -34,7 +34,7 @@ export function renderAdvertising({add,section,crumbs,link,esc}){
   const faqs=[
     ["آیا ساخت ریلز در قیمت ۱۵ میلیون تومان حساب شده است؟","خیر. این مبلغ برای انتشار ریلزی است که خودتان آماده کرده‌اید. اگر بخواهید نیما افشارنادری در ریلز حضور داشته باشد یا ریلز را ما بسازیم، قیمت توافقی است."],
     ["برای چند آگهی قیمت چطور تعیین می‌شود؟","برای همکاری منظم، قیمت توافقی است و به تعداد آگهی، قالب‌ها و مدت همکاری بستگی دارد. بسته‌های همین صفحه قیمت ثابت دارند؛ برای ترکیب دیگر یا دورهٔ طولانی‌تر توافق می‌کنیم."],
-    ["آیا هر آگهی‌ای پذیرفته می‌شود؟","خیر. آگهی باید به رستوران، کافه، غذا یا مدیریت کسب‌وکار مربوط باشد و ادعای آن قابل بررسی باشد."],
+    ["محصول من به رستوران و کافه مربوط نیست؛ می‌توانم آگهی بدهم؟","درخواستتان را بفرستید. قیمت‌ها و بسته‌های این صفحه برای آگهی‌های مرتبط با رستوران، کافه، غذا و مدیریت کسب‌وکار است. برای موضوع‌های دیگر، بعد از بررسی دربارهٔ شیوهٔ همکاری و قیمت توافق می‌کنیم."],
     ["آیا فروش یا تعداد بازدید تضمین می‌شود؟","خیر. بازدید هر محتوا متفاوت است و نتیجهٔ فروش به محصول، قیمت و پیشنهاد شما هم بستگی دارد."],
     ["آیا مشخص می‌شود که محتوا تبلیغ است؟","بله. محتوای تبلیغاتی با عنوان آگهی یا همکاری منتشر می‌شود."]
   ];
@@ -45,19 +45,24 @@ export function renderAdvertising({add,section,crumbs,link,esc}){
       <div class="actions"><a class="button button-dark" href="#ad-order">آماده کردن درخواست ←</a><a class="button button-outline" href="#ad-packs">دیدن بسته‌ها ↓</a></div></section>
     <section class="block wrap" id="ad-packs"><p class="eyebrow">بسته‌ها</p><h2>سه راه برای شروع</h2>
       <div class="consult-prices ad-prices">${packs}</div>
-      <p class="consult-price-foot">قیمت‌ها برای انتشار محتوایی است که <b>آماده تحویل می‌دهید</b>.</p></section>
+      <p class="consult-price-foot">قیمت‌ها برای آگهی‌های مرتبط با رستوران، کافه و کسب‌وکار غذا و محتوایی است که <b>آماده تحویل می‌دهید</b>. برای موضوع‌های دیگر، بعد از بررسی توافق می‌کنیم.</p></section>
     <section class="block wrap" id="ad-prices"><p class="eyebrow">تکی</p><h2>قیمت هر آگهی</h2>
       <div class="consult-prices ad-prices">${cards}</div></section>
     ${section("توافقی","ریلز اختصاصی و همکاری منظم",`<div class="consult-prices">
       <article class="consult-price-card" id="reel-production"><div class="consult-price-head"><h3>ریلز با حضور نیما افشارنادری</h3><span class="consult-price-chip">توافقی</span></div><p>اگر بخواهید نیما افشارنادری خودش در ریلز محصول یا خدمت شما را معرفی کند، یا ساخت ریلز را به ما بسپارید، قیمت بعد از شنیدن موضوع اعلام می‌شود.</p><a class="button button-outline" href="#ad-order" data-ad="nima">درخواست قیمت</a></article>
       <article class="consult-price-card" id="regular"><div class="consult-price-head"><h3>چند آگهی منظم</h3><span class="consult-price-chip">توافقی</span></div><p>برای همکاری بیش از یک ماه، ترکیب استوری، پست و ریلز و قیمت کل را با هم تعیین می‌کنیم.</p><a class="button button-outline" href="#ad-order" data-ad="custom">درخواست گفت‌وگو</a></article></div>`)}
     <section class="block wrap" id="ad-order"><p class="eyebrow">درخواست</p><h2>پنج پاسخ کوتاه، یک پیام آماده</h2>${form}</section>
-    ${section("بعد از پیام","از درخواست تا گزارش",`<div class="consult-how-grid"><div><span>۱</span><h3>بررسی</h3><p>تناسب آگهی با مخاطب را بررسی می‌کنیم. اگر مناسب نباشد، همان ابتدا می‌گوییم.</p></div><div><span>۲</span><h3>توافق</h3><p>آمار بازدید محتوای اخیر را می‌بینید. بعد متن، زمان و مبلغ نهایی می‌شود و پرداخت پس از آن است.</p></div><div><span>۳</span><h3>انتشار</h3><p>آگهی در زمان توافق‌شده و با عنوان تبلیغ منتشر می‌شود.</p></div><div><span>۴</span><h3>گزارش</h3><p>آمار بازدید آگهی را برایتان می‌فرستیم تا دربارهٔ ادامه تصمیم بگیرید.</p></div></div>`)}
+    ${section("بعد از پیام","از درخواست تا انتشار",`<div class="consult-how-grid"><div><span>۱</span><h3>بررسی</h3><p>موضوع آگهی و تناسبش با مخاطب صفحه را بررسی می‌کنیم.</p></div><div><span>۲</span><h3>توافق</h3><p>متن، زمان انتشار و مبلغ را با هم نهایی می‌کنیم.</p></div><div><span>۳</span><h3>پرداخت</h3><p>پرداخت بعد از توافق و پیش از انتشار انجام می‌شود.</p></div><div><span>۴</span><h3>انتشار</h3><p>آگهی در زمان توافق‌شده و با عنوان تبلیغ منتشر می‌شود.</p></div></div>`)}
     <section class="block wrap" id="ad-faq"><p class="eyebrow">پرسش‌ها</p><h2>پیش از سفارش</h2><div class="consult-faq-list">${faqs.map(([q,a])=>`<details class="consult-faq"><summary>${esc(q)}<span aria-hidden="true">+</span></summary><p>${esc(a)}</p></details>`).join("")}</div></section>`;
-  add("advertising/","تعرفهٔ آگهی و همکاری",
+  add("diner/advertising/","تعرفهٔ آگهی و همکاری",
     "تعرفهٔ آگهی در اینستاگرام نیما داینر: استوری، پست، ریلز و بسته‌های همکاری برای برندهای مرتبط با رستوران، کافه و کسب‌وکار غذا.",body,{
       keywords:"تبلیغ رستوران آگهی اینستاگرام تعرفه استوری پست ریلز همکاری نیما داینر",
       head:`<link rel="stylesheet" href="${link("assets/consultation.css")}"><style>@media(min-width:901px){.ad-prices{grid-template-columns:repeat(3,minmax(0,1fr))}}.consult-price-head h3{margin:0}.ad-pick{border:2px solid #192125}.ad-items{font-weight:700}.consult-price-card>.button{margin-top:auto}.ad-form{display:grid;gap:8px;max-width:680px}.ad-form label{font-weight:700;margin-top:10px}.ad-form select,.ad-form input,.ad-form textarea{width:100%;box-sizing:border-box;font:inherit;padding:12px;border:1px solid #8d8778;border-radius:8px;background:#fff;color:#192125}#ad-order,#ad-packs,#ad-prices{scroll-margin-top:110px}</style><script src="${link("assets/advertising.js")}" defer></script>`,
-      structured:[{"@context":"https://schema.org","@type":"Service","name":"آگهی در اینستاگرام نیما داینر","serviceType":"Advertising","provider":{"@type":"Organization","name":"نیما داینر","url":"https://nimania.net/diner/"},"url":"https://nimania.net/advertising/"}]
+      structured:[{"@context":"https://schema.org","@type":"Service","name":"آگهی در اینستاگرام نیما داینر","serviceType":"Advertising","provider":{"@type":"Organization","name":"نیما داینر","url":"https://nimania.net/diner/"},"url":"https://nimania.net/diner/advertising/"}]
     });
+  // نشانی نخست این صفحه؛ برای لینک‌های فرستاده‌شده باقی می‌ماند و به نشانی اصلی می‌رود.
+  const target=link("diner/advertising/");
+  add("advertising/","نشانی تازهٔ صفحهٔ آگهی","صفحهٔ آگهی و همکاری نیما داینر به نشانی nimania.net/diner/advertising منتقل شده است.",
+    `<section class="pagehead wrap"><h1>صفحهٔ آگهی جابه‌جا شده است</h1><p class="lead">اگر خودکار منتقل نشدید، از این لینک بروید.</p><div class="actions"><a class="button button-dark" href="${target}">آگهی و همکاری با نیما داینر ←</a></div></section>`,
+    {head:`<meta http-equiv="refresh" content="0;url=${target}">`});
 }
