@@ -12,7 +12,7 @@ OLD, NEW = "https://nimania.github.io/nimaafsharnaderi", "https://nimania.net"
 VERIFY = '<meta name="google-site-verification" content="Dn8BoEITUIXrF7N1QXzz99mTvFvtI5sfz9t4YTVo38Q">'
 
 
-def convert(html, home):
+def convert(html, home, robots="index,follow"):
     html = html.replace('<meta name="robots" content="noindex">', "")
     html = html.replace('href="../#school"', 'href="/social-responsibility/#school"').replace('href="report-2010/"', 'href="/social-responsibility/report-2010/"')
     html = html.replace(OLD + "/about/", NEW + "/nima/").replace(OLD + "/assets/", NEW + "/assets/personal/").replace(OLD, NEW)
@@ -21,10 +21,10 @@ def convert(html, home):
     html = re.sub(r'(<a [^>]*href=")https://nimania\.net/', r'\1/', html)
     html = re.sub(r'((?:href|src)=")(?:\.\./)*assets/', r'\1/assets/personal/', html)
     html = re.sub(r'href="(?:\.\./)*about/"', 'href="/nima/"', html)
-    html = re.sub(r'href="(?:\.\./)*(social-responsibility|projects|jadval|nameh|videos|writing|ketab)/', r'href="/\1/', html)
+    html = re.sub(r'href="(?:\.\./)*(social-responsibility|projects|jadval|nameh|videos|writing|ketab|jostoju)/', r'href="/\1/', html)
     html = re.sub(r'href="(?:\./|(?:\.\./)+)(#[^"]*)?"', lambda m: 'href="/%s"' % (m[1] or ""), html)
     html = html.replace("<body>", '<body class="nima-site">')
-    html = html.replace('<link rel="canonical"', '<meta name="robots" content="index,follow">\n<link rel="canonical"')
+    html = html.replace('<link rel="canonical"', f'<meta name="robots" content="{robots}">\n<link rel="canonical"')
     if home:
         html = html.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + VERIFY)
         # Anchors that earlier homepages exposed keep working.
@@ -41,6 +41,8 @@ for page in ("social-responsibility", "projects", "jadval", "nameh", "videos", "
     (out / (page + ".html")).write_text(convert((src / page / "index.html").read_text("utf-8"), False), "utf-8")
 for page in ("retro", "pendar", "pishkhan", "graffiti"):
     (out / f"project-{page}.html").write_text(convert((src / "projects" / page / "index.html").read_text("utf-8"), False), "utf-8")
+# Search results are not a landing page: usable, but kept out of search engines and the sitemap.
+(out / "jostoju.html").write_text(convert((src / "jostoju/index.html").read_text("utf-8"), False, "noindex,follow"), "utf-8")
 (out / "unesco.html").write_text(convert((src / "social-responsibility/unesco/index.html").read_text("utf-8"), False), "utf-8")
 (out / "report-2010.html").write_text(convert((src / "social-responsibility/report-2010/index.html").read_text("utf-8"), False), "utf-8")
 assets = root / "assets/personal"

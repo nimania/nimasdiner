@@ -240,6 +240,12 @@ button.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .shelf+.intro{margin-top:20px}
 @media(max-width:860px){.dir{grid-template-columns:repeat(2,1fr);gap:0 18px}.diner .wrap{grid-template-columns:1fr}}
 @media(max-width:480px){.dir h3{font-size:19px}.dir p{font-size:14.5px;line-height:1.8}}
+.find{max-width:760px;margin:22px 0 8px}
+.find label{display:block;margin-bottom:8px}
+.find input[type=text]{min-height:56px;font-size:20px}
+[data-search] [role=status]{min-height:2em}
+.diner-find{max-width:760px;border-top:1px solid var(--line);margin-top:8px;padding-top:18px}
+@media(max-width:860px){.top .wrap{position:relative}.top .find-link{position:absolute;inset-inline-end:20px;top:12px}}
 
 /* site-global.css forces Vazirmatn with !important on Diner pages. */
 body.nima-site,body.nima-site *{font-family:Estedad,Tahoma,sans-serif!important}
