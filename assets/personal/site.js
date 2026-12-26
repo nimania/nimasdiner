@@ -1,4 +1,4 @@
-/* جدول آنلاین و فرم‌ها. هیچ داده‌ای در سایت ذخیره یا ارسال نمی‌شود؛ متن فرم را خود بازدیدکننده در تلگرام می‌فرستد. */
+/* جدول آنلاین و فرم‌ها. فرم فقط وقتی data-endpoint دارد جایی ثبت می‌شود؛ وگرنه متنش را خود بازدیدکننده در تلگرام می‌فرستد. */
 (function () {
   "use strict";
   var fa = function (n) { return String(n).replace(/\d/g, function (d) { return "۰۱۲۳۴۵۶۷۸۹"[d]; }); };
@@ -59,15 +59,30 @@
       if (err) err.textContent = "";
       var lines = [f.dataset.title], seen = {};
       Array.from(f.elements).forEach(function (el) {
-        if (!el.name || seen[el.name] || el.closest("[hidden]")) return;
+        if (!el.name || seen[el.name] || el.closest("[hidden]") || el.closest(".trap")) return;
         seen[el.name] = 1;
         var v = el.type === "checkbox" || el.type === "radio"
           ? Array.from(f.querySelectorAll('[name="' + el.name + '"]:checked')).map(function (x) { return x.value; }).join("، ")
           : el.value.trim();
         if (v) lines.push(el.name + ": " + v);
       });
-      ta.value = lines.join("\n"); out.hidden = false; st.textContent = "";
-      out.scrollIntoView({ block: "nearest" }); out.querySelector("[data-copy]").focus();
+      ta.value = lines.join("\n");
+      var telegram = function () { out.hidden = false; st.textContent = ""; out.scrollIntoView({ block: "nearest" }); out.querySelector("[data-copy]").focus(); };
+      if (!f.dataset.endpoint) { telegram(); return; }
+      var btn = f.querySelector("button.dark"), done = f.querySelector(".done"), data = new URLSearchParams();
+      var join = function (n) { return Array.from(f.querySelectorAll('[name="' + n + '"]:checked')).map(function (x) { return x.value; }).join("، "); };
+      data.set("who", join("دربارهٔ من")); data.set("topics", join("موضوع‌ها")); data.set("website", f.elements.website.value);
+      f.querySelectorAll("[data-key]").forEach(function (el) {
+        if (el.closest("[hidden]")) return;
+        data.set(el.dataset.key, el.type === "checkbox" ? (el.checked ? "yes" : "") : el.value.trim());
+      });
+      btn.disabled = true; out.hidden = true; done.textContent = "در حال ثبت…";
+      var ctl = new AbortController(), timer = setTimeout(function () { ctl.abort(); }, 25000);
+      fetch(f.dataset.endpoint, { method: "POST", body: data, signal: ctl.signal })
+        .then(function (res) { return res.json(); })
+        .then(function (res) { if (!res.ok) throw new Error(res.code); f.reset(); if (extra) extra.hidden = true; done.textContent = "عضو شدید. از نامهٔ اول برایتان می‌فرستم."; })
+        .catch(function () { done.textContent = "ثبت نشد. می‌توانید همین متن را در تلگرام برایم بفرستید."; telegram(); })
+        .then(function () { clearTimeout(timer); btn.disabled = false; });
     });
     f.querySelector("[data-copy]").addEventListener("click", function () {
       var ok = function () { st.textContent = "کپی شد. حالا تلگرام را باز کنید و متن را بفرستید."; };

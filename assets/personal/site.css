@@ -172,6 +172,11 @@ button.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .index ul{display:flex;flex-wrap:wrap;gap:6px 22px;list-style:none;margin:18px 0 30px;padding:0}
 .index a{display:inline-block;padding:6px 0;font-weight:650}
 .duo{align-items:start}
+.groups{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 28px}
+.form .group .label{margin:6px 0 0;color:var(--muted);font-size:15px}
+.form .trap{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.form .done{font-weight:650}
+@media(max-width:620px){.groups{grid-template-columns:1fr}}
 
 /* site-global.css forces Vazirmatn with !important on Diner pages. */
 body.nima-site,body.nima-site *{font-family:Estedad,Tahoma,sans-serif!important}
