@@ -92,6 +92,7 @@ const programmeReferences=read('videos/index.html').match(/<aside class="program
 assert.ok(programmeReferences,'Videos must expose the programme references');
 for(const href of ['https://youtu.be/7qCwncYLfoI','/references/hirschman-exit-voice-loyalty/','/references/olson-logic-of-collective-action/']) assert.ok(programmeReferences.includes('href="'+href+'"'),href+' missing in programme references');
 assert.equal((read('videos/index.html').match(/class="program-reference"/g)||[]).length,1);
+assert.ok(programmeReferences.includes('href="https://youtu.be/lCdSMo5fiFM"') && programmeReferences.includes('href="/references/atabaki-authoritarian-modernization/"'));
 console.log('Direct book references in Videos programme panel verified.');
 
 const guide=read('videos/index.html').match(/<details class="programme-guide"[^>]*>[\s\S]*?<\/details>/)?.[0];
@@ -105,4 +106,5 @@ const atabakiAscii=atabaki.replace(/[۰-۹]/g,d=>String('۰۱۲۳۴۵۶۷۸۹'.i
 assert.ok(atabakiAscii.includes('9789643116170') && atabakiAscii.includes('9781784537067'));
 assert.ok(read('references/index.html').includes('href="/references/atabaki-authoritarian-modernization/"'));
 assert.ok(atabaki.includes('https://taaghche.com/book/149171/') && atabaki.includes('https://www.bloomsbury.com/uk/men-of-order-9781784537067/'));
+assert.ok(atabaki.includes('https://youtu.be/lCdSMo5fiFM?t=195'));
 console.log('Atabaki catalogue route and bibliography verified.');
