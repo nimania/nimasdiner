@@ -93,3 +93,9 @@ assert.ok(programmeReferences,'Videos must expose the programme references');
 for(const href of ['https://youtu.be/7qCwncYLfoI','/references/hirschman-exit-voice-loyalty/','/references/olson-logic-of-collective-action/']) assert.ok(programmeReferences.includes('href="'+href+'"'),href+' missing in programme references');
 assert.equal((read('videos/index.html').match(/class="program-reference"/g)||[]).length,1);
 console.log('Direct book references in Videos programme panel verified.');
+
+const guide=read('videos/index.html').match(/<details class="programme-guide"[^>]*>[\s\S]*?<\/details>/)?.[0];
+assert.ok(guide && guide.includes('آشنایی با برنامه‌ها'),'Collapsed programme guide missing');
+assert.doesNotMatch(guide,/<details[^>]*\bopen\b/);
+for(const slug of ['jan-kalam','barayand','karname','damasanj','radar']) assert.ok(guide.includes('href="/'+slug+'/"'),slug+' guide link missing');
+assert.equal((read('videos/index.html').match(/class="filters"/g)||[]).length,1,'Expected single visible filter row');

@@ -105,7 +105,8 @@ function addSeries(pages,date){
  const jan=pages.find(p=>p.path==='jan-kalam/index.html');
  const archive=jan.content.match(/<main[^>]*>([\s\S]*?)<\/main>/)[1].replace(/^[\s\S]*?<\/section>/,'');
  for(const p of pages.filter(p=>['index.html','nima/index.html','videos/index.html'].includes(p.path))){
-   p.content=p.content.replace('</head>',style+'</head>').replace(/(<h2 id="inside">ویدئوها<\/h2>[\s\S]*?<\/div>|<h1>ویدئوها<\/h1>)/,'$1'+links);
+   const guideLinks=p.path==='videos/index.html'?'<details class="programme-guide" style="margin:12px 0 16px;border:1px solid var(--line);border-radius:4px;padding:8px 14px"><summary style="cursor:pointer;font-size:15px;font-weight:650;min-height:44px;display:list-item;padding-block:6px">آشنایی با برنامه‌ها</summary>'+links+'</details>':links;
+   p.content=p.content.replace('</head>',style+'</head>').replace(/(<h2 id="inside">ویدئوها<\/h2>[\s\S]*?<\/div>|<h1>ویدئوها<\/h1>)/,'$1'+guideLinks);
  }
  for(const [slug,name,q,id,intro,how,method,example,diff,audio] of series){
    const path=slug+'/index.html',url='https://nimania.net/'+slug+'/';
