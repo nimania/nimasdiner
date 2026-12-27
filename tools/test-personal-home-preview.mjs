@@ -49,7 +49,7 @@ assert.doesNotMatch(jadval.replaceAll('https://nimania.github.io/payamejadval/',
 for(const html of [jadval,nameh])assert.match(html,/src="\/assets\/personal\/site\.js\?v=[0-9a-f]{8}"/);
 
 // Videos, writings and single-project pages.
-for(const p of ['videos','writing','ketab','projects/retro','projects/pendar','projects/pishkhan','projects/graffiti','projects/badbadak','projects/reading-research','social-responsibility/isar','social-responsibility/unesco']){
+for(const p of ['videos','writing','ketab','projects/retro','projects/pendar','projects/pishkhan','projects/graffiti','projects/websites','projects/badbadak','projects/reading-research','social-responsibility/isar','social-responsibility/unesco']){
  const html=read(p+'/index.html');
  assert.ok(html.includes('rel="canonical" href="https://nimania.net/'+p+'/"'),p+' canonical');
  assert.ok(sitemap.includes('<loc>https://nimania.net/'+p+'/</loc>'),p+' sitemap');
