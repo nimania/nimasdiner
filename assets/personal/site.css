@@ -249,3 +249,7 @@ button.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 
 /* site-global.css forces Vazirmatn with !important on Diner pages. */
 body.nima-site,body.nima-site *{font-family:Estedad,Tahoma,sans-serif!important}
+
+/* Publisher mark: narrow, readable beside its publication on both profile pages. */
+.publication-mark{display:grid;grid-template-columns:clamp(48px,9vw,66px) minmax(0,1fr);gap:clamp(12px,3vw,20px);align-items:center}
+.publication-mark>img,.bookrow .publication-mark>img{display:block;width:100%;height:auto;max-height:92px;object-fit:contain;box-shadow:none;border-radius:4px;background:#fff}
