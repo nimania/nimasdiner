@@ -785,3 +785,13 @@ select,textarea{border:1px solid #b9bfc3;background:#fff;border-radius:6px;paddi
 .diner-os-next p{margin:5px 0 0;color:#656565}.diner-os-next .button{white-space:normal}
 .diner-os-output [hidden]{display:none!important}
 @media(max-width:700px){.diner-os-search{border-radius:12px;margin-block:0 10px}.diner-os-form{padding:12px}.diner-os-form .search-controls{flex-direction:column}.diner-os-form .button{width:100%}.diner-os-examples button{font-size:.82rem}.diner-os-answer .button{width:100%}.diner-os-next .button{width:100%}}
+
+/* Coaching discovery card on library and consultation pages. */
+.coaching-promo{padding-block:12px 24px}
+.coaching-promo-box{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 28px;background:#ffda56;color:#1b1917;border:1px solid #e6bc4c;border-radius:16px;box-shadow:0 6px 18px rgba(34,24,7,.08)}
+.coaching-promo-box h2{font-size:clamp(20px,2.1vw,28px);line-height:1.55;margin:5px 0 8px;color:#1b1917}
+.coaching-promo-box p{margin:0;line-height:1.9;max-width:740px;color:#40382a}
+.coaching-promo-box .coaching-promo-kicker{font-size:12px;font-weight:800;letter-spacing:0;color:#3d3320}
+.coaching-promo-box .coaching-promo-note{font-size:12px;font-weight:700;margin-top:8px}
+.coaching-promo-box .button{flex:none;min-height:44px;text-align:center;white-space:normal}
+@media(max-width:700px){.coaching-promo-box{flex-direction:column;align-items:stretch;padding:19px;gap:17px}.coaching-promo-box .button{width:100%;box-sizing:border-box}}

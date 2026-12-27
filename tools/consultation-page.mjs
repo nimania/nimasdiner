@@ -1,3 +1,4 @@
+import {renderCoachingPromo} from "./coaching-promo.mjs";
 export function renderConsultation({add,section,crumbs,link,esc}){
   const contact="https://t.me/nimaafsharnaderi";
   const faMoney=n=>new Intl.NumberFormat("fa-IR").format(n)+" تومان";
@@ -20,7 +21,7 @@ export function renderConsultation({add,section,crumbs,link,esc}){
           <h1>۹۰ دقیقه برای یک <mark>تصمیم روشن‌تر</mark> در رستوران یا کافه‌ات</h1>
           <p class="lead">برای وقتی که قبل از راه‌اندازی، وسط کار یا در روزهای سخت، به یک نگاه بیرونی و دقیق نیاز داری. مسئله را با هم باز می‌کنیم، اعداد و واقعیت‌ها را مرور می‌کنیم و برای قدم بعدی اولویت می‌گذاریم.</p>
           <div class="consult-pills"><span>۹۰ دقیقه</span><span>گفت‌وگوی اختصاصی</span><span>راه‌اندازی و مدیریت</span><span>آنلاین؛ حضوری با هماهنگی</span></div>
-          <div class="actions">${cta("درخواست جلسه در تلگرام")}<a class="button button-outline" href="#consult-prices">مشاهدهٔ تعرفه‌ها ↓</a></div>
+          <div class="actions">${cta("درخواست جلسه در تلگرام")}<a class="button button-outline" href="#consult-prices">مشاهدهٔ تعرفه‌ها ↓</a><a class="button button-outline" href="${link("diner/coaching/")}">همراهی مستمر: کوچینگ هورکا ←</a></div>
           <p class="consult-under-cta">درخواست اولیه به معنی رزرو قطعی یا پرداخت نیست؛ شرایط و زمان پیش از نهایی‌شدن هماهنگ می‌شود.</p>
         </div>
         <div class="consult-hero-board" aria-label="خروجی سه‌مرحله‌ای جلسه">
@@ -31,6 +32,7 @@ export function renderConsultation({add,section,crumbs,link,esc}){
         </div>
       </div>
     </section>
+    ${renderCoachingPromo({link,variant:"consultation"})}
     ${section("چه کسانی؟","این جلسه مناسب کدام مرحلهٔ کسب‌وکار است؟",`
       <div class="cards three consult-purpose-cards">
         <article class="card"><span class="consult-step-label">پیش از شروع</span><h3>می‌خواهم رستوران باز کنم</h3><p>از انتخاب مدل و تعیین اندازهٔ سرمایه‌گذاری تا منو، ظرفیت، هزینه‌های ثابت و خطرهایی که بهتر است پیش از قرارداد ببینی.</p></article>
