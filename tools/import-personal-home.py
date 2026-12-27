@@ -21,7 +21,7 @@ def convert(html, home, robots="index,follow"):
     html = re.sub(r'(<a [^>]*href=")https://nimania\.net/', r'\1/', html)
     html = re.sub(r'((?:href|src)=")(?:\.\./)*assets/', r'\1/assets/personal/', html)
     html = re.sub(r'href="(?:\.\./)*about/"', 'href="/nima/"', html)
-    html = re.sub(r'href="(?:\.\./)*(social-responsibility|projects|jadval|nameh|videos|writing|ketab|jostoju)/', r'href="/\1/', html)
+    html = re.sub(r'href="(?:\.\./)*(social-responsibility|projects|jadval|nameh|videos|writing|ketab|jostoju|references)/', r'href="/\1/', html)
     html = re.sub(r'href="(?:\./|(?:\.\./)+)(#[^"]*)?"', lambda m: 'href="/%s"' % (m[1] or ""), html)
     html = html.replace("<body>", '<body class="nima-site">')
     html = html.replace('<link rel="canonical"', f'<meta name="robots" content="{robots}">\n<link rel="canonical"')
@@ -46,6 +46,8 @@ for page in ("retro", "pendar", "pishkhan", "graffiti", "badbadak", "reading-res
 (out / "unesco.html").write_text(convert((src / "social-responsibility/unesco/index.html").read_text("utf-8"), False), "utf-8")
 (out / "isar.html").write_text(convert((src / "social-responsibility/isar/index.html").read_text("utf-8"), False), "utf-8")
 (out / "report-2010.html").write_text(convert((src / "social-responsibility/report-2010/index.html").read_text("utf-8"), False), "utf-8")
+for path, name in (("references", "references"), ("references/hirschman-exit-voice-loyalty", "reference-hirschman"), ("references/olson-logic-of-collective-action", "reference-olson")):
+    (out / (name + ".html")).write_text(convert((src / path / "index.html").read_text("utf-8"), False), "utf-8")
 assets = root / "assets/personal"
 shutil.rmtree(assets, ignore_errors=True); shutil.copytree(src / "assets", assets)
 css = assets / "site.css"
