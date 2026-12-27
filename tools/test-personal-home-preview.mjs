@@ -87,3 +87,9 @@ for (const [slug,sec] of [['hirschman-exit-voice-loyalty',423],['olson-logic-of-
 }
 for (const page of ['index.html','ketab/index.html','videos/index.html','jan-kalam/index.html']) assert.ok(read(page).includes('href="/references/"'),page+' references link');
 console.log('Reference books, index, edition links, canonical and source-video timestamps verified.');
+
+const programmeReferences=read('videos/index.html').match(/<aside class="program-reference"[\s\S]*?<\/aside>/)?.[0];
+assert.ok(programmeReferences,'Videos must expose the programme references');
+for(const href of ['https://youtu.be/7qCwncYLfoI','/references/hirschman-exit-voice-loyalty/','/references/olson-logic-of-collective-action/']) assert.ok(programmeReferences.includes('href="'+href+'"'),href+' missing in programme references');
+assert.equal((read('videos/index.html').match(/class="program-reference"/g)||[]).length,1);
+console.log('Direct book references in Videos programme panel verified.');
