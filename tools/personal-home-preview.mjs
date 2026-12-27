@@ -34,4 +34,92 @@ export function stagePersonalHome(pages, catalog, collections, date){
    }
  }
  pages.splice(pages.indexOf(root),1,...personalPages(date),diner);
+ addSeries(pages,date);
+}
+
+// Preserve the established Jan Kalam archive and add program navigation after each feed refresh.
+function addSeries(pages,date){
+ const series=[
+  [
+    "jan-kalam",
+    "جان کلام",
+    "حرف اصلی چه بود؟",
+    "PL7LmGD9xOFR4l_4B36Bm8N1fNl7BSvrtU",
+    "گاهی از یک گفت‌وگوی دو ساعته فقط سی ثانیه‌اش دست‌به‌دست می‌شود. در جان کلام به اصل گفت‌وگو برمی‌گردم تا ببینم گوینده چطور به آن جمله رسیده است.",
+    "از گفت‌وگو تا روایت",
+    "ابتدا پرسش اصلی مصاحبه یا مناظره را پیدا می‌کنم. بعد استدلال هر طرف، شاهدی که می‌آورد و شرطی را که برای نتیجه‌گیری‌اش می‌گذارد، به زبان خودم بازگو می‌کنم. در مناظره‌ها به‌ویژه برایم مهم است که جواب هر کس در کنار همان پرسشی شنیده شود که از او پرسیده‌اند.",
+    "اگر کسی بگوید «در صورت رفع تحریم‌ها، توافق ممکن است»، حذف چند کلمهٔ اول معنای حرف او را عوض می‌کند. در بازخوانی، این شرط‌ها را نگه می‌دارم و هر جا برداشت خودم را اضافه کنم، آن را از گفتهٔ گوینده جدا می‌کنم.",
+    "برای فهمیدن نظر یک تحلیلگر دربارهٔ توافق، از جان کلام شروع کنید. برای مقایسهٔ توضیح‌های مختلف و شنیدن جمع‌بندی من، به برآیند بروید.",
+    "abadi-fourth-option-2026-12-26"
+  ],
+  [
+    "barayand",
+    "برآیند",
+    "کدام توضیح با شواهد بیشتر جور درمی‌آید؟",
+    "",
+    "دو طرف یک مذاکره ممکن است از «پیشرفت» حرف بزنند، در حالی که یکی از شروع گفت‌وگو راضی است و دیگری از امتیازی که فکر می‌کند گرفته است. در برآیند می‌پرسم چطور می‌شود میان این روایت‌ها داوری کرد.",
+    "از یک پرسش تا چند پاسخ",
+    "برای هر قسمت، گزارش‌ها، اسناد و دیدگاه‌های متفاوت را حول یک پرسش می‌خوانم. اگر چند رسانه یک خبر را از یک منبع نقل کرده باشند، آن را یک شاهد حساب می‌کنم. بعد می‌گردم ببینم چه شواهدی با توضیحی که به نظرم قانع‌کننده‌تر است سازگار نیست.",
+    "از زاویهٔ رفتار و استراتژی، به گزینه‌های هر طرف نگاه می‌کنم. ادامهٔ مذاکره چه سودی برایش دارد؟ شکست آن برای چه کسی گران‌تر تمام می‌شود؟ در پایان می‌گویم کدام برداشت را محتمل‌تر می‌دانم و چه اطلاعاتی می‌تواند نظرم را تغییر دهد.",
+    "جان کلام کمک می‌کند استدلال هر گوینده را بفهمیم. در برآیند، مسئولیت سنجش آن استدلال‌ها و نتیجه‌گیری با خود من است.",
+    "barayand-02-2026-12-24"
+  ],
+  [
+    "karname",
+    "کارنامه",
+    "بالاخره چه شد؟",
+    "PLCoJwuTMWExc",
+    "وقتی کسی می‌گوید «تا سه ماه دیگر توافق می‌شود»، روز اول همه درباره‌اش حرف می‌زنند. سه ماه بعد معمولاً خبر دیگری در صدر توجه است. کارنامه از همان روزِ سه ماه بعد شروع می‌شود.",
+    "بازگشت به حرف روز اول",
+    "به منبع اصلی برمی‌گردم و عبارت دقیق، تاریخ، مهلت و شرط‌های پیش‌بینی را کنار هم می‌گذارم. بعد شواهدی را که تا پایان آن مهلت در دسترس بوده بررسی می‌کنم. شروع مذاکره، اعلام تفاهم و امضای توافق سه اتفاق متفاوت‌اند. ملاک سنجش همان اتفاقی است که گوینده از آن حرف زده است.",
+    "ممکن است بخشی از پیش‌بینی محقق شده باشد، شرط اولیه پیش نیامده باشد یا اطلاعات کافی برای داوری نداشته باشیم. این تفاوت‌ها را توضیح می‌دهم. همین معیار را برای پیش‌بینی‌های خودم هم به کار می‌برم.",
+    "رادار نشانه‌های یک اتفاق احتمالی را دنبال می‌کند. کارنامه وقتی به آن برمی‌گردد که کسی ادعای مشخص و قابل سنجشی مطرح کرده باشد و موعد بررسی‌اش برسد."
+  ],
+  [
+    "damasanj",
+    "دماسنج",
+    "نسبت به هفتهٔ پیش چه عوض شده؟",
+    "PLfSijGhI3IqU",
+    "ممکن است صبح با یک خبر، جنگ را نزدیک ببینیم و عصر با شنیدن خبر دیگری خیالمان راحت شود. در دماسنج بررسی می‌کنم در این فاصله چه تغییری در رفتار طرف‌ها رخ داده است.",
+    "مقایسهٔ امروز با گذشته",
+    "خبرهای مهم را کنار هم می‌گذارم و ارتباطشان را بررسی می‌کنم. مثلاً برای سنجش تنش، لحن مقام‌ها، ادامه یا توقف تماس‌های دیپلماتیک و تصمیم‌های عملی طرفین را جداگانه با دورهٔ قبل مقایسه می‌کنم.",
+    "ممکن است تهدیدهای علنی بیشتر شده باشند و هم‌زمان مذاکره‌کنندگان برای دور بعدی تاریخ تعیین کرده باشند. در چنین وضعی توضیح می‌دهم هر نشانه از چه تغییری خبر می‌دهد و چرا تصویر کلی هنوز مبهم است.",
+    "دماسنج تغییرات قابل مشاهده تا امروز را جمع‌بندی می‌کند. در رادار به سراغ اتفاق‌هایی می‌روم که باید در روزهای بعد مراقبشان باشیم."
+  ],
+  [
+    "radar",
+    "رادار",
+    "حالا حواسمان به چه باشد؟",
+    "",
+    "گاهی خبر کوتاهی دربارهٔ ترکیب یک هیئت مذاکره‌کننده، پرسشی مهم‌تر از سخنرانی مفصل همان روز پیش می‌کشد. چرا این بار کارشناسان فنی هم همراه هیئت آمده‌اند؟",
+    "از یک سرنخ تا آزمون آن",
+    "در رادار، نشانه‌های اولیهٔ تغییر را از میان خبرها، اسناد و تصمیم‌های عمومی پیگیری می‌کنم. برای هر سرنخ چند توضیح ممکن را در نظر می‌گیرم. شاید مذاکره وارد جزئیات اجرایی شده باشد. شاید هم این کارشناسان در دورهای پیشین حضور داشته‌اند و تازه نامشان منتشر شده است.",
+    "برای تشخیص این دو حالت، فهرست هیئت‌های قبلی، دستور جلسه و آنچه پس از نشست اعلام می‌شود اهمیت پیدا می‌کند. در پایان می‌گویم کدام اتفاق بعدی ارزش پیگیری دارد و چه چیزی می‌تواند برداشت اولیه را رد کند.",
+    "در دماسنج می‌پرسیم سطح تنش چقدر تغییر کرده است. در رادار می‌پرسیم کدام تصمیم بعدی کمک می‌کند مسیر پیش رو را بهتر تشخیص بدهیم."
+  ]
+];
+ const links='<nav class="shows" aria-label="معرفی برنامه‌ها">'+series.map(([slug,name])=>'<a href="/'+slug+'/">'+name+'</a>').join('')+'</nav>';
+ const style='<style>.shows{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 28px}.shows a{display:inline-block;font-size:16px;font-weight:650;padding:7px 15px;border:1px solid currentColor;border-radius:24px;text-decoration:none}.shows a:hover,.shows a:focus-visible,.shows a[aria-current]{background:#212226;color:white}.showStory{max-width:760px;margin:0 auto;padding:36px 0 72px;font-size:18px;line-height:2.1}.showStory h1{font-size:clamp(42px,8vw,76px);line-height:1.55;margin:12px 0}.showStory h2{font-size:1.32em;line-height:1.7;margin:30px 0 10px}.showStory p{margin:0 0 16px}.showStory .question{font-weight:750;font-size:1.28em;line-height:1.65}.showStory .watch{background:#ac1721;color:white;text-decoration:none;display:inline-block;padding:10px 20px;border-radius:6px;font-weight:700}.showStory .listen{display:inline-block;margin:8px 14px;text-decoration:underline}.showStory aside{border-top:1px solid #9997;margin-top:32px}.showStory a:focus-visible{outline:3px solid #137cb2;outline-offset:4px}</style>';
+ const video=pages.find(p=>p.path==='videos/index.html');
+ const template=video.content;
+ const jan=pages.find(p=>p.path==='jan-kalam/index.html');
+ const archive=jan.content.match(/<main[^>]*>([\s\S]*?)<\/main>/)[1].replace(/^[\s\S]*?<\/section>/,'');
+ for(const p of pages.filter(p=>['index.html','nima/index.html','videos/index.html'].includes(p.path))){
+   p.content=p.content.replace('</head>',style+'</head>').replace(/(<h2 id="inside">ویدئوها<\/h2>[\s\S]*?<\/div>|<h1>ویدئوها<\/h1>)/,'$1'+links);
+ }
+ for(const [slug,name,q,id,intro,how,method,example,diff,audio] of series){
+   const path=slug+'/index.html',url='https://nimania.net/'+slug+'/';
+   const dest=id?'playlist?list='+id:slug==='barayand'?'watch?v=BOwhn-8Mgeo':'playlist?list=PLYZ7IaemQvX4';
+   const label=id?'پلی‌لیست '+name+' در یوتیوب':slug==='barayand'?'تماشای برآیند در یوتیوب':'پلی‌لیست مرتبط «سناریوهای ایران» در یوتیوب';
+   const story='<div class="wrap"><article class="showStory">'+links.replace('href="/'+slug+'/"','aria-current="page" href="/'+slug+'/"')+'<h1>'+name+'</h1><p class="question">'+q+'</p><p>'+intro+'</p><a class="watch" href="https://www.youtube.com/'+dest+'">▶ '+label+'</a>'+(audio?'<a class="listen" href="https://shows.acast.com/audio-novel/episodes/'+audio+'">شنیدن یک قسمت</a>':'')+'<h2>'+how+'</h2><p>'+method+'</p><p>'+example+'</p><aside><h2>تفاوت با برنامه‌های دیگر</h2><p>'+diff+'</p><a href="/videos/">همهٔ ویدئوها ←</a></aside></article></div>';
+   const old=slug==='jan-kalam'?jan:null;
+   const title=old?.title||name+' | '+q, description=old?.description||intro;
+   let content=template.replace(/<main[^>]*>[\s\S]*?<\/main>/,'<main id="main">'+story+(old?'<div class="person-body">'+archive+'</div>':'')+'</main>')
+   .replaceAll('https://nimania.net/videos/',url).replaceAll('ویدئوها | نیما افشارنادری',title+' | نیما افشارنادری')
+   .replace(/(<meta (?:name="description"|property="og:description") content=")[^"]*/g,'$1'+description)
+   .replace('</head>',(old?old.content.match(/<style>[\s\S]*?<\/style>/)[0]:'')+style+'</head>');
+   const item={path,title,description,index:true,content,lastmod:date,searchText:[name,q,intro,method,example,diff,old?.searchText].join(' ')};
+   if(old)Object.assign(old,item);
+   else {if(pages.some(p=>p.path===path))throw Error('Duplicate '+path);pages.push(item);}
+ }
 }
