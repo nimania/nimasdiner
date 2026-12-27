@@ -37,8 +37,18 @@ def convert(html, home, robots="index,follow"):
 out = root / "content/personal-home"; out.mkdir(exist_ok=True)
 (out / "home.html").write_text(convert((src / "index.html").read_text("utf-8"), True), "utf-8")
 (out / "nima.html").write_text(convert((src / "about/index.html").read_text("utf-8"), False), "utf-8")
+# Keep site-maintained reference panel while updating the live upstream video grid.
+video_path = out / "videos.html"
+panel_re = r'<aside class="program-reference"[\s\S]*?</aside>'
+local_panel = re.search(panel_re, video_path.read_text("utf-8")) if video_path.exists() else None
 for page in ("social-responsibility", "projects", "jadval", "nameh", "videos", "writing", "ketab"):
-    (out / (page + ".html")).write_text(convert((src / page / "index.html").read_text("utf-8"), False), "utf-8")
+    html = convert((src / page / "index.html").read_text("utf-8"), False)
+    if page == "videos" and local_panel:
+        if re.search(panel_re, html):
+            html = re.sub(panel_re, lambda _: local_panel.group(0), html, count=1)
+        else:
+            html = html.replace('<div class="filters"', local_panel.group(0) + '\n<div class="filters"', 1)
+    (out / (page + ".html")).write_text(html, "utf-8")
 for page in ("retro", "pendar", "pishkhan", "graffiti", "badbadak", "reading-research", "websites"):
     (out / f"project-{page}.html").write_text(convert((src / "projects" / page / "index.html").read_text("utf-8"), False), "utf-8")
 # Search results are not a landing page: usable, but kept out of search engines and the sitemap.
