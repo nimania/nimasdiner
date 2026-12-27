@@ -133,6 +133,15 @@ export function applyPhotographyVisibility(pages){
      page.searchText="";
      continue;
    }
+   // The deploy job imports the pinned personal-site source again. Enrich
+   // the résumé here as well, so refreshed deploys cannot lose the anchor.
+   if(page.path==="nima/index.html" && !page.content.includes('id="photography"')){
+     const old='<li><h3>عکاسی و تصویرسازی</h3><p>نمونه‌کارهای تصویری در حوزهٔ طبیعت، فرهنگ، زندگی روزمره، معماری و غذا. <a href="https://www.shutterstock.com/nb/g/nimania">آرشیو حرفه‌ای Shutterstock</a> · <a href="/photography/">عکاسی در سایت</a>.</p></li>';
+     const updated='<li id="photography"><h3>عکاسی و تصویرسازی</h3><p>عکاسی مستند و حرفه‌ای در حوزهٔ طبیعت، فرهنگ، زندگی روزمره، معماری و غذا؛ کتاب عکس «آدم‌های معمولی ایران» (۱۳۹۵)، پروژهٔ <a href="/projects/graffiti/">گرافیتی‌های تهران و نمایشگاه مهروا</a>، و <a href="https://www.shutterstock.com/nb/g/nimania">آرشیو حرفه‌ای Shutterstock</a>.</p></li>';
+     if(page.content.includes(old)) page.content=page.content.replace(old,updated);
+     else page.content=page.content.replace('<li><h3>عکاسی و تصویرسازی</h3>','<li id="photography"><h3>عکاسی و تصویرسازی</h3>');
+     if(!page.content.includes('id="photography"'))throw Error("Photography résumé anchor is required for retired gallery");
+   }
    page.content=page.content
      .replaceAll('<li><a href="/photography/">عکاسی</a></li>','')
      .replaceAll('<a href="/photography/">عکاسی و فوتوبلاگ</a>','')
