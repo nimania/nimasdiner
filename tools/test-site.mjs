@@ -48,50 +48,37 @@ assert.match(read("reading/restaurant-ordering-hours-check/index.html"),/href="\
 assert.match(read("jan-e-majara/bimarestanha-dar-jang/index.html"),/عکس یک حادثهٔ واقعی نیست/);
 
 
-const photoRoutes=["photography/index.html","photography/blog/index.html","photography/collections/index.html","photography/archive/index.html"];
-for(const filename of photoRoutes)assert.ok(fs.existsSync(path.join(dist,filename)),"Missing photography route: "+filename);
-const photohome=read("photography/index.html");
-const photoblog=read("photography/blog/index.html");
-const photoCollections=read("photography/collections/index.html");
-const photoArchive=read("photography/archive/index.html");
-assert.match(photohome,/دیدن، ثبت‌کردن، روایت‌کردن/);
-assert.match(photohome,/rel="canonical" href="https:\/\/nimania\.net\/photography\/"/);
-assert.match(photoblog,/rel="canonical" href="https:\/\/nimania\.net\/photography\/blog\/"/);
-assert.match(photoblog,/فوتوبلاگ/);
-assert.match(photoCollections,/مجموعه‌عکس‌ها/);
-assert.match(photoArchive,/آرشیو تصویری/);
-assert.match(photohome,/href="\/photography\/blog\/"/);
-assert.match(photohome,/href="\/photography\/collections\/"/);
-assert.match(read("media/index.html"),/href="\/photography\/"/,"Personal identity hub must link to photography");
-assert.match(read("jan-kalam/index.html"),/href="\/photography\/"/,"Personal menu must link to photography");
-assert.match(read("sitemap.xml"),/https:\/\/nimania\.net\/photography\/</,"Photography landing must be discoverable");
-assert.match(read("sitemap.xml"),/https:\/\/nimania\.net\/photography\/blog\/</,"Published photoblog must be in sitemap");
-assert.match(read("sitemap.xml"),/https:\/\/nimania\.net\/photography\/blog\/station-in-the-rain\/</,"First photo must be in sitemap");
-assert.match(photoblog,/index,follow/,"Published blog index should be indexable");
-assert.match(photoblog,/ایستگاه در باران/);
-assert.match(photoblog,/station-in-the-rain-480\.webp/,"Photo listing must use optimized thumbnail");
-assert.match(photohome,/station-in-the-rain-480\.webp/,"Photo homepage must show published work");
-const firstPhoto=read("photography/blog/station-in-the-rain/index.html");
-assert.match(firstPhoto,/rel="canonical" href="https:\/\/nimania\.net\/photography\/blog\/station-in-the-rain\/"/);
-assert.match(firstPhoto,/Nima Afshar Naderi/,"Correct Latin photo credit required");
-assert.match(firstPhoto,/station-in-the-rain-1600\.webp/);
-assert.match(firstPhoto,/ایستگاه در باران/);
-assert.match(firstPhoto,/"@type":"BlogPosting"/);
-for(const file of ["station-in-the-rain-480.webp","station-in-the-rain-1600.webp"]){
-  const filePath=path.join(dist,"assets","photography",file);
-  assert.ok(fs.existsSync(filePath),"Missing optimized public photo: "+file);
-  assert.ok(fs.statSync(filePath).size<150000,"Photo should be optimized: "+file);
+const photoRoutes=["photography/index.html","photography/blog/index.html","photography/collections/index.html","photography/archive/index.html","photography/blog/station-in-the-rain/index.html"];
+for(const filename of photoRoutes){
+ const html=read(filename);
+ assert.match(html,/name="gallery-status" content="temporarily-withdrawn"/);
+ assert.match(html,/name="robots" content="noindex,follow"/);
+ assert.ok(html.includes('rel="canonical" href="https://nimania.net/nima/"'));
+ assert.ok(html.includes('content="0;url=/nima/#photography"'));
+ assert.ok(!html.includes("station-in-the-rain-1600.webp"));
 }
+for(const filename of ["index.html","media/index.html","jan-kalam/index.html","nima/index.html"]){
+ assert.ok(!read(filename).includes('href="/photography/'),"Gallery links must not surface");
+}
+assert.ok(!read("sitemap.xml").includes("https://nimania.net/photography/"));
+assert.ok(!JSON.parse(read("search-index.json")).some(x=>x.url.startsWith("/photography/")));
+assert.ok(read("nima/index.html").includes('id="photography"'));
+assert.match(read("nima/index.html"),/عکاسی و تصویرسازی/);
+assert.match(read("nima/index.html"),/Shutterstock/);
 assert.ok(!fs.existsSync(path.join(dist,"assets","photography","DSC_0517.JPG")),"Never expose original photograph");
-for(const empty of [photoCollections,photoArchive]){
- assert.match(empty,/noindex,follow/,"Empty photo sections should not be indexed until works are added");
- assert.match(empty,/آرشیو در حال تکمیل است/);
- assert.doesNotMatch(empty,/class="ph-tile"/,"Never invent a photo portfolio entry");
-}
 const photoCatalog=JSON.parse(fs.readFileSync(path.join(process.cwd(),"content/photography.json"),"utf8"));
-assert.ok(Array.isArray(photoCatalog.entries),"Photography catalog must be data-driven");
-assert.ok(photoCatalog.entries.every(item=>item.status!=="published"||item.photographs?.length),"Published photo entries must carry images");
-console.log("Photography portfolio, photoblog, collections, archive, canonical and non-indexing of empty galleries passed");
+assert.ok(Array.isArray(photoCatalog.entries),"Photography catalog must be retained for reactivation");
+assert.ok(photoCatalog.entries.every(item=>item.status!=="published"||item.photographs?.length));
+for(const file of ["station-in-the-rain-480.webp","station-in-the-rain-1600.webp"]){
+ assert.ok(fs.existsSync(path.join(process.cwd(),"assets","photography",file)),"Source photography asset must remain available");
+}
+console.log("Photography gallery temporarily withdrawn; legacy routes, résumé, private reactivation source and noindex verified");
+for(const filename of ["library/index.html","books/index.html","consultation/index.html"]){
+ const html=read(filename);
+ assert.ok(html.includes('class="coaching-promo wrap"'));
+ assert.ok(html.includes('href="/diner/coaching/"'));
+}
+assert.ok(read("diner/coaching/index.html").includes("کوچینگ کسب‌وکارهای هورکا"));
 const worldBookPages=["books/index.html","books/foreign/index.html","books/iranian/index.html","books/foreign/restaurant-success-by-the-numbers/index.html","books/foreign/setting-the-table/index.html","books/foreign/unreasonable-hospitality/index.html","books/foreign/the-e-myth-revisited/index.html","books/foreign/work-clean/index.html","books/iranian/ketab-mostatab-ashpazi/index.html","books/iranian/honar-e-ashpazi/index.html","books/iranian/honar-e-ashpazi-dar-gilan/index.html","books/iranian/khuraki-haye-sarzamin-baran/index.html","books/iranian/kuchak-khanom/index.html"];
 for(const p of worldBookPages){ assert.ok(fs.existsSync(path.join(dist,p)),p+" missing"); const html=read(p);assert.match(html,/rel="canonical"/);assert.match(html,/lang="fa" dir="rtl"/);}
 for(const url of ["/books/","/books/foreign/","/books/iranian/"]){assert.ok(read("sitemap.xml").includes(url),"World book index missing in sitemap: "+url);}

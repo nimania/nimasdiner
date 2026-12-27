@@ -116,3 +116,28 @@ export function renderPhotographyPages({pages,catalog}){
  for(const key of Object.keys(sections))listing(pages,key,published);
  for(const entry of published)entryPage(pages,entry);
 }
+
+/* Owner requested temporary withdrawal of the public gallery (2026-12-27).
+ * Keep all catalog entries and source media; legacy URLs gracefully go to the
+ * photography résumé. To restore, change the flag and re-enable the gallery visibility tests. */
+const PHOTOGRAPHY_GALLERY_PUBLIC = false;
+export function applyPhotographyVisibility(pages){
+ if(PHOTOGRAPHY_GALLERY_PUBLIC)return;
+ const resume="/nima/#photography";
+ for(const page of pages){
+   if(page.path.startsWith("photography/")){
+     page.content='<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>سوابق عکاسی | نیما افشارنادری</title><meta name="robots" content="noindex,follow"><meta name="description" content="سوابق حرفه‌ای عکاسی نیما افشارنادری"><link rel="canonical" href="https://nimania.net/nima/"><meta http-equiv="refresh" content="0;url='+resume+'"><meta name="gallery-status" content="temporarily-withdrawn"></head><body><main><h1>سوابق عکاسی نیما افشارنادری</h1><p>برای سوابق حرفه‌ای عکاسی به <a href="'+resume+'">رزومهٔ نیما افشارنادری</a> مراجعه کنید.</p></main></body></html>';
+     page.index=false;
+     page.title="سوابق عکاسی | نیما افشارنادری";
+     page.description="سوابق حرفه‌ای عکاسی نیما افشارنادری";
+     page.searchText="";
+     continue;
+   }
+   page.content=page.content
+     .replaceAll('<li><a href="/photography/">عکاسی</a></li>','')
+     .replaceAll('<a href="/photography/">عکاسی و فوتوبلاگ</a>','')
+     .replaceAll(' · <a href="/photography/">عکاسی</a>','')
+     .replaceAll('مجموعه‌عکس‌ها، عکاسی مستند، فوتوبلاگ و پروژه‌های تصویری.','سوابق عکاسی مستند، کتاب عکس، نمایشگاه و پروژه‌های تصویری.')
+     .replace(/href="\/photography\/[^"]*"/g,'href="'+resume+'"');
+ }
+}

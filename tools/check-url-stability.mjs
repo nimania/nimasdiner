@@ -37,6 +37,10 @@ const newPaths = new Set(listHtml(afterRoot));
 const oldLocs = sitemapLocs(beforeRoot);
 const newLocs = sitemapLocs(afterRoot);
 const problems = [];
+// Owner explicitly requested withdrawal of the photography gallery on 2026-12-27.
+// This narrow exception requires a preserved legacy route, an explicit status marker,
+// noindex, and the known résumé destination; all other URL policies remain enforced.
+const retiredPhoto = (rel,html) => rel.startsWith("photography/") && html.includes('<meta name="gallery-status" content="temporarily-withdrawn">') && !indexable(html) && canon(html)==="https://nimania.net/nima/" && html.includes('content="0;url=/nima/#photography"');
 for (const rel of oldPaths) {
   if (!newPaths.has(rel)) {
     problems.push("Removed or moved public page: /" + rel.replace(/index\.html$/, ""));
@@ -44,14 +48,19 @@ for (const rel of oldPaths) {
   }
   const previous = read(beforeRoot, rel);
   const current = read(afterRoot, rel);
+  if(retiredPhoto(rel,current))continue;
   const oldCanonical = canon(previous), newCanonical = canon(current);
   if (oldCanonical && oldCanonical !== newCanonical)
     problems.push("Changed canonical: /" + rel + " [" + oldCanonical + " => " + newCanonical + "]");
   if (indexable(previous) && !indexable(current))
     problems.push("New noindex on existing page: /" + rel);
 }
-for (const url of oldLocs) if (!newLocs.has(url))
+for (const url of oldLocs) if (!newLocs.has(url)){
+  const parsed=new URL(url);
+  const rel=parsed.pathname.slice(1).replace(/\/$/,"/index.html");
+  if(parsed.origin==="https://nimania.net" && newPaths.has(rel) && retiredPhoto(rel,read(afterRoot,rel)))continue;
   problems.push("Removed indexed sitemap URL: " + url);
+}
 
 const beforeRobots = read(beforeRoot, "robots.txt");
 const afterRobots = read(afterRoot, "robots.txt");
