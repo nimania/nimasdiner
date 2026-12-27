@@ -108,3 +108,8 @@ assert.ok(read('references/index.html').includes('href="/references/atabaki-auth
 assert.ok(atabaki.includes('https://taaghche.com/book/149171/') && atabaki.includes('https://www.bloomsbury.com/uk/men-of-order-9781784537067/'));
 assert.ok(atabaki.includes('https://youtu.be/lCdSMo5fiFM?t=195'));
 console.log('Atabaki catalogue route and bibliography verified.');
+
+const referenceIndex=read('references/index.html');
+assert.equal((referenceIndex.match(/class="ref-cover"/g)||[]).length,3,'Three real reference covers');
+for(const coverUrl of ['https://images.booksense.com/images/604/276/9780674276604.jpg','https://images.booksense.com/images/514/537/9780674537514.jpg','https://img.taaghche.com/frontCover/149171.jpg?w=350']) assert.ok(referenceIndex.includes('src="'+coverUrl+'"'),coverUrl+' missing');
+assert.equal((referenceIndex.match(/منبع جلد:/g)||[]).length,3,'Cover source attribution');
