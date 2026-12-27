@@ -101,7 +101,8 @@ for(const slug of ['jan-kalam','barayand','karname','damasanj','radar']) assert.
 assert.equal((read('videos/index.html').match(/class="filters"/g)||[]).length,1,'Expected single visible filter row');
 
 const atabaki=read('references/atabaki-authoritarian-modernization/index.html');
-assert.ok(atabaki.includes('9789643116170') && atabaki.includes('9781784537067'));
+const atabakiAscii=atabaki.replace(/[۰-۹]/g,d=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)));
+assert.ok(atabakiAscii.includes('9789643116170') && atabakiAscii.includes('9781784537067'));
 assert.ok(read('references/index.html').includes('href="/references/atabaki-authoritarian-modernization/"'));
 assert.ok(atabaki.includes('https://taaghche.com/book/149171/') && atabaki.includes('https://www.bloomsbury.com/uk/men-of-order-9781784537067/'));
 console.log('Atabaki catalogue route and bibliography verified.');
