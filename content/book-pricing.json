@@ -2,7 +2,7 @@
   "currency": "IRT",
   "currencyLabel": "تومان",
   "single": {
-    "print": 1000000,
+    "print": 1500000,
     "digital": 500000
   },
   "bundleAllThree": {
@@ -10,5 +10,6 @@
     "digital": 1200000
   },
   "orderChannel": "https://t.me/nimaafsharnaderi",
-  "note": "Prices supplied by the publisher, 15 November 2026. Prices are stated in toman, not rial. Shipping and payment/delivery details are confirmed directly with the publisher."
+  "note": "Single print price and free shipping approved by publisher, 28 December 2026. Other prices unchanged from 15 November 2026. Prices are stated in toman, not rial. Payment and delivery details are confirmed directly with the publisher.",
+  "printShippingFree": true
 }

@@ -31,9 +31,9 @@ Read `docs/URL-STABILITY.md` before any routing, SEO, navigation or deployment c
 - Keep printed-book orders directed to the established Telegram ordering contact, and **do not restore a free book download CTA**.
 - Preserve the existing public URLs and all SEO stability requirements above.
 
-## Print and digital pricing and sampling (owner approved, 15 Nov 2026)
-- Each printed volume: 1,000,000 **toman**. Each complete paid PDF: 500,000 toman.
-- Bundle containing the same three printed volumes: 2,500,000 toman, saving 500,000 toman (16.7% rounded).
+## Print and digital pricing and sampling (owner approved, 15 Nov 2026; print price and shipping updated 28 Dec 2026)
+- Each available printed volume: 1,500,000 **toman**, with free shipping. Each complete paid PDF: 500,000 toman (unchanged).
+- Bundle containing the same three printed volumes: 2,500,000 toman (unchanged), saving 2,000,000 toman (44.4% rounded) versus the current individual prices.
 - Bundle of the three complete electronic volumes: 1,200,000 toman, saving 300,000 toman (20%).
 - The authoritative current source is `content/book-pricing.json`; do not hardcode contradictory prices in HTML. Distinguish single volumes from 3-volume bundles, and do not invent a mixed-format bundle.
 - Five-page text previews are generated at `/library/01/sample/`, `/library/02/sample/`, and `/library/03/sample/` from the publisher-owned source PDFs recorded in `content/book-samples.json`. These are expressly **text reconstructions**, not pixel-perfect replicas of printed pages.
