@@ -5,7 +5,12 @@ const read=name=>fs.readFileSync(new URL('../content/personal-home/'+name,import
 const pick=(html,re)=>{const m=html.match(re);if(!m)throw Error('Personal page metadata missing');return m[1];};
 function personalPages(date){
  return [['index.html','home.html'],['nima/index.html','nima.html'],['social-responsibility/index.html','social-responsibility.html'],['projects/index.html','projects.html'],['projects/retro/index.html','project-retro.html'],['projects/pendar/index.html','project-pendar.html'],['projects/pishkhan/index.html','project-pishkhan.html'],['projects/graffiti/index.html','project-graffiti.html'],['projects/websites/index.html','project-websites.html'],['projects/badbadak/index.html','project-badbadak.html'],['projects/reading-research/index.html','project-reading-research.html'],['social-responsibility/isar/index.html','isar.html'],['social-responsibility/unesco/index.html','unesco.html'],['videos/index.html','videos.html'],['writing/index.html','writing.html'],['ketab/index.html','ketab.html'],['references/index.html','references.html'],['references/hirschman-exit-voice-loyalty/index.html','reference-hirschman.html'],['references/olson-logic-of-collective-action/index.html','reference-olson.html'],['references/atabaki-authoritarian-modernization/index.html','reference-atabaki.html'],['jostoju/index.html','jostoju.html'],['jadval/index.html','jadval.html'],['nameh/index.html','nameh.html'],['social-responsibility/report-2010/index.html','report-2010.html']].map(([path,file])=>{
-  const content=read(file);
+  let content=read(file);
+  // Keep the Diner entry visible on the personal homepage even after refreshing upstream content.
+  if(file==='home.html'){
+   content=content.replace('<li><a href="/diner/">نیما داینر</a></li>','<li><a class="diner-nav-link" href="/diner/">نیما داینر <span aria-hidden="true">↗</span></a></li>');
+   content=content.replace('</head>','<style>.nima-site .top nav a.diner-nav-link{display:inline-flex;align-items:center;gap:.35rem;background:#ffce25;color:#1b1c1e!important;border:1px solid #d5a900;border-radius:999px;padding:.26rem .65rem;font-weight:800;white-space:nowrap;line-height:1.55}.nima-site .top nav a.diner-nav-link:hover,.nima-site .top nav a.diner-nav-link:focus-visible{background:#ffdf60;color:#1b1c1e!important;text-decoration:none;outline:2px solid #8a6800;outline-offset:2px}.diner-nav-link span{font-size:.85em}</style></head>');
+  }
   return {path,content,index:!content.includes('content="noindex,follow"'),lastmod:date,
    title:pick(content,/<title>([^<]+)<\/title>/),
    description:pick(content,/<meta name="description" content="([^"]+)"/),
@@ -19,6 +24,9 @@ export function stagePersonalHome(pages, catalog, collections, date){
  const diner=structuredClone(root);
  diner.path='diner/index.html';
  diner.content=diner.content.replaceAll('href="/nimasdiner/"','href="/nimasdiner/diner/"').replaceAll('href="'+oldOrigin+'/"','href="'+oldOrigin+'/diner/"').replaceAll('content="'+oldOrigin+'/"','content="'+oldOrigin+'/diner/"').replaceAll('"url":"'+oldOrigin+'/"','"url":"'+oldOrigin+'/diner/"');
+ // A dedicated return link on the Diner landing; other Diner pages and canonical URLs remain untouched.
+ diner.content=diner.content.replace('<main id="main">','<main id="main"><div class="wrap diner-back-home"><a href="/">خانه نیمانیا · سایت شخصی نیما افشارنادری <span aria-hidden="true">←</span></a></div>');
+ diner.content=diner.content.replace('</head>','<style>.diner-back-home{padding-top:.75rem;padding-bottom:.1rem}.diner-back-home a{display:inline-flex;align-items:center;gap:.45rem;color:inherit;font-weight:650;font-size:.86rem;text-decoration:underline;text-underline-offset:.2em}.diner-back-home a:focus-visible{outline:2px solid currentColor;outline-offset:4px}</style></head>');
  diner.lastmod=date;
  // New root preserves the established root URL and legacy anchors; old Diner pages remain intact.
  // Repoint only navigation anchors, never the canonical, sitemap or deep-link targets.
