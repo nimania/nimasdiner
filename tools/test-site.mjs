@@ -432,15 +432,24 @@ assert.doesNotMatch(read("index.html"), /["\']\/nimasdiner\//);
 assert.doesNotMatch(read("diner/index.html"), /["\']\/nimasdiner\//);
 
 const bookPrices=JSON.parse(fs.readFileSync(path.join(process.cwd(),"content/book-pricing.json"),"utf8"));
-assert.equal(bookPrices.single.print,1000000);
+assert.equal(bookPrices.single.print,1500000);
+assert.equal(bookPrices.printShippingFree,true);
 assert.equal(bookPrices.single.digital,500000);
 assert.equal(bookPrices.bundleAllThree.print,2500000);
 assert.equal(bookPrices.bundleAllThree.digital,1200000);
-assert.equal(3*bookPrices.single.print-bookPrices.bundleAllThree.print,500000);
+assert.equal(3*bookPrices.single.print-bookPrices.bundleAllThree.print,2000000);
 assert.equal(3*bookPrices.single.digital-bookPrices.bundleAllThree.digital,300000);
-for(const amount of ["۱٬۰۰۰٬۰۰۰","۵۰۰٬۰۰۰","۲٬۵۰۰٬۰۰۰","۱٬۲۰۰٬۰۰۰","۳۰۰٬۰۰۰"]){
+for(const amount of ["۱٬۵۰۰٬۰۰۰","۵۰۰٬۰۰۰","۲٬۵۰۰٬۰۰۰","۱٬۲۰۰٬۰۰۰","۲٬۰۰۰٬۰۰۰","۳۰۰٬۰۰۰"]){
  assert.ok(orderPage.includes(amount),"Missing price in order page: "+amount);
 }
+for(const n of ["01","02","03"]){
+ const detail=read("library/"+n+"/index.html");
+ assert.match(detail,/۱٬۵۰۰٬۰۰۰/,"Printed book must show updated unit price: "+n);
+ assert.match(detail,/ارسال رایگان/,"Printed book must show free shipping: "+n);
+}
+assert.match(read("library/index.html"),/ارسال رایگان/,"Library must show free print shipping");
+assert.match(orderPage,/ارسال رایگان/,"Order page must show free print shipping");
+assert.doesNotMatch(orderPage,/هزینه ارسال کتاب چاپی، در صورت وجود/,"Do not display contradictory shipping charge");
 for(const n of ["01","02","03","04","05"]){
  const preview="library/"+n+"/sample/index.html";
  assert.ok(fs.existsSync(path.join(dist,preview)),"Five-page book sample missing: "+preview);
