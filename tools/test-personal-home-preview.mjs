@@ -32,6 +32,8 @@ console.log('Simplified front page and new licensed typeface verified.');
 assert.match(root,/class="diner" id="diner"/);
 assert.equal((root.match(/id="get-book"/g)||[]).length,1);
 assert.match(root,/href="\/diner\/">سایت نیما داینر/);
+assert.match(root,/class="diner-nav-link" href="\/diner\/">نیما داینر/,"Personal homepage Diner navigation must stand out");
+assert.match(read("diner/index.html"),/class="wrap diner-back-home"><a href="\/">خانه نیمانیا/,"Diner homepage must link back to personal homepage");
 console.log('Compact Diner, library and consultation entry verified.');
 assert.match(nima,/rel="canonical" href="https:\/\/nimania\.net\/nima\/"/);
 assert.ok(sitemap.includes('<loc>https://nimania.net/nima/</loc>'));
