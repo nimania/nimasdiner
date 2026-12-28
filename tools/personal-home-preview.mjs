@@ -43,6 +43,19 @@ export function stagePersonalHome(pages, catalog, collections, date){
  }
  pages.splice(pages.indexOf(root),1,...personalPages(date),diner);
  addSeries(pages,date);
+ // Kept outside the synced personal-home snapshot so imports retain the atlas.
+ const atlas=fs.readFileSync(new URL('../content/iran-atlas.html',import.meta.url),'utf8');
+ const projects=pages.find(p=>p.path==='projects/index.html');
+ const entry='<section id="iran-atlas"><h2><a href="/atlas/">اطلس اعتراض‌های ایران</a></h2><div class="prose"><p>از مشروطه تا امروز، جریان‌های سیاسی، گروه‌های اجتماعی و مطالبات را روی یک نمودار مقایسه کنید و منابع هر رویداد را بخوانید.</p></div></section>';
+ if(!projects.content.includes('href="/atlas/"')){
+   projects.content=projects.content.replace('<section id="retro">',entry+'<section id="retro">');
+   projects.searchText+=' اطلس اعتراض‌های ایران';
+ }
+ if(!projects.content.includes('href="/atlas/"')||pages.some(p=>p.path==='atlas/index.html'))throw Error('Check atlas route or projects link');
+ pages.push({path:'atlas/index.html',content:atlas,index:true,lastmod:'2026-12-28',
+   title:pick(atlas,/<title>([^<]+)<\/title>/),
+   description:pick(atlas,/<meta name="description" content="([^"]+)"/),
+   searchText:pick(atlas,/<main[^>]*>([\s\S]*?)<\/main>/).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim()});
 }
 
 // Preserve the established Jan Kalam archive and add program navigation after each feed refresh.
