@@ -14,5 +14,6 @@ git -C "$tmp/site" checkout -q origin/main -- content/videos.json content/writin
 python3 "$tmp/site/build.py"
 python3 tools/import-personal-home.py "$tmp/site"
 # The catalogue is maintained on this site; refreshing upstream video/writing data must not replace its current approved index.
-git checkout -q -- content/personal-home/references.html
+# Preserve locally approved postal design and unchanged form during the data-only refresh.
+git checkout -q -- content/personal-home/references.html content/personal-home/nameh.html
 rm -rf "$tmp"
