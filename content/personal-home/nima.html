@@ -19,6 +19,60 @@
 <link rel="preload" href="/assets/personal/Estedad.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/personal/site.css?v=841243c8">
 
+<style id="nima-about-style">
+/* Scoped to the biography: preserve the design and navigation of every other page. */
+.nima-about{--about-card:#fffefa;--about-soft:#efebe2;--about-shadow:0 12px 30px #191a1b0b}
+.nima-about .about-hero{position:relative;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(180px,.7fr);gap:clamp(22px,5vw,62px);align-items:center;padding:clamp(26px,4.6vw,58px);background:var(--night);color:#fff;border-radius:8px;overflow:hidden}
+.nima-about .about-hero::before{content:"";position:absolute;inset-block-start:0;inset-inline-start:0;width:105px;height:5px;background:var(--gold)}
+.nima-about .about-kicker{display:block;color:var(--gold);font-size:14px;font-weight:650;letter-spacing:0;margin-bottom:8px}
+.nima-about .about-hero h1{font-size:clamp(32px,4.9vw,54px);max-width:16em}
+.nima-about .about-hero .intro{color:#e5e3dd;font-size:clamp(16px,1.8vw,20px);line-height:2;max-width:36em;margin-top:16px}
+.nima-about .about-portrait{width:100%;max-width:280px;justify-self:center}
+.nima-about .about-portrait img{width:100%;height:auto;max-height:350px;object-fit:cover;object-position:center 25%;border-radius:5px;border:1px solid #ffffff3b}
+.nima-about .about-portrait figcaption{color:#ccc8bf}
+.nima-about .about-links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:25px;font-size:15px}
+.nima-about .about-links a{border-bottom:1px solid #ffffff5d;padding:5px 0;color:#e5b848;font-weight:650}
+.nima-about .about-jump{display:flex;flex-wrap:wrap;gap:7px 12px;margin:20px 0 0;padding:13px 15px;border:1px solid var(--line);border-radius:6px;background:#fffefa}
+.nima-about .about-jump a{padding:7px 12px;font-size:14px;font-weight:600;border-radius:4px}
+.nima-about .about-jump a:hover{background:var(--about-soft)}
+.nima-about.page section{display:block;margin-top:54px;padding-top:24px}
+.nima-about .about-section-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;justify-content:space-between;margin-bottom:18px}
+.nima-about .about-section-head h2{font-size:clamp(23px,3vw,32px);line-height:1.55}
+.nima-about .about-eyebrow{font-size:13px;font-weight:650;color:var(--red)}
+.nima-about .prose{max-width:none}
+.nima-about .about-grid>ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.nima-about .about-grid>ul>li{min-width:0;margin:0;padding:21px;border:1px solid var(--line);border-radius:6px;background:var(--about-card);box-shadow:var(--about-shadow)}
+.nima-about .about-grid>ul>li h3{line-height:1.6;font-size:19px;margin-bottom:7px}
+.nima-about .about-grid>ul>li p{font-size:16px;line-height:1.95;color:var(--muted)}
+.nima-about .about-grid>ul>li:first-child{border-top:3px solid var(--gold)}
+.nima-about .about-current>ul>li:first-child{grid-column:1/-1;background:linear-gradient(110deg,#fffefa,#f5edda);border-inline-start:4px solid var(--gold)}
+.nima-about .publication-mark{grid-template-columns:60px minmax(0,1fr)}
+.nima-about .about-history-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,270px);gap:clamp(20px,4vw,48px);align-items:start}
+.nima-about .career-portrait{width:100%;max-width:none;margin:0;background:var(--about-card);border:1px solid var(--line);border-radius:6px;padding:8px}
+.nima-about .career-portrait img{border-radius:3px}
+.nima-about .career-portrait figcaption{text-align:center}
+.nima-about .about-timeline{position:relative}
+.nima-about .timeline-heading{font-size:18px;font-weight:720;line-height:1.65;color:var(--red);margin:0 0 12px}
+.nima-about .timeline-group+.timeline-group{margin-top:32px}
+.nima-about .timeline-group{padding-inline-start:21px;border-inline-start:2px solid #d6bd7e}
+.nima-about .timeline-group>ul>li{position:relative;padding:0 0 16px;margin:0}
+.nima-about .timeline-group>ul>li+li{border-top:1px solid var(--line);padding-top:16px}
+.nima-about .timeline-group>ul>li h3{font-size:18px;line-height:1.65}
+.nima-about .timeline-group>ul>li p{font-size:16px;color:var(--muted);line-height:1.9;margin-top:3px}
+.nima-about .timeline-group>ul>li::before{content:"";position:absolute;inset-inline-start:-27px;top:11px;width:9px;height:9px;border-radius:50%;background:#a72c2e;outline:3px solid var(--paper)}
+.nima-about .timeline-group>ul>li+li::before{top:26px}
+.nima-about .logos{gap:10px 18px;margin-bottom:0}
+.nima-about .logos img{max-width:120px;height:36px}
+.nima-about .logos img.tall{height:48px}
+.nima-about .about-awards .shops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.nima-about .about-awards .shops li{margin:0;padding:18px 20px;background:var(--about-card);border:1px solid var(--line);border-radius:6px;font-size:15px}
+.nima-about .about-awards .shops strong{display:block;font-size:18px;margin-bottom:6px;color:var(--ink)}
+.nima-about .about-awards .meta{margin:16px 0}
+.nima-about .about-method .prose{background:var(--about-soft);border-inline-start:4px solid var(--red);border-radius:4px;padding:clamp(20px,4vw,34px);max-width:780px}
+.nima-about .about-method .prose p{line-height:2}
+@media(max-width:700px){.nima-about .about-hero{grid-template-columns:1fr;padding:24px}.nima-about .about-portrait{max-width:220px}.nima-about .about-hero h1{font-size:clamp(29px,7vw,41px)}.nima-about .about-history-layout{grid-template-columns:1fr}.nima-about .career-portrait{width:min(290px,100%);grid-row:1;justify-self:start}.nima-about.page section{margin-top:40px}}
+@media(max-width:520px){.nima-about .about-grid>ul,.nima-about .about-awards .shops{grid-template-columns:1fr}.nima-about .about-grid>ul>li{padding:17px}.nima-about .about-jump{padding:8px;gap:4px}.nima-about .about-jump a{padding:6px 9px}.nima-about .about-links{gap:7px 12px}}
+</style>
 </head>
 <body class="nima-site">
 <a class="skip" href="#main">رفتن به محتوا</a>
@@ -39,54 +93,57 @@
 </ul></nav>
 </div></header>
 <main id="main">
-<div class="wrap page">
-<h1>دربارهٔ من</h1>
-<div class="about-lead"><p class="intro">نیما افشارنادری هستم، روزنامه‌نگار و تحلیلگر رفتار و استراتژی. موضوع کارم از سیاست و رسانه تا فرهنگ و رستوران عوض می‌شود، اما پرسشم معمولاً یکی است: چه انگیزه‌ها و محدودیت‌هایی این اتفاق را ساخته‌اند؟</p><figure class="about-portrait"><img src="/assets/personal/nima-professional-2026.webp" width="826" height="1100" decoding="async" alt="پرترهٔ تازهٔ نیما افشارنادری"><figcaption>آذر ۱۴۰۵</figcaption></figure></div>
-
-<section><h2>امروز</h2><div class="prose"><ul>
+<div class="wrap page nima-about">
+<div class="about-hero"><div><span class="about-kicker">دربارهٔ من</span><h1>نیما افشارنادری</h1><p class="intro">نیما افشارنادری هستم، روزنامه‌نگار و تحلیلگر رفتار و استراتژی. موضوع کارم از سیاست و رسانه تا فرهنگ و رستوران عوض می‌شود، اما پرسشم معمولاً یکی است: چه انگیزه‌ها و محدودیت‌هایی این اتفاق را ساخته‌اند؟</p><div class="about-links"><a href="#contact">ارتباط و همکاری</a></div></div><figure class="about-portrait"><img src="/assets/personal/nima-professional-2026.webp" width="826" height="1100" decoding="async" alt="پرترهٔ تازهٔ نیما افشارنادری"><figcaption>آذر ۱۴۰۵</figcaption></figure></div>
+<nav class="about-jump" aria-label="فهرست بخش‌های رزومه"><a href="#about-today">امروز</a><a href="#about-books">کتاب‌ها</a><a href="#about-career">پیشینهٔ کاری</a><a href="#about-awards">داوری و افتخارات</a><a href="#about-method">روش کار</a></nav>
+<section id="about-today"><div class="about-section-head"><h2>امروز</h2><span class="about-eyebrow">رسانه، آموزش و پروژه‌های جاری</span></div><div class="prose about-grid about-current"><ul>
+<li><h3>همایش ملی مسئولیت اجتماعی و حاکمیت شرکتی کرمان</h3><p>۱۴۰۵؛ مدیر تولید محتوا و مسئول طراحی، راه‌اندازی و مدیریت وب‌سایت رسمی سومین دورهٔ همایش و نمایشگاه. <a href="/projects/#kerman-csr">شرح فعالیت</a> · <a href="https://kermancsr.ir/?organizers=1">معرفی رسمی تیم اجرایی</a></p></li>
 <li><h3>یوتیوب</h3><p>هر روز در <a href="https://www.youtube.com/@nimaafsharnaderi">کانالم</a> خبر، تحلیل و جان کلام منتشر می‌کنم. نسخهٔ صوتی‌شان در <a href="https://shows.acast.com/audio-novel">پادکست</a> هست.</p></li>
 <li><h3>نیما داینر</h3><p>دربارهٔ رستوران‌داری <a href="/library/">کتاب</a> می‌نویسم و به صاحبان رستوران و کافه <a href="/consultation/">مشاوره</a> می‌دهم.</p></li>
 <li><h3>مشکی مدیا</h3><p>ری‌کپ سریال‌های ترکی و تحلیل ریتینگ روزانهٔ آن‌ها. <a href="/projects/#meshki">شرح</a></p></li>
-<li><h3>همایش ملی مسئولیت اجتماعی و حاکمیت شرکتی کرمان</h3><p>۱۴۰۵؛ مدیر تولید محتوا و مسئول طراحی، راه‌اندازی و مدیریت وب‌سایت رسمی سومین دورهٔ همایش و نمایشگاه. <a href="/projects/#kerman-csr">شرح فعالیت</a> · <a href="https://kermancsr.ir/?organizers=1">معرفی رسمی تیم اجرایی</a></p></li>
 <li><h3>یادداشت و جدول</h3><p>برای روزنامهٔ پیام ما یادداشت می‌نویسم و جدول کلمات متقاطع طراحی می‌کنم. <a href="/jadval/">نمونه و سفارش</a></p><ul class="logos"><li><img src="/assets/personal/logos/payam-ma.webp" alt="لوگوی روزنامهٔ پیام ما"></li></ul></li>
 </ul></div></section>
 
-<section><h2>کتاب‌ها</h2><div class="prose"><ul>
+<section id="about-books"><div class="about-section-head"><h2>کتاب‌ها</h2><span class="about-eyebrow">تألیف، ترجمه و پژوهش</span></div><div class="prose about-grid"><ul>
 <li><h3>آدم‌های معمولی ایران</h3><p>کتاب عکس، شورآفرین، ۱۳۹۵.</p></li>
 <li><h3>عکس ناب</h3><p>ترجمه، شورآفرین، ۱۳۹۴. <a href="https://x.com/nimania/status/1763240745710788920">متن کامل، رایگان</a>، یا نسخهٔ الکترونیکی در <a href="https://fidibo.com/book/67054-%DA%A9%D8%AA%D8%A7%D8%A8-%D8%B9%DA%A9%D8%B3-%D9%86%D8%A7%D8%A8">فیدیبو</a>.</p></li>
 <li class="publication-mark"><img src="/assets/personal/logos/iran-book-house.png" alt="نشان مؤسسه خانهٔ کتاب" width="598" height="806" loading="lazy" decoding="async"><div><h3><a href="/projects/reading-research/">ظرفیت‌های شبکه‌های اجتماعی برای ترویج کتابخوانی</a></h3><p>پژوهش، خانه کتاب، ۱۳۹۶.</p></div></li>
 <li><h3>کتابخانهٔ نیما داینر</h3><p>مجموعهٔ کتاب‌هایم دربارهٔ رستوران‌داری، در <a href="/library/">سایت نیما داینر</a>.</p></li>
 </ul></div></section>
 
-<section><h2>پیش از این</h2><figure class="career-portrait"><img src="/assets/personal/nima-archival.webp" width="600" height="400" loading="lazy" decoding="async" alt="پرترهٔ آرشیوی نیما افشارنادری با کت و کراوات"><figcaption>پرترهٔ آرشیوی</figcaption></figure><div class="prose"><ul>
+<section id="about-career"><div class="about-section-head"><h2>پیش از این</h2><span class="about-eyebrow">مسیر حرفه‌ای</span></div><div class="about-history-layout"><div class="prose about-timeline"><div class="timeline-group"><h3 class="timeline-heading">۱۳۷۹ تا ۱۳۸۶ · آغاز فعالیت رسانه‌ای</h3><ul>
 <li><h3>پندار</h3><p>سایت و مؤسسهٔ فرهنگی‌هنری، از ۱۳۷۹. <a href="/projects/pendar/">شرح</a></p></li>
-<li><h3>پادکست پندار</h3><p>تهیه‌کنندهٔ یکی از نخستین پادکست‌های فارسی، از ۱۳۸۴. <a href="/projects/pendar/#podcast">شرح</a></p></li>
-<li><h3>وبلاگ‌نویسی</h3><p>از نسل آغازین وبلاگ‌نویسان فارسی در ۱۳۸۰؛ سلمان جریری در خاطرات بیستمین سالگرد وبلاگ فارسی به معرفی وبلاگ من در هفته‌های نخست و نقش پندار اشاره کرده است. <a href="https://www.globalpersian.com/salman/weblog.html">روایت سلمان جریری</a>.</p></li>
-<li><h3>همکاری با یونسکو</h3><p>مدیر دورهٔ آموزش روزنامه‌نگاری در ۱۲ مدرسهٔ تهران، ۱۳۸۸. <a href="/social-responsibility/unesco/">شرح و مدارک</a></p></li>
 <li><h3>پاتوق، مجلهٔ زیگزاگ</h3><p>ستون نقد رستوران، ۱۳۷۹ تا ۱۳۸۱.</p></li>
+<li><h3>وبلاگ‌نویسی</h3><p>از نسل آغازین وبلاگ‌نویسان فارسی در ۱۳۸۰؛ سلمان جریری در خاطرات بیستمین سالگرد وبلاگ فارسی به معرفی وبلاگ من در هفته‌های نخست و نقش پندار اشاره کرده است. <a href="https://www.globalpersian.com/salman/weblog.html">روایت سلمان جریری</a>.</p></li>
 <li><h3>دنیای کامپیوتر و ارتباطات</h3><p>مطلب «گوشه و کنار»، شهریور ۱۳۸۳. <a href="https://www.magiran.com/volume/9242">فهرست شمارهٔ ۲۵، صفحهٔ ۷۰</a>.</p></li>
-<li><h3>سایت‌نامه، روزنامهٔ اعتماد</h3><p>بررسی وب‌سایت‌ها و رسانه‌های دیجیتال؛ نمونهٔ مستند: سایت‌نامهٔ تابناک، ۲۳ بهمن ۱۳۹۱. <a href="https://www.magiran.com/newspapertoc/24739">شمارهٔ ۲۶۱۴ اعتماد</a>.</p></li>
-<li><h3>نوشتن به انگلیسی</h3><p>مقاله دربارهٔ فرصت‌ها و محدودیت‌های زبان فارسی در اینترنت و رقابت پلتفرم‌های دیجیتال، ۲۰ دسامبر ۲۰۲۳. <a href="https://nimania.medium.com/cage-fighting-soaring-for-the-local-languages-cda2ef5011d6">متن در Medium</a> · <a href="https://nimania.medium.com/">آرشیو نوشته‌های انگلیسی</a>.</p></li>
-<li id="photography"><h3>عکاسی و تصویرسازی</h3><p>عکاسی مستند و حرفه‌ای در حوزهٔ طبیعت، فرهنگ، زندگی روزمره، معماری و غذا؛ کتاب عکس «آدم‌های معمولی ایران» (۱۳۹۵)، پروژهٔ <a href="/projects/graffiti/">گرافیتی‌های تهران و نمایشگاه مهروا</a>، و <a href="https://www.shutterstock.com/nb/g/nimania">آرشیو حرفه‌ای Shutterstock</a>.</p></li>
+<li><h3>پادکست پندار</h3><p>تهیه‌کنندهٔ یکی از نخستین پادکست‌های فارسی، از ۱۳۸۴. <a href="/projects/pendar/#podcast">شرح</a></p></li>
 <li><h3>روزنامهٔ آسیا</h3><p>مسئول راه‌اندازی و مدیریت وب‌سایت‌های فارسی و انگلیسی روزنامهٔ آسیا، ۱۳۸۵ تا ۱۳۸۶. <a href="/projects/#asia">شرح</a></p><ul class="logos"><li><img src="/assets/personal/logos/asia.png" alt="لوگوی روزنامهٔ آسیا"></li></ul></li>
-<li><h3>نشانی: مالزی</h3><p>مرجع خبری ایرانیان مالزی، ۱۳۹۰ تا ۱۳۹۲.</p></li>
-<li><h3>پیشخوان کتاب</h3><p>برنامهٔ ویدئویی، صفحهٔ فیس‌بوک و سه فروشگاه کتاب. <a href="/projects/pishkhan/">شرح</a></p></li>
-<li><h3>بادبادک</h3><p>برنامهٔ ویدئویی سبک زندگی، ۱۳۹۰. <a href="/projects/badbadak/">شرح</a></p><ul class="logos"><li><img src="/assets/personal/logos/badbadak.png" alt="لوگوی بادبادک"></li></ul></li>
-<li><h3>مشاورهٔ شبکه‌های اجتماعی</h3><p>شرکت طبیعت زنده، برای برندهایی مثل سینره، زردبند و این‌لی.</p><ul class="logos"><li><img class="tall" src="/assets/personal/logos/tabiat-zendeh.png" alt="لوگوی طبیعت زنده"></li><li><img src="/assets/personal/logos/cinere.png" alt="لوگوی سینره"></li><li><img src="/assets/personal/logos/zardband.png" alt="لوگوی زردبند"></li><li><img src="/assets/personal/logos/inlay.png" alt="لوگوی این‌لی"></li></ul></li>
-<li><h3>نقاشی و طراحی</h3><p>بیشتر چهره می‌کشم. <a href="/projects/#painting">شرح</a></p></li>
 <li><h3>گرافیتی‌ها</h3><p>عکس‌هایی از دیوارنوشته‌های تهران، ۱۳۸۵ و ۱۳۸۶. <a href="/projects/graffiti/">شرح</a></p></li>
-<li><h3>مستندسازی</h3><p>کارگردانی مشترک مستند عبدالرحیم جعفری، و دستیاری کارگردان در «کی می‌رسد باران؟» دربارهٔ نیما یوشیج. <a href="/projects/#documentary">شرح</a></p></li>
+</ul></div>
+<div class="timeline-group"><h3 class="timeline-heading">۱۳۸۸ تا ۱۳۹۴ · آموزش، رسانه و پروژه‌های دیجیتال</h3><ul>
+<li><h3>همکاری با یونسکو</h3><p>مدیر دورهٔ آموزش روزنامه‌نگاری در ۱۲ مدرسهٔ تهران، ۱۳۸۸. <a href="/social-responsibility/unesco/">شرح و مدارک</a></p></li>
+<li><h3>نشانی: مالزی</h3><p>مرجع خبری ایرانیان مالزی، ۱۳۹۰ تا ۱۳۹۲.</p></li>
+<li><h3>بادبادک</h3><p>برنامهٔ ویدئویی سبک زندگی، ۱۳۹۰. <a href="/projects/badbadak/">شرح</a></p><ul class="logos"><li><img src="/assets/personal/logos/badbadak.png" alt="لوگوی بادبادک"></li></ul></li>
+<li><h3>سایت‌نامه، روزنامهٔ اعتماد</h3><p>بررسی وب‌سایت‌ها و رسانه‌های دیجیتال؛ نمونهٔ مستند: سایت‌نامهٔ تابناک، ۲۳ بهمن ۱۳۹۱. <a href="https://www.magiran.com/newspapertoc/24739">شمارهٔ ۲۶۱۴ اعتماد</a>.</p></li>
 <li><h3>پنداربازار</h3><p>فروشگاه آنلاین کتاب‌های پیشخوان کتاب، ۱۳۹۳. <a href="/projects/pishkhan/">شرح</a></p></li>
 <li><h3>آی‌چشمه</h3><p>طراحی و راه‌اندازی کتاب‌فروشی آنلاین، با نشر چشمه، ۱۳۹۴. <a href="/projects/websites/">نمونه‌کارهای وب</a></p><ul class="logos"><li><img class="tall" src="/assets/personal/logos/cheshmeh.png" alt="لوگوی نشر چشمه"></li></ul></li>
-</ul></div></section>
+</ul></div>
+<div class="timeline-group"><h3 class="timeline-heading">فعالیت‌های دیگر و آثار مستقل</h3><ul>
+<li><h3>پیشخوان کتاب</h3><p>برنامهٔ ویدئویی، صفحهٔ فیس‌بوک و سه فروشگاه کتاب. <a href="/projects/pishkhan/">شرح</a></p></li>
+<li><h3>مشاورهٔ شبکه‌های اجتماعی</h3><p>شرکت طبیعت زنده، برای برندهایی مثل سینره، زردبند و این‌لی.</p><ul class="logos"><li><img class="tall" src="/assets/personal/logos/tabiat-zendeh.png" alt="لوگوی طبیعت زنده"></li><li><img src="/assets/personal/logos/cinere.png" alt="لوگوی سینره"></li><li><img src="/assets/personal/logos/zardband.png" alt="لوگوی زردبند"></li><li><img src="/assets/personal/logos/inlay.png" alt="لوگوی این‌لی"></li></ul></li>
+<li><h3>مستندسازی</h3><p>کارگردانی مشترک مستند عبدالرحیم جعفری، و دستیاری کارگردان در «کی می‌رسد باران؟» دربارهٔ نیما یوشیج. <a href="/projects/#documentary">شرح</a></p></li>
+<li><h3>نقاشی و طراحی</h3><p>بیشتر چهره می‌کشم. <a href="/projects/#painting">شرح</a></p></li>
+<li id="photography"><h3>عکاسی و تصویرسازی</h3><p>عکاسی مستند و حرفه‌ای در حوزهٔ طبیعت، فرهنگ، زندگی روزمره، معماری و غذا؛ کتاب عکس «آدم‌های معمولی ایران» (۱۳۹۵)، پروژهٔ <a href="/projects/graffiti/">گرافیتی‌های تهران و نمایشگاه مهروا</a>، و <a href="https://www.shutterstock.com/nb/g/nimania">آرشیو حرفه‌ای Shutterstock</a>.</p></li>
+<li><h3>نوشتن به انگلیسی</h3><p>مقاله دربارهٔ فرصت‌ها و محدودیت‌های زبان فارسی در اینترنت و رقابت پلتفرم‌های دیجیتال، ۲۰ دسامبر ۲۰۲۳. <a href="https://nimania.medium.com/cage-fighting-soaring-for-the-local-languages-cda2ef5011d6">متن در Medium</a> · <a href="https://nimania.medium.com/">آرشیو نوشته‌های انگلیسی</a>.</p></li>
+</ul></div></div><figure class="career-portrait"><img src="/assets/personal/nima-archival.webp" width="600" height="400" loading="lazy" decoding="async" alt="پرترهٔ آرشیوی نیما افشارنادری با کت و کراوات"><figcaption>پرترهٔ آرشیوی</figcaption></figure></div></section>
 
-<section><h2>داوری و افتخارات</h2><div class="prose"><ul class="shops">
+<section id="about-awards" class="about-awards"><div class="about-section-head"><h2>داوری و افتخارات</h2><span class="about-eyebrow">جشنواره‌ها و تقدیرها</span></div><div class="prose"><ul class="shops">
 <li><strong>داوری جشنواره‌ها</strong> جشنوارهٔ وبلاگ‌نویسی و جشنوارهٔ وب و موبایل ایران.</li>
 <li><strong>ذره‌بین طلایی، ۱۳۸۵</strong> برگزیده‌شدن پندار در حوزهٔ بهینه‌سازی برای موتورهای جست‌وجو (SEO). <a href="https://emshabtv.blogspot.com/2006/09/pendarnet-istaghah.html">گزارش هم‌زمان</a></li>
 <li><strong>ترویج کتاب‌خوانی</strong> دریافت جایزهٔ ترویج کتاب برای پیشخوان کتاب.</li>
 <li><strong>فتوبلاگ برگزیده، ۱۳۸۶</strong> به‌همراه مهران افشارنادری، در جشنوارهٔ قورباغه طلایی ۲۰۰۶؛ <a href="https://gerdbad.blogfa.com/post/62">گزارش مراسم ۶ اردیبهشت ۱۳۸۶</a>.</li>
 </ul><p class="meta">سال و عنوان دقیق برخی دوره‌های داوری و جایزهٔ پیشخوان در آرشیو تکمیل خواهد شد.</p><p><a href="/projects/websites/">خدمات طراحی، راه‌اندازی و مدیریت وب‌سایت</a></p></div></section>
-<section><h2>چطور کار می‌کنم</h2><div class="prose">
+<section id="about-method" class="about-method"><div class="about-section-head"><h2>چطور کار می‌کنم</h2><span class="about-eyebrow">رویکرد حرفه‌ای</span></div><div class="prose">
 <p>از مسئله شروع می‌کنم، نه از نظریه. واقعیت، نقل‌قول، فرضیه و نظر خودم را از هم جدا می‌کنم و جایی که شواهد کافی نیست، همان را می‌گویم.</p>
 <p>در جان کلام، حرفِ گوینده را روایت می‌کنم. نقل یک دیدگاه به معنی تأیید آن نیست.</p>
 </div></section>
