@@ -442,7 +442,7 @@ assert.equal(3*bookPrices.single.digital-bookPrices.bundleAllThree.digital,30000
 for(const amount of ["۱٬۵۰۰٬۰۰۰","۵۰۰٬۰۰۰","۲٬۵۰۰٬۰۰۰","۱٬۲۰۰٬۰۰۰","۲٬۰۰۰٬۰۰۰","۳۰۰٬۰۰۰"]){
  assert.ok(orderPage.includes(amount),"Missing price in order page: "+amount);
 }
-for(const n of ["01","02","03"]){
+for(const n of ["01","02","03","04","05","06"]){
  const detail=read("library/"+n+"/index.html");
  assert.match(detail,/۱٬۵۰۰٬۰۰۰/,"Printed book must show updated unit price: "+n);
  assert.match(detail,/ارسال رایگان/,"Printed book must show free shipping: "+n);
@@ -463,10 +463,13 @@ assert.doesNotMatch(read("sitemap.xml"),/\/library\/(01|02|03|04|05)\/sample\//,
 console.log("Book prices, savings, five-page samples and paid ebook isolation checked.");
 
 {
- const ebook=read("library/04/index.html");
- assert.match(ebook,/چاپی به‌زودی/,"digital-only book must say print is coming");
- assert.match(ebook,/۵۰۰٬۰۰۰/,"digital-only book must show the e-book price");
- assert.doesNotMatch(ebook,/سفارش چاپی ←/,"digital-only book must not offer a print order");
+ for(const n of ["07","08","09","10","11"]){
+  const ebook=read("library/"+n+"/index.html");
+  assert.match(ebook,/چاپی به‌زودی/,"digital-only book must say print is coming");
+  assert.match(ebook,/۵۰۰٬۰۰۰/,"digital-only book must show the e-book price");
+  assert.doesNotMatch(ebook,/سفارش چاپی ←/,"digital-only book must not offer a print order");
+ }
+ assert.match(orderPage,/۴٬۵۰۰٬۰۰۰/,"The three-book bundle must still compare the first three books only");
 }
 for(const n of ["01","02","03","04","05"]){
  const detail=read("library/"+n+"/index.html");
@@ -541,9 +544,9 @@ for(const p of ["b5/","b5/3/","b5/4/","b5/7/","b5/8/","b5/10/","b5/13/"]){
 }
 {
  const e5=read("library/05/index.html");
- assert.match(e5,/چاپی به‌زودی/,"book 05 must say print is coming");
+ assert.match(e5,/۱٬۵۰۰٬۰۰۰/,"book 05 must show print price");
  assert.match(e5,/۵۰۰٬۰۰۰/,"book 05 must show the e-book price");
- assert.doesNotMatch(e5,/سفارش چاپی ←/,"book 05 must not offer a print order");
+ assert.match(e5,/سفارش چاپی ←/,"book 05 must offer print orders");
  assert.match(read("sitemap.xml"),/\/library\/05\//,"book 05 must be indexed");
  assert.match(read("b5/index.html"),/href="\/library\/05\/"/,"/b5/ must link to /library/05/");
  for(const n of ["01","02","03","04","05"])assert.match(read("library/"+n+"/index.html"),/other-book-5|other-book-1/,"other-books section missing on "+n);
