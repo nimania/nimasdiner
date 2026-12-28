@@ -43,19 +43,50 @@ export function stagePersonalHome(pages, catalog, collections, date){
  }
  pages.splice(pages.indexOf(root),1,...personalPages(date),diner);
  addSeries(pages,date);
- // Kept outside the synced personal-home snapshot so imports retain the atlas.
- const atlas=fs.readFileSync(new URL('../content/iran-atlas.html',import.meta.url),'utf8');
+ addAtlases(pages);
+}
+
+// Keep the personal site shell in sync with future imports, including asset versions.
+export function addAtlases(pages){
  const projects=pages.find(p=>p.path==='projects/index.html');
- const entry='<section id="iran-atlas"><h2><a href="/atlas/">اطلس اعتراض‌های ایران</a></h2><div class="prose"><p>از مشروطه تا امروز، جریان‌های سیاسی، گروه‌های اجتماعی و مطالبات را روی یک نمودار مقایسه کنید و منابع هر رویداد را بخوانید.</p></div></section>';
- if(!projects.content.includes('href="/atlas/"')){
-   projects.content=projects.content.replace('<section id="retro">',entry+'<section id="retro">');
-   projects.searchText+=' اطلس اعتراض‌های ایران';
+ const template=projects.content;
+ const source=fs.readFileSync(new URL('../content/iran-atlas.html',import.meta.url),'utf8');
+ const name='اطلس اعتراضات ایران از مشروطه تا امروز';
+ const child='/atlas/protests/';
+ const intro='جریان‌های سیاسی، گروه‌های اجتماعی و مطالبات را در اعتراض‌های ایران از سال ۱۲۸۴ تا ۱۴۰۵ مقایسه کنید و منابع هر رویداد را بخوانید.';
+ const link='<a href="'+child+'">'+name+'</a>';
+ const entry='<section id="iran-atlas"><h2><a href="/atlas/">اطلس‌ها</a></h2><div class="prose"><p>'+link+'</p><p>'+intro+'</p></div></section>';
+ projects.content=template.replace('<section id="retro">',entry+'<section id="retro">')
+   .replace('<li><a href="#retro">','<li><a href="/atlas/">اطلس‌ها</a></li><li><a href="#retro">');
+ if(!projects.content.includes(link)) throw Error('Atlas project entry missing');
+ projects.searchText+=' اطلس‌ها '+name;
+ function page(route,label,description,body,style='',script=''){
+   const path=route.slice(1)+'index.html', title=label+' | نیما افشارنادری';
+   if(pages.some(p=>p.path===path))throw Error('Duplicate '+path);
+   const content=template
+     .replace(/<main[^>]*>[\s\S]*?<\/main>/,()=>'<main id="main"><div class="wrap page">'+body+'</div></main>')
+     .replaceAll('https://nimania.net/projects/','https://nimania.net'+route)
+     .replaceAll('پروژه‌ها | نیما افشارنادری',title)
+     .replace(/(<meta (?:name="description"|property="og:description") content=")[^"]*/g,'$1'+description)
+     .replace('aria-current="page"','aria-current="location"')
+     .replace('</head>',()=>style+'</head>').replace('</body>',()=>script+'</body>');
+   if(!content.includes('<title>'+title+'</title>')||!content.includes('rel="canonical" href="https://nimania.net'+route+'"'))throw Error('Check atlas metadata');
+   pages.push({path,content,index:true,lastmod:'2026-12-28',title,description,
+     searchText:body.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim()});
  }
- if(!projects.content.includes('href="/atlas/"')||pages.some(p=>p.path==='atlas/index.html'))throw Error('Check atlas route or projects link');
- pages.push({path:'atlas/index.html',content:atlas,index:true,lastmod:'2026-12-28',
-   title:pick(atlas,/<title>([^<]+)<\/title>/),
-   description:pick(atlas,/<meta name="description" content="([^"]+)"/),
-   searchText:pick(atlas,/<main[^>]*>([\s\S]*?)<\/main>/).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim()});
+ // Fragment-only links from the original atlas still point to the same cases.
+ const legacy=`<script>
+ function openLegacyCase(){
+   if(/^#(?:event-[0-9]+|cases|compare|method)$/.test(location.hash))
+     location.replace('/atlas/protests/'+location.hash);
+ }
+ openLegacyCase(); window.addEventListener('hashchange',openLegacyCase);
+ </script>`;
+ page('/atlas/','اطلس‌ها','مجموعهٔ اطلس‌های تعاملی نیما افشارنادری برای بررسی رویدادها، مقایسهٔ روندها و دسترسی به منابع.',
+   '<a class="more" href="/projects/">پروژه‌ها ←</a><h1>اطلس‌ها</h1><p class="intro">در هر اطلس می‌توانید رویدادها را روی خط زمان دنبال کنید و به منابع هر روایت برسید.</p>'+
+   '<section id="protests"><h2>'+link+'</h2><div class="prose"><p>'+intro+'</p><p><a href="'+child+'">مشاهدهٔ نمودار و پرونده‌ها ←</a></p></div></section>','',legacy);
+ page(child,name,intro,pick(source,/<main>([\s\S]*?)<\/main>/),
+   pick(source,/(<style>[\s\S]*?<\/style>)/),pick(source,/(<script>[\s\S]*?<\/script>)/));
 }
 
 // Preserve the established Jan Kalam archive and add program navigation after each feed refresh.

@@ -1,38 +1,54 @@
-<!doctype html>
-<html lang="fa" dir="rtl"><head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>اطلس اعتراض‌های ایران از مشروطه تا امروز | نیما افشارنادری</title>
-<meta name="description" content="نمودار تعاملی و پرونده‌های مستند اعتراض‌های ایران از مشروطه تا دی ۱۴۰۵. جریان‌های سیاسی، گروه‌های اجتماعی و مطالبات را در هر رویداد مقایسه کنید.">
-<link rel="canonical" href="https://nimania.net/atlas/">
-<meta property="og:url" content="https://nimania.net/atlas/">
-<meta property="og:title" content="اطلس اعتراض‌های ایران از مشروطه تا امروز">
-<meta property="og:description" content="روایت رویدادها، مقایسهٔ جریان‌ها و پیوند به شواهد هر دوره">
-<meta property="og:type" content="website">
-<link rel="icon" href="/assets/personal/favicon.svg">
 <style>
-@font-face{font-family:Estedad;src:url(/assets/personal/Estedad.woff2);font-display:swap}
-*{box-sizing:border-box}body{margin:0;background:#f7f6f1;color:#192524;line-height:1.9}body,body button,body input,body select{font:16px/1.9 Estedad,Tahoma,sans-serif!important}
-main,nav,footer{width:min(1220px,93%);margin:auto}nav,footer,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
-a{color:#00695e;text-underline-offset:5px}nav,footer{padding:16px 0;border-bottom:1px solid #c9cfc8}nav a{font-weight:750;color:inherit;text-decoration:none}nav a:first-child{margin-left:auto}
-header{margin:27px 0 18px}h1{font-size:clamp(34px,5vw,62px);letter-spacing:-2px;line-height:1.4;margin:3px 0 10px}p{margin:8px 0}header b{color:#a03925}small,.hint,footer{color:#4d5b59}h2{font-size:23px;margin:12px 0}
-.panel{background:#fff;border:1px solid #dcded7;border-radius:16px;padding:18px 22px}
-button,input,select{background:white;border:1px solid #ccd3cf;padding:5px 12px;border-radius:9px;color:inherit;max-width:100%}button,select,summary{cursor:pointer}button:hover,select:hover{border-color:#11574b}button[aria-pressed=true],#reset{background:#173e38;color:white}
-#keys{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}#keys button{font-size:14px!important;padding:4px 10px}#keys button:before{content:"";display:inline-block;width:11px;height:11px;background:var(--c);border-radius:50%;margin-left:7px;box-shadow:0 0 0 1px #fff}
-#chart{overflow:auto;direction:ltr;scrollbar-color:#879e99 #f0f3f2}svg{display:block;width:100%;height:auto}svg text{font-family:Estedad,Tahoma,sans-serif}svg a:hover rect,svg a:focus rect{fill:#e2eeea}
-#status,.hint{font-size:14px}#status{color:#116358;font-weight:700}
-details{border-bottom:1px solid #cbd1cb;padding:15px 6px;scroll-margin-top:12px}summary{display:flex;gap:18px;align-items:center}summary:before{content:"＋";color:#087166}details[open] summary:before{content:"−"}summary time{width:166px;font-size:15px}summary small{margin-right:auto}details[open]{background:#fff;padding:18px;border-radius:10px}details p{max-width:80ch;margin:16px 0}.tags span{background:#edf1ef;padding:4px 8px;display:inline-block;font-size:14px;margin:4px;border-radius:6px}.refs{margin-top:10px}.refs a{direction:ltr;display:inline-block;margin:4px 10px;font-size:14px;overflow-wrap:anywhere;max-width:94%}#cases{margin:22px 0}footer{margin-top:38px;border-top:1px solid #c9cfc8}
-@media(max-width:700px){.panel{padding:11px}nav a{font-size:14px}nav{gap:9px}summary{gap:6px;flex-wrap:wrap}summary strong{width:100%;order:3}summary time{width:auto}summary small{font-size:12px}header{margin-top:16px}.row{gap:6px}#keys{max-height:144px;overflow:auto}#keys button{font-size:13px!important}input{width:100%}}
-</style></head>
-<body><nav aria-label="ناوبری اصلی"><a href="/">نیما افشارنادری</a><a href="/projects/">پروژه‌ها</a><a href="#cases">رویدادها</a><a href="#method">روش بررسی</a></nav>
-<main><header><b>از مشروطه تا امروز　 /　 ۱۲۸۴ تا ۱۴۰۵</b>
-<h1>اطلس اعتراض‌های ایران</h1>
-<p>بازاریان در جنبش مشروطه چه نقشی داشتند و در دی ۱۴۰۴ برای چه به خیابان آمدند؟ روی هر رویداد بزنید تا روایت و منابع آن را بخوانید.</p></header>
+.atlas .row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.atlas .intro{margin-bottom:18px}
+.atlas section{display:block;margin-top:24px;padding-top:22px}
+.atlas [hidden]{display:none}
+.atlas .hint,.atlas small{color:var(--muted);font-size:14px}
+.atlas p{margin-block:10px}
+.atlas button,.atlas select,.atlas input{font:inherit;font-size:15px;color:inherit;max-width:100%;padding:5px 12px;border:1px solid var(--line);border-radius:4px;background:transparent}
+.atlas button,.atlas select,.atlas summary{cursor:pointer}
+.atlas button:hover,.atlas select:hover{border-color:var(--ink)}
+.atlas button[aria-pressed=true]{background:var(--night);color:white}
+.atlas :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.atlas #reset{background:var(--gold);border:0;font-weight:650}
+.atlas #keys{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 18px}
+.atlas #keys button{font-size:14px;padding:4px 10px}
+.atlas #keys button:before{content:"";display:inline-block;width:11px;height:11px;background:var(--c);border-radius:50%;margin-left:7px;box-shadow:0 0 0 1px #fff}
+.atlas #chart{overflow:auto;direction:ltr;scrollbar-color:var(--muted) var(--line);margin-bottom:10px}
+.atlas svg{display:block;width:100%;height:auto}
+.atlas svg a:hover rect,.atlas svg a:focus rect{fill:#fff1ce}
+.atlas #status,.atlas .refs a{color:var(--red);font-weight:650;font-size:14px}
+.atlas details{border-bottom:1px solid var(--line);padding:16px 0}
+.atlas summary{display:flex;gap:18px;align-items:center}
+.atlas summary:before{content:"+";font-size:22px;color:var(--red)}
+.atlas details[open] summary:before{content:"−"}
+.atlas summary time{width:166px;font-size:15px}
+.atlas summary small{margin-right:auto}
+.atlas details[open] strong{color:var(--red)}
+.atlas details p{max-width:40em;margin:16px 0}
+.atlas .tags span{padding:3px 0;display:inline-block;font-size:14px;margin-inline-end:18px}
+.atlas .refs{margin-top:10px}
+.atlas .refs a{direction:ltr;display:inline-block;margin:4px 10px;overflow-wrap:anywhere;max-width:94%}
+@media(max-width:700px){
+ .atlas summary{gap:6px;flex-wrap:wrap}
+ .atlas summary strong{width:100%;order:3}
+ .atlas summary time{width:auto}
+ .atlas summary small{font-size:12px}
+ .atlas .row{gap:6px}
+ .atlas #keys button{font-size:13px;padding:3px 7px}
+ .atlas input{width:100%}
+}
+</style>
+<main><div class="atlas">
+<a class="more" href="/atlas/">همهٔ اطلس‌ها ←</a>
+<h1>اطلس اعتراضات ایران از مشروطه تا امروز</h1>
+<p class="intro">بازاریان در جنبش مشروطه چه نقشی داشتند و در دی ۱۴۰۴ برای چه به خیابان آمدند؟</p>
+<nav class="index" aria-label="فهرست اطلس"><ul><li><a href="#compare">نمودار مقایسه</a></li><li><a href="#cases">۴۵ پروندهٔ تاریخی</a></li><li><a href="#method">روش بررسی و منابع</a></li></ul></nav>
 <section class="panel" id="compare" hidden>
 <div class="row"><h2>مقایسهٔ جریان‌ها و مطالبات</h2>
 <select id="era" aria-label="انتخاب دوره"><option value="key">نقاط عطف منتخب</option><option value="0">مشروطه تا ۱۳۵۶</option><option value="1">انقلاب تا ۱۳۷۸</option><option value="2">۱۳۸۲ تا ۱۳۹۸</option><option value="3">۱۴۰۰ تا امروز</option><option value="all">همهٔ رویدادها</option></select>
 <button id="reset">نمایش همه</button></div>
-<div class="hint">برای مقایسه یک یا چند رنگ را انتخاب کنید. زمان از چپ به راست پیش می‌رود. برای دیدن ادامهٔ نمودار در موبایل آن را به طرفین بکشید.</div>
+<div class="hint">برای مقایسه یک یا چند رنگ را انتخاب کنید. روی هر رویداد بزنید تا روایت و منابع آن را بخوانید. زمان از چپ به راست پیش می‌رود. برای دیدن ادامهٔ نمودار در موبایل آن را به طرفین بکشید.</div>
 <div id="keys"><button data-tag="k" style="--c:#79602a" aria-pressed="false">مشروطه‌خواهی</button><button data-tag="r" style="--c:#111111" aria-pressed="false">شبکه‌های مذهبی</button><button data-tag="l" style="--c:#d22e31" aria-pressed="false">چپ و سوسیالیسم</button><button data-tag="n" style="--c:#b36515" aria-pressed="false">نهضت ملی و ملی‌گرایی</button><button data-tag="p" style="--c:#009ca9" aria-pressed="false">حمایت از شاه یا شعار پهلوی</button><button data-tag="m" style="--c:#8e4450" aria-pressed="false">مجاهدین خلق</button><button data-tag="g" style="--c:#198053" aria-pressed="false">اصلاحات و جنبش سبز</button><button data-tag="s" style="--c:#6450b5" aria-pressed="false">دانشجویان</button><button data-tag="b" style="--c:#875035" aria-pressed="false">بازار و کسبه</button><button data-tag="w" style="--c:#db6828" aria-pressed="false">کارگران و گروه‌های صنفی</button><button data-tag="f" style="--c:#e23d8a" aria-pressed="false">حقوق زنان</button><button data-tag="h" style="--c:#914794" aria-pressed="false">مطالبات منطقه‌ای</button><button data-tag="e" style="--c:#2b54bc" aria-pressed="false">معیشت و گرانی</button><button data-tag="a" style="--c:#168671" aria-pressed="false">آب و محیط زیست</button><button data-tag="j" style="--c:#495568" aria-pressed="false">دادخواهی</button></div>
 <div id="chart" tabindex="0" aria-label="خط زمانی رویدادهای منتخب"></div>
 <div class="row"><div class="hint">● نقش محوری در رویداد　 ○ حضور یا اشارهٔ مستند　 ··· تکرار مضمون با فاصله</div><a href="#cases" id="status" aria-live="polite"></a></div>
@@ -91,8 +107,8 @@ details{border-bottom:1px solid #cbd1cb;padding:15px 6px;scroll-margin-top:12px}
 <details id="event-43" data-focus="b" data-also="" data-label="کردستان"><summary><time>۱۸ دی ۱۴۰۴</time><strong>تعطیلی بازار در شهرهای کردنشین</strong><small>غرب ایران</small></summary><p>هرانا از تعطیلی بازار و اعتصاب در شهرهایی از کردستان، آذربایجان غربی، کرمانشاه و ایلام خبر داد. محل وقوع اعتصاب برای تعیین گرایش سیاسی اعتصاب‌کنندگان کافی نیست.</p><div class="tags"><span>● بازار و کسبه</span></div><div class="refs">منابع <a href="https://en-hrana.org/a-report-on-the-twelfth-day-of-nationwide-protests-in-iran-widespread-strikes-internet-shutdown-and-surge-in-arrests/" target="_blank" rel="noopener noreferrer">en-hrana.org</a> </div></details>
 <details id="event-44" data-focus="s" data-also="" data-label="خوابگاه"><summary><time>آذر ۱۴۰۵</time><strong>اعتراض به تخلیهٔ خوابگاه‌ها</strong><small>تهران</small></summary><p>دانشجویان چند دانشگاه در اعتراض به دستور تخلیهٔ خوابگاه تجمع کردند. دانشگاه الزهرا از جمله محل‌های گزارش‌شده بود.</p><div class="tags"><span>● دانشجویان</span></div><div class="refs">منابع <a href="https://www.euronews.com/2026/12/16/protests-spread-across-iranian-universities-over-dormitory-eviction-orders" target="_blank" rel="noopener noreferrer">euronews.com</a> </div></details>
 <details id="event-45" data-focus="w" data-also="e" data-label="بازنشستگان"><summary><time>۶ دی ۱۴۰۵</time><strong>تجمع بازنشستگان</strong><small>چند شهر</small></summary><p>بازنشستگان تأمین اجتماعی، فرهنگی و فولاد در اعتراض به کاهش قدرت خرید، مشکلات درمان و مطالبات صنفی تجمع کردند.</p><div class="tags"><span>● کارگران و گروه‌های صنفی</span><span>○ معیشت و گرانی</span></div><div class="refs">منابع <a href="https://www.iranintl.com/202612276079" target="_blank" rel="noopener noreferrer">iranintl.com</a> </div></details>
-</section></main>
-<footer><span>نسخهٔ نخست　 /　 ۷ دی ۱۴۰۵</span><a href="#compare">بازگشت به نمودار ↑</a><a href="/projects/">همهٔ پروژه‌ها</a></footer>
+</section>
+<div class="row"><small>نسخهٔ نخست، ۷ دی ۱۴۰۵</small><a class="more" href="#compare">بازگشت به نمودار ↑</a></div></div></main>
 <script>
 (()=>{
 const $=id=>document.getElementById(id),events=[...document.querySelectorAll('#cases details')],keys=[...document.querySelectorAll('#keys button')],active=new Set(),era=$('era'),find=$('find');
@@ -105,11 +121,11 @@ function list(){
 }
 function draw(){
  const bounds=[0,8,19,33,45],v=era.value,cols=v==='key'?keyEvents.map(n=>events[n-1]):v==='all'?events:events.slice(bounds[+v],bounds[+v+1]);
- const w=cols.length*94,x=i=>47+i*94;
+ const w=cols.length*93,x=i=>47+i*93;
  let bg='',lines='',dots='';
  cols.forEach((e,i)=>{
  const year=e.querySelector('time').textContent.match(/[۰-۹]{4}/)[0],name=e.querySelector('strong').textContent,caption=e.querySelector('time').textContent;
- bg+='<a href="#'+e.id+'" aria-label="'+name+'"><title>'+name+'</title><rect x="'+(x(i)-45)+'" y="0" width="90" height="434" rx="8" fill="'+(year==='۱۳۵۷'?'#f6eadb':i%2?'#f6f8f7':'#fff')+'"/><text x="'+x(i)+'" y="26" font-size="'+(v==='key'?17:12)+'" font-weight="800">'+(v==='key'?year:caption)+'</text><text x="'+x(i)+'" y="50" direction="rtl" font-size="12">'+e.dataset.label+'</text><path d="M'+x(i)+' 65V427" stroke="#dae2df" stroke-dasharray="2 4"/></a>';
+ bg+='<a href="#'+e.id+'" aria-label="'+name+'"><title>'+name+'</title><rect x="'+(x(i)-45)+'" y="0" width="90" height="434" rx="8" fill="'+(year==='۱۳۵۷'?'#fae6ab':i%2?'#eeece6':'#fff')+'"/><text x="'+x(i)+'" y="26" font-size="'+(v==='key'?17:12)+'" font-weight="800">'+(v==='key'?year:caption)+'</text><text x="'+x(i)+'" y="50" direction="rtl" font-size="12">'+e.dataset.label+'</text><path d="M'+x(i)+' 65V427" stroke="#dae2df" stroke-dasharray="2 4"/></a>';
  });
  const show=keys.filter(k=>!active.size||active.has(k.dataset.tag));
  show.forEach((b,j)=>{
@@ -122,14 +138,14 @@ function draw(){
  dots+='<a href="#'+e.id+'"><title>'+b.textContent+'، '+e.querySelector('strong').textContent+'</title><circle cx="'+p+'" cy="'+y+'" r="4.4" fill="'+(main?color:'white')+'" stroke="'+color+'" stroke-width="2.3"/></a>';
  });
  });
- $('chart').innerHTML='<svg style="min-width:'+w+'px" viewBox="0 0 '+w+' 438" text-anchor="middle" fill="#192524">'+bg+'<path d="M0 247H'+w+'" stroke="#b6c4be"/><g pointer-events="none">'+lines+'</g>'+dots+'</svg>';
+ $('chart').innerHTML='<svg style="min-width:'+w+'px" viewBox="0 0 '+w+' 438" text-anchor="middle" fill="#191a1b">'+bg+'<path d="M0 247H'+w+'" stroke="#b6c4be"/><g pointer-events="none">'+lines+'</g>'+dots+'</svg>';
  keys.forEach(b=>b.setAttribute('aria-pressed',String(active.has(b.dataset.tag))));list();
 }
-function jump(){const e=$(location.hash.slice(1));if(!events.includes(e))return;if(e.hidden){find.value='';active.clear();draw()}e.open=true;e.scrollIntoView()}
-keys.forEach(b=>b.onclick=()=>{const c=b.dataset.tag;if(active.has(c))active.delete(c);else active.add(c);if(active.has(c)&&![...document.querySelectorAll('#chart rect')].some(r=>{const e=$(r.parentNode.getAttribute('href').slice(1));return(e.dataset.focus+e.dataset.also).includes(c)})){era.value='all';draw();const target=events.find(e=>(e.dataset.focus+e.dataset.also).includes(c));$('chart').scrollLeft=Math.max(0,events.indexOf(target)*94-100)}else draw()});
+function jump(){if(location.hash==="#method")$("method").open=true;const e=$(location.hash.slice(1));if(!events.includes(e))return;if(e.hidden){find.value='';active.clear();draw()}e.open=true;e.scrollIntoView()}
+keys.forEach(b=>b.onclick=()=>{const c=b.dataset.tag;if(active.has(c))active.delete(c);else active.add(c);if(active.has(c)&&![...document.querySelectorAll('#chart rect')].some(r=>{const e=$(r.parentNode.getAttribute('href').slice(1));return(e.dataset.focus+e.dataset.also).includes(c)})){era.value='all';draw();const target=events.find(e=>(e.dataset.focus+e.dataset.also).includes(c));$('chart').scrollLeft=Math.max(0,events.indexOf(target)*93-100)}else draw()});
 $('reset').onclick=()=>{active.clear();find.value='';era.value='all';draw()};
 era.onchange=()=>{draw();$('chart').scrollLeft=0};find.oninput=list;
 $('chart').onclick=e=>{const a=e.target.closest('a');if(a&&a.getAttribute('href')===location.hash)jump()};
 window.addEventListener('hashchange',jump);$('compare').hidden=false;draw();jump();
 })();
-</script></body></html>
+</script>
