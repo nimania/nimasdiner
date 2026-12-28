@@ -14,13 +14,58 @@
 <meta property="og:url" content="https://nimania.net/nameh/">
 <meta property="og:image" content="https://nimania.net/assets/personal/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#1b1c1e">
+<meta name="theme-color" content="#a63d35">
 <link rel="icon" href="/assets/personal/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/personal/Estedad.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/personal/site.css?v=841243c8">
 
+
+<style>
+/* Nameh: page-scoped postal stationery; shared navigation/form scripts stay intact. */
+.nameh-post{--postal-paper:#fffaf0;--postal-ink:#2c2930;--postal-red:#a63d35;--postal-blue:#395979;--postal-line:#d8cab4;background:#f2ebdd;color:var(--postal-ink)}
+.nameh-post .page{max-width:1080px;padding-top:44px}
+.nameh-post .letter-hero{position:relative;display:grid;grid-template-columns:1.35fr .65fr;align-items:center;gap:40px;padding:clamp(28px,5vw,58px);background:#fffaf0;border:1px solid #d5c6af;box-shadow:0 12px 30px #4c352111;isolation:isolate;overflow:hidden}
+.nameh-post .letter-hero::before,.nameh-post .letter-hero::after{content:"";position:absolute;inset-inline:0;height:7px;background:repeating-linear-gradient(124deg,#a63d35 0 16px,#fffaf0 16px 31px,#395979 31px 47px,#fffaf0 47px 62px);z-index:2}
+.nameh-post .letter-hero::before{top:0}.nameh-post .letter-hero::after{bottom:0}
+.nameh-post .post-kicker{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:650;color:#685d50;letter-spacing:0.04em;margin-bottom:12px}
+.nameh-post .post-kicker::before{content:"";display:block;width:34px;height:2px;background:var(--postal-red)}
+.nameh-post .letter-hero h1{font-size:clamp(38px,6vw,72px);line-height:1.35;letter-spacing:-.04em;color:var(--postal-ink)}
+.nameh-post .letter-hero .intro{font-size:clamp(17px,2vw,20px);line-height:2;max-width:35em;color:#52483e}
+.nameh-post .letter-hero .actions{margin-top:22px}
+.nameh-post .letter-hero .btn,.nameh-post #join .btn.dark{background:var(--postal-red);color:#fff;border-radius:4px;padding-inline:24px}
+.nameh-post .letter-hero .btn:hover,.nameh-post #join .btn.dark:hover{background:#82332d}
+.nameh-post .postal-visual{position:relative;display:block;padding:18px;transform:rotate(-4deg);max-width:340px;width:100%;margin-inline:auto}
+.nameh-post .postal-envelope{position:relative;aspect-ratio:1.52;background:#e8d7b8;border:1px solid #bca889;border-radius:3px;box-shadow:0 9px 16px #684a2a19;overflow:hidden}
+.nameh-post .postal-envelope::before{content:"";position:absolute;inset:0;background:linear-gradient(34deg,transparent 50%,#c4b08f 50.2%,#c4b08f 50.8%,transparent 51%),linear-gradient(-34deg,transparent 50%,#c4b08f 50.2%,#c4b08f 50.8%,transparent 51%);opacity:.65}
+.nameh-post .postal-envelope::after{content:"";position:absolute;inset:0 0 auto;height:62%;clip-path:polygon(0 0,100% 0,50% 100%);background:#f3e5c9;border-top:1px solid #d8c29f;filter:drop-shadow(0 2px 2px #85694641);z-index:1}
+.nameh-post .postal-seal{position:absolute;top:44%;left:50%;transform:translate(-50%,-50%);z-index:2;width:44px;height:44px;display:grid;place-items:center;background:var(--postal-red);border:4px double #db9c84;border-radius:50%;font-weight:750;color:#fff4d9;font-size:20px;box-shadow:0 2px 4px #6d211933}
+.nameh-post .postal-address{position:absolute;z-index:3;inset:auto 15px 11px auto;font-size:11px;font-weight:600;line-height:1.9;color:#6b5843;text-align:right}
+.nameh-post .postal-stamp{position:absolute;z-index:4;top:0;left:2px;width:68px;height:83px;padding:6px;border:3px dashed #fff8e9;outline:1px solid #cbbb9d;background:var(--postal-blue);color:#fff7e6;display:grid;place-content:center;text-align:center;transform:rotate(8deg);box-shadow:0 2px 7px #603c281a;font:600 10px/1.5 Estedad,Tahoma,sans-serif}
+.nameh-post .postal-stamp svg{width:37px;height:31px;margin:auto auto 3px;stroke:currentColor;fill:none;stroke-width:1.4}
+.nameh-post .postmark{position:absolute;z-index:5;top:10%;left:20%;width:72px;height:72px;border:2px solid #536a7155;border-radius:50%;display:grid;place-content:center;font-size:9px;color:#536a71b0;transform:rotate(-18deg);text-align:center;pointer-events:none}
+.nameh-post .page section{margin-top:28px;padding:26px 28px;border:1px solid var(--postal-line);background:#fffaf0;box-shadow:0 4px 15px #523b2110;border-radius:3px}
+.nameh-post .page #join{margin-top:30px;grid-template-columns:160px minmax(0,1fr);gap:22px 34px;border-inline-start:4px solid var(--postal-red)}
+.nameh-post .page #join>.prose{max-width:none;min-width:0}
+.nameh-post .page section h2{color:#714436;font-weight:750}
+.nameh-post .page section:not(#join) h2::before{content:"";display:inline-block;width:11px;height:11px;margin-inline-end:10px;border:1px solid #a63d35;transform:rotate(45deg);vertical-align:middle}
+.nameh-post .form{margin-top:20px}
+.nameh-post .form fieldset{margin-bottom:20px;padding:14px 18px 15px;border:1px solid #dbcdb8;border-radius:4px;background:#fcf5e8}
+.nameh-post .form legend{padding:0 9px;color:#714436;max-width:100%;line-height:1.9}
+.nameh-post .form .opt input{accent-color:var(--postal-red)}
+.nameh-post .form .opt:hover{color:#8f342b}
+.nameh-post .form input[type=text],.nameh-post .form input[type=email],.nameh-post .form input[type=tel],.nameh-post .form select,.nameh-post .form textarea{background:#fffdfa;border-color:#c5b495}
+.nameh-post .form select:disabled{background:#eee5d5}
+.nameh-post .form .group .label{color:#395979}
+.nameh-post .form .hint{color:#6e6354}
+.nameh-post .form .postal{border-top:1px dashed #bda987;padding-top:15px;margin-top:12px}
+.nameh-post .prose a{color:var(--postal-red)}
+.nameh-post .page a:focus-visible,.nameh-post .form :is(input,textarea,select,button):focus-visible{outline:3px solid #395979;outline-offset:3px}
+@media(max-width:860px){.nameh-post .letter-hero{grid-template-columns:1fr .55fr;gap:12px;padding:30px}.nameh-post .page #join,.nameh-post .page section{grid-template-columns:1fr;gap:10px}.nameh-post .postal-visual{padding:12px}}
+@media(max-width:620px){.nameh-post .page{padding-top:22px}.nameh-post .letter-hero{grid-template-columns:1fr;gap:8px;padding:23px 20px 30px}.nameh-post .postal-visual{max-width:190px;padding:10px;justify-self:start;margin-inline:8px auto}.nameh-post .postal-stamp{width:49px;height:62px;font-size:8px}.nameh-post .postal-stamp svg{width:25px;height:21px}.nameh-post .postal-seal{width:34px;height:34px;font-size:15px}.nameh-post .postmark{width:49px;height:49px;font-size:7px}.nameh-post .postal-address{font-size:8px;inset:auto 8px 4px auto}.nameh-post .page section,.nameh-post .page #join{padding:19px 16px}.nameh-post .form fieldset{padding:10px 12px}.nameh-post .form .pair{grid-template-columns:1fr}.nameh-post .letter-hero .intro{line-height:1.9}}
+</style>
+
 </head>
-<body class="nima-site">
+<body class="nima-site nameh-post">
 <a class="skip" href="#main">رفتن به محتوا</a>
 <header class="top"><div class="wrap">
 <a class="name" href="/">نیما افشارنادری</a>
@@ -40,9 +85,19 @@
 </div></header>
 <main id="main">
 <div class="wrap page">
+<div class="letter-hero">
+<div class="letter-copy">
+<p class="post-kicker">از نیما، به شما</p>
 <h1>نامه</h1>
 <p class="intro">بگویید به چه چیزهایی علاقه دارید تا بعداً دربارهٔ همان‌ها برایتان بنویسم: از رستوران‌داری و آشپزی تا عکاسی و اقتصاد رفتاری.</p>
 <div class="actions"><a class="btn dark" href="#join">عضو می‌شوم</a></div>
+</div>
+<div class="postal-visual" aria-hidden="true">
+<div class="postal-envelope"><span class="postal-seal">ن</span><div class="postal-address">از: نیما افشارنادری<br>به: شما</div></div>
+<div class="postal-stamp"><svg viewBox="0 0 40 31" aria-hidden="true"><rect x="3" y="5" width="34" height="22" rx="1"/><path d="M3 5L20 18 37 5M3 27l12-11m22 11L25 16"/></svg><span>نامه</span></div>
+<div class="postmark">نیما<br>نامه</div>
+</div>
+</div>
 
 <section id="join"><h2>عضویت</h2><div class="prose">
 <p>فعلاً نامه‌ای نمی‌فرستم. علاقه‌مندی‌ها و نشانی‌تان را بگذارید تا هر وقت شروع کردم، برایتان بفرستم.</p>
