@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-21",
+  "updated": "2026-12-28",
   "books": [
     {
       "n": 1,
@@ -62,6 +62,7 @@
       "n": 4,
       "status": "published",
       "formats": [
+        "print",
         "digital"
       ],
       "title": "دیده شو",
@@ -91,6 +92,7 @@
       "n": 5,
       "status": "published",
       "formats": [
+        "print",
         "digital"
       ],
       "title": "منوی سودده",
@@ -120,6 +122,7 @@
       "n": 6,
       "status": "published",
       "formats": [
+        "print",
         "digital"
       ],
       "title": "شف",
