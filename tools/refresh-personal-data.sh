@@ -15,5 +15,5 @@ python3 "$tmp/site/build.py"
 python3 tools/import-personal-home.py "$tmp/site"
 # The catalogue is maintained on this site; refreshing upstream video/writing data must not replace its current approved index.
 # Preserve locally approved postal design and unchanged form during the data-only refresh.
-git checkout -q -- content/personal-home/references.html content/personal-home/nameh.html
+git checkout -q -- content/personal-home/references.html content/personal-home/nameh.html content/personal-home/nima.html
 rm -rf "$tmp"
