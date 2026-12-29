@@ -57,7 +57,7 @@ export function addAtlases(pages){
  const link='<a href="'+child+'">'+name+'</a>';
  const shahRoute='/atlas/shahestan/';
  const shahTitle='تهرانی که ساخته نشد؛ اطلس شهستان پهلوی';
- const shahIntro='طرح جامع شهستان پهلوی در عباس‌آباد تهران، کاربری‌های پیشنهادی، مراحل اجرا و موقعیت امروز؛ بر پایهٔ سند سال ۱۳۵۵.';
+ const shahIntro='اطلس تعاملی شهستان پهلوی در عباس‌آباد تهران؛ تاریخ طراحی، نقشهٔ موقعیت، آمار زیربنا، حمل‌ونقل و مدل سه‌بعدی مفهومی بر پایهٔ سند ۱۳۵۵.';
  const shahLink='<a href="'+shahRoute+'">'+shahTitle+'</a>';
  const shahSource=fs.readFileSync(new URL('../content/shahestan-atlas.html',import.meta.url),'utf8');
  const entry='<section id="iran-atlas"><h2><a href="/atlas/">اطلس‌ها</a></h2><div class="prose"><p>'+link+'</p><p>'+intro+'</p></div></section>';
@@ -96,7 +96,7 @@ export function addAtlases(pages){
  page(child,name,intro,pick(source,/<main>([\s\S]*?)<\/main>/),
    pick(source,/(<style>[\s\S]*?<\/style>)/),pick(source,/(<script>[\s\S]*?<\/script>)/));
  page(shahRoute,shahTitle,shahIntro,pick(shahSource,/<main>([\s\S]*?)<\/main>/),pick(shahSource,/(<style>[\s\S]*?<\/style>)/),pick(shahSource,/(<script>[\s\S]*?<\/script>)/));
- pages.find(p=>p.path==='atlas/shahestan/index.html').lastmod='2026-12-29';
+ pages.find(p=>p.path==='atlas/shahestan/index.html').lastmod='2026-12-30';
 
  // Build a fully standalone, noindex edition from the same authoritative atlas source.
  // The embedded font is SIL OFL; include its full license in the downloadable HTML.

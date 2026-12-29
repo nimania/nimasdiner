@@ -129,6 +129,8 @@ assert.ok(shah.includes('بدون مقیاس') && shah.includes('OpenStreetMap')
 assert.ok(!shah.includes('drive.google.com') && !shah.includes('book 1.pdf'));
 console.log('Shahestan atlas: evidence notes, separate URL, sitemap, source attribution and navigation verified.');
 assert.match(shah,/id="sa-geo-title"/);
+assert.match(shah,/id="sa-urban-context-title"/);
+assert.ok(shah.includes("۹ مرکز جدید") && shah.includes("۵٫۵ میلیون نفر") && shah.includes("۴۱٪"));
 assert.equal((shah.match(/data-geo="[^"]+"/g)||[]).length,14);
 assert.ok(shah.includes('۹۵۰ متر') && shah.includes('مرز دقیق زمین‌ها هنوز بازسازی نشده'));
 assert.ok(shah.includes('https://www.openstreetmap.org/node/5894949558') && shah.includes('https://asmaneh.com/posts/iswqb/'));

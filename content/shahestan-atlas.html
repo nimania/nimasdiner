@@ -263,6 +263,18 @@
 .shah-atlas .sa-topic-search li a:hover,.shah-atlas .sa-topic-search li a:focus-visible{background:#f7ecd5;outline:2px solid #81602b}
 .shah-atlas .sa-return{font-size:.77rem;display:block;text-align:left;margin-top:16px;color:#52705e}
 @media(max-width:700px){.shah-atlas .sa-topic-search ul{grid-template-columns:1fr}}
+
+.shah-atlas .sa-context{margin-top:22px;border:1px solid var(--sa-line);border-radius:8px;background:#fff;padding:clamp(12px,3vw,24px)}
+.shah-atlas .sa-context-metrics,.shah-atlas .sa-context-roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.shah-atlas .sa-context-metrics>div,.shah-atlas .sa-context-roles>div{border:1px solid var(--sa-line);border-radius:6px;padding:12px;background:#f8f6f1}
+.shah-atlas .sa-context-metrics b{display:block;color:#264c3d;font-size:clamp(21px,3.8vw,32px);line-height:1.55}
+.shah-atlas .sa-context-metrics small{font-size:.77rem;display:block;margin-top:3px}
+.shah-atlas .sa-context-shift{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;padding:15px;background:#263331;color:white;border-radius:6px}
+.shah-atlas .sa-context-shift strong{display:block;color:var(--sa-gold);font-size:1.5rem}
+.shah-atlas .sa-context-shift p{margin:4px 0;color:#e3e3da;font-size:.85rem}
+.shah-atlas .sa-context-arrow{font-size:1.6rem;color:var(--sa-gold)}
+.shah-atlas .sa-context-roles b{display:block;color:#264c3d;margin-bottom:4px}
+@media(max-width:700px){.shah-atlas .sa-context-metrics,.shah-atlas .sa-context-roles{grid-template-columns:1fr}.shah-atlas .sa-context-shift{grid-template-columns:1fr}.shah-atlas .sa-context-arrow{transform:rotate(-90deg);text-align:center}}
 </style></head>
 <body><main>
 <div class="shah-atlas" id="shahestan">
@@ -352,6 +364,24 @@
 </div>
 </div>
 <details class="sa-method"><summary>روش برآورد و محدودیت آن</summary><p>پنج نقطه از تصویر شمارهٔ ۱ در کتاب اول (برگ دیجیتال ۲۰) خوانده و با مختصات کنونی OSM در ۲۹ دسامبر ۲۰۲۶ تطبیق داده شد. تبدیل افاین در یک دستگاه متریک محلی، خطای برازش حدود ۲۱۰ متر دارد. در آزمون حذف هر نقطه و برازش دوباره، خطای پیش‌بینی به حدود ۹۵۰ متر هم رسید. این عدد، سنجش کیفیت تقریبی همین پنج خوانش است، نه تضمین دقت همهٔ قطعات؛ از تعیین مرز و نمایش ساختمان دقیق خودداری شده است.</p><p class="sa-note">منبع مختصات: <a href="https://www.openstreetmap.org/node/5894949558" target="_blank" rel="noopener">ونک</a>، <a href="https://www.openstreetmap.org/way/783749661" target="_blank" rel="noopener">تجریش</a>، <a href="https://www.openstreetmap.org/node/12949824719" target="_blank" rel="noopener">برج آزادی</a>، <a href="https://www.openstreetmap.org/node/10263363940" target="_blank" rel="noopener">امام خمینی</a>، <a href="https://www.openstreetmap.org/node/9546674611" target="_blank" rel="noopener">امام حسین</a> و <a href="https://www.openstreetmap.org/relation/6695059" target="_blank" rel="noopener">پل طبیعت</a> (نقطه امروزی، خارج از برازش). © OpenStreetMap contributors.</p></details>
+
+<div class="sa-context" aria-labelledby="sa-urban-context-title">
+<p class="sa-label">زمینهٔ تاریخی / تهران دههٔ ۱۳۵۰</p><h3 id="sa-urban-context-title">چرا تهران به یک مرکز تازه نیاز داشت؟</h3>
+<p>طرح شهستان پاسخی به تصویری مشخص از تهران آن روزگار بود: جمعیتی رو به رشد، توسعهٔ پراکنده به شمال و تمرکز اداره‌ها و خدمات در مرکز قدیمی. این شاخص‌ها از تشخیص خود گزارش ۱۳۵۵ آمده‌اند، نه داده‌های جمعیتی یا ترافیکی امروز.</p>
+<div class="sa-context-metrics">
+<div><b><bdi dir="ltr">۵–۶٪</bdi></b>متوسط رشد سالانهٔ جمعیت<small>بیست سال پیش از گزارش، ص. ۲۰</small></div>
+<div><b>بیش از ۲۰۰ هزار</b>افزایش سالانهٔ جمعیت در صورت تداوم روند<small>برآورد گزارش، نه شمارش سال بعد، ص. ۲۱</small></div>
+<div><b>۴۱٪</b>از سفرهای با وسیله نقلیه، با خودروی شخصی<small>سال ۱۳۵۰، ص. ۲۹</small></div>
+</div>
+<p class="sa-note">گزارش همچنین می‌گوید در ساعات اوج، سرعت متوسط حرکت در مرکز شهر به کمتر از ۱۵ کیلومتر در ساعت می‌رسید؛ در محورهای جدیدتر حدود ۲۰ کیلومتر در ساعت (ص. ۲۹). نبود برخی خدمات آموزشی و بهداشتی در محله‌های نورستهٔ شمال، سفر به مرکز را بیشتر می‌کرد (ص. ۲۷).</p>
+<div class="sa-context-shift" aria-label="مقایسهٔ مفهومی منطق توسعهٔ شهر">
+<div><strong>یک قلب پرتراکم</strong><p>تمرکز اشتغال، تجارت و فعالیت دولتی در مرکز قدیمی، در کنار رشد پراکندهٔ شهر.</p></div><div class="sa-context-arrow" aria-hidden="true">←</div><div><strong>۹ مرکز جدید</strong><p>پیشنهاد طرح جامع برای افزودن مراکز شهری در امتداد محور شرق‌ـ‌غرب، از کرج تا تهران‌پارس؛ برآورد جمعیت ۵٫۵ میلیون نفر برای ۱۹۹۱.</p></div>
+</div>
+<p class="sa-note">طرح جامع پیشین در فاصلهٔ ۱۳۴۵ تا ۱۳۴۸ تهیه و در ۱۳۴۹ به تصویب دولت رسید؛ ۹ مرکز و جمعیت سال ۱۹۹۱ اهداف و برآوردهای تاریخی آن طرح بودند، نه نتیجهٔ محقق‌شده (کتاب اول، ص. ۳۲).</p>
+<h4>سه نقش پیشنهادی برای شهستان در این شبکه</h4>
+<div class="sa-context-roles"><div><b>۱ / اتصال شهری</b>گره حمل‌ونقل برای جهت‌دادن رشد از شمال به محور توسعهٔ شرقی‌ـ‌غربی.</div><div><b>۲ / مرکز محلی</b>مرکز فشرده و مختلط برای نیازهای روزمرهٔ ساکنان شمال تهران.</div><div><b>۳ / مرکز ملی</b>مرکز ملی متناسب با نقش تهران به عنوان پایتخت.</div></div>
+<p class="sa-note">منبع سه نقش: کتاب اول، ص. ۳۲–۳۳؛ نمودار بالا توضیح مفهومی مستقل است، نه نقشهٔ تاریخی یا ادعای موفقیت قطعی طرح.</p>
+</div>
 </section>
 
 <section aria-labelledby="sa-phase-title"><p class="sa-label">۰۳ / اجرای پیشنهادی</p><h2 id="sa-phase-title">اگر برنامه طبق سند پیش می‌رفت</h2>
@@ -709,6 +739,7 @@ root.querySelectorAll('[data-design-stage]').forEach(b=>b.addEventListener('clic
 const topicIndex=[
 ['طرح و کاربری','sa-explore','طرح جامع نقشه میدان شاه ملت فرهنگ پارک فضای باز کاربری'],
 ['موقعیت عباس‌آباد','sa-geo-title','نقشه جغرافیا تهران تپه ونک تجریش آزادی پل طبیعت سپه شهناز'],
+['چرا تهران به مرکز تازه نیاز داشت؟','sa-urban-context-title','رشد جمعیت تهران پرتراکم ترافیک مرکز قدیم طرح جامع کرج تهران پارس ۹ مرکز ۱۳۴۹ ۱۳۵۰ ۱۹۹۱'],
 ['سه مرحلهٔ اجرا','sa-phase-title','مرحله اول دوم سوم زمان بندی ساخت ۱۳۵۵ ۱۳۷۰'],
 ['مالکیت و سرمایه‌گذاری','sa-implementation-title','زمین قطعه مالکیت دولت خصوصی سرمایه گذاری توسعه ارگانیک یکپارچه'],
 ['آمار زیربنا و کاربری‌ها','sa-data-title','مساحت متر مربع زیربنا هکتار ساختمان جدول ۵٫۱۳ ۵.۱۳'],
