@@ -286,6 +286,16 @@
 .shah-atlas .sa-principle-balance>div{background:#263331;color:#fff;border-radius:4px;padding:8px 10px;text-align:center;font-size:.82rem}
 .shah-atlas .sa-principle-balance span{color:var(--sa-gold);padding:0 6px;font-weight:700}
 @media(max-width:700px){.shah-atlas .sa-principle-grid,.shah-atlas .sa-principle-balance{grid-template-columns:1fr}}
+
+.shah-atlas .sa-precedents{margin-top:22px;border:1px solid var(--sa-line);border-radius:8px;padding:clamp(12px,3vw,24px);background:#fff}
+.shah-atlas .sa-precedent-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:12px 0}
+.shah-atlas .sa-precedent-grid button{font:inherit;text-align:right;border:1px solid var(--sa-line);background:#f8f6f1;border-radius:6px;padding:9px;color:#273331;cursor:pointer}
+.shah-atlas .sa-precedent-grid button[aria-pressed=true]{background:#263331;color:#fff;border-color:#263331}
+.shah-atlas .sa-precedent-grid small{display:block;color:inherit;font-size:.73rem;margin-top:3px}
+.shah-atlas .sa-precedent-detail{border-right:4px solid #b68b3d;background:#f8f6f1;padding:13px;border-radius:6px}
+.shah-atlas .sa-precedent-detail p{margin:6px 0}
+.shah-atlas .sa-precedent-theme{font-weight:700;color:#264c3d}
+@media(max-width:700px){.shah-atlas .sa-precedent-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head>
 <body><main>
 <div class="shah-atlas" id="shahestan">
@@ -459,6 +469,17 @@
 <h3>طرح در همان زمان هم بدون نقد نبود</h3>
 <div class="sa-critique-grid"><article><h4>نقد برنامه‌ریزیِ هم‌دوره، ۱۹۷۷</h4><p>طبق رسالهٔ المیرا جعفری (ص. ۱۷۵)، کارشناسان شورای توسعهٔ تهران پیشنهاد کردند حجم اداری و تجاری کاهش یابد، سهم مسکن و تفریح افزایش پیدا کند و ساخت با توان بازار و منابع دولتی هماهنگ‌تر شود.</p><a href="https://doi.org/10.7480/abe.2022.11" target="_blank" rel="noopener">رسالهٔ دانشگاه دلفت؛ بازخوانی گزارش ۱۹۷۷ ↗</a></article><article><h4>خوانش تاریخی بعدی، ۲۰۱۴</h4><p>فرشید امامی در پژوهش خود بر تفاوت میان هدف ایجاد مرکز عمومی و محل آن در شمال شهر، و بر نقش سیاست و شکوه تشریفاتی در پروژه تأکید دارد. این تحلیل تاریخیِ نویسنده است، نه گزارهٔ بی‌مناقشهٔ سند.</p><a href="https://www.archnet.org/publications/10179" target="_blank" rel="noopener">مقالهٔ پژوهشی امامی ↗</a></article></div>
 </div>
+
+<div class="sa-precedents" aria-labelledby="sa-precedents-title"><p class="sa-label">نمونه‌های تطبیقی در گزارش تاریخی</p><h3 id="sa-precedents-title">شهستان با کدام شهرها مقایسه شده بود؟</h3><p>گزارش برای توضیح شأن پایتخت، اندازهٔ پروژه و همزیستی چند مرکز، به نمونه‌هایی در ایران و جهان اشاره می‌کند. این‌ها نمونه‌های مقایسه‌ای خود گزارش‌اند؛ نه فهرست بناهای کپی‌شده و نه ادعای اقتباس مستقیم همهٔ عناصر.</p>
+<div class="sa-precedent-grid" role="group" aria-label="انتخاب نمونهٔ شهر">
+<button type="button" data-precedent="isfahan" aria-pressed="true"><b>اصفهان</b><small>فضای مدنی و هویت</small></button>
+<button type="button" data-precedent="paris" aria-pressed="false"><b>پاریس</b><small>محور تشریفاتی</small></button>
+<button type="button" data-precedent="washington" aria-pressed="false"><b>واشینگتن</b><small>مقیاس ملی</small></button>
+<button type="button" data-precedent="london" aria-pressed="false"><b>لندن</b><small>دو مرکز مکمل</small></button>
+<button type="button" data-precedent="newyork" aria-pressed="false"><b>نیویورک</b><small>دو قطب شهری</small></button>
+</div>
+<div class="sa-precedent-detail" aria-live="polite"><p class="sa-precedent-theme" id="sa-precedent-theme">اصفهان / هویت شهری</p><p id="sa-precedent-copy">در روایت گزارش، شهر صفوی و کیفیت فضاهای عمومی و معماری اصفهان برای بحث دربارهٔ هویت پایتخت و شأن فرهنگی اهمیت دارد. مقایسهٔ اندازهٔ محدوده با چهار‌باغ، میدان نقش جهان و بازار، ظرفیت فضایی زمین عباس‌آباد را ملموس می‌کند.</p><p><strong>پرسش امروز:</strong> <span id="sa-precedent-question">چگونه می‌شود فضای عمومی هویت‌دار را از یک بنای صرفاً نمادین متمایز کرد؟</span></p><p id="sa-precedent-ref" class="sa-note">کتاب اول، ص. ۳۶ و ۳۸–۳۹.</p></div>
+<p class="sa-note">پرسش‌های امروز، افزودهٔ تحلیلی اطلس هستند. نقشه‌ها و عکس‌های تاریخیِ سند به‌دلیل وضعیت نامعلوم مجوز، بازنشر نشده‌اند.</p></div>
 </section>
 
 <section aria-labelledby="sa-model-title"><p class="sa-label">۰۷ / تجربهٔ فضایی</p><h2 id="sa-model-title">چرا شهر را این‌گونه طراحی می‌کردند؟</h2>
@@ -758,6 +779,19 @@ root.querySelectorAll('[data-principle-view]').forEach(button=>button.addEventLi
  root.querySelectorAll('[data-principle-kind]').forEach(card=>{card.hidden=view!=='all'&&card.dataset.principleKind!==view;if(!card.hidden)count++;});
  root.querySelector('#sa-principle-count').textContent=count.toLocaleString('fa-IR')+' هدف';
 }));
+
+const precedents={
+ isfahan:['اصفهان / هویت شهری','در روایت گزارش، شهر صفوی و کیفیت فضاهای عمومی و معماری اصفهان برای بحث دربارهٔ هویت پایتخت و شأن فرهنگی اهمیت دارد. مقایسهٔ اندازهٔ محدوده با چهار‌باغ، میدان نقش جهان و بازار، ظرفیت فضایی زمین عباس‌آباد را ملموس می‌کند.','چگونه می‌شود فضای عمومی هویت‌دار را از یک بنای صرفاً نمادین متمایز کرد؟','کتاب اول، ص. ۳۶ و ۳۸–۳۹.'],
+ paris:['پاریس / محور شهری','گزارش محور شانزه‌لیزه، از لوور تا میدان شارل دوگل، را برای نشان دادن مقیاس فضاهای مدنی و تشریفاتی با زمین شهستان مقایسه می‌کند. این مقایسه در سند مکانی‌ـ‌فضایی است؛ به معنی بازآفرینی محور پاریس نیست.','آیا محور بزرگ همیشه به فضای عمومی زنده تبدیل می‌شود؟','کتاب اول، ص. ۳۶–۳۹.'],
+ washington:['واشینگتن / مرکز ملی','گزارش نمای مجموعهٔ ملی واشینگتن را کنار نمونه‌های پایتخت‌های دیگر می‌آورد و در بحث هویت سیاسی به نقش شهرسازی در ایجاد نماد وحدت ملی اشاره می‌کند.','چگونه یک مرکز ملی می‌تواند هم نماد سیاسی باشد و هم برای زندگی روزمره کار کند؟','کتاب اول، ص. ۳۶ و ۳۸.'],
+ london:['لندن / کارکردهای مکمل','گزارش به تمایز نقش بخش تجاری و مالی «سیتی» و مرکز حکومتی وست‌مینستر اشاره می‌کند. مثال لندن توضیح می‌دهد چرا دو مرکز متفاوت در یک پایتخت می‌توانند کارکرد مستقل داشته باشند.','چه تقسیم کاری میان مرکز قدیمی و مرکز تازه از رقابت مخرب جلوگیری می‌کند؟','کتاب اول، ص. ۳۷ و ۴۰.'],
+ newyork:['نیویورک / دو قطب شهری','در مثال گزارش، بخش جنوبی منهتن بیشتر با فعالیت مالی شناخته می‌شد و مرکز میانی آن مجموعه‌ای از ادارات، هتل‌ها و امکانات تفریحی داشت. نویسندگان از این قیاس برای بررسی سازگاری چند قطب شهری با رشد شهر استفاده می‌کنند.','چگونه یک مرکز تازه بدون از رونق انداختن مرکز پیشین ایجاد می‌شود؟','کتاب اول، ص. ۴۰.']
+};
+root.querySelectorAll('[data-precedent]').forEach(button=>button.addEventListener('click',()=>{
+ const info=precedents[button.dataset.precedent];if(!info)return;
+ root.querySelectorAll('[data-precedent]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+ ['theme','copy','question','ref'].forEach((key,i)=>root.querySelector('#sa-precedent-'+key).textContent=info[i]);
+}));
 const topicIndex=[
 ['طرح و کاربری','sa-explore','طرح جامع نقشه میدان شاه ملت فرهنگ پارک فضای باز کاربری'],
 ['موقعیت عباس‌آباد','sa-geo-title','نقشه جغرافیا تهران تپه ونک تجریش آزادی پل طبیعت سپه شهناز'],
@@ -768,6 +802,7 @@ const topicIndex=[
 ['سناریوهای اقتصادی','sa-demand-title','اقتصاد برآورد تقاضا بخش خصوصی دولتی مسکن اداری سناریو کم میانی زیاد'],
 ['محلات و نواحی','sa-district-title','محله پارک شهرداری خیابان جردن بلوار سفارت میدان ملی ملکه'],
 ['تاریخ طرح و عباس‌آباد','sa-history-title','تاریخ انقلاب ۱۳۵۷ ۱۹۷۴ ۱۹۷۵ ۱۹۷۶ ۱۳۵۵ آقاخان پل طبیعت'],
+['نمونه‌های شهری جهان','sa-precedents-title','اصفهان چهار باغ نقش جهان پاریس شانزه لیزه واشینگتن واشنگتن لندن وست مینستر نیویورک منهتن نمونه تطبیقی پایتخت'],
 ['لوئیس کان','sa-design-history-title','لوییس لوئی کان louis kahn معمار طراحی ۱۹۷۴','[data-design-stage=kahn]'],
 ['کنزو تانگه','sa-design-history-title','تنگه تانگه کنزو kenzo tange معمار ژاپن ۱۹۷۴','[data-design-stage=tange]'],
 ['آراتا ایسوزاکی','sa-design-history-title','آراتا ایزوزاکی ایسوزاکی arata isozaki معمار تلفیق طراحی ۱۹۷۴','[data-design-stage=isozaki]'],
