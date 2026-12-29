@@ -135,6 +135,9 @@ assert.ok(shah.includes('https://www.openstreetmap.org/node/5894949558') && shah
 console.log('Shahestan geographical anchor layer, uncertainty disclosure and links verified.');
 assert.match(shah,/id="sa-data-title"/);
 assert.match(shah,/id="sa-district-title"/);
+assert.match(shah,/id="sa-history-title"/);
+assert.equal((shah.match(/data-history-view="[a-z]+"/g)||[]).length,3);
+assert.equal((shah.match(/class="sa-event"/g)||[]).length,11);
 assert.equal((shah.match(/data-district="[a-z]+"/g)||[]).length,8);
 assert.match(shah,/id="sa-walk-next"/);
 assert.equal((shah.match(/data-program-view="[0123]"/g)||[]).length,4);
