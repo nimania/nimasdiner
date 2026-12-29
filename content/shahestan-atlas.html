@@ -323,6 +323,18 @@
  #sa-print-brief a{color:#234e42;text-decoration:underline}
  #sa-print-brief bdi{direction:ltr}
 }
+
+.shah-atlas .sa-land{margin-top:22px;border:1px solid var(--sa-line);border-radius:8px;padding:clamp(12px,3vw,24px);background:#fff}
+.shah-atlas .sa-land-panel[hidden]{display:none}
+.shah-atlas .sa-land-stack{display:flex;direction:rtl;height:36px;border-radius:5px;overflow:hidden;margin:12px 0;gap:2px;background:#fff}
+.shah-atlas .sa-land-key{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;list-style:none;padding:0;margin:12px 0}
+.shah-atlas .sa-land-key li{border:1px solid var(--sa-line);padding:10px;border-radius:4px;background:#f8f6f1;display:grid;grid-template-columns:12px 1fr auto;align-items:center;gap:6px}
+.shah-atlas .sa-land-key li>i{width:12px;height:12px;border-radius:2px}
+.shah-atlas .sa-land-key li>b{color:#264c3d;white-space:nowrap}
+.shah-atlas .sa-land-compare{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.shah-atlas .sa-land-compare>div{background:#263331;color:#fff;padding:12px;border-radius:5px}
+.shah-atlas .sa-land-compare b{display:block;color:var(--sa-gold);font-size:1.55rem}
+@media(max-width:700px){.shah-atlas .sa-land-key,.shah-atlas .sa-land-compare{grid-template-columns:1fr}}
 </style></head>
 <body><main>
 <div class="shah-atlas" id="shahestan">
@@ -470,6 +482,7 @@
 <div class="sa-scenario-buttons" role="group" aria-label="سناریوی تقاضای تاریخی"><button type="button" data-demand-scenario="low" aria-pressed="false">برآورد پایین<small>افت تقاضای خصوصی</small></button><button type="button" data-demand-scenario="base" aria-pressed="true">برآورد میانی<small>ادامهٔ رشد</small></button><button type="button" data-demand-scenario="high" aria-pressed="false">برآورد بالا<small>تحولات فوق‌العاده</small></button></div><div class="sa-demand-note" aria-live="polite"><h4 id="sa-demand-name">برآورد میانی</h4><p id="sa-demand-copy">فرض رشد ادامه‌دار اقتصاد همراه با تأمین متعارف منابع و مدیریت مؤثر؛ جدول ۲ برآورد میانی را مبنا قرار داده بود، به‌استثنای هتل‌ها که برآورد پایینِ محتاطانه مبنا بود.</p><p class="sa-note">در متن خوانده‌شده مقدار عددی جداگانه برای تمام کاربری‌های سناریوی بالا و پایین نیافتیم؛ بنابراین عدد تازه‌ای برای آن‌ها نمی‌سازیم.</p></div>
 <p class="sa-note">گزارش همچنین برای تنوع گروه‌های درآمدی و مقابله با ریسک افت بازار، همکاری تعاونی‌های مسکن، وام‌های بلندمدت و تعدیل بهای واگذاری زمین را پیشنهاد کرد (ص. ۵۸). این‌ها ابزارهای پیشنهادشده‌اند، نه شواهد اجرای موفق سیاست مسکن.</p>
 <p class="sa-note"><a href="https://doi.org/10.7480/abe.2022.11" target="_blank" rel="noopener">پژوهش دانشگاه صنعتی دلفت دربارهٔ سناریوها ↗</a></p></div>
+<div class="sa-land" aria-labelledby="sa-land-title"><p class="sa-label">زمین، در برابر زیربنا</p><h3 id="sa-land-title">از ۵۵۴ هکتار، چه مقدار واقعاً برای فضای باز در نظر گرفته شد؟</h3><p>تا اینجا دربارهٔ زیربنای ۵٫۱۳ میلیون متر مربع صحبت کردیم. آن عدد حاصل جمع سطح طبقات پیشنهادی است. این نمودار به سؤال متفاوتی پاسخ می‌دهد: سطح زمین به چه نوع استفاده‌ای اختصاص داشت؟</p><div class="sa-pills" role="group" aria-label="انتخاب جدول تخصیص زمین"><button type="button" data-land-view="all" aria-pressed="true">کل زمین</button><button type="button" data-land-view="open" aria-pressed="false">فضای باز</button><button type="button" data-land-view="housing" aria-pressed="false">تراکم مسکونی</button></div><div class="sa-land-panel" data-land-panel="all"><h4>۵۵۴ هکتار زمین</h4><p>زمین مورد بحث در گزارش، نه مجموع زیربنای ساختمان‌ها.</p><div class="sa-land-stack" aria-hidden="true"><span style="flex:222;background:#52775e" title="فضای باز؛ ۲۲۲ هکتار"></span><span style="flex:199;background:#b68b3d" title="اراضی ساختمان‌ها؛ ۱۹۹ هکتار"></span><span style="flex:133;background:#526f82" title="راه‌ها و حمل‌ونقل؛ ۱۳۳ هکتار"></span></div><ul class="sa-land-key"><li><i style="background:#52775e" aria-hidden="true"></i><span>فضای باز</span><b>۲۲۲ هکتار</b></li><li><i style="background:#b68b3d" aria-hidden="true"></i><span>اراضی ساختمان‌ها</span><b>۱۹۹ هکتار</b></li><li><i style="background:#526f82" aria-hidden="true"></i><span>راه‌ها و حمل‌ونقل</span><b>۱۳۳ هکتار</b></li></ul><p class="sa-note">ص. ۷۹؛ ۲۲۲ + ۱۹۹ + حدود ۱۳۳ = ۵۵۴ هکتار. سهم‌های چاپ‌شده: ۴۰، ۳۶ و ۲۴ درصد.</p></div><div class="sa-land-panel" data-land-panel="open" hidden><h4>۲۲۲ هکتار فضای باز</h4><p>چهار گروه از فضاهای باز در طرح، با مقیاس داخلی همین ۲۲۲ هکتار.</p><div class="sa-land-stack" aria-hidden="true"><span style="flex:121;background:#52775e" title="پارک عمومی؛ ۱۲۱ هکتار"></span><span style="flex:40;background:#b68b3d" title="میدان و معابر پیاده با محوطه‌سازی سخت؛ ۴۰ هکتار"></span><span style="flex:43;background:#7f9b72" title="محوطه‌سازی نرم و فضای پیاده؛ ۴۳ هکتار"></span><span style="flex:18;background:#526f82" title="محوطه‌سازی کنار شاهراه؛ ۱۸ هکتار"></span></div><ul class="sa-land-key"><li><i style="background:#52775e" aria-hidden="true"></i><span>پارک عمومی</span><b>۱۲۱ هکتار</b></li><li><i style="background:#b68b3d" aria-hidden="true"></i><span>میدان و معابر پیاده با محوطه‌سازی سخت</span><b>۴۰ هکتار</b></li><li><i style="background:#7f9b72" aria-hidden="true"></i><span>محوطه‌سازی نرم و فضای پیاده</span><b>۴۳ هکتار</b></li><li><i style="background:#526f82" aria-hidden="true"></i><span>محوطه‌سازی کنار شاهراه</span><b>۱۸ هکتار</b></li></ul><p class="sa-note">ص. ۷۹؛ ۱۲۱ + ۴۰ + ۴۳ + ۱۸ = ۲۲۲ هکتار. فضاهای کنار شاهراه لزوماً به‌طور مستقیم در اختیار عموم نیستند.</p></div><div class="sa-land-panel" data-land-panel="housing" hidden><h4>۹۷ هکتار اراضی مسکونی</h4><p>چهار ردهٔ تراکم در توصیف گزارش؛ مساحت زمین، نه تعداد واحد یا زیربنا.</p><div class="sa-land-stack" aria-hidden="true"><span style="flex:50;background:#52775e" title="تراکم متوسط؛ ۵۰ هکتار"></span><span style="flex:19;background:#b68b3d" title="تراکم متوسط تا بالا؛ ۱۹ هکتار"></span><span style="flex:16;background:#7f9b72" title="کم‌تراکم از جمله سفارتخانه‌ها؛ ۱۶ هکتار"></span><span style="flex:12;background:#526f82" title="تراکم بالا؛ ۱۲ هکتار"></span></div><ul class="sa-land-key"><li><i style="background:#52775e" aria-hidden="true"></i><span>تراکم متوسط</span><b>۵۰ هکتار</b></li><li><i style="background:#b68b3d" aria-hidden="true"></i><span>تراکم متوسط تا بالا</span><b>۱۹ هکتار</b></li><li><i style="background:#7f9b72" aria-hidden="true"></i><span>کم‌تراکم از جمله سفارتخانه‌ها</span><b>۱۶ هکتار</b></li><li><i style="background:#526f82" aria-hidden="true"></i><span>تراکم بالا</span><b>۱۲ هکتار</b></li></ul><p class="sa-note">ص. ۸۰؛ چهار گروه برابر ۹۷ هکتار (نزدیک ۱۷٪ کل زمین)؛ به‌خاطر گرد کردن درصدها، رقم چاپ‌شده را دقیق‌تر از مساحت نخوانید.</p></div><h4>فضای باز به ازای چه کسی؟</h4><div class="sa-land-compare"><div><b>حدود ۶۲ متر مربع</b>به ازای هر ساکن، با فرض جمعیت مسکونی تا ۳۶ هزار نفر</div><div><b>حدود ۱۰ متر مربع</b>به ازای هر نفر، اگر شاغلان پیش‌بینی‌شده نیز به جمعیت ساکن اضافه شوند</div></div><p class="sa-note">هر دو رقم برآورد خود گزارش در ص. ۸۰ هستند، نه سرانهٔ واقعی شهری که ساخته شده باشد. نسبت با تغییر مخرج (فقط ساکنان، یا ساکنان و شاغلان) تفاوت چشمگیری پیدا می‌کند. بارها بر مبنای هکتارهای خوانده‌شده رسم شده‌اند؛ نه شکل یا مکان قطعات در نقشهٔ تاریخی.</p></div>
 </section>
 
 
@@ -586,7 +599,7 @@
 <p>طرح شهستان در پهنهٔ عباس‌آباد برای پاسخ به رشد شهر، فشار بر مرکز قدیمی و ترکیب فعالیت‌های ملی و محلی برنامه‌ریزی شد. شهر جدید به شکل کامل ساخته نشد؛ این برگه وضعیت تاریخی، پیشنهادهای سند و برآوردهای مشروط را از یکدیگر تفکیک می‌کند.</p>
 <h3>۱. شاخص‌های اصلی گزارش</h3>
 <table><thead><tr><th>شاخص</th><th>مقدار</th><th>نوع و مرجع</th></tr></thead><tbody>
-<tr><td>زمین موضوع طرح</td><td>۵۵۴ هکتار</td><td>گزارش طرح، ص. ۱۲</td></tr>
+<tr><td>زمین موضوع طرح</td><td>۵۵۴ هکتار</td><td>گزارش طرح، ص. ۱۲</td></tr><tr><td>زمین اختصاص‌یافته به فضای باز</td><td>۲۲۲ هکتار / ۴۰٪</td><td>پیشنهاد، ص. ۷۹؛ نه فضای خلق‌شده</td></tr>
 <tr><td>رشد جمعیت تهران</td><td><bdi dir="ltr">۵–۶٪</bdi> سالانه</td><td>میانگین ۲۰ سال پیش از گزارش، ص. ۲۰</td></tr>
 <tr><td>سهم خودروی شخصی</td><td>۴۱٪</td><td>سفر با وسایل نقلیه در سال ۱۳۵۰، ص. ۲۹</td></tr>
 <tr><td>زیربنا</td><td>۵٬۱۳۰٬۰۰۰ متر مربع</td><td>پیشنهاد، جدول ۳ ص. ۵۹؛ نه ساخت واقعی</td></tr>
@@ -864,6 +877,12 @@ root.querySelectorAll('[data-precedent]').forEach(button=>button.addEventListene
  root.querySelectorAll('[data-precedent]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
  ['theme','copy','question','ref'].forEach((key,i)=>root.querySelector('#sa-precedent-'+key).textContent=info[i]);
 }));
+
+root.querySelectorAll('[data-land-view]').forEach(button=>button.addEventListener('click',()=>{
+ const view=button.dataset.landView;
+ root.querySelectorAll('[data-land-view]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+ root.querySelectorAll('[data-land-panel]').forEach(panel=>panel.hidden=panel.dataset.landPanel!==view);
+}));
 const topicIndex=[
 ['طرح و کاربری','sa-explore','طرح جامع نقشه میدان شاه ملت فرهنگ پارک فضای باز کاربری'],
 ['موقعیت عباس‌آباد','sa-geo-title','نقشه جغرافیا تهران تپه ونک تجریش آزادی پل طبیعت سپه شهناز'],
@@ -871,6 +890,7 @@ const topicIndex=[
 ['سه مرحلهٔ اجرا','sa-phase-title','مرحله اول دوم سوم زمان بندی ساخت ۱۳۵۵ ۱۳۷۰'],
 ['مالکیت و سرمایه‌گذاری','sa-implementation-title','زمین قطعه مالکیت دولت خصوصی سرمایه گذاری توسعه ارگانیک یکپارچه'],
 ['آمار زیربنا و کاربری‌ها','sa-data-title','مساحت متر مربع زیربنا هکتار ساختمان جدول ۵٫۱۳ ۵.۱۳'],
+['تخصیص زمین و فضای باز','sa-land-title','زمین هکتار ۵۵۴ ۲۲۲ ۱۹۹ ۱۳۳ فضای باز پارک میدان معابر سرانه ۶۲ تراکم مسکونی ۹۷'],
 ['سناریوهای اقتصادی','sa-demand-title','اقتصاد برآورد تقاضا بخش خصوصی دولتی مسکن اداری سناریو کم میانی زیاد'],
 ['محلات و نواحی','sa-district-title','محله پارک شهرداری خیابان جردن بلوار سفارت میدان ملی ملکه'],
 ['تاریخ طرح و عباس‌آباد','sa-history-title','تاریخ انقلاب ۱۳۵۷ ۱۹۷۴ ۱۹۷۵ ۱۹۷۶ ۱۳۵۵ آقاخان پل طبیعت'],
