@@ -453,6 +453,18 @@
 .shah-atlas .sa-climate-notes div{border-top:3px solid #52775e;background:white;padding:12px;border-radius:4px;line-height:1.8}
 .shah-atlas .sa-climate-notes b{display:block;color:#315646}
 @media(max-width:700px){.shah-atlas .sa-climate-grid,.shah-atlas .sa-climate-notes{grid-template-columns:1fr}}
+
+.shah-atlas :is(h2,h3,h4)[id],.shah-atlas #sa-topic-query{scroll-margin-top:100px}
+.shah-atlas .sa-topic-directory{margin-top:11px;padding-top:8px;border-top:1px solid var(--sa-line)}
+.shah-atlas .sa-topic-directory summary{font-weight:650;color:#315646;cursor:pointer;padding:8px 0}
+.shah-atlas .sa-topic-directory summary:focus-visible{outline:2px solid #81602b;outline-offset:3px}
+.shah-atlas .sa-quicknav{position:fixed;inset-inline-end:max(12px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));display:flex;gap:4px;padding:4px;border:1px solid #315646;border-radius:8px;background:#fff;box-shadow:0 3px 14px #26333130;z-index:25}
+.shah-atlas .sa-quicknav[hidden]{display:none}
+.shah-atlas .sa-quicknav a{display:flex;justify-content:center;align-items:center;min-height:44px;padding:0 12px;border-radius:5px;font-weight:700;font-size:.81rem;text-decoration:none;color:#315646;background:#edf0e7}
+.shah-atlas .sa-quicknav a:last-child{background:#315646;color:#fff}
+.shah-atlas .sa-quicknav a:focus-visible{outline:3px solid #b6944d;outline-offset:2px}
+@media(min-width:1200px){.shah-atlas .sa-quicknav{inset-inline-end:18px}}
+@media print{.shah-atlas .sa-quicknav,.shah-atlas .sa-topic-directory{display:none!important}}
 </style></head>
 <body><main>
 <div class="shah-atlas" id="shahestan">
@@ -465,8 +477,8 @@
 </div>
 <nav class="sa-contents" aria-labelledby="sa-contents-title"><h2 id="sa-contents-title">راهنمای اطلس</h2><div class="sa-contents-links"><a href="#sa-explore"><b>۰۱</b>طرح و کاربری</a><a href="#sa-geo-title"><b>۰۲</b>نقشهٔ جغرافیایی</a><a href="#sa-phase-title"><b>۰۳</b>سه مرحلهٔ اجرا</a><a href="#sa-data-title"><b>۰۴</b>آمار زیربنا</a><a href="#sa-district-title"><b>۰۵</b>گردش در محلات</a><a href="#sa-history-title"><b>۰۶</b>تاریخ دو دوره</a><a href="#sa-model-title"><b>۰۷</b>مدل سه‌بعدی</a><a href="#sa-mobility-title"><b>۰۸</b>حمل‌ونقل</a><a href="#sa-services-title"><b>۰۹</b>خدمات شهری</a><a href="#sa-read-title"><b>۱۰</b>راهنمای سند</a><a href="#sa-sources"><b>۱۱</b>منابع و داده‌ها</a></div></nav>
 <button id="sa-print-button" class="sa-print-action" type="button" hidden>⎙ نسخهٔ چاپی دوصفحه‌ای؛ چاپ یا ذخیره به PDF</button>
-<div class="sa-topic-search" id="sa-topic-search" role="search" aria-label="راهنمای جست‌وجوی موضوعی" hidden><label for="sa-topic-query">دنبال چه موضوعی هستید؟</label><input id="sa-topic-query" type="search" placeholder="مثلاً مترو، لوئیس کان یا مسکن" autocomplete="off" aria-controls="sa-topic-results"><small id="sa-topic-count" role="status" aria-live="polite">جست‌وجو در نمایهٔ موضوعی اطلس؛ برای دیدن جزئیات، نتیجه را انتخاب کنید.</small><ul id="sa-topic-results"></ul></div>
-<section aria-labelledby="sa-explore"><p class="sa-label">۰۱ / فضای شهری</p><h2 id="sa-explore">طرح چه شکل و منطقی داشت؟</h2>
+<div class="sa-topic-search" id="sa-topic-search" role="search" aria-label="راهنمای جست‌وجوی موضوعی" hidden><label for="sa-topic-query">دنبال چه موضوعی هستید؟</label><input id="sa-topic-query" type="search" placeholder="مثلاً مترو، لوئیس کان یا مسکن" autocomplete="off" aria-controls="sa-topic-results"><small id="sa-topic-count" role="status" aria-live="polite">جست‌وجو در نمایهٔ موضوعی اطلس؛ برای دیدن جزئیات، نتیجه را انتخاب کنید.</small><ul id="sa-topic-results"></ul><details class="sa-topic-directory" id="sa-topic-directory"><summary id="sa-topic-directory-label">همهٔ موضوع‌ها</summary><ul id="sa-topic-directory-list"></ul></details></div>
+<nav class="sa-quicknav" id="sa-quicknav" aria-label="دسترسی سریع به راهنمای اطلس" hidden><a href="#sa-contents-title" data-quicknav="guide">↑ فهرست</a><a href="#sa-topic-query" data-quicknav="search">جست‌وجو</a></nav><section aria-labelledby="sa-explore"><p class="sa-label">۰۱ / فضای شهری</p><h2 id="sa-explore">طرح چه شکل و منطقی داشت؟</h2>
 <p>یکی از نقاط یا موضوع‌های نمودار را انتخاب کنید. این نمودار، بازنمایی مفهومی روابط کاربری‌های مستند است؛ مرز قطعات، مقیاس و جهت جغرافیایی آن نقشه‌برداری دقیق نیست.</p>
 <div class="sa-pills" role="group" aria-label="انتخاب نمای اطلس">
 <button aria-pressed="true" data-view="plan">طرح ۱۳۵۵</button><button aria-pressed="false" data-view="today">تهران امروز</button>
@@ -1112,6 +1124,13 @@ const normalizeTopic=s=>s.toLowerCase().normalize('NFKC').replace(/[يى]/g,'ی'
 const topicSearch=root.querySelector('#sa-topic-search'),topicQuery=root.querySelector('#sa-topic-query'),topicResults=root.querySelector('#sa-topic-results'),topicCount=root.querySelector('#sa-topic-count');
 if(topicSearch&&topicQuery&&topicResults&&topicCount){
  topicSearch.hidden=false;
+ const topicLink=([name,id,keywords,control])=>{const li=document.createElement('li'),a=document.createElement('a');a.textContent=name;a.href='#'+id;a.addEventListener('click',()=>{if(control)root.querySelector(control)?.click();const heading=document.getElementById(id);if(heading){heading.setAttribute('tabindex','-1');requestAnimationFrame(()=>heading.focus({preventScroll:true}));}});li.append(a);return li;};
+ const directory=root.querySelector('#sa-topic-directory-list'),directoryLabel=root.querySelector('#sa-topic-directory-label');
+ if(directory&&directoryLabel){directoryLabel.textContent='همهٔ موضوع‌ها ('+topicIndex.length.toLocaleString('fa-IR')+')';for(const topic of topicIndex)directory.append(topicLink(topic));}
+ const guide=root.querySelector('.sa-contents'),quick=root.querySelector('#sa-quicknav');
+ if(guide&&quick){let scheduled=false;const refresh=()=>{scheduled=false;const bounds=guide.getBoundingClientRect();quick.hidden=!(bounds.bottom<0&&root.getBoundingClientRect().bottom>120);};const onScroll=()=>{if(!scheduled){scheduled=true;requestAnimationFrame(refresh);}};window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',onScroll,{passive:true});refresh();
+  quick.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{const dest=link.dataset.quicknav==='search'?topicQuery:root.querySelector('#sa-contents-title');if(dest){if(dest!==topicQuery)dest.setAttribute('tabindex','-1');requestAnimationFrame(()=>dest.focus({preventScroll:true}));}}));
+ }
  const prompt='جست‌وجو در نمایهٔ موضوعی اطلس؛ برای دیدن جزئیات، نتیجه را انتخاب کنید.';
  topicQuery.addEventListener('input',()=>{
   const q=normalizeTopic(topicQuery.value),terms=q.split(' ').filter(Boolean);
@@ -1119,11 +1138,7 @@ if(topicSearch&&topicQuery&&topicResults&&topicCount){
   if(!terms.length){topicCount.textContent=prompt;return;}
   const found=topicIndex.filter(([name,id,keywords])=>terms.every(t=>normalizeTopic(name+' '+keywords).includes(t)));
   topicCount.textContent=found.length?found.length.toLocaleString('fa-IR')+' موضوع مرتبط پیدا شد.':'موضوعی پیدا نشد؛ واژهٔ دیگری را امتحان کنید.';
-  for(const [name,id,keywords,control] of found){
-   const li=document.createElement('li'),a=document.createElement('a');a.textContent=name;a.href='#'+id;
-   a.addEventListener('click',()=>{if(control)root.querySelector(control)?.click();const heading=document.getElementById(id);if(heading){heading.setAttribute('tabindex','-1');requestAnimationFrame(()=>heading.focus({preventScroll:true}));}});
-   li.append(a);topicResults.append(li);
-  }
+  for(const topic of found)topicResults.append(topicLink(topic));
  });
  root.querySelectorAll('section').forEach(section=>{const a=document.createElement('a');a.className='sa-return';a.href='#sa-contents-title';a.textContent='↑ بازگشت به راهنمای اطلس';section.append(a);});
 }
