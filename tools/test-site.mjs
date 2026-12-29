@@ -9,6 +9,13 @@ const dist=path.join(process.cwd(),"site-dist");
 const read=p=>fs.readFileSync(path.join(dist,p),"utf8");
 const mustExist=["index.html","diner/index.html","get-book/index.html","library/index.html","library/01/index.html","library/02/index.html","library/03/index.html","magazine/index.html","magazine/01/index.html","guides/index.html","guides/food-cost/index.html","guides/menu-engineering/index.html","guides/restaurant-permits/index.html","tools/index.html","services/index.html","consultation/index.html","consulting/index.html","app/index.html","robots.txt","sitemap.xml","search-index.json"];
 for(const p of mustExist){assert.ok(fs.existsSync(path.join(dist,p)),p+" missing");}
+const roge=read("diner/roge/index.html");
+assert.match(roge,/پرونده روگه/);
+assert.match(roge,/گیشا، تهران/);
+assert.match(roge,/noindex,follow/);
+assert.match(roge,/آقای کاویانی/);
+assert.match(roge,/افتتاح هدف‌گذاری‌شده/);
+assert.ok(!read("sitemap.xml").includes("https://nimania.net/diner/roge/"),"Pre-launch project brief must stay out of the public sitemap");
 
 for(const p of ["media/index.html","jan-kalam/index.html"]){assert.ok(fs.existsSync(path.join(dist,p)),p+" missing");}
 const personalHome=read("media/index.html");
