@@ -153,7 +153,28 @@ function renderSite(data, editorial = {articles: []}, keywordMap = {targets: {}}
     +section("خرید به‌صرفه","مجموعه سه‌جلدی را یک‌جا تهیه کن",`<p class="rich">سه کتاب نخست را می‌توان جداگانه یا به‌صورت یک بسته کامل خرید. تخفیف مجموعه نسبت به قیمت تکی به‌طور شفاف محاسبه شده است.</p>${bundleCards()}`)
     +`<section class="cta-panel book-library-cta" id="get-book"><div class="wrap cta-inner"><div><span class="eyebrow">کتاب‌های چاپی و الکترونیکی نیما داینر</span><h2>از ایده تا اداره، از بحران تا ادامه.</h2><p>برای شروع کوچک، مدیریت اصولی و روزهای سخت، نسخهٔ چاپی یا الکترونیکی متناسب با نیازت را پیدا کن.</p><a class="button button-dark" href="${link("get-book/")}">انتخاب و سفارش کتاب‌ها ←</a></div>${coverTrio("small")}</div></section>`;
   add("","نیما داینر؛ مدیریت رستوران، کافه و صنعت غذا","مرجع تخصصی فارسی مدیریت رستوران و کافه: کتابخانه، مجله داینر، مهندسی منو، فودکاست، ابزارهای مدیریتی و راه‌اندازی کسب‌وکار غذا.",home,{head:`<link rel="preload" as="image" href="${link("assets/cover.webp")}" fetchpriority="high">`,structured:[{"@context":"https://schema.org","@type":"WebSite",name:"نیما داینر",alternateName:"NIMA'S DINER",url:ORIGIN+"/",inLanguage:"fa",publisher:{"@type":"Organization",name:"نیما داینر",logo:{"@type":"ImageObject",url:ORIGIN+"/assets/logo-512.png"}},potentialAction:{"@type":"SearchAction",target:{"@type":"EntryPoint",urlTemplate:ORIGIN+"/search/?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@context":"https://schema.org","@type":"Organization",name:"نیما داینر",alternateName:"NIMA'S DINER",url:ORIGIN+"/",logo:ORIGIN+"/assets/logo-512.png",image:OG_DEFAULT,description:"مرجع مستقل و فارسیِ مدیریت رستوران، کافه و کسب‌وکار غذا؛ کتاب، مجله، دانشنامه و ابزارهای مدیریتی.",founder:{"@type":"Person",name:"نیما افشارنادری"},sameAs:["https://www.instagram.com/nimasdiner","https://t.me/nimasdiner","https://t.me/nimaafsharnaderi"]}]});
+  const sixBookOffer=()=>{
+    const books=[1,2,3,4,5,6].map(n=>bs.find(b=>b.n===n));
+    if(books.some(b=>!b)) return "";
+    const names=books.map(b=>b.n===1?"۱۰۱ قانون طلایی مدیریت رستوران":b.title);
+    const order=format=>{
+      const message="سلام، برای سفارش مجموعهٔ ۶ جلدی داینر (نسخهٔ "+format+") پیام می‌دهم. لطفاً قیمت بسته و روش پرداخت را بفرمایید.\n"+names.join("، ");
+      return `<a class="button ${format==="چاپی"?"button-dark":"button-outline"}" href="${esc(pricing.orderChannel)}?text=${encodeURIComponent(message)}" target="_blank" rel="noopener noreferrer">استعلام قیمت و سفارش ${format} ←</a>`;
+    };
+    return `<section class="wrap" id="six-books" aria-labelledby="six-books-title">
+      <div class="bundle-card bundle-print">
+        <p class="kicker">پیشنهاد موقت</p>
+        <h2 id="six-books-title">۶ کتاب مدیریت رستوران را یک‌جا سفارش بده</h2>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(clamp(13%, 760px - 100%, 28%),1fr));gap:10px;margin:20px auto;max-width:960px">
+          ${books.map((b,i)=>`<a href="${link(bookURL(b))}" style="text-align:center;font-size:14px;font-weight:700"><img src="${link(bookCover(b))}" alt="جلد ${esc(b.title)}" width="330" height="468" decoding="async" style="display:block;width:100%;height:auto;aspect-ratio:330/468;object-fit:contain;margin-bottom:8px">${esc(names[i])}</a>`).join("")}
+        </div>
+        <p>نسخهٔ چاپی یا الکترونیکی را انتخاب کن. قیمت مجموعه و نحوهٔ پرداخت را در تلگرام هماهنگ می‌کنیم.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:12px">${order("چاپی")}${order("الکترونیکی")}</div>
+      </div>
+    </section>`;
+  };
   const library=`<section class="pagehead wrap">${crumbs([["کتابخانه",null]])}<p class="eyebrow">کتابخانه نیما داینر</p><h1>از شروع کوچک تا مدیریت حرفه‌ای</h1><p class="lead">کتاب‌های منتشرشده و مسیر پیشنهادی عنوان‌های آینده. انتشار هر عنوان همراه با صفحه اختصاصی، مطالب مرتبط و ابزارهای اجرایی خواهد بود.</p></section>`
+    +sixBookOffer()
     +renderCoachingPromo({link})
     +section("منتشرشده",`${({3:"سه",4:"چهار",5:"پنج"})[bs.length]||bs.length} کتاب، یک مسیر`,`<p class="rich">هر کتاب برای یک مرحله از کسب‌وکار غذا نوشته شده است؛ جلدها را ببین، موضوع را مقایسه کن و و سپس نسخهٔ چاپی یا الکترونیکی را سفارش بده.</p><div class="cards three book-showcase-grid">${bs.map(bookCard).join("")}</div>`)
     +section("خرید مجموعه","هر سه کتاب با قیمت بسته",`<p class="rich">برای کسانی که می‌خواهند مسیر راه‌اندازی، مدیریت و تاب‌آوری را یک‌جا داشته باشند، خرید بستهٔ سه‌جلدی اقتصادی‌تر است.</p>${bundleCards()}`)
