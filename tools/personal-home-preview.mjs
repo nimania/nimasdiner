@@ -151,6 +151,7 @@ export function addAtlases(pages){
    .replace(/data-src="https:\/\/www\.openstreetmap\.org\/export\/embed\.html[^"]*"/,'data-src="about:blank"')
    .replace('<div class="sa-mapbox" id="sa-today" hidden>','<div class="sa-mapbox" id="sa-today" hidden><p class="sa-offline-notice">نقشهٔ زنده در نسخهٔ مستقل بارگذاری نمی‌شود؛ لینک نقشه پس از اتصال به اینترنت قابل استفاده است.</p>')
    .replace(/<a id="sa-offline-link"[^>]*>[\s\S]*?<\/a>/,'')
+   .replace(/<a id="sa-print-download"[^>]*>[\s\S]*?<\/a>/,'')
    .replace(/<p class="sa-note sa-static-ledger">[\s\S]*?<\/p>/,'')
    .replace(/<p class="sa-note sa-static-sources">[\s\S]*?<\/p>/,'')
    .replace(/<noscript>[\s\S]*?<\/noscript>/,'<noscript><style>.shah-atlas [data-atlas-export]{display:none!important}</style><p class="sa-note">بخش‌های اصلی متن قابل خواندن‌اند؛ برای نمودارها، جست‌وجو و خروجی آفلاین CSV جاوااسکریپت را فعال کنید.</p></noscript>');

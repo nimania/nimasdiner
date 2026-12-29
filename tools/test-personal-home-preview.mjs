@@ -215,6 +215,11 @@ assert.ok(!root.includes('shahestan-og.jpg') && !projects.includes('shahestan-og
 const shareCard=fs.readFileSync(path.join(dist,'assets/atlas/shahestan-og.jpg'));
 assert.equal(shareCard.subarray(0,2).toString('hex'),'ffd8');
 assert.ok(shareCard.length<180000);
+assert.ok(shah.includes('href="/assets/atlas/shahestan-research-brief-1405-10-09.pdf"'));
+assert.ok(!offlineShah.includes('id="sa-print-download"'));
+const printPDF=fs.readFileSync(path.join(dist,'assets/atlas/shahestan-research-brief-1405-10-09.pdf'));
+assert.equal(printPDF.subarray(0,5).toString('ascii'),'%PDF-');
+assert.ok(printPDF.length>100000&&printPDF.length<400000);
 assert.match(shah,/id="sa-afterlife-title"/);
 assert.match(shah,/emam.com\/posts\/plain\/4106/);
 assert.match(shah,/یک میلیون متر مربع/);
