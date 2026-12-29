@@ -137,6 +137,9 @@ assert.ok(shah.includes('https://www.openstreetmap.org/node/5894949558') && shah
 console.log('Shahestan geographical anchor layer, uncertainty disclosure and links verified.');
 assert.match(shah,/id="sa-data-title"/);
 assert.match(shah,/id="sa-land-title"/);
+assert.match(shah,/id="sa-people-title"/);
+assert.equal((shah.match(/data-people-view="[a-z]+"/g)||[]).length,2);
+assert.ok(shah.includes("۱۸۹٬۲۲۷") && shah.includes("۱۸۹٬۲۰۰") && shah.includes("۳۵٬۵۰۰"));
 assert.equal((shah.match(/data-land-view="[a-z]+"/g)||[]).length,3);
 assert.ok(shah.includes("۲۲۲ + ۱۹۹ + حدود ۱۳۳ = ۵۵۴") && shah.includes("۱۲۱ + ۴۰ + ۴۳ + ۱۸ = ۲۲۲"));
 assert.match(shah,/id="sa-district-title"/);
@@ -178,7 +181,7 @@ assert.equal((shah.match(/data-archive-view="[a-z]+"/g)||[]).length,5);
 assert.match(shah,/id="sa-mobility-title"/);
 assert.equal((shah.match(/data-mob-view="[a-z]+"/g)||[]).length,3);
 assert.equal((shah.match(/data-mob-station="[0-4]"/g)||[]).length,5);
-assert.equal((shah.match(/data-atlas-export="[a-z]+"/g)||[]).length,2);
+assert.equal((shah.match(/data-atlas-export="[a-z]+"/g)||[]).length,3);
 assert.equal((shah.match(/data-model-pattern="[a-z]+"/g)||[]).length,2);
 assert.equal((shah.match(/data-model-angle="[012]"/g)||[]).length,3);
 assert.equal((shah.match(/data-history-view="[a-z]+"/g)||[]).length,3);
