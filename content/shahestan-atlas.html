@@ -384,6 +384,19 @@
 .shah-atlas .sa-terrain-constraint>i{font-style:normal;color:#81602b;font-weight:750}
 .shah-atlas .sa-terrain-warning{border-right:4px solid #b68b3d;background:#f7ecd5;padding:10px;margin:12px 0}
 @media(max-width:700px){.shah-atlas .sa-terrain-grid{grid-template-columns:1fr}}
+
+.shah-atlas .sa-gov-demand{margin:18px 0;padding:16px;background:#f6f4eb;border:1px solid var(--sa-line);border-radius:5px}
+.shah-atlas .sa-gov-demand h4{margin:0 0 8px;font-size:1.15rem}
+.shah-atlas .sa-gov-demand .sa-gov-row{margin:12px 0}
+.shah-atlas .sa-gov-row>div:first-child{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.shah-atlas .sa-gov-row b{font-size:1.15rem;color:#315646}
+.shah-atlas .sa-gov-track{height:16px;background:#dfdfd3;border-radius:4px;overflow:hidden;margin-top:5px}
+.shah-atlas .sa-gov-track span{display:block;height:100%;background:#52775e}
+.shah-atlas .sa-gov-row:first-of-type .sa-gov-track span{background:#a57c36}
+.shah-atlas .sa-gov-explain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.shah-atlas .sa-gov-explain div{background:white;border-inline-start:3px solid #52775e;padding:12px;line-height:1.8}
+.shah-atlas .sa-gov-explain b{display:block;font-size:1.12rem;color:#315646}
+@media(max-width:700px){.shah-atlas .sa-gov-explain{grid-template-columns:1fr}}
 </style></head>
 <body><main>
 <div class="shah-atlas" id="shahestan">
@@ -544,6 +557,10 @@
 
 <div class="sa-demand" aria-labelledby="sa-demand-title"><h3 id="sa-demand-title">۵٫۱۳ میلیون متر مربع بر چه فرضی استوار بود؟</h3><p>پیش از جدول نهایی زیربنا، دو جدول مستقل برای برآورد ادارات دولتی و کاربری‌های بخش خصوصی آمده است. جمع این دو، همهٔ برنامه نیست؛ امکانات دیگر نیز در جدول جامع حساب شده‌اند.</p><div class="sa-demand-summary"><div><b>۱٬۱۵۰٬۰۰۰</b><span>زیربنای ادارات دولتی؛ جدول ۱، ص. ۵۴</span></div><div><b>۳٬۲۱۰٬۰۰۰</b><span>کاربری‌های خصوصی؛ جدول ۲، ص. ۵۶</span></div><div><b>۷۷۰٬۰۰۰</b><span>سایر کاربری‌های جدول جامع؛ محاسبهٔ تفاضل</span></div></div>
 <details class="sa-method"><summary>جزئیات بودجهٔ فضایی ادارات دولتی (متر مربع)</summary><div class="sa-table-frame" role="region" aria-label="جدول زیربنای ادارات دولتی" tabindex="0"><table class="sa-data-table"><thead><tr><th scope="col">نهاد</th><th scope="col">زیربنا</th></tr></thead><tbody><tr><th scope="row">دفتر نخست‌وزیری</th><td>۳۵٬۰۰۰</td></tr><tr><th scope="row">۱۵ وزارتخانه، مجموع</th><td>۶۸۵٬۰۰۰</td></tr><tr><th scope="row">سازمان برنامه و بودجه</th><td>۵۰٬۰۰۰</td></tr><tr><th scope="row">سازمان شاهنشاهی خدمات اجتماعی</th><td>۵۰٬۰۰۰</td></tr><tr><th scope="row">بانک‌ها و شرکت‌های بیمه (۵)</th><td>۲۷۰٬۰۰۰</td></tr><tr><th scope="row">شهرداری پایتخت</th><td>۶۰٬۰۰۰</td></tr></tbody><tfoot><tr><th scope="row">مجموع</th><td>۱٬۱۵۰٬۰۰۰</td></tr></tfoot></table></div><p class="sa-note">جدول ۱، ص. ۵۴؛ اعداد سطح ناخالص هستند. سهم هر وزارتخانه جداگانه در این جدول درج نشده است.</p></details>
+<div class="sa-gov-demand" aria-labelledby="sa-gov-demand-title"><p class="sa-label">تصمیم برنامه‌ریزی / کتاب اول، ص. ۵۳</p><h4 id="sa-gov-demand-title">چرا شهستان به همهٔ تقاضای وزارتخانه‌ها پاسخ نمی‌داد؟</h4><p>دستگاه‌های دولتی بیش از ظرفیت مورد نظر برنامه‌ریزان زیربنا خواسته بودند. برای حفظ تنوع کاربری و فضای باز، گزارش پیشنهاد کرد فقط دفترهای مرکزی وزارتخانه‌ها در این محدوده قرار بگیرند؛ بخش‌های دیگر می‌توانستند به مکان‌های غیرمرکزی منتقل شوند.</p>
+<div class="sa-gov-row"><div><span>زیربنای درخواستی دستگاه‌های دولتی</span><b>۱٬۵۲۸٬۰۰۰ متر مربع</b></div><div class="sa-gov-track" aria-hidden="true"><span style="width:100%"></span></div></div>
+<div class="sa-gov-row"><div><span>زیربنای پیشنهادی ادارات دولتی در برنامه</span><b>۱٬۱۵۰٬۰۰۰ متر مربع</b></div><div class="sa-gov-track" aria-hidden="true"><span style="width:75.26%"></span></div></div>
+<div class="sa-gov-explain"><div><b>۳۷۸٬۰۰۰ متر مربع</b>فاصلهٔ دو برآورد، حدود ۲۴٫۷٪ کمتر از درخواست اولیه.</div><div><b>۵۰٬۰۰۰ متر مربع</b>سقف پیشنهادی زیربنا برای هر وزارتخانه در این مجموعه.</div><div><b>۶۰٪</b>سهم پیش‌بینی‌شدهٔ ۱۵ وزارتخانه از زیربنای دولتی؛ باقی عمدتاً بانک‌ها و دیگر نهادها.</div></div><p class="sa-note">محاسبهٔ اختلاف و درصد بر اساس ارقام چاپ‌شده در ص. ۵۳. این مقادیر درخواست و پیشنهاد تاریخی‌اند، نه قرارداد، بودجهٔ مصوب یا ساختمان ساخته‌شده.</p></div>
 <h4>سه سناریوی تقاضا، نه یک پیشگویی قطعی</h4><p>کارشناسان با توجه به رشد اقتصادی، سیاست عمومی و ظرفیت صنعت ساختمان سه حالت را مطرح کردند (ص. ۵۷؛ پژوهش المیرا جعفری، ص. ۱۶۶). یکی را انتخاب کنید.</p>
 <div class="sa-scenario-buttons" role="group" aria-label="سناریوی تقاضای تاریخی"><button type="button" data-demand-scenario="low" aria-pressed="false">برآورد پایین<small>افت تقاضای خصوصی</small></button><button type="button" data-demand-scenario="base" aria-pressed="true">برآورد میانی<small>ادامهٔ رشد</small></button><button type="button" data-demand-scenario="high" aria-pressed="false">برآورد بالا<small>تحولات فوق‌العاده</small></button></div><div class="sa-demand-note" aria-live="polite"><h4 id="sa-demand-name">برآورد میانی</h4><p id="sa-demand-copy">فرض رشد ادامه‌دار اقتصاد همراه با تأمین متعارف منابع و مدیریت مؤثر؛ جدول ۲ برآورد میانی را مبنا قرار داده بود، به‌استثنای هتل‌ها که برآورد پایینِ محتاطانه مبنا بود.</p><p class="sa-note">در متن خوانده‌شده مقدار عددی جداگانه برای تمام کاربری‌های سناریوی بالا و پایین نیافتیم؛ بنابراین عدد تازه‌ای برای آن‌ها نمی‌سازیم.</p></div>
 <p class="sa-note">گزارش همچنین برای تنوع گروه‌های درآمدی و مقابله با ریسک افت بازار، همکاری تعاونی‌های مسکن، وام‌های بلندمدت و تعدیل بهای واگذاری زمین را پیشنهاد کرد (ص. ۵۸). این‌ها ابزارهای پیشنهادشده‌اند، نه شواهد اجرای موفق سیاست مسکن.</p>
@@ -994,6 +1011,7 @@ const topicIndex=[
 ['تخصیص زمین و فضای باز','sa-land-title','زمین هکتار ۵۵۴ ۲۲۲ ۱۹۹ ۱۳۳ فضای باز پارک میدان معابر سرانه ۶۲ تراکم مسکونی ۹۷'],
 ['جمعیت ساکن و اشتغال','sa-people-title','شاغلان جمعیت ساکنان شغل کارمند اداره مسکن ۱۸۹۲۰۰ ۳۵۵۰۰ ۱۹۰ هزار جدول ۵ ۶'],
 ['پنج بخش بزرگ‌تر طرح','sa-sector-title','شانزده بخش ۱۶ بخش مرکز تجاری فرهنگی گالری خرید جردن وزارتخانه ۶۷۰۰۰۰ زیربنای بخش'],
+['محدودکردن تقاضای وزارتخانه‌ها','sa-gov-demand-title','دولت وزارتخانه ادارات مرکزی سقف تقاضا ۱۵۲۸۰۰۰ ۱۱۵۰۰۰۰ ۳۷۸۰۰۰ ۵۰۰۰۰ متمرکز فضای باز'],
 ['سناریوهای اقتصادی','sa-demand-title','اقتصاد برآورد تقاضا بخش خصوصی دولتی مسکن اداری سناریو کم میانی زیاد'],
 ['محلات و نواحی','sa-district-title','محله پارک شهرداری خیابان جردن بلوار سفارت میدان ملی ملکه'],
 ['تاریخ طرح و عباس‌آباد','sa-history-title','تاریخ انقلاب ۱۳۵۷ ۱۹۷۴ ۱۹۷۵ ۱۹۷۶ ۱۳۵۵ آقاخان پل طبیعت'],
