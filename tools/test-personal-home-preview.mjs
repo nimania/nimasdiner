@@ -136,6 +136,9 @@ console.log('Shahestan geographical anchor layer, uncertainty disclosure and lin
 assert.match(shah,/id="sa-data-title"/);
 assert.match(shah,/id="sa-district-title"/);
 assert.match(shah,/id="sa-history-title"/);
+assert.match(shah,/id="sa-model-title"/);
+assert.equal((shah.match(/data-model-pattern="[a-z]+"/g)||[]).length,2);
+assert.equal((shah.match(/data-model-angle="[012]"/g)||[]).length,3);
 assert.equal((shah.match(/data-history-view="[a-z]+"/g)||[]).length,3);
 assert.equal((shah.match(/class="sa-event"/g)||[]).length,11);
 assert.equal((shah.match(/data-district="[a-z]+"/g)||[]).length,8);
