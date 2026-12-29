@@ -504,8 +504,9 @@ function finishHTML(dir){
     || path.relative(out,full).startsWith(path.join("diner","menu","mermaid")+path.sep)
     || path.relative(out,full).startsWith(path.join("diner","roge")+path.sep)
     || path.relative(out,full).startsWith(path.join("diner","casa-de-tapas")+path.sep);
+  const selfContainedAtlas=path.relative(out,full)===path.join("atlas","shahestan","shahestan-atlas-offline.html");
   let html=fs.readFileSync(full,"utf8");
-  if(!clientDesk){
+  if(!clientDesk&&!selfContainedAtlas){
    const stylesheet='<link rel="stylesheet" href="/nimasdiner/site-global.css">';
    if(!html.includes('site-global.css'))html=html.replace(/<\/head>/i,stylesheet+'</head>');
    // The generated page shell already has complete top-level navigation.
@@ -514,7 +515,7 @@ function finishHTML(dir){
    }
   }
   // Browser-side localization catches results generated after page load.
-  if(!html.includes('src="/nimasdiner/persian-digits.js"')){
+  if(!selfContainedAtlas&&!html.includes('src="/nimasdiner/persian-digits.js"')){
     html=html.replace(new RegExp("</body>","i"),'<script defer src="/nimasdiner/persian-digits.js"></script></body>');
   }
   // Render crawled/static HTML text in Persian; leave markup, IDs, links, data and JS intact.
