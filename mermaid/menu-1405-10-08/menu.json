@@ -1,0 +1,184 @@
+{
+ "date": "2026-12-29",
+ "date_jalali": "1405-10-08",
+ "unit": "thousand toman",
+ "status": "pending",
+ "items": [
+  {
+   "group": "مدیوم",
+   "name": "کلاسیک",
+   "description": "۹۰ گرم گوشت",
+   "price_thousand_toman": 660,
+   "azar_1405_printed_price": 460
+  },
+  {
+   "group": "مدیوم",
+   "name": "چیزبرگر",
+   "description": "۹۰ گرم گوشت، پنیر",
+   "price_thousand_toman": 720,
+   "azar_1405_printed_price": 520
+  },
+  {
+   "group": "لارج",
+   "name": "کلاسیک",
+   "description": "۱۲۰ گرم گوشت",
+   "price_thousand_toman": 800,
+   "azar_1405_printed_price": 550
+  },
+  {
+   "group": "لارج",
+   "name": "چیزبرگر",
+   "description": "۱۲۰ گرم گوشت، پنیر",
+   "price_thousand_toman": 850,
+   "azar_1405_printed_price": 600
+  },
+  {
+   "group": "دبل",
+   "name": "دبل برگر",
+   "description": "۲۴۰ گرم گوشت",
+   "price_thousand_toman": 1180,
+   "azar_1405_printed_price": 1080
+  },
+  {
+   "group": "دبل",
+   "name": "دبل چیزبرگر",
+   "description": "۲۴۰ گرم گوشت، پنیر",
+   "price_thousand_toman": 1280,
+   "azar_1405_printed_price": 1180
+  },
+  {
+   "group": "ویژه",
+   "name": "باتر ماشروم",
+   "description": "۱۲۰ گرم گوشت، پنیر، قارچ (در انتظار تأیید)",
+   "price_thousand_toman": 900,
+   "azar_1405_printed_price": null
+  },
+  {
+   "group": "ویژه",
+   "name": "چیکن برگر",
+   "description": "۲۵۰ گرم فیله مرغ، پنیر",
+   "price_thousand_toman": 950,
+   "azar_1405_printed_price": 650
+  },
+  {
+   "group": "ویژه",
+   "name": "وایت ماشروم",
+   "description": "۱۲۰ گرم گوشت، پنیر، قارچ (در انتظار تأیید)",
+   "price_thousand_toman": 990,
+   "azar_1405_printed_price": null
+  },
+  {
+   "group": "ویژه",
+   "name": "بیکن برگر",
+   "description": "۱۲۰ گرم گوشت، پنیر، ۵۰ گرم بیکن",
+   "price_thousand_toman": 1050,
+   "azar_1405_printed_price": 850
+  },
+  {
+   "group": "ولکانو",
+   "name": "ولکانو",
+   "description": "مقدار پنیر و پپرونی در انتظار اعلام",
+   "price_thousand_toman": 960,
+   "azar_1405_printed_price": null
+  },
+  {
+   "group": "ولکانو",
+   "name": "ولکانو پلاس",
+   "description": "مقدار پنیر و پپرونی در انتظار اعلام",
+   "price_thousand_toman": 1050,
+   "azar_1405_printed_price": null
+  },
+  {
+   "group": "ولکانو",
+   "name": "ولکانو مگا",
+   "description": "مقدار پنیر و پپرونی در انتظار اعلام",
+   "price_thousand_toman": 1100,
+   "azar_1405_printed_price": null
+  },
+  {
+   "group": "کمبو",
+   "name": "کمبو برگر",
+   "description": "مدیوم کلاسیک؛ قیمت پیش از تخفیف ۱۱۸۰",
+   "price_thousand_toman": 1080,
+   "azar_1405_printed_price": 740
+  },
+  {
+   "group": "کمبو",
+   "name": "کمبو چیزبرگر",
+   "description": "مدیوم چیز؛ قیمت پیش از تخفیف ۱۲۳۰",
+   "price_thousand_toman": 1130,
+   "azar_1405_printed_price": 790
+  },
+  {
+   "group": "فرایز",
+   "name": "مرمید فرایز",
+   "description": "",
+   "price_thousand_toman": 360,
+   "azar_1405_printed_price": null
+  },
+  {
+   "group": "فرایز",
+   "name": "آلفردو فرایز",
+   "description": "",
+   "price_thousand_toman": 480,
+   "azar_1405_printed_price": null
+  },
+  {
+   "group": "قهوه",
+   "name": "اسمال",
+   "description": "۳۲۰ سی‌سی",
+   "price_thousand_toman": 220,
+   "azar_1405_printed_price": null
+  },
+  {
+   "group": "قهوه",
+   "name": "اسمال با شیر",
+   "description": "۳۲۰ سی‌سی",
+   "price_thousand_toman": 235,
+   "azar_1405_printed_price": null
+  },
+  {
+   "group": "قهوه",
+   "name": "مدیوم",
+   "description": "۴۲۰ سی‌سی",
+   "price_thousand_toman": 250,
+   "azar_1405_printed_price": null
+  },
+  {
+   "group": "قهوه",
+   "name": "مدیوم با شیر",
+   "description": "۴۲۰ سی‌سی",
+   "price_thousand_toman": 265,
+   "azar_1405_printed_price": null
+  },
+  {
+   "group": "قهوه",
+   "name": "لارج",
+   "description": "۴۸۰ سی‌سی",
+   "price_thousand_toman": 285,
+   "azar_1405_printed_price": null
+  },
+  {
+   "group": "قهوه",
+   "name": "لارج با شیر",
+   "description": "۴۸۰ سی‌سی",
+   "price_thousand_toman": 300,
+   "azar_1405_printed_price": null
+  },
+  {
+   "group": "قهوه",
+   "name": "اکسترا",
+   "description": "۶۵۰ سی‌سی",
+   "price_thousand_toman": 360,
+   "azar_1405_printed_price": null
+  },
+  {
+   "group": "قهوه",
+   "name": "اکسترا با شیر",
+   "description": "۶۵۰ سی‌سی",
+   "price_thousand_toman": 375,
+   "azar_1405_printed_price": null
+  }
+ ],
+ "note": "Not in use yet. Proposed items and prices; may change before finalisation."
+}
