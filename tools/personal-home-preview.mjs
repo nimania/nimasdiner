@@ -96,7 +96,14 @@ export function addAtlases(pages){
  page(child,name,intro,pick(source,/<main>([\s\S]*?)<\/main>/),
    pick(source,/(<style>[\s\S]*?<\/style>)/),pick(source,/(<script>[\s\S]*?<\/script>)/));
  page(shahRoute,shahTitle,shahIntro,pick(shahSource,/<main>([\s\S]*?)<\/main>/),pick(shahSource,/(<style>[\s\S]*?<\/style>)/),pick(shahSource,/(<script>[\s\S]*?<\/script>)/));
- pages.find(p=>p.path==='atlas/shahestan/index.html').lastmod='2026-12-30';
+ const shahPage=pages.find(p=>p.path==='atlas/shahestan/index.html');
+ shahPage.lastmod='2026-12-30';
+ const shahOG='https://nimania.net/assets/personal/shahestan-og.jpg';
+ const shahAlt='تهرانی که ساخته نشد؛ اطلس شهستان پهلوی، طرح جامع ۱۳۵۵، با شماتیک مفهومی و شاخص‌های زمین و زیربنا.';
+ const oldOG='<meta property="og:image" content="https://nimania.net/assets/personal/og.jpg">';
+ if(!shahPage.content.includes(oldOG))throw Error('Missing Shahestan share image metadata');
+ shahPage.content=shahPage.content.replace(oldOG,'<meta property="og:image" content="'+shahOG+'"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:alt" content="'+shahAlt+'"><meta name="twitter:image" content="'+shahOG+'"><meta name="twitter:image:alt" content="'+shahAlt+'">');
+
  // Export the exact in-page dataset as a direct, no-script CSV, without a second data source.
  const factMatch=shahSource.match(/const atlasFactLedger=(\[[^\n]+\]);\nfunction atlasCSV/);
  if(!factMatch)throw Error('Missing Shahestan facts');
