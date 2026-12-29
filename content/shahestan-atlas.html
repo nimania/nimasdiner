@@ -253,6 +253,16 @@
 .shah-atlas .sa-critique-grid h4{margin:0 0 4px;font-size:1rem}
 .shah-atlas .sa-critique-grid p{margin:0 0 8px;font-size:.87rem;line-height:1.85}
 @media(max-width:700px){.shah-atlas .sa-design-history{padding:12px}.shah-atlas .sa-design-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.shah-atlas .sa-critique-grid{grid-template-columns:1fr}}
+
+.shah-atlas .sa-topic-search{background:#fff;border:1px solid var(--sa-line);border-radius:8px;padding:14px;margin:12px 0 20px}
+.shah-atlas .sa-topic-search label{font-weight:750;display:block;margin-bottom:7px}
+.shah-atlas .sa-topic-search input{font:inherit;width:100%;padding:10px 12px;border:1px solid #857d6b;border-radius:5px;background:#fff;color:#273331;box-sizing:border-box}
+.shah-atlas .sa-topic-search small{display:block;color:#575c56;margin-top:6px}
+.shah-atlas .sa-topic-search ul{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.shah-atlas .sa-topic-search li a{display:block;border:1px solid var(--sa-line);padding:8px;background:#f4f2eb;text-decoration:none;color:#273331;border-radius:4px}
+.shah-atlas .sa-topic-search li a:hover,.shah-atlas .sa-topic-search li a:focus-visible{background:#f7ecd5;outline:2px solid #81602b}
+.shah-atlas .sa-return{font-size:.77rem;display:block;text-align:left;margin-top:16px;color:#52705e}
+@media(max-width:700px){.shah-atlas .sa-topic-search ul{grid-template-columns:1fr}}
 </style></head>
 <body><main>
 <div class="shah-atlas" id="shahestan">
@@ -264,6 +274,7 @@
 <div class="sa-stats"><div class="sa-stat"><b>۵۵۴</b><small>هکتار زمین در دستور کار طرح</small></div><div class="sa-stat"><b>۱۳۵۵</b><small>سال انتشار گزارش جامع</small></div><div class="sa-stat"><b>۳</b><small>مرحلهٔ پیشنهادی توسعه</small></div></div>
 </div>
 <nav class="sa-contents" aria-labelledby="sa-contents-title"><h2 id="sa-contents-title">راهنمای اطلس</h2><div class="sa-contents-links"><a href="#sa-explore"><b>۰۱</b>طرح و کاربری</a><a href="#sa-geo-title"><b>۰۲</b>نقشهٔ جغرافیایی</a><a href="#sa-phase-title"><b>۰۳</b>سه مرحلهٔ اجرا</a><a href="#sa-data-title"><b>۰۴</b>آمار زیربنا</a><a href="#sa-district-title"><b>۰۵</b>گردش در محلات</a><a href="#sa-history-title"><b>۰۶</b>تاریخ دو دوره</a><a href="#sa-model-title"><b>۰۷</b>مدل سه‌بعدی</a><a href="#sa-mobility-title"><b>۰۸</b>حمل‌ونقل</a><a href="#sa-services-title"><b>۰۹</b>خدمات شهری</a><a href="#sa-read-title"><b>۱۰</b>راهنمای سند</a><a href="#sa-sources"><b>۱۱</b>منابع و داده‌ها</a></div></nav>
+<div class="sa-topic-search" id="sa-topic-search" role="search" aria-label="راهنمای جست‌وجوی موضوعی" hidden><label for="sa-topic-query">دنبال چه موضوعی هستید؟</label><input id="sa-topic-query" type="search" placeholder="مثلاً مترو، لوئیس کان یا مسکن" autocomplete="off" aria-controls="sa-topic-results"><small id="sa-topic-count" role="status" aria-live="polite">جست‌وجو در نمایهٔ موضوعی اطلس؛ برای دیدن جزئیات، نتیجه را انتخاب کنید.</small><ul id="sa-topic-results"></ul></div>
 <section aria-labelledby="sa-explore"><p class="sa-label">۰۱ / فضای شهری</p><h2 id="sa-explore">طرح چه شکل و منطقی داشت؟</h2>
 <p>یکی از نقاط یا موضوع‌های نمودار را انتخاب کنید. این نمودار، بازنمایی مفهومی روابط کاربری‌های مستند است؛ مرز قطعات، مقیاس و جهت جغرافیایی آن نقشه‌برداری دقیق نیست.</p>
 <div class="sa-pills" role="group" aria-label="انتخاب نمای اطلس">
@@ -693,6 +704,49 @@ isozaki:['آراتا ایسوزاکی · مرحلهٔ ترکیب','به روای
 ldi:['لولین دیویس اینترنشنال · طرح جامع نهایی','طرح نهایی محور مرکزیِ مختلطی با وزارتخانه‌ها، مراکز تجاری، مسکن، تفریح و فرهنگ و الگوی فضاهای باز شهری داشت. این گزارش سال ۱۳۵۵ مبنای اصلی اطلس حاضر است.','کار طراحی در دفتر لولین دیویس تکمیل شد؛ ساخت کل مجموعه تحقق نیافت.','https://www.ldavies.com/projects/shahestan-pahlavi-iran/']
 };
 root.querySelectorAll('[data-design-stage]').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.designStage,r=designStages[v];root.querySelectorAll('[data-design-stage]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));root.querySelector('#sa-designer-name').textContent=r[0];root.querySelector('#sa-designer-copy').textContent=r[1];root.querySelector('#sa-designer-status').textContent=r[2];root.querySelector('#sa-designer-link').href=r[3];}));
+
+
+const topicIndex=[
+['طرح و کاربری','sa-explore','طرح جامع نقشه میدان شاه ملت فرهنگ پارک فضای باز کاربری'],
+['موقعیت عباس‌آباد','sa-geo-title','نقشه جغرافیا تهران تپه ونک تجریش آزادی پل طبیعت سپه شهناز'],
+['سه مرحلهٔ اجرا','sa-phase-title','مرحله اول دوم سوم زمان بندی ساخت ۱۳۵۵ ۱۳۷۰'],
+['مالکیت و سرمایه‌گذاری','sa-implementation-title','زمین قطعه مالکیت دولت خصوصی سرمایه گذاری توسعه ارگانیک یکپارچه'],
+['آمار زیربنا و کاربری‌ها','sa-data-title','مساحت متر مربع زیربنا هکتار ساختمان جدول ۵٫۱۳ ۵.۱۳'],
+['سناریوهای اقتصادی','sa-demand-title','اقتصاد برآورد تقاضا بخش خصوصی دولتی مسکن اداری سناریو کم میانی زیاد'],
+['محلات و نواحی','sa-district-title','محله پارک شهرداری خیابان جردن بلوار سفارت میدان ملی ملکه'],
+['تاریخ طرح و عباس‌آباد','sa-history-title','تاریخ انقلاب ۱۳۵۷ ۱۹۷۴ ۱۹۷۵ ۱۹۷۶ ۱۳۵۵ آقاخان پل طبیعت'],
+['لوئیس کان','sa-design-history-title','لوییس لوئی کان louis kahn معمار طراحی ۱۹۷۴','[data-design-stage=kahn]'],
+['کنزو تانگه','sa-design-history-title','تنگه تانگه کنزو kenzo tange معمار ژاپن ۱۹۷۴','[data-design-stage=tange]'],
+['آراتا ایسوزاکی','sa-design-history-title','آراتا ایزوزاکی ایسوزاکی arata isozaki معمار تلفیق طراحی ۱۹۷۴','[data-design-stage=isozaki]'],
+['لولین دیویس','sa-design-history-title','لولین لولین دیویس llewelyn davies ldi دفتر معماری طرح جامع ۱۳۵۵','[data-design-stage=ldi]'],
+['مدل سه‌بعدی و فضای شهری','sa-model-title','مدل سه بعدی 3d خیابان حیاط برج حجم ساختمان پیاده'],
+['پیش‌بینی سفر و سهم حمل‌ونقل','sa-mobility-title','سفر روزانه ترافیک اتوبوس حمل و نقل ۶۵ درصد ۱۳۷۰','[data-mob-view=trips]'],
+['مترو و ایستگاه‌ها','sa-mobility-title','مترو خط یک ایستگاه روزولت تخت طاووس قطار فرودگاه','[data-mob-view=metro]'],
+['معابر و توقفگاه خودرو','sa-mobility-title','پارکینگ پارک خودرو جاده خیابان معبر تردد ۶۱٬۳۳۵ 61335','[data-mob-view=roads]'],
+['خدمات شهری و زیرساخت','sa-services-title','آب فاضلاب رواناب برق تلفن زباله خدمات پیاده راه روشنایی نور'],
+['راهنمای خواندن کتاب اول','sa-read-title','سند کتاب اول فصل صفحه پژوهش گزارش'],
+['منابع و داده‌ها','sa-sources','منبع منابع داده csv دانلود نسخه آفلاین اینترنت کتاب گزارش'],
+['رکوردهای آرشیوی و کتاب دوم','sa-archive-title','آرشیو کتابخانه اسناد کتاب دوم jica j1070 mit upenn عکس طرح طراحی شهری','[data-archive-view=all]']
+];
+const normalizeTopic=s=>s.toLowerCase().normalize('NFKC').replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[۰-۹]/g,c=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(c))).replace(/[٠-٩]/g,c=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(c))).replace(/[ً-ٰٟ]/g,'').replace(/[‌‍ـ]/g,' ').replace(/٬/g,'').replace(/٫/g,'.').replace(/\s+/g,' ').trim();
+const topicSearch=root.querySelector('#sa-topic-search'),topicQuery=root.querySelector('#sa-topic-query'),topicResults=root.querySelector('#sa-topic-results'),topicCount=root.querySelector('#sa-topic-count');
+if(topicSearch&&topicQuery&&topicResults&&topicCount){
+ topicSearch.hidden=false;
+ const prompt='جست‌وجو در نمایهٔ موضوعی اطلس؛ برای دیدن جزئیات، نتیجه را انتخاب کنید.';
+ topicQuery.addEventListener('input',()=>{
+  const q=normalizeTopic(topicQuery.value),terms=q.split(' ').filter(Boolean);
+  topicResults.replaceChildren();
+  if(!terms.length){topicCount.textContent=prompt;return;}
+  const found=topicIndex.filter(([name,id,keywords])=>terms.every(t=>normalizeTopic(name+' '+keywords).includes(t)));
+  topicCount.textContent=found.length?found.length.toLocaleString('fa-IR')+' موضوع مرتبط پیدا شد.':'موضوعی پیدا نشد؛ واژهٔ دیگری را امتحان کنید.';
+  for(const [name,id,keywords,control] of found){
+   const li=document.createElement('li'),a=document.createElement('a');a.textContent=name;a.href='#'+id;
+   a.addEventListener('click',()=>{if(control)root.querySelector(control)?.click();const heading=document.getElementById(id);if(heading){heading.setAttribute('tabindex','-1');requestAnimationFrame(()=>heading.focus({preventScroll:true}));}});
+   li.append(a);topicResults.append(li);
+  }
+ });
+ root.querySelectorAll('section').forEach(section=>{const a=document.createElement('a');a.className='sa-return';a.href='#sa-contents-title';a.textContent='↑ بازگشت به راهنمای اطلس';section.append(a);});
+}
 
 })();
 </script></body></html>
