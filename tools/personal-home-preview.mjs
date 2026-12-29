@@ -105,7 +105,7 @@ export function addAtlases(pages){
  shahPage.content=shahPage.content.replace(oldOG,'<meta property="og:image" content="'+shahOG+'"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:alt" content="'+shahAlt+'"><meta name="twitter:image" content="'+shahOG+'"><meta name="twitter:image:alt" content="'+shahAlt+'">');
 
  // Export the exact in-page dataset as a direct, no-script CSV, without a second data source.
- const factMatch=shahSource.match(/const atlasFactLedger=(\[[^\n]+\]);\nfunction atlasCSV/);
+ const factMatch=shahSource.match(/const atlasFactLedger=(\[[^\n]+\]);\n/);
  if(!factMatch)throw Error('Missing Shahestan facts');
  const facts=JSON.parse(factMatch[1]);
  if(!Array.isArray(facts)||!facts.length||facts.some(r=>r.length!==8)||new Set(facts.map(r=>r[0])).size!==facts.length)throw Error('Invalid Shahestan fact ledger');
@@ -113,6 +113,22 @@ export function addAtlases(pages){
  const csvEscape=v=>'"'+String(v??'').replaceAll('"','""')+'"';
  const factCSV='\uFEFF'+[csvHeader,...facts].map(row=>row.map(csvEscape).join(',')).join('\r\n');
  pages.push({path:'atlas/shahestan/shahestan-fact-ledger-1976.csv',content:factCSV,index:false});
+ // Create all remaining direct CSVs from the same authoritative runtime literals.
+ const atlasLiteral=name=>{
+   const match=shahSource.match(new RegExp('const '+name+'=([^\\n]+);'));
+   if(!match)throw Error('Missing Shahestan data '+name);
+   return JSON.parse(match[1]);
+ };
+ const directDatasets=[
+   ['shahestan-program-1976.csv',[atlasLiteral('atlasProgramHeader'),...atlasLiteral('drows').map(row=>[...row,atlasLiteral('atlasProgramSource')]),...atlasLiteral('atlasProgramTotals')]],
+   ['shahestan-reference-points.csv',[atlasLiteral('atlasGeoHeader'),...Object.values(atlasLiteral('gdata')).map(r=>[r[1],r[0],r[3],r[4],r[2]])]],
+   ['shahestan-population-employment-1976.csv',atlasLiteral('atlasPopulationRows')]
+ ];
+ for(const [name,rows] of directDatasets){
+   if(rows.length<2||rows.some(row=>row.length!==rows[0].length))throw Error('Invalid Shahestan CSV '+name);
+   const content='\uFEFF'+rows.map(row=>row.map(csvEscape).join(',')).join('\r\n');
+   pages.push({path:'atlas/shahestan/'+name,content,index:false});
+ }
  // Derive the source directory from the actual archive cards (one row per link).
  const sourceCards=[...shahSource.matchAll(/<article class="sa-archive-card" data-archive-kind="([a-z]+)"[^>]*>([\s\S]*?)<\/article>/g)];
  const plainArchive=value=>value.replace(/<[^>]*>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim();
@@ -153,6 +169,7 @@ export function addAtlases(pages){
    .replace(/<a id="sa-offline-link"[^>]*>[\s\S]*?<\/a>/,'')
    .replace(/<a id="sa-print-download"[^>]*>[\s\S]*?<\/a>/,'')
    .replace(/<p class="sa-note sa-static-ledger">[\s\S]*?<\/p>/,'')
+   .replace(/<p class="sa-note sa-static-datasets">[\s\S]*?<\/p>/,'')
    .replace(/<p class="sa-note sa-static-sources">[\s\S]*?<\/p>/,'')
    .replace(/<noscript>[\s\S]*?<\/noscript>/,'<noscript><style>.shah-atlas [data-atlas-export]{display:none!important}</style><p class="sa-note">بخش‌های اصلی متن قابل خواندن‌اند؛ برای نمودارها، جست‌وجو و خروجی آفلاین CSV جاوااسکریپت را فعال کنید.</p></noscript>');
  if(!offlineSource.includes('data:font/woff2;base64,')||!offlineSource.includes('noindex,follow')||offlineSource.includes('data-src="https://www.openstreetmap.org/export/embed.html'))throw Error('Offline atlas self-containment');

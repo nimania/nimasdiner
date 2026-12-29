@@ -245,6 +245,18 @@ assert.match(shah,/id="sa-mobility-title"/);
 assert.equal((shah.match(/data-mob-view="[a-z]+"/g)||[]).length,3);
 assert.equal((shah.match(/data-mob-station="[0-4]"/g)||[]).length,5);
 assert.equal((shah.match(/data-atlas-export="[a-z]+"/g)||[]).length,5);
+for(const [name,lines,pattern] of [
+ ['shahestan-program-1976.csv',14,/5130000/],
+ ['shahestan-reference-points.csv',8,/35\.746/],
+ ['shahestan-population-employment-1976.csv',14,/189227/],
+]){
+ const direct=read('atlas/shahestan/'+name);
+ assert.equal(direct.split('\r\n').length,lines);
+ assert.match(direct,pattern);
+ assert.ok(shah.includes('href="/atlas/shahestan/'+name+'" download='));
+ assert.ok(!offlineShah.includes('href="/atlas/shahestan/'+name+'"'));
+ assert.ok(!sitemap.includes(name));
+}
 assert.match(shah,/shahestan-archive-sources.csv/);
 const sourceCSV=read("atlas/shahestan/shahestan-archive-sources.csv");
 assert.equal(sourceCSV.split("\r\n").length,23);
