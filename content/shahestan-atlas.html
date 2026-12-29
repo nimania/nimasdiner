@@ -346,6 +346,19 @@
 .shah-atlas .sa-people-bar>span{display:block;height:100%;background:#52775e;min-width:2px}
 .shah-atlas .sa-people-row b{color:#264c3d;font-variant-numeric:tabular-nums;white-space:nowrap}
 @media(max-width:700px){.shah-atlas .sa-people-overview{grid-template-columns:1fr}.shah-atlas .sa-people-row{grid-template-columns:1fr auto;gap:4px}.shah-atlas .sa-people-row .sa-people-bar{grid-row:2;grid-column:1/-1}}
+
+.shah-atlas .sa-far{margin-top:22px;border:1px solid var(--sa-line);border-radius:8px;padding:clamp(12px,3vw,24px);background:#fff}
+.shah-atlas .sa-far-summary,.shah-atlas .sa-far-calc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.shah-atlas .sa-far-summary>div,.shah-atlas .sa-far-calc>div{background:#f8f6f1;border:1px solid var(--sa-line);border-radius:5px;padding:12px}
+.shah-atlas .sa-far-summary b{display:block;color:#264c3d;font-size:1.75rem}
+.shah-atlas .sa-far-calc label{display:block;font-weight:700}
+.shah-atlas .sa-far-calc input,.shah-atlas .sa-far-calc select{display:block;width:100%;margin-top:6px;padding:8px;font:inherit;border:1px solid #857d6b;border-radius:4px;background:white;color:#273331;box-sizing:border-box}
+.shah-atlas .sa-far-result{background:#263331;color:white;padding:13px;border-radius:5px;margin:12px 0}
+.shah-atlas .sa-far-result b{display:block;color:var(--sa-gold);font-size:1.55rem}
+.shah-atlas .sa-far-table{width:100%;border-collapse:collapse;font-size:.88rem;margin:10px 0}
+.shah-atlas .sa-far-table th,.shah-atlas .sa-far-table td{border-bottom:1px solid var(--sa-line);padding:8px;text-align:right}
+.shah-atlas .sa-far-table th{background:#f4f2eb}
+@media(max-width:700px){.shah-atlas .sa-far-summary,.shah-atlas .sa-far-calc{grid-template-columns:1fr}}
 </style></head>
 <body><main>
 <div class="shah-atlas" id="shahestan">
@@ -545,6 +558,13 @@
 <div class="sa-pills" role="group" aria-label="فیلتر هدف‌های طراحی"><button type="button" data-principle-view="all" aria-pressed="true">همهٔ اهداف</button><button type="button" data-principle-view="space" aria-pressed="false">زندگی و فضای عمومی</button><button type="button" data-principle-view="systems" aria-pressed="false">حمل‌ونقل و خدمات</button><button type="button" data-principle-view="delivery" aria-pressed="false">اجرا و محیط</button></div><p id="sa-principle-count" class="sa-note" aria-live="polite">۱۰ هدف</p><div class="sa-principle-grid"><article class="sa-principle-card" data-principle-kind="space"><b>۱ / شهری زنده در ساعات مختلف</b><p>کاربری‌های گوناگون، حضور عابر، فضای عمومی و بازده اقتصادی باید در کنار یکدیگر سنجیده شوند.</p><small>کتاب اول، ص. ۴۲</small></article><article class="sa-principle-card" data-principle-kind="space"><b>۲ / دسترسی به نهادها و فرهنگ</b><p>جای مناسب برای اداره‌های دولتی، نهادهای شهری و فرهنگی در طرح فراهم شود.</p><small>کتاب اول، ص. ۴۲</small></article><article class="sa-principle-card" data-principle-kind="space"><b>۳ / فضاهای ملی در شبکهٔ شهری</b><p>بناها و فضاهای نمادین و تشریفاتی در پیوند با مسیرهای پیاده باشند، نه جزیره‌های جداافتاده.</p><small>کتاب اول، ص. ۴۲</small></article><article class="sa-principle-card" data-principle-kind="space"><b>۴ / مسکن در کنار فرصت شغلی</b><p>انتخاب میان انواع مسکن برای گروه‌های متفاوت و امکان پیاده‌روی از خانه تا کار فراهم شود.</p><small>کتاب اول، ص. ۴۲</small></article><article class="sa-principle-card" data-principle-kind="systems"><b>۵ / حمل‌ونقل قابل تحول</b><p>امکانات خودرو برای دورهٔ گذار پیش‌بینی شود، اما با گسترش شبکهٔ عمومی وابستگی مرکز به آن کمتر شود.</p><small>کتاب اول، ص. ۴۲</small></article><article class="sa-principle-card" data-principle-kind="systems"><b>۶ / خدمات شهری قابل گسترش</b><p>آب، انرژی و سایر شبکه‌ها متناسب با توسعهٔ مرحله‌ای و منابع مالی طراحی شوند.</p><small>کتاب اول، ص. ۴۲</small></article><article class="sa-principle-card" data-principle-kind="delivery"><b>۷ / هر مرحله قابل استفاده باشد</b><p>تا پایان کامل پروژه منتظر خدمات و کاربری نمانند؛ هر دورهٔ ساخت تا حد امکان مستقل و سازگار با دورهٔ بعد باشد.</p><small>کتاب اول، ص. ۴۲</small></article><article class="sa-principle-card" data-principle-kind="delivery"><b>۸ / پیوند با بافت مجاور</b><p>کاربری و مسیرهای حمل‌ونقل به محله‌های کنار سایت متصل شوند و مرکز جدید از تهران جدا نماند.</p><small>کتاب اول، ص. ۴۲</small></article><article class="sa-principle-card" data-principle-kind="delivery"><b>۹ / استفاده از طبیعت زمین</b><p>توپوگرافی، زهکشی طبیعی، منظر و درختان فعلی در تصمیم ساخت و هزینهٔ آماده‌سازی اثر داشته باشند.</p><small>کتاب اول، ص. ۴۲–۴۳</small></article><article class="sa-principle-card" data-principle-kind="delivery"><b>۱۰ / زبان معماری مشترک</b><p>چارچوب فضاهای عمومی و مقیاس شهری مشخص باشد، اما چند معمار در زمان‌های متفاوت امکان طراحی ساختمان‌های متمایز داشته باشند.</p><small>کتاب اول، ص. ۴۳</small></article></div>
 <h4>تعادل‌هایی که گزارش در نظر داشت</h4><div class="sa-principle-balance" aria-label="شش تعادل پیشنهادی در هدف اول"><div>منافع عمومی <span>↔</span> سرمایه‌گذاری خصوصی</div><div>فضای باز <span>↔</span> فضای ساخته‌شده</div><div>حرکت پیاده <span>↔</span> تردد وسایل نقلیه</div><div>فعالیت روز <span>↔</span> زندگی شب</div><div>فضاهای بزرگ <span>↔</span> تجربهٔ مقیاس انسانی</div><div>آسایش شهری <span>↔</span> بازده اقتصادی</div></div>
 <p class="sa-note">نکتهٔ مهم در ص. ۴۳: طرح باید ساختار پایدار و مشخصی برای فضاهای عمومی داشته باشد، اما نسبت به تغییر شرایط اقتصادی، سیاست‌ها، پروژه‌ها و طراحان انعطاف‌پذیر بماند. این بخش نتایج محقق‌شده را ارزیابی نمی‌کند.</p></div>
+<div class="sa-far" aria-labelledby="sa-far-title"><p class="sa-label">ضریب سطح زیربنا / FAR</p><h3 id="sa-far-title">تراکم ساختمانی چه معنایی داشت؟</h3><p>ضریب سطح زیربنا (Floor Area Ratio یا FAR) از تقسیم مجموع سطح طبقات بر مساحت زمین به‌دست می‌آید؛ ضریب ۳ الزاماً به معنی ساختمان سه‌طبقه نیست. گزارش این معیار را برای کنترل تراکم پیشنهاد می‌کند، نه تعیین دقیق تعداد طبقه برای هر بنا.</p>
+<div class="sa-far-summary"><div><b>۰٫۹۳</b>میانگین ناخالص کل پهنه<br><small><bdi dir="ltr">۵٬۱۳۰٬۰۰۰ ÷ ۵٬۵۴۰٬۰۰۰</bdi></small></div><div><b>حدود ۲٫۶</b>میانگین خالص زمین قابل ساخت<br><small><bdi dir="ltr">۵٬۱۳۰٬۰۰۰ ÷ ۱٬۹۸۹٬۴۷۵</bdi></small></div></div><p class="sa-note">کتاب اول، ص. ۸۴، پس از کسر فضای باز و راه‌ها. این دو عدد با مخرج‌های متفاوت محاسبه شده‌اند؛ اولی متوسط کل زمین و دومی متوسط زمین قابل ساخت است، نه حداکثر تراکم هر قطعه.</p>
+<h4>یک قطعهٔ فرضی را امتحان کنید</h4>
+<div class="sa-far-calc"><div><label for="sa-far-area">مساحت زمین (متر مربع)</label><input id="sa-far-area" type="text" value="۱۰۰۰" inputmode="numeric" dir="ltr"></div><div><label for="sa-far-ratio">ضریب زیربنا</label><select id="sa-far-ratio"><option value="1">۱</option><option value="2">۲</option><option value="2.6">۲٫۶</option><option value="3" selected>۳</option><option value="4">۴</option><option value="5">۵</option><option value="6">۶</option></select></div></div>
+<div class="sa-far-result" aria-live="polite"><b id="sa-far-value">۳٬۰۰۰ متر مربع</b><span id="sa-far-example">زیربنای حاصل از ضرب مساحت زمین در ضریب؛ این نمونه آموزشی است، نه مجوز یا موقعیت یک قطعهٔ واقعی.</span></div>
+<p class="sa-note">مثلاً در قطعهٔ فرضی ۱٬۰۰۰ متری با ضریب ۳، سه طبقهٔ ۱٬۰۰۰ متری یا شش طبقهٔ ۵۰۰ متری از نظر مجموع زیربنا برابرند؛ در عمل عقب‌نشینی، نور، ارتفاع، دید و ضوابط دیگر انتخاب شکل بنا را محدود می‌کنند (ص. ۸۳–۸۷).</p>
+<details class="sa-method"><summary>حداکثر ضرایب پیشنهادی در جدول ۴ (۹ گروه)</summary><table class="sa-far-table"><thead><tr><th>کاربری</th><th>ضریب پیشنهادی</th></tr></thead><tbody><tr><td>وزارتخانه‌ها</td><td><bdi dir="ltr">۵–۶</bdi></td></tr><tr><td>اداره‌های تجاری</td><td><bdi dir="ltr">۴–۶</bdi></td></tr><tr><td>هتل‌ها</td><td><bdi dir="ltr">۴–۵</bdi></td></tr><tr><td>مسکونی با تراکم بالا</td><td><bdi dir="ltr">۴</bdi></td></tr><tr><td>مسکونی متوسط تا بالا</td><td><bdi dir="ltr">۳</bdi></td></tr><tr><td>مسکونی با تراکم متوسط</td><td><bdi dir="ltr">۲</bdi></td></tr><tr><td>مسکونی کم‌تراکم</td><td><bdi dir="ltr">۰–۲</bdi></td></tr><tr><td>تسهیلات فرهنگی</td><td><bdi dir="ltr">۲–۴</bdi></td></tr><tr><td>تسهیلات عمومی و خدمات شهری</td><td><bdi dir="ltr">۰–۲</bdi></td></tr></tbody></table><p class="sa-note">کتاب اول ص. ۸۵، جدول ۴. این مقادیر بازه یا حداکثر پیشنهادی در گزارش تاریخی‌اند و هیچ ضابطهٔ جاری شهری را بیان نمی‌کنند.</p></details></div>
 </section>
 
 
@@ -904,6 +924,12 @@ root.querySelectorAll('[data-people-view]').forEach(button=>button.addEventListe
  root.querySelectorAll('[data-people-view]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
  root.querySelectorAll('[data-people-panel]').forEach(panel=>panel.hidden=panel.dataset.peoplePanel!==view);
 }));
+
+const farArea=root.querySelector('#sa-far-area'),farRatio=root.querySelector('#sa-far-ratio'),farValue=root.querySelector('#sa-far-value');
+if(farArea&&farRatio&&farValue){
+ const calcFar=()=>{const raw=farArea.value.trim().replace(/[۰-۹]/g,c=>String("۰۱۲۳۴۵۶۷۸۹".indexOf(c))).replace(/[٠-٩]/g,c=>String("٠١٢٣٤٥٦٧٨٩".indexOf(c))).replace(/[٬,\s]/g,"");const area=/^\d+$/.test(raw)?Number(raw):NaN,ratio=Number(farRatio.value);if(!Number.isFinite(area)||area<100||area>100000){farValue.textContent='مساحت معتبر بین ۱۰۰ تا ۱۰۰٬۰۰۰ وارد کنید.';return;}farValue.textContent=(area*ratio).toLocaleString('fa-IR',{maximumFractionDigits:2})+' متر مربع';};
+ farArea.addEventListener('input',calcFar);farRatio.addEventListener('change',calcFar);calcFar();
+}
 const topicIndex=[
 ['طرح و کاربری','sa-explore','طرح جامع نقشه میدان شاه ملت فرهنگ پارک فضای باز کاربری'],
 ['موقعیت عباس‌آباد','sa-geo-title','نقشه جغرافیا تهران تپه ونک تجریش آزادی پل طبیعت سپه شهناز'],
@@ -923,6 +949,7 @@ const topicIndex=[
 ['لولین دیویس','sa-design-history-title','لولین لولین دیویس llewelyn davies ldi دفتر معماری طرح جامع ۱۳۵۵','[data-design-stage=ldi]'],
 ['مدل سه‌بعدی و فضای شهری','sa-model-title','مدل سه بعدی 3d خیابان حیاط برج حجم ساختمان پیاده'],
 ['ده هدف طراحی شهری','sa-principles-title','اصول طراحی اهداف معیار معماری شهرسازی مقیاس انسانی فضای عمومی تعادل انعطاف'],
+['ضریب تراکم ساختمانی FAR','sa-far-title','تراکم ساختمانی فر ضریب سطح زیربنا FAR floor area ratio طبقه ارتفاع محاسبه مساحت قطعه'],
 ['پیش‌بینی سفر و سهم حمل‌ونقل','sa-mobility-title','سفر روزانه ترافیک اتوبوس حمل و نقل ۶۵ درصد ۱۳۷۰','[data-mob-view=trips]'],
 ['مترو و ایستگاه‌ها','sa-mobility-title','مترو خط یک ایستگاه روزولت تخت طاووس قطار فرودگاه','[data-mob-view=metro]'],
 ['معابر و توقفگاه خودرو','sa-mobility-title','پارکینگ پارک خودرو جاده خیابان معبر تردد ۶۱٬۳۳۵ 61335','[data-mob-view=roads]'],
