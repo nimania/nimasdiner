@@ -133,3 +133,8 @@ assert.equal((shah.match(/data-geo="[^"]+"/g)||[]).length,14);
 assert.ok(shah.includes('۹۵۰ متر') && shah.includes('مرز دقیق زمین‌ها هنوز بازسازی نشده'));
 assert.ok(shah.includes('https://www.openstreetmap.org/node/5894949558') && shah.includes('https://asmaneh.com/posts/iswqb/'));
 console.log('Shahestan geographical anchor layer, uncertainty disclosure and links verified.');
+assert.match(shah,/id="sa-data-title"/);
+assert.equal((shah.match(/data-program-view="[0123]"/g)||[]).length,4);
+assert.ok(shah.includes('۵٬۱۳۰٬۰۰۰') && shah.includes('۱٬۸۴۰٬۰۰۰') && shah.includes('۹۰ هزار متر مربع اختلاف'));
+assert.ok(shah.includes('ذکر نشده') && shah.includes('۴۴٫۸٪') && shah.includes('۳۱٫۲٪'));
+console.log('Shahestan master use programme, phase discrepancy and explicit missing value verified.');
