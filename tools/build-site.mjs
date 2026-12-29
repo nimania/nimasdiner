@@ -435,6 +435,11 @@ for(const dir of ["assets","consulting","advisor","app","investment","sarvino","
 // Publicly reachable, unlisted client project brief; kept outside navigation and sitemap.
 fs.cpSync(path.join(root,"diner","roge"),path.join(out,"diner","roge"),{recursive:true});
 fs.cpSync(path.join(root,"diner","casa-de-tapas"),path.join(out,"diner","casa-de-tapas"),{recursive:true});
+fs.cpSync(path.join(root,"diner","casa-de-tapas"),path.join(out,"casa-de-tapas"),{recursive:true});
+{
+ const entry=path.join(out,"casa-de-tapas","index.html");
+ fs.writeFileSync(entry,fs.readFileSync(entry,"utf8").replace("https://nimania.net/diner/casa-de-tapas/","https://nimania.net/casa-de-tapas/"));
+}
 const data=JSON.parse(fs.readFileSync(path.join(root,"content/catalog.json"),"utf8"));
 data.bookPricing=JSON.parse(fs.readFileSync(path.join(root,"content/book-pricing.json"),"utf8"));
 data.bookSamples=JSON.parse(fs.readFileSync(path.join(root,"content/book-samples.json"),"utf8"));
@@ -495,7 +500,7 @@ function finishHTML(dir){
   if(path.relative(out,full).startsWith("sarvino"+path.sep))continue;
   // Client project desks keep their own shell and stay out of site navigation,
   // but still receive the shared Persian numeral localization below.
-  const clientDesk=["mermaid","kerman-csr","kerman"].some(d=>path.relative(out,full).startsWith(d+path.sep))
+  const clientDesk=["mermaid","casa-de-tapas","kerman-csr","kerman"].some(d=>path.relative(out,full).startsWith(d+path.sep))
     || path.relative(out,full).startsWith(path.join("diner","menu","mermaid")+path.sep)
     || path.relative(out,full).startsWith(path.join("diner","roge")+path.sep)
     || path.relative(out,full).startsWith(path.join("diner","casa-de-tapas")+path.sep);
