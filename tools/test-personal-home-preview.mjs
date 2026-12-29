@@ -138,6 +138,9 @@ console.log('Shahestan geographical anchor layer, uncertainty disclosure and lin
 assert.match(shah,/id="sa-data-title"/);
 assert.match(shah,/id="sa-land-title"/);
 assert.match(shah,/id="sa-people-title"/);
+assert.match(shah,/id="sa-sector-title"/);
+assert.equal((shah.match(/data-sector="[0-9]+"/g)||[]).length,5);
+assert.ok(shah.includes("۲٬۴۲۱٬۵۰۰") && shah.includes("۴۷٫۲٪"));
 assert.equal((shah.match(/data-people-view="[a-z]+"/g)||[]).length,2);
 assert.ok(shah.includes("۱۸۹٬۲۲۷") && shah.includes("۱۸۹٬۲۰۰") && shah.includes("۳۵٬۵۰۰"));
 assert.equal((shah.match(/data-land-view="[a-z]+"/g)||[]).length,3);
