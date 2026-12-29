@@ -181,6 +181,8 @@ assert.match(shah,/id="sa-archive-title"/);
 assert.match(shah,/id="sa-services-title"/);
 assert.match(shah,/id="sa-implementation-title"/);
 assert.match(shah,/id="sa-demand-title"/);
+assert.match(shah,/id="sa-faq-title"/);
+assert.match(shah,/هفت پرسش متداول/);
 assert.match(shah,/id="sa-quicknav"/);
 assert.match(shah,/id="sa-topic-directory-list"/);
 assert.match(shah,/id="sa-climate-title"/);
