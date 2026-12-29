@@ -2,7 +2,7 @@
  "date": "2026-12-29",
  "date_jalali": "1405-10-08",
  "unit": "thousand toman",
- "status": "owner-supplied; effective date and management sign-off not recorded",
+ "status": "pending",
  "items": [
   {
    "group": "مدیوم",
@@ -179,5 +179,6 @@
    "price_thousand_toman": 375,
    "azar_1405_printed_price": null
   }
- ]
+ ],
+ "note": "Not in use yet. Proposed items and prices; may change before finalisation."
 }
