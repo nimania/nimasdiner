@@ -87,6 +87,29 @@
 .shah-atlas .sa-data-table thead th{background:#273331;color:#fff}.shah-atlas .sa-data-table td:not(:first-child){font-variant-numeric:tabular-nums}
 .shah-atlas .sa-data-table tbody tr:nth-child(even){background:#f4f2eb}.shah-atlas .sa-data-table tfoot th,.shah-atlas .sa-data-table tfoot td{background:#f7ecd5;font-weight:700}
 @media(max-width:700px){.shah-atlas .sa-data-summary{grid-template-columns:1fr}.shah-atlas .sa-data-stat{padding:12px}.shah-atlas .sa-databox{padding:12px}.shah-atlas .sa-drow{grid-template-columns:1fr auto;gap:3px 8px}.shah-atlas .sa-drow .sa-dbar{grid-column:1/-1;grid-row:2}.shah-atlas .sa-drow strong{grid-column:2;grid-row:1}}
+
+.shah-atlas .sa-district-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:14px;margin:18px 0}
+.shah-atlas .sa-spine{background:#e8e5d9;border:1px solid var(--sa-line);border-radius:5px;padding:14px;min-width:0}
+.shah-atlas .sa-spine-label{text-align:center;font-size:.81rem;color:#526357;font-weight:700;margin:5px}
+.shah-atlas .sa-spine-main{display:grid;grid-template-columns:1fr minmax(0,2fr) 1fr;gap:8px;align-items:center;direction:ltr}
+.shah-atlas .sa-spine-rail,.shah-atlas .sa-spine-side{display:grid;gap:12px;direction:rtl}
+.shah-atlas .sa-spine-rail{position:relative;padding:0 6px}
+.shah-atlas .sa-spine-rail::before{content:"";position:absolute;inset:10px 49% 10px auto;border-left:3px dashed #98a28f}
+.shah-atlas .sa-spine button{position:relative;min-width:0;font-size:.85rem;padding:10px 7px;line-height:1.6;border:1px solid #aeb8a9;background:#fff;text-align:center;z-index:1}
+.shah-atlas .sa-spine button[data-type="park"]{background:#d9e3ce}
+.shah-atlas .sa-spine button[aria-pressed="true"]{background:#243d36;color:#fff;border-color:#243d36;box-shadow:0 0 0 2px #e5b848}
+.shah-atlas .sa-spine button small{display:block;color:inherit;font-weight:400;font-size:.72rem}
+.shah-atlas .sa-spine-side{align-self:center}
+.shah-atlas .sa-spine-side b{text-align:center;color:#526357;font-size:.75rem}
+.shah-atlas .sa-district-detail{border:1px solid var(--sa-line);border-radius:5px;background:#fff;padding:22px;display:flex;flex-direction:column;justify-content:center}
+.shah-atlas .sa-district-detail h3{margin:8px 0;font-size:1.45rem;color:var(--sa-dark)}
+.shah-atlas .sa-district-detail .sa-tags{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.shah-atlas .sa-district-detail .sa-tags span{background:#edf1e8;border-radius:4px;padding:4px 8px;font-size:.79rem}
+.shah-atlas .sa-walk{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid var(--sa-line);padding-top:12px;margin-top:12px}
+.shah-atlas .sa-walk button{flex:1}
+.shah-atlas .sa-walk button:disabled{opacity:.45;cursor:default}
+.shah-atlas .sa-walk-meter{font-size:.82rem;color:#54675c;flex-basis:100%}
+@media(max-width:700px){.shah-atlas .sa-district-grid{grid-template-columns:1fr}.shah-atlas .sa-spine{padding:10px}.shah-atlas .sa-spine-main{grid-template-columns:1fr 1.65fr 1fr;gap:4px}.shah-atlas .sa-spine button{font-size:.72rem;padding:8px 4px}.shah-atlas .sa-district-detail{padding:14px}}
 </style></head>
 <body><main>
 <div class="shah-atlas" id="shahestan">
@@ -201,7 +224,19 @@
 <details class="sa-method"><summary>جدول داده‌ها و محاسبات (متر مربع)</summary><div class="sa-table-frame" role="region" aria-label="جدول زیربنای پیشنهادی در سه مرحله" tabindex="0"><table class="sa-data-table"><thead><tr><th scope="col">کاربری</th><th scope="col">طرح جامع</th><th scope="col">مرحلهٔ اول</th><th scope="col">مرحلهٔ دوم</th><th scope="col">مرحلهٔ سوم</th></tr></thead><tbody><tr><th scope="row">ادارات دولتی</th><td>۱٬۱۵۰٬۰۰۰</td><td>۶۳۰٬۰۰۰</td><td>۳۸۰٬۰۰۰</td><td>۱۴۰٬۰۰۰</td></tr><tr><th scope="row">ادارات تجاری</th><td>۱٬۱۵۰٬۰۰۰</td><td>۶۳۰٬۰۰۰</td><td>۳۷۰٬۰۰۰</td><td>۱۵۰٬۰۰۰</td></tr><tr><th scope="row">خرده‌فروشی</th><td>۲۴۰٬۰۰۰</td><td>۶۰٬۰۰۰</td><td>۶۷٬۰۰۰</td><td>۱۱۳٬۰۰۰</td></tr><tr><th scope="row">بناهای مسکونی</th><td>۱٬۶۰۰٬۰۰۰</td><td>۳۲۰٬۰۰۰</td><td>۵۷۰٬۰۰۰</td><td>۷۱۰٬۰۰۰</td></tr><tr><th scope="row">هتل‌ها</th><td>۲۱۰٬۰۰۰</td><td>۷۰٬۰۰۰</td><td>۱۰۵٬۰۰۰</td><td>۳۵٬۰۰۰</td></tr><tr><th scope="row">مراکز کنفرانس</th><td>۱۰٬۰۰۰</td><td>خط تیره</td><td>۱۰٬۰۰۰</td><td>خط تیره</td></tr><tr><th scope="row">سفارتخانه‌ها و بناهای وابسته</th><td>۶۰٬۰۰۰</td><td>۱۵٬۰۰۰</td><td>۳۰٬۰۰۰</td><td>۱۵٬۰۰۰</td></tr><tr><th scope="row">تسهیلات فرهنگی</th><td>۲۵۰٬۰۰۰</td><td>۵٬۰۰۰</td><td>۵۰٬۰۰۰</td><td>۱۱۰٬۰۰۰</td></tr><tr><th scope="row">تسهیلات عمومی</th><td>۱۱۰٬۰۰۰</td><td>ذکر نشده</td><td>۴۵٬۰۰۰</td><td>۶۰٬۰۰۰</td></tr><tr><th scope="row">خدمات شهری</th><td>۵۰٬۰۰۰</td><td>۵۰٬۰۰۰</td><td>خط تیره</td><td>خط تیره</td></tr><tr><th scope="row">پارکینگ‌های چندطبقه</th><td>۳۰۰٬۰۰۰</td><td>۶۰٬۰۰۰</td><td>خط تیره</td><td>۲۴۰٬۰۰۰</td></tr></tbody><tfoot><tr><th scope="row">جمع ارقام خوانده‌شده</th><td>۵٬۱۳۰٬۰۰۰</td><td>۱٬۸۴۰٬۰۰۰</td><td>۱٬۶۲۷٬۰۰۰</td><td>۱٬۵۷۳٬۰۰۰</td></tr><tr><th scope="row">کل چاپ‌شده در سند</th><td>۵٬۱۳۰٬۰۰۰</td><td>۱٬۹۳۰٬۰۰۰</td><td>۱٬۶۲۷٬۰۰۰</td><td>۱٬۵۷۳٬۰۰۰</td></tr></tfoot></table></div><p class="sa-note">«خط تیره» یعنی سند برای آن مرحله خط تیره چاپ کرده؛ «ذکر نشده» یعنی ردیف در تصویر چاپی نیامده. برای نمودار، هیچ مقدار مفقودی صفر فرض نشده است. منبع: کتاب اول ص. ۵۹، جدول ۳ و ص. ۱۳۹ تا ۱۴۱، تصاویر ۳۶ تا ۳۸. جدول ۳ برای فضای عمومی پارک ورزشی و در پارکینگ چندطبقه ساختمان‌های مستقلِ پارکینگ را لحاظ می‌کند.</p></details>
 </section>
 
-<section><p class="sa-label">۰۵ / تاریخ</p><h2>از تصمیم تا توقف</h2>
+
+<section aria-labelledby="sa-district-title"><p class="sa-label">۰۵ / راهنمای محلات</p><h2 id="sa-district-title">هشت ناحیه، یک مرکز شهری</h2>
+<p>از ورودی جنوبی پارک شهرداری تا میدان مرکزی و فضاهای فرهنگی شمالی، یا به محله‌های کناری بروید. هر ناحیه را انتخاب کنید تا نقش و امکانات پیشنهادی آن را ببینید.</p>
+<div class="sa-district-grid">
+<div class="sa-spine"><p class="sa-spine-label">شمال ↑</p><div class="sa-spine-main"><div class="sa-spine-side"><b>غرب</b><button type="button" data-district="jordan" data-type="civic" aria-pressed="false"><span>۷ · خیابان جردن</span><small>پهنهٔ غربی</small></button><button type="button" data-district="embassies" data-type="civic" aria-pressed="false"><span>۸ · خانه‌های وابسته به سفارتخانه‌ها</span><small>جنوب غربی</small></button></div><div class="sa-spine-rail"><button type="button" data-district="queen" data-type="park" aria-pressed="false"><span>۵ · پارک شهبانو</span><small>فرهنگ و فضای باز</small></button><button type="button" data-district="square" data-type="civic" aria-pressed="false"><span>۴ · میدان شاه و ملت</span><small>مرکز تشریفاتی</small></button><button type="button" data-district="commerce" data-type="civic" aria-pressed="false"><span>۳ · مرکز تجاری و وزارتخانه‌ها</span><small>کار و زندگی</small></button><button type="button" data-district="boulevard" data-type="civic" aria-pressed="false"><span>۲ · بلوار شاهنشاه</span><small>محور پیونددهنده</small></button><button type="button" data-district="municipal" data-type="park" aria-pressed="true"><span>۱ · پارک شهرداری</span><small>ورودی جنوبی</small></button></div><div class="sa-spine-side"><b>شرق</b><button type="button" data-district="national" data-type="park" aria-pressed="false"><span>۶ · پارک ملی شهستان پهلوی</span><small>پهنهٔ شرقی</small></button></div></div><p class="sa-spine-label">جنوب · خیابان عباس‌آباد ↓</p><p class="sa-note">دیاگرام روابط فضاییِ اطلس؛ بدون مقیاس، نه نقشهٔ اصلی یا جای دقیق ساختمان‌ها. شماره‌ها مطابق فهرست ص. ۶۷ هستند.</p></div>
+<div class="sa-district-detail" aria-live="polite">
+<p class="sa-label" id="sa-district-kind">۱ / ورودی جنوبی</p><h3 id="sa-district-name">پارک شهرداری</h3><p id="sa-district-copy">پارک در خیابان عباس‌آباد، به‌عنوان دروازهٔ جنوبی محور مرکزی پیش‌بینی شده بود. مسیر مراسم از اینجا آغاز می‌شد؛ طراحان حفظ درختان، استراحت عابران، بانک‌ها و مراکز خرید اطراف پارک را نیز در نظر گرفته بودند.</p><div class="sa-tags" id="sa-district-tags"><span>فضای باز</span><span>بانک</span><span>خرده‌فروشی</span><span>پیاده‌راه</span></div><p class="sa-note" id="sa-district-ref">کتاب اول، ص. ۶۷–۶۸.</p>
+<div class="sa-walk"><span class="sa-walk-meter" id="sa-walk-meter">گام ۱ از ۵ · گردش جنوب به شمال</span><button type="button" id="sa-walk-prev" disabled>گام پیشین</button><button type="button" id="sa-walk-next">گام بعدی ←</button></div></div>
+</div>
+<details class="sa-method"><summary>چگونه نواحی را خواندیم؟</summary><p>فهرست هشت‌گانه مستقیماً از ص. ۶۷ کتاب اول و توضیح هر ناحیه از ص. ۶۷ تا ۷۸ استخراج شده است. نمودار به‌جای بازتولید پلان تاریخی، فقط ترتیب محور اصلی و همسایگی شرق و غرب را توضیح می‌دهد. نام‌های تاریخی، نام‌های طرح پیشنهادی هستند؛ وجود هیچ‌یک به شکل طراحی‌شده در تهران امروز مفروض نیست.</p></details>
+</section>
+
+<section><p class="sa-label">۰۶ / تاریخ</p><h2>از تصمیم تا توقف</h2>
 <ul class="sa-timeline">
 <li><b>دههٔ ۱۳۴۰ خورشیدی</b> بحث گسترش و توزیع مرکزیت شهری در طرح جامع تهران، زمینهٔ ایجاد یک مرکز جدید را فراهم کرد.</li>
 <li><b>۱۳۵۳ تا ۱۳۵۵</b> لولین دیویس اینترنشنال طرح توسعهٔ عباس‌آباد را تدوین کرد. در آذر ۱۳۵۵ کتاب اول گزارش جامع منتشر شد.</li>
@@ -209,7 +244,7 @@
 <li><b>تهران امروز</b> عباس‌آباد همچنان کاربری‌های عمومی، فرهنگی، گردشگری و اداری دارد. نسبت دقیق هر پروژهٔ کنونی با طرح قدیم باید جداگانه مستند شود.</li>
 </ul>
 </section>
-<section><p class="sa-label">۰۶ / خواندن سند</p><h2>چهار مسئله در کتاب اول</h2>
+<section><p class="sa-label">۰۷ / خواندن سند</p><h2>چهار مسئله در کتاب اول</h2>
 <div class="sa-cards">
 <article class="sa-card"><h3>تهران و نیاز به مرکز تازه</h3><p>تحلیل وضع شهر، توزیع فعالیت و محدودیت‌های مرکز موجود. ص. ۱۷ تا ۴۶.</p></article>
 <article class="sa-card"><h3>طرح جامع و کاربری‌ها</h3><p>رگهٔ مرکزی، محلات، فرهنگ، فضای باز، تراکم و برنامهٔ ساختمان‌ها. ص. ۴۷ تا ۹۰.</p></article>
@@ -217,9 +252,9 @@
 <article class="sa-card"><h3>اجرا و مرحله‌بندی</h3><p>مراحل زمانی و تقسیم کار میان بخش دولتی و خصوصی. ص. ۱۳۱ تا پایان متن اصلی.</p></article>
 </div>
 </section>
-<section id="sa-sources"><p class="sa-label">۰۷ / منابع و روش</p><h2>از کجا می‌دانیم؟</h2>
+<section id="sa-sources"><p class="sa-label">۰۸ / منابع و روش</p><h2>از کجا می‌دانیم؟</h2>
 <ol class="sa-sources">
-<li>لولین دیویس اینترنشنال، <em>شهستان پهلوی: یک مرکز جدید شهری برای تهران، کتاب اول؛ طرح جامع</em>، تهیه‌شده برای شرکت سهامی نوسازی شهستان پهلوی، آذر ۲۵۳۵ شاهنشاهی (۱۳۵۵ خورشیدی / ۱۹۷۶). ص. ۱۲ (۵۵۴ هکتار)، تصویر ۱ (برگ دیجیتال ۲۰، موقعیت منطقه)، ص. ۵۹، جدول ۳ (برنامهٔ زیربنا)، ص. ۶۱ و ۶۳ (کاربری و فضاهای باز)، ص. ۹۳ و ۱۰۵ (حمل‌ونقل و خیابان)، ص. ۱۳۷ و ۱۳۹ تا ۱۴۱ (مراحل اجرا). شماره‌ها شمارهٔ چاپی کتاب‌اند؛ PDF اسکن‌شده ۱۵۸ برگ دیجیتال دارد.</li>
+<li>لولین دیویس اینترنشنال، <em>شهستان پهلوی: یک مرکز جدید شهری برای تهران، کتاب اول؛ طرح جامع</em>، تهیه‌شده برای شرکت سهامی نوسازی شهستان پهلوی، آذر ۲۵۳۵ شاهنشاهی (۱۳۵۵ خورشیدی / ۱۹۷۶). ص. ۱۲ (۵۵۴ هکتار)، تصویر ۱ (برگ دیجیتال ۲۰، موقعیت منطقه)، ص. ۵۹، جدول ۳ (برنامهٔ زیربنا)، ص. ۶۱ و ۶۳ (کاربری و فضاهای باز)، ص. ۶۷ تا ۷۸ (هشت ناحیه و شرح آنها)، ص. ۹۳ و ۱۰۵ (حمل‌ونقل و خیابان)، ص. ۱۳۷ و ۱۳۹ تا ۱۴۱ (مراحل اجرا). شماره‌ها شمارهٔ چاپی کتاب‌اند؛ PDF اسکن‌شده ۱۵۸ برگ دیجیتال دارد.</li>
 <li><a href="https://www.ldavies.com/projects/shahestan-pahlavi-iran/" target="_blank" rel="noopener">معرفی پروژه توسط دفتر طراح، Llewelyn Davies</a>؛ ساختار محور مرکزی و ترکیب فعالیت‌ها.</li>
 <li><a href="https://s3.amazonaws.com/media.archnet.org/system/publications/contents/2613/original/DPC0056.pdf?1384766662=" target="_blank" rel="noopener">گزارش طراحان: Shahestan Pahlavi: Steps Toward a New Iranian Centre</a>؛ محدوده و پیوند طراحی با اجرا.</li>
 <li><a href="https://discovery.ucl.ac.uk/id/eprint/10208016/1/Abbas-Abad%20paper%20SPACEPOL.pdf" target="_blank" rel="noopener">پژوهش بازخوانی تحولات عباس‌آباد</a>؛ زمینهٔ تاریخی و تغییرات پس از انقلاب.</li>
@@ -290,6 +325,28 @@ function showData(i){
  root.querySelector('#sa-dnote').textContent=dnotes[i];
 }
 root.querySelectorAll('[data-program-view]').forEach(b=>b.addEventListener('click',()=>showData(+b.dataset.programView)));
+
+
+const districts=[["municipal", "پارک شهرداری", "۱", "ورودی جنوبی", "park", "پارک در خیابان عباس‌آباد، به‌عنوان دروازهٔ جنوبی محور مرکزی پیش‌بینی شده بود. مسیر مراسم از اینجا آغاز می‌شد؛ طراحان حفظ درختان، استراحت عابران، بانک‌ها و مراکز خرید اطراف پارک را نیز در نظر گرفته بودند.", "فضای باز|بانک|خرده‌فروشی|پیاده‌راه", "کتاب اول، ص. ۶۷–۶۸."], ["boulevard", "بلوار شاهنشاه", "۲", "محور پیونددهنده", "civic", "در امتداد بلوار، باغ‌های رسمی و پیاده‌روها در کنار وزارتخانه‌ها و مرکز بانکی پیش‌بینی می‌شدند. طراحان به دسترسی میان محل کار، بانک، خرید و مسکن در واحدهای مجاور توجه داشتند.", "وزارتخانه|بانک|باغ رسمی|پیاده‌روی", "کتاب اول، ص. ۶۸–۶۹."], ["commerce", "مرکز تجاری و وزارتخانه‌ها", "۳", "کار و زندگی", "civic", "ناحیهٔ مختلطی شامل ادارات، گالری خرید سرپوشیده، هتل، مرکز تجارت جهانی و واحدهای مسکونی طراحی شده بود. طرح می‌کوشید مرکز شهر پس از ساعات اداری نیز مورد استفاده باشد.", "خرید|ادارات|هتل|مسکن", "کتاب اول، ص. ۶۹–۷۱."], ["square", "میدان شاه و ملت", "۴", "مرکز تشریفاتی", "civic", "میدان به‌عنوان کانون سیاسی، اجتماعی، فرهنگی، تشریفاتی و تجاری طرح تعریف می‌شد. حرکت عابران در بخش‌های شرقی و غربی، در کنار بناهایی مانند کتابخانه، موزهٔ فرش و فضاهای عمومی پیش‌بینی شده بود.", "میدان عمومی|موزه|کتابخانه|تشریفات", "کتاب اول، ص. ۷۱–۷۲."], ["queen", "پارک شهبانو", "۵", "فرهنگ و فضای باز", "park", "در بخش شمالی رگهٔ مرکزی، مرکز ملی فرهنگی میان فضاهای باز و مسیرهای پیاده پیش‌بینی شده بود. بناهای نسبتاً کوتاه، باغ‌ها، چشم‌اندازها و فضای تئاتر روباز به جای تمرکز صرف بر ساخت‌وساز، برای این بخش مطرح بودند.", "فرهنگ|باغ|تئاتر روباز|چشم‌انداز", "کتاب اول، ص. ۷۴."], ["national", "پارک ملی شهستان پهلوی", "۶", "پهنهٔ شرقی", "park", "در بخش شرقی طرح، فضای سبز وسیع و امکانات تفریحی شامل فضای بازی، مسیر پیاده و پیشنهادهایی چون استخر و سوارکاری دیده می‌شود. در اطراف پارک، محلات مسکونی شرقی با توجه به شیب زمین طراحی شده بودند.", "پارک ملی|تفریح|مسکن|مدرسه", "کتاب اول، ص. ۷۶."], ["jordan", "خیابان جردن", "۷", "پهنهٔ غربی", "civic", "در غرب، مجموعه‌ای از محلات مسکونی و مرکزهای مختلط با مدرسه‌ها و دسترسی پیاده پیش‌بینی شده بود. گزارش به استفاده از منظره و درهٔ طبیعی و ایجاد فضای باز میان بخش‌های مسکونی اشاره می‌کند.", "مسکن|مدرسه|خرید|دره", "کتاب اول، ص. ۷۸."], ["embassies", "خانه‌های وابسته به سفارتخانه‌ها", "۸", "جنوب غربی", "civic", "قطعاتی برای خانه‌های مسکونی وابسته به سفارتخانه‌های خارجی در نظر گرفته شده بود. گزارش از ضوابط سطح ساخت، فضای باز، ارتفاع، عقب‌نشینی و دسترسی کنترل‌شده برای این ناحیه سخن می‌گوید.", "مسکن دیپلماتیک|باغ|ورودی کنترل‌شده", "کتاب اول، ص. ۷۸."]];
+const walk=['municipal','boulevard','commerce','square','queen'];
+const dn=new Intl.NumberFormat('fa-IR');
+let walkAt=0;
+function selectDistrict(k){
+ const row=districts.find(r=>r[0]===k);if(!row)return;
+ root.querySelectorAll('[data-district]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.district===k)));
+ root.querySelector('#sa-district-kind').textContent=row[2]+' / '+row[3];
+ root.querySelector('#sa-district-name').textContent=row[1];root.querySelector('#sa-district-copy').textContent=row[5];
+ root.querySelector('#sa-district-ref').textContent=row[7];
+ const tags=root.querySelector('#sa-district-tags');tags.replaceChildren();
+ for(const tag of row[6].split('|')){const el=document.createElement('span');el.textContent=tag;tags.append(el)}
+ const i=walk.indexOf(k);walkAt=i;
+ root.querySelector('#sa-walk-meter').textContent=i<0?'ناحیهٔ کناری · بازگشت به مسیر اصلی':'گام '+dn.format(i+1)+' از ۵ · گردش جنوب به شمال';
+ root.querySelector('#sa-walk-prev').disabled=i<=0;root.querySelector('#sa-walk-next').disabled=i===walk.length-1;
+ root.querySelector('#sa-walk-next').textContent=i<0?'شروع گردش ←':'گام بعدی ←';
+}
+root.querySelectorAll('[data-district]').forEach(b=>b.addEventListener('click',()=>selectDistrict(b.dataset.district)));
+root.querySelector('#sa-walk-prev').addEventListener('click',()=>selectDistrict(walk[Math.max(0,walkAt-1)]));
+root.querySelector('#sa-walk-next').addEventListener('click',()=>selectDistrict(walk[Math.min(walk.length-1,walkAt+1)]));
 
 })();
 </script></body></html>
