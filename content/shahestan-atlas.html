@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<style>
+.shah-atlas {--sa-dark:#202a2d;--sa-paper:#f8f6f1;--sa-gold:#e5b848;--sa-ink:#222725;--sa-line:#dbd6ca;--sa-green:#52775e;--sa-blue:#527a82; color:var(--sa-ink)}
+.shah-atlas *{box-sizing:border-box}
+.shah-atlas .sa-mast{background:var(--sa-dark);color:#fff;border-radius:4px;padding:clamp(22px,5vw,56px);margin:14px 0 30px;position:relative;overflow:hidden}
+.shah-atlas .sa-mast::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.1;background:repeating-linear-gradient(45deg,transparent 0 30px,#e5b848 31px 32px,transparent 33px 62px)}
+.shah-atlas .sa-mast>*{position:relative;z-index:1}
+.shah-atlas .sa-kicker{font-size:.83rem;color:var(--sa-gold);font-weight:750;letter-spacing:.03em}
+.shah-atlas h1{font-size:clamp(34px,6vw,65px)!important;line-height:1.55!important;color:inherit;margin:7px 0 10px}
+.shah-atlas .sa-mast p{max-width:760px;color:#e0e0d9}
+.shah-atlas .sa-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:27px}
+.shah-atlas .sa-stat{border-top:1px solid #6b7778;padding-top:10px}
+.shah-atlas .sa-stat b{display:block;color:var(--sa-gold);font-size:clamp(20px,4vw,36px);line-height:1.3}
+.shah-atlas .sa-stat small{color:#d9dbd8}
+.page .shah-atlas section{display:block;margin:28px 0 44px;padding-top:24px;border-top:1px solid var(--sa-line)}
+.page .shah-atlas h2{font-size:clamp(23px,3vw,34px);margin-bottom:8px}
+.shah-atlas .sa-label{font-size:.82rem;font-weight:700;color:#705337}
+.shah-atlas .sa-note{color:#605e55;font-size:.88rem;line-height:1.8}
+.shah-atlas .sa-pills{display:flex;flex-wrap:wrap;gap:8px;margin:17px 0}
+.shah-atlas button{min-height:44px;font:inherit;font-weight:650;cursor:pointer;background:#fff;color:var(--sa-ink);padding:9px 14px;border:1px solid #aaa99e;border-radius:5px}
+.shah-atlas button[aria-pressed="true"],.shah-atlas button[aria-selected="true"]{background:var(--sa-dark);border-color:var(--sa-dark);color:#fff}
+.shah-atlas button:focus-visible,.shah-atlas a:focus-visible{outline:3px solid #ce8b24;outline-offset:3px}
+.shah-atlas .sa-grid{display:grid;grid-template-columns:1.18fr .82fr;gap:15px;align-items:stretch}
+.shah-atlas .sa-mapbox,.shah-atlas .sa-detail,.shah-atlas .sa-phase,.shah-atlas .sa-card{border:1px solid var(--sa-line);border-radius:5px;background:#fff;padding:18px}
+.shah-atlas .sa-mapbox{padding:9px;min-width:0;background:#ebe6da}
+.shah-atlas .sa-mapbox svg{width:100%;height:auto;max-height:650px;display:block}
+.shah-atlas .sa-mapbox svg text{font:600 19px Estedad,Tahoma,sans-serif;fill:#253030;pointer-events:none}
+.shah-atlas .sa-mapbox svg .sa-node{cursor:pointer;outline:none}
+.shah-atlas .sa-mapbox svg .sa-node:focus-visible rect,.shah-atlas .sa-mapbox svg .sa-node[aria-pressed="true"] rect{stroke:#d8972c;stroke-width:4}
+.shah-atlas .sa-mapbox svg .sa-node[aria-pressed="false"]{opacity:.86}
+.shah-atlas .sa-mapbox svg .sa-node[aria-hidden="true"]{opacity:.15;pointer-events:none}
+.shah-atlas .sa-mapbox .sa-caption{font-size:.8rem;margin:5px 8px;color:#4f534e}
+.shah-atlas .sa-detail{display:flex;flex-direction:column;justify-content:center;min-height:290px}
+.shah-atlas .sa-detail h3{font-size:1.45rem;line-height:1.6;margin:8px 0}
+.shah-atlas .sa-detail p{margin:5px 0 12px}
+.shah-atlas .sa-detail .sa-source{font-size:.82rem;border-top:1px solid var(--sa-line);padding-top:12px;color:#5a625b}
+.shah-atlas .sa-mapbox iframe{display:block;width:100%;min-height:410px;border:0;border-radius:3px;background:#deded2}
+.shah-atlas [hidden]{display:none!important}
+.shah-atlas .sa-modern-link{display:inline-block;text-decoration:underline;margin-top:8px;color:#8a3435}
+.shah-atlas .sa-phases{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.shah-atlas .sa-phase{font:inherit;text-align:right;padding:16px;border:1px solid var(--sa-line);color:#222;background:#fff}
+.shah-atlas .sa-phase b{display:block;font-size:1.3rem}.shah-atlas .sa-phase small{display:block}
+.shah-atlas .sa-bar{height:12px;background:#dedbd1;margin:13px 0;border-radius:2px;overflow:hidden;direction:rtl}
+.shah-atlas .sa-bar span{display:block;background:var(--sa-green);height:100%}
+.shah-atlas .sa-phase[aria-pressed="true"] .sa-bar span{background:var(--sa-gold)}
+.shah-atlas .sa-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:15px 0}
+.shah-atlas .sa-card h3{font-size:1.06rem;margin:0 0 4px}
+.shah-atlas .sa-card p{font-size:.93rem}
+.shah-atlas .sa-timeline{border-inline-start:2px solid #b0bba9;padding-inline-start:20px;margin-top:15px}
+.shah-atlas .sa-timeline li{margin:15px 0;list-style:none}
+.shah-atlas .sa-timeline b{color:#435c52;display:block}
+.shah-atlas .sa-sources{list-style:decimal;padding-inline-start:25px;line-height:1.95}
+.shah-atlas .sa-sources li{margin:10px 0}
+.shah-atlas .sa-sources a{text-decoration:underline;text-underline-offset:3px;color:#903536}
+@media(max-width:700px){.shah-atlas .sa-grid,.shah-atlas .sa-cards,.shah-atlas .sa-phases{grid-template-columns:1fr}.shah-atlas .sa-detail{min-height:0}.shah-atlas .sa-mast{padding:20px 16px}.shah-atlas .sa-stat b{font-size:22px}.shah-atlas .sa-stat small{font-size:.72rem}.shah-atlas .sa-mapbox iframe{min-height:350px}.shah-atlas .sa-pills{gap:5px}.shah-atlas button{padding:8px 10px;font-size:.82rem}}
+</style></head>
+<body><main>
+<div class="shah-atlas" id="shahestan">
+<a class="more" href="/atlas/">اطلس‌ها ←</a>
+<div class="sa-mast">
+<p class="sa-kicker">ایرانِ ساخته‌نشده / پروندهٔ ۰۱ / شهرسازی</p>
+<h1>تهرانی که ساخته نشد</h1>
+<p>در میانهٔ تهران، روی تپه‌های عباس‌آباد، قرار بود یک مرکز تازهٔ شهری شکل بگیرد: شهستان پهلوی. این اطلس بر مبنای گزارش طرح جامع سال ۱۳۵۵، منطق پروژه، کاربری‌های پیشنهادی و برنامهٔ اجرا را از وضعیت کنونی شهر جداگانه بررسی می‌کند.</p>
+<div class="sa-stats"><div class="sa-stat"><b>۵۵۴</b><small>هکتار زمین در دستور کار طرح</small></div><div class="sa-stat"><b>۱۳۵۵</b><small>سال انتشار گزارش جامع</small></div><div class="sa-stat"><b>۳</b><small>مرحلهٔ پیشنهادی توسعه</small></div></div>
+</div>
+<section aria-labelledby="sa-explore"><p class="sa-label">۰۱ / فضای شهری</p><h2 id="sa-explore">طرح چه شکل و منطقی داشت؟</h2>
+<p>یکی از نقاط یا موضوع‌های نمودار را انتخاب کنید. این نمودار، بازنمایی مفهومی روابط کاربری‌های مستند است؛ مرز قطعات، مقیاس و جهت جغرافیایی آن نقشه‌برداری دقیق نیست.</p>
+<div class="sa-pills" role="group" aria-label="انتخاب نمای اطلس">
+<button aria-pressed="true" data-view="plan">طرح ۱۳۵۵</button><button aria-pressed="false" data-view="today">تهران امروز</button>
+</div>
+<div class="sa-pills" id="sa-layer" role="group" aria-label="لایه‌های موضوعی">
+<button aria-pressed="true" data-layer="all">همهٔ کاربری‌ها</button><button aria-pressed="false" data-layer="urban">اداری، بازرگانی و مسکونی</button><button aria-pressed="false" data-layer="public">فرهنگ و فضای باز</button><button aria-pressed="false" data-layer="transit">حمل‌ونقل</button>
+</div>
+<div class="sa-grid">
+<div class="sa-mapbox" id="sa-plan">
+<svg viewBox="0 0 520 580" role="group" aria-label="نمودار غیرمقیاس روابط کاربری‌ها در طرح شهستان">
+<defs><pattern id="sa-grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#cbc5b6" stroke-width="1"/></pattern></defs>
+<rect width="520" height="580" rx="8" fill="url(#sa-grid)"/>
+<rect x="18" y="12" width="484" height="554" rx="12" fill="#efeade" stroke="#b6ae9c"/>
+<text x="260" y="42" text-anchor="middle" style="font-size:16px">نمودار مفهومی، بدون مقیاس</text>
+<g fill="none" stroke="#b8b0a1" stroke-width="5"><path d="M260 62V522"/><path d="M62 192H458M62 370H458"/></g>
+<g class="sa-node" tabindex="0" role="button" aria-label="فرهنگ" aria-pressed="false" data-map="culture" data-cat="public"><rect x="190" y="65" width="140" height="79" rx="9" fill="#84b4b1" stroke="#527778" stroke-width="2"/><text x="260" y="110" text-anchor="middle">فرهنگ</text></g>
+<g class="sa-node" tabindex="0" role="button" aria-label="فضای باز" aria-pressed="false" data-map="green" data-cat="public"><rect x="350" y="65" width="130" height="265" rx="50" fill="#b7c9a1" stroke="#6c8d60" stroke-width="2"/><text x="415" y="191" text-anchor="middle">فضای باز</text></g>
+<g class="sa-node" tabindex="0" role="button" aria-label="مسکن" aria-pressed="false" data-map="housing" data-cat="urban"><rect x="40" y="215" width="130" height="188" rx="10" fill="#d9b7ad" stroke="#a5776a" stroke-width="2"/><text x="105" y="315" text-anchor="middle">مسکن</text></g>
+<g class="sa-node" tabindex="0" role="button" aria-label="میدان شهری" aria-pressed="true" data-map="square" data-cat="public"><rect x="184" y="160" width="152" height="82" rx="10" fill="#e4bd70" stroke="#ad863a" stroke-width="2"/><text x="260" y="208" text-anchor="middle">میدان شهری</text></g>
+<g class="sa-node" tabindex="0" role="button" aria-label="ادارات" aria-pressed="false" data-map="gov" data-cat="urban"><rect x="184" y="258" width="152" height="82" rx="9" fill="#9ea8ce" stroke="#62729d" stroke-width="2"/><text x="260" y="305" text-anchor="middle">ادارات</text></g>
+<g class="sa-node" tabindex="0" role="button" aria-label="تجارت" aria-pressed="false" data-map="commerce" data-cat="urban"><rect x="184" y="356" width="152" height="82" rx="9" fill="#dbb08a" stroke="#a77751" stroke-width="2"/><text x="260" y="402" text-anchor="middle">تجارت</text></g>
+<g class="sa-node" tabindex="0" role="button" aria-label="حمل‌ونقل" aria-pressed="false" data-map="transit" data-cat="transit"><rect x="184" y="454" width="152" height="82" rx="9" fill="#abc1c6" stroke="#537b85" stroke-width="2"/><text x="260" y="500" text-anchor="middle">حمل‌ونقل</text></g>
+<text x="260" y="555" text-anchor="middle" style="font-size:13px">رگهٔ مرکزی، پیوند کاربری‌ها</text>
+</svg>
+<p class="sa-caption">رسم اختصاصی نیمانیا بر پایهٔ مفهوم رگهٔ مرکزی و کاربری‌های گزارش؛ نه تصویر نقشهٔ اصلی.</p>
+</div>
+<div class="sa-mapbox" id="sa-today" hidden>
+<iframe id="sa-osm" title="نقشهٔ کنونی محدودهٔ عمومی عباس‌آباد تهران" loading="lazy" referrerpolicy="no-referrer" data-src="https://www.openstreetmap.org/export/embed.html?bbox=51.397%2C35.724%2C51.453%2C35.771&amp;layer=mapnik&amp;marker=35.75442%2C51.4205"></iframe>
+<p class="sa-caption">نشانه: پل طبیعت؛ نه مرکز هندسی یا مرز شهستان تاریخی. © OpenStreetMap contributors</p>
+<a class="sa-modern-link" href="https://www.openstreetmap.org/?mlat=35.75442&amp;mlon=51.4205#map=14/35.745/51.425" target="_blank" rel="noopener">باز کردن نقشهٔ امروز ←</a>
+</div>
+<div class="sa-detail" aria-live="polite">
+<span class="sa-label" id="sa-kind">طرح مستند · فضای عمومی</span><h3 id="sa-title">میدان شاه و ملت</h3>
+<p id="sa-copy">میدان بزرگ تشریفاتی در پیوند با ساختمان‌های مهم و محور مرکزی پیش‌بینی شده بود. طراحان بر جدایی حرکت خودرو از عابران پیاده در این بخش تأکید داشتند.</p>
+<p class="sa-source" id="sa-ref">کتاب اول، ص. ۶۳، تصویر ۱۲ و متن همراه آن.</p>
+</div>
+</div>
+<noscript><p class="sa-note">برای انتخاب موضوع‌ها جاوااسکریپت لازم است. اطلاعات اصلی در بخش‌های زیر خواندنی است.</p></noscript>
+</section>
+<section aria-labelledby="sa-phase-title"><p class="sa-label">۰۲ / اجرای پیشنهادی</p><h2 id="sa-phase-title">اگر برنامه طبق سند پیش می‌رفت</h2>
+<p>این اعداد زیربنای برنامه‌ریزی‌شده‌اند، نه میزان واقعی ساخت. هر مرحله را انتخاب کنید.</p>
+<div class="sa-phases" role="group" aria-label="انتخاب مرحله">
+<button class="sa-phase" data-phase="0" aria-pressed="true"><span>مرحلهٔ اول</span><b>۱٬۹۳۰٬۰۰۰</b><small>متر مربع · رقم کل چاپ‌شده</small><div class="sa-bar" aria-hidden="true"><span style="width:100%"></span></div><small>۱۹۷۶ تا ۱۹۸۰</small></button>
+<button class="sa-phase" data-phase="1" aria-pressed="false"><span>مرحلهٔ دوم</span><b>۱٬۶۲۷٬۰۰۰</b><small>متر مربع</small><div class="sa-bar" aria-hidden="true"><span style="width:84.3%"></span></div><small>۱۹۸۱ تا ۱۹۸۵</small></button>
+<button class="sa-phase" data-phase="2" aria-pressed="false"><span>مرحلهٔ سوم</span><b>۱٬۵۷۳٬۰۰۰</b><small>متر مربع</small><div class="sa-bar" aria-hidden="true"><span style="width:81.5%"></span></div><small>از ۱۹۸۶ به بعد*</small></button>
+</div>
+<div class="sa-card" aria-live="polite"><h3 id="sa-phase-head">مرحلهٔ اول؛ آغاز شبکه و رگهٔ مرکزی</h3><p id="sa-phase-copy">شروع و تکمیل بخش‌هایی از شریان‌های اصلی، میدان و محور شهری، همراه با ادارات، تجارت و مسکن، در برنامه قرار داشت.</p><p class="sa-note" id="sa-phase-ref">ص. ۱۳۷ و ۱۳۹، تصویر ۳۶. رقم کل چاپ‌شده برای مرحلهٔ اول با جمع برخی ردیف‌های خوانده‌شده تطبیق قطعی نشده است؛ از ارائهٔ سهم تفصیلی خودداری کرده‌ایم.</p></div>
+<p class="sa-note">* در متن ص. ۱۳۷ آغاز مرحلهٔ سوم ۱۹۸۶ آمده است؛ عنوان تصویر ۳۸ و متن حاشیهٔ ص. ۱۴۱ در سال شاهنشاهی اختلاف دارند. تاریخ مرحلهٔ سوم فعلاً بر اساس متن ص. ۱۳۷ ارائه شده است.</p>
+</section>
+<section><p class="sa-label">۰۳ / تاریخ</p><h2>از تصمیم تا توقف</h2>
+<ul class="sa-timeline">
+<li><b>دههٔ ۱۳۴۰ خورشیدی</b> بحث گسترش و توزیع مرکزیت شهری در طرح جامع تهران، زمینهٔ ایجاد یک مرکز جدید را فراهم کرد.</li>
+<li><b>۱۳۵۳ تا ۱۳۵۵</b> لولین دیویس اینترنشنال طرح توسعهٔ عباس‌آباد را تدوین کرد. در آذر ۱۳۵۵ کتاب اول گزارش جامع منتشر شد.</li>
+<li><b>۱۳۵۷ / ۱۹۷۹</b> با انقلاب، طرح جامع اولیه به شکل برنامه‌ریزی‌شده به تحقق نرسید. این گزاره به معنی عدم انجام هر نوع عملیات اولیه نیست.</li>
+<li><b>تهران امروز</b> عباس‌آباد همچنان کاربری‌های عمومی، فرهنگی، گردشگری و اداری دارد. نسبت دقیق هر پروژهٔ کنونی با طرح قدیم باید جداگانه مستند شود.</li>
+</ul>
+</section>
+<section><p class="sa-label">۰۴ / خواندن سند</p><h2>چهار مسئله در کتاب اول</h2>
+<div class="sa-cards">
+<article class="sa-card"><h3>تهران و نیاز به مرکز تازه</h3><p>تحلیل وضع شهر، توزیع فعالیت و محدودیت‌های مرکز موجود. ص. ۱۷ تا ۴۶.</p></article>
+<article class="sa-card"><h3>طرح جامع و کاربری‌ها</h3><p>رگهٔ مرکزی، محلات، فرهنگ، فضای باز، تراکم و برنامهٔ ساختمان‌ها. ص. ۴۷ تا ۹۰.</p></article>
+<article class="sa-card"><h3>زیرساخت شهری</h3><p>شبکهٔ حرکت، ارتباط مترو، اتوبوس، خودرو و عابران و خدمات شهر. ص. ۹۱ تا ۱۳۰.</p></article>
+<article class="sa-card"><h3>اجرا و مرحله‌بندی</h3><p>مراحل زمانی و تقسیم کار میان بخش دولتی و خصوصی. ص. ۱۳۱ تا پایان متن اصلی.</p></article>
+</div>
+</section>
+<section id="sa-sources"><p class="sa-label">۰۵ / منابع و روش</p><h2>از کجا می‌دانیم؟</h2>
+<ol class="sa-sources">
+<li>لولین دیویس اینترنشنال، <em>شهستان پهلوی: یک مرکز جدید شهری برای تهران، کتاب اول؛ طرح جامع</em>، تهیه‌شده برای شرکت سهامی نوسازی شهستان پهلوی، آذر ۲۵۳۵ شاهنشاهی (۱۳۵۵ خورشیدی / ۱۹۷۶). ص. ۱۲ (۵۵۴ هکتار)، ص. ۶۱ و ۶۳ (کاربری و فضاهای باز)، ص. ۹۳ و ۱۰۵ (حمل‌ونقل و خیابان)، ص. ۱۳۷ و ۱۳۹ تا ۱۴۱ (مراحل اجرا). شماره‌ها شمارهٔ چاپی کتاب‌اند؛ PDF اسکن‌شده ۱۵۸ برگ دیجیتال دارد.</li>
+<li><a href="https://www.ldavies.com/projects/shahestan-pahlavi-iran/" target="_blank" rel="noopener">معرفی پروژه توسط دفتر طراح، Llewelyn Davies</a>؛ ساختار محور مرکزی و ترکیب فعالیت‌ها.</li>
+<li><a href="https://s3.amazonaws.com/media.archnet.org/system/publications/contents/2613/original/DPC0056.pdf?1384766662=" target="_blank" rel="noopener">گزارش طراحان: Shahestan Pahlavi: Steps Toward a New Iranian Centre</a>؛ محدوده و پیوند طراحی با اجرا.</li>
+<li><a href="https://discovery.ucl.ac.uk/id/eprint/10208016/1/Abbas-Abad%20paper%20SPACEPOL.pdf" target="_blank" rel="noopener">پژوهش بازخوانی تحولات عباس‌آباد</a>؛ زمینهٔ تاریخی و تغییرات پس از انقلاب.</li>
+<li><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>؛ نقشهٔ کنونی. موقعیت پل طبیعت نشانهٔ راهنما است، نه انطباق طرح تاریخی.</li>
+</ol>
+<p class="sa-note">این نسخه نخست است: اسکن اصلی به‌دلیل روشن نبودن وضعیت مجوز بازنشر ارائه نشده، شکل‌ها اصل طراحی گرافیکی این اطلس‌اند و تطبیق هندسی با نقشهٔ امروز هنوز انجام نشده است. طراحی سه‌بعدی و کتاب دوم پس از دسترسی به اسناد بیشتر و احراز حقوق تصاویر تکمیل خواهند شد.</p>
+</section>
+</div></main>
+<script>
+(()=>{
+const root=document.querySelector('#shahestan');if(!root)return;
+const info={
+square:['طرح مستند · فضای عمومی','میدان شاه و ملت','میدان بزرگ تشریفاتی در پیوند با ساختمان‌های مهم و محور مرکزی پیش‌بینی شده بود. طراحان بر جدایی حرکت خودرو از عابران پیاده در این بخش تأکید داشتند.','کتاب اول، ص. ۶۳، تصویر ۱۲ و متن همراه آن.'],
+culture:['طرح مستند · فرهنگ','تسهیلات فرهنگی','فرهنگ جزئی از یک مجموعهٔ کاربری مختلط بود؛ در نقشهٔ طرح جامع، بخش‌های فرهنگی در رگهٔ مرکزی مشخص شده‌اند.','کتاب اول، ص. ۶۱، تصویر ۱۱؛ معرفی رسمی دفتر طراح.'],
+green:['طرح مستند · فضای باز','پارک‌ها، باغ‌ها و پیاده‌راه‌ها','طرح فضاهای باز، پارک‌های بزرگ را در کنار حیاط‌ها، باغ‌ها و شبکهٔ پیاده‌راه پیش‌بینی می‌کرد.','کتاب اول، ص. ۶۳، تصویر ۱۲.'],
+housing:['طرح مستند · مسکن','محلات مسکونی','گروه‌های مسکونی با تراکم‌های مختلف، از جمله محله‌های مسکونی وابسته به سفارتخانه‌ها، در نظر گرفته شده بودند.','کتاب اول، ص. ۶۱، تصویر ۱۱.'],
+gov:['طرح مستند · اداره','ادارات دولتی و سازمان‌ها','رگهٔ مرکزی قرار بود ساختمان‌های اداری را با کاربری‌های تجاری و عمومی پیوند دهد؛ لزوماً همهٔ ادارات در یک ناحیهٔ تک‌کاربری قرار نمی‌گرفتند.','کتاب اول، ص. ۶۱، تصویر ۱۱ و متن همراه آن.'],
+commerce:['طرح مستند · اقتصاد','ادارات تجاری، هتل و خرده‌فروشی','گزارش برای ادارات تجاری، هتل‌ها، خرده‌فروشی و محلات مختلط جایگاه مشخصی پیش‌بینی می‌کرد.','کتاب اول، ص. ۶۱، تصویر ۱۱.'],
+transit:['طرح مستند · زیرساخت','حمل‌ونقل شهری','نقشهٔ حمل‌ونقل مجموعه‌ای از بلوارها، معابر پیاده، مسیرهای عمدهٔ اتوبوس، مترو و توقفگاه خودرو را در نظر می‌گرفت.','کتاب اول، ص. ۹۳، تصویر ۱۷؛ ص. ۱۰۵، تصویر ۲۳.'],
+today:['وضع کنونی · نشانهٔ جغرافیایی','عباس‌آباد در تهران امروز','نقشه محدودهٔ عمومی عباس‌آباد و پیرامون آن را نشان می‌دهد. پل طبیعت فقط برای جهت‌یابی است. هنوز هیچ تطبیق هندسی معتبر میان قطعات طرح ۱۳۵۵ و نقشهٔ امروز انجام نشده است.','نقشهٔ OpenStreetMap؛ برای مشاهدهٔ دقیق‌تر، پیوند نقشه را باز کنید.']
+};
+let current='square',layer='all';
+const setDetail=k=>{const a=info[k];['kind','title','copy','ref'].forEach((x,i)=>root.querySelector('#sa-'+x).textContent=a[i]);};
+const select=k=>{current=k;root.querySelectorAll('[data-map]').forEach(n=>n.setAttribute('aria-pressed',String(n.dataset.map===k)));setDetail(k);};
+const nodes=[...root.querySelectorAll('[data-map]')];
+nodes.forEach(n=>{n.addEventListener('click',()=>select(n.dataset.map));n.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(n.dataset.map);}});});
+root.querySelectorAll('[data-layer]').forEach(b=>b.addEventListener('click',()=>{
+ layer=b.dataset.layer;root.querySelectorAll('[data-layer]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+ nodes.forEach(n=>{const show=layer==='all'||n.dataset.cat===layer;n.setAttribute('aria-hidden',String(!show));n.setAttribute('tabindex',show?'0':'-1');});
+ const first=nodes.find(n=>n.getAttribute('aria-hidden')==='false');if(!nodes.find(n=>n.dataset.map===current&&n.getAttribute('aria-hidden')==='false')&&first)select(first.dataset.map);
+}));
+root.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{
+ const today=b.dataset.view==='today';root.querySelectorAll('[data-view]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+ root.querySelector('#sa-plan').hidden=today;root.querySelector('#sa-layer').hidden=today;root.querySelector('#sa-today').hidden=!today;
+ if(today){const f=root.querySelector('#sa-osm');if(!f.src)f.src=f.dataset.src;setDetail('today');}else setDetail(current);
+}));
+const phases=[
+['مرحلهٔ اول؛ آغاز شبکه و رگهٔ مرکزی','شروع و تکمیل بخش‌هایی از شریان‌های اصلی، میدان و محور شهری، همراه با ادارات، تجارت و مسکن، در برنامه قرار داشت.','ص. ۱۳۷ و ۱۳۹، تصویر ۳۶. رقم کل چاپ‌شده برای مرحلهٔ اول با جمع برخی ردیف‌های خوانده‌شده تطبیق قطعی نشده است؛ از ارائهٔ سهم تفصیلی خودداری کرده‌ایم.'],
+['مرحلهٔ دوم؛ گسترش محلات و ساختمان‌ها','طرح، تکمیل پارک شهبانو و گسترش محلات مسکونی، هتل و ادارات در محور شهری را پیش‌بینی می‌کرد؛ ساخت تمام مرکز فرهنگی هنوز در برنامهٔ بعدی بود.','ص. ۱۳۷ و ۱۴۰، تصویر ۳۷.'],
+['مرحلهٔ سوم؛ تکمیل بخش باقی‌مانده','در مرحلهٔ نهایی، زمین‌های خالی باقیمانده، مسکن بیشتر، تسهیلات فرهنگی و ادارات و تجارت تکمیل می‌شدند.','ص. ۱۳۷ و ۱۴۱، تصویر ۳۸؛ تاریخ آغاز در عنوان و متن حاشیه اختلاف دارد.']
+];
+root.querySelectorAll('[data-phase]').forEach(b=>b.addEventListener('click',()=>{root.querySelectorAll('[data-phase]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const p=phases[+b.dataset.phase];['head','copy','ref'].forEach((x,i)=>root.querySelector('#sa-phase-'+x).textContent=p[i]);}));
+})();
+</script></body></html>
