@@ -106,6 +106,23 @@ export function addAtlases(pages){
  const csvEscape=v=>'"'+String(v??'').replaceAll('"','""')+'"';
  const factCSV='\uFEFF'+[csvHeader,...facts].map(row=>row.map(csvEscape).join(',')).join('\r\n');
  pages.push({path:'atlas/shahestan/shahestan-fact-ledger-1976.csv',content:factCSV,index:false});
+ // Derive the source directory from the actual archive cards (one row per link).
+ const sourceCards=[...shahSource.matchAll(/<article class="sa-archive-card" data-archive-kind="([a-z]+)"[^>]*>([\s\S]*?)<\/article>/g)];
+ const plainArchive=value=>value.replace(/<[^>]*>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim();
+ const sourceRows=[['رده','نوع شاهد','عنوان','یادداشت','نام پیوند','نشانی']];
+ for(const [,kind,card] of sourceCards){
+   const state=card.match(/<span class="sa-archive-state">([\s\S]*?)<\/span>/),title=card.match(/<h4[^>]*>([\s\S]*?)<\/h4>/),note=card.match(/<p[^>]*>([\s\S]*?)<\/p>/);
+   const links=[...card.matchAll(/<a[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)];
+   if(!state||!title||!note||!links.length)throw Error('Missing Shahestan archive source fields');
+   for(const [,href,label] of links){
+     const url=plainArchive(href);if(!url.startsWith('https://'))throw Error('Invalid archive URL');
+     sourceRows.push([kind,plainArchive(state[1]),plainArchive(title[1]),plainArchive(note[1]),plainArchive(label),url]);
+   }
+ }
+ if(!sourceCards.length||new Set(sourceRows.slice(1).map(r=>r[5])).size!==sourceRows.length-1)throw Error('Invalid or duplicate archive sources');
+ const sourceCSV='\uFEFF'+sourceRows.map(row=>row.map(csvEscape).join(',')).join('\r\n');
+ pages.push({path:'atlas/shahestan/shahestan-archive-sources.csv',content:sourceCSV,index:false});
+
 
 
  // Build a fully standalone, noindex edition from the same authoritative atlas source.
@@ -128,6 +145,7 @@ export function addAtlases(pages){
    .replace('<div class="sa-mapbox" id="sa-today" hidden>','<div class="sa-mapbox" id="sa-today" hidden><p class="sa-offline-notice">نقشهٔ زنده در نسخهٔ مستقل بارگذاری نمی‌شود؛ لینک نقشه پس از اتصال به اینترنت قابل استفاده است.</p>')
    .replace(/<a id="sa-offline-link"[^>]*>[\s\S]*?<\/a>/,'')
    .replace(/<p class="sa-note sa-static-ledger">[\s\S]*?<\/p>/,'')
+   .replace(/<p class="sa-note sa-static-sources">[\s\S]*?<\/p>/,'')
    .replace(/<noscript>[\s\S]*?<\/noscript>/,'<noscript><style>.shah-atlas [data-atlas-export]{display:none!important}</style><p class="sa-note">بخش‌های اصلی متن قابل خواندن‌اند؛ برای نمودارها، جست‌وجو و خروجی آفلاین CSV جاوااسکریپت را فعال کنید.</p></noscript>');
  if(!offlineSource.includes('data:font/woff2;base64,')||!offlineSource.includes('noindex,follow')||offlineSource.includes('data-src="https://www.openstreetmap.org/export/embed.html'))throw Error('Offline atlas self-containment');
  pages.push({path:'atlas/shahestan/shahestan-atlas-offline.html',content:offlineSource,index:false});
