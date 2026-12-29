@@ -115,3 +115,16 @@ const referenceIndex=read('references/index.html');
 assert.equal((referenceIndex.match(/class="ref-cover"/g)||[]).length,3,'Three real reference covers');
 for(const coverUrl of ['https://images.booksense.com/images/604/276/9780674276604.jpg','https://images.booksense.com/images/514/537/9780674537514.jpg','https://denabooks.com/wp-content/uploads/2023/07/2-13.jpg']) assert.ok(referenceIndex.includes('src="'+coverUrl+'"'),coverUrl+' missing');
 assert.equal((referenceIndex.match(/منبع جلد:/g)||[]).length,3,'Cover source attribution');
+
+// Shahestan atlas: a separate evidence-based route, with the older atlas preserved.
+const shah=read('atlas/shahestan/index.html');
+assert.ok(read('atlas/index.html').includes('href="/atlas/shahestan/"'));
+assert.ok(read('projects/index.html').includes('href="/atlas/shahestan/"'));
+assert.match(shah,/rel="canonical" href="https:\/\/nimania\.net\/atlas\/shahestan\/"/);
+assert.ok(sitemap.includes('<loc>https://nimania.net/atlas/shahestan/</loc>'));
+assert.equal((shah.match(/<h1>/g)||[]).length,1);
+assert.equal((shah.match(/data-phase="[012]"/g)||[]).length,3);
+assert.equal((shah.match(/data-map="[^"]+"/g)||[]).length,7);
+assert.ok(shah.includes('بدون مقیاس') && shah.includes('OpenStreetMap'));
+assert.ok(!shah.includes('drive.google.com') && !shah.includes('book 1.pdf'));
+console.log('Shahestan atlas: evidence notes, separate URL, sitemap, source attribution and navigation verified.');
