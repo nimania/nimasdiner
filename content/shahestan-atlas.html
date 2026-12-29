@@ -275,6 +275,17 @@
 .shah-atlas .sa-context-arrow{font-size:1.6rem;color:var(--sa-gold)}
 .shah-atlas .sa-context-roles b{display:block;color:#264c3d;margin-bottom:4px}
 @media(max-width:700px){.shah-atlas .sa-context-metrics,.shah-atlas .sa-context-roles{grid-template-columns:1fr}.shah-atlas .sa-context-shift{grid-template-columns:1fr}.shah-atlas .sa-context-arrow{transform:rotate(-90deg);text-align:center}}
+
+.shah-atlas .sa-principles{margin:22px 0 0;padding:clamp(12px,3vw,24px);border:1px solid var(--sa-line);border-radius:8px;background:#fff}
+.shah-atlas .sa-principle-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.shah-atlas .sa-principle-card{border:1px solid var(--sa-line);border-radius:6px;padding:12px;background:#f8f6f1}
+.shah-atlas .sa-principle-card[hidden]{display:none}
+.shah-atlas .sa-principle-card b{display:block;color:#264c3d;margin-bottom:5px}
+.shah-atlas .sa-principle-card small{display:block;margin-top:8px;color:#666;font-size:.74rem}
+.shah-atlas .sa-principle-balance{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:12px 0}
+.shah-atlas .sa-principle-balance>div{background:#263331;color:#fff;border-radius:4px;padding:8px 10px;text-align:center;font-size:.82rem}
+.shah-atlas .sa-principle-balance span{color:var(--sa-gold);padding:0 6px;font-weight:700}
+@media(max-width:700px){.shah-atlas .sa-principle-grid,.shah-atlas .sa-principle-balance{grid-template-columns:1fr}}
 </style></head>
 <body><main>
 <div class="shah-atlas" id="shahestan">
@@ -456,6 +467,10 @@
 <div class="sa-model-grid"><figure class="sa-model-figure"><svg id="sa-model-svg" viewBox="0 0 640 400" role="img" aria-label="مدل سه بعدی مفهومی یک قطعهٔ شهری فرضی"></svg><div class="sa-model-angles" role="group" aria-label="جهت دید"><button type="button" data-model-angle="0" aria-pressed="true">نمای نخست</button><button type="button" data-model-angle="1" aria-pressed="false">چرخش ۹۰ درجه</button><button type="button" data-model-angle="2" aria-pressed="false">دید بالا</button></div><figcaption class="sa-note">دیاگرام سه‌بعدی اصل طراحی اطلس برای یک قطعهٔ فرضی، نه مدل ساختمان‌های واقعی یا نقشهٔ شهستان. ارتفاع، اندازه و فاصله‌ها مقیاس تاریخی ندارند.</figcaption></figure>
 <div class="sa-model-card" aria-live="polite"><p class="sa-label" id="sa-model-kind">ایدهٔ طرح جامع</p><h3 id="sa-model-name">خیابان، ساختمان و حیاط</h3><p id="sa-model-copy">حجم‌های پیوسته کنار مسیر عابر قرار می‌گیرند و فضای درونی و باغچه به وجود می‌آورند. این مدل نشان می‌دهد چرا طراحان می‌خواستند مغازه‌ها به خیابان باز شوند.</p><div class="sa-model-legend"><span style="--swatch:#91aa80">فضای سبز</span><span style="--swatch:#d6b77c">فضای عابر</span><span style="--swatch:#b7c3bb">ساختمان</span><span style="--swatch:#bd8257">جبههٔ فعال</span></div><p class="sa-note" id="sa-model-ref">کتاب اول، ص. ۶۶؛ ملاحظات طراحی، سایه، مصرف انرژی و هزینه در سند. این مدل هیچ‌یک از این اثرها را کمّی محاسبه نمی‌کند.</p></div></div>
 <details class="sa-method"><summary>مرز میان مدل و سند</summary><p>در گزارش اصلی، ساختمان‌های نسبتاً کوتاه و حجیم دارای حیاط داخلی به‌عنوان راه‌حلی برای حفظ یکپارچگی فضای عمومی و چشم‌اندازها پیشنهاد می‌شوند. طرح سه‌بعدی این اطلس فقط یک نمونهٔ شماتیک از این اصل است و مدل برج‌های جداگانه نیز صرفاً ابزار مقایسهٔ آموزشی است، نه یک طرح بدیل تاریخی. هیچ تصویر آرشیوی یا هندسهٔ پلان تاریخی بازنشر نشده است.</p></details>
+<div class="sa-principles" aria-labelledby="sa-principles-title"><p class="sa-label">منطق تصمیم‌گیری / کتاب اول</p><h3 id="sa-principles-title">ده هدف طراحی، نه ده بنای جداگانه</h3><p>طراحان در صفحات ۴۲ و ۴۳ گزارش، معیارهایی برای کیفیت کل شهر تعریف کرده‌اند. این کارت‌ها خلاصهٔ تحلیلی آن معیارها هستند؛ وجود هدف در سند به معنی امکان تحقق یا موفقیت آن نیست.</p>
+<div class="sa-pills" role="group" aria-label="فیلتر هدف‌های طراحی"><button type="button" data-principle-view="all" aria-pressed="true">همهٔ اهداف</button><button type="button" data-principle-view="space" aria-pressed="false">زندگی و فضای عمومی</button><button type="button" data-principle-view="systems" aria-pressed="false">حمل‌ونقل و خدمات</button><button type="button" data-principle-view="delivery" aria-pressed="false">اجرا و محیط</button></div><p id="sa-principle-count" class="sa-note" aria-live="polite">۱۰ هدف</p><div class="sa-principle-grid"><article class="sa-principle-card" data-principle-kind="space"><b>۱ / شهری زنده در ساعات مختلف</b><p>کاربری‌های گوناگون، حضور عابر، فضای عمومی و بازده اقتصادی باید در کنار یکدیگر سنجیده شوند.</p><small>کتاب اول، ص. ۴۲</small></article><article class="sa-principle-card" data-principle-kind="space"><b>۲ / دسترسی به نهادها و فرهنگ</b><p>جای مناسب برای اداره‌های دولتی، نهادهای شهری و فرهنگی در طرح فراهم شود.</p><small>کتاب اول، ص. ۴۲</small></article><article class="sa-principle-card" data-principle-kind="space"><b>۳ / فضاهای ملی در شبکهٔ شهری</b><p>بناها و فضاهای نمادین و تشریفاتی در پیوند با مسیرهای پیاده باشند، نه جزیره‌های جداافتاده.</p><small>کتاب اول، ص. ۴۲</small></article><article class="sa-principle-card" data-principle-kind="space"><b>۴ / مسکن در کنار فرصت شغلی</b><p>انتخاب میان انواع مسکن برای گروه‌های متفاوت و امکان پیاده‌روی از خانه تا کار فراهم شود.</p><small>کتاب اول، ص. ۴۲</small></article><article class="sa-principle-card" data-principle-kind="systems"><b>۵ / حمل‌ونقل قابل تحول</b><p>امکانات خودرو برای دورهٔ گذار پیش‌بینی شود، اما با گسترش شبکهٔ عمومی وابستگی مرکز به آن کمتر شود.</p><small>کتاب اول، ص. ۴۲</small></article><article class="sa-principle-card" data-principle-kind="systems"><b>۶ / خدمات شهری قابل گسترش</b><p>آب، انرژی و سایر شبکه‌ها متناسب با توسعهٔ مرحله‌ای و منابع مالی طراحی شوند.</p><small>کتاب اول، ص. ۴۲</small></article><article class="sa-principle-card" data-principle-kind="delivery"><b>۷ / هر مرحله قابل استفاده باشد</b><p>تا پایان کامل پروژه منتظر خدمات و کاربری نمانند؛ هر دورهٔ ساخت تا حد امکان مستقل و سازگار با دورهٔ بعد باشد.</p><small>کتاب اول، ص. ۴۲</small></article><article class="sa-principle-card" data-principle-kind="delivery"><b>۸ / پیوند با بافت مجاور</b><p>کاربری و مسیرهای حمل‌ونقل به محله‌های کنار سایت متصل شوند و مرکز جدید از تهران جدا نماند.</p><small>کتاب اول، ص. ۴۲</small></article><article class="sa-principle-card" data-principle-kind="delivery"><b>۹ / استفاده از طبیعت زمین</b><p>توپوگرافی، زهکشی طبیعی، منظر و درختان فعلی در تصمیم ساخت و هزینهٔ آماده‌سازی اثر داشته باشند.</p><small>کتاب اول، ص. ۴۲–۴۳</small></article><article class="sa-principle-card" data-principle-kind="delivery"><b>۱۰ / زبان معماری مشترک</b><p>چارچوب فضاهای عمومی و مقیاس شهری مشخص باشد، اما چند معمار در زمان‌های متفاوت امکان طراحی ساختمان‌های متمایز داشته باشند.</p><small>کتاب اول، ص. ۴۳</small></article></div>
+<h4>تعادل‌هایی که گزارش در نظر داشت</h4><div class="sa-principle-balance" aria-label="شش تعادل پیشنهادی در هدف اول"><div>منافع عمومی <span>↔</span> سرمایه‌گذاری خصوصی</div><div>فضای باز <span>↔</span> فضای ساخته‌شده</div><div>حرکت پیاده <span>↔</span> تردد وسایل نقلیه</div><div>فعالیت روز <span>↔</span> زندگی شب</div><div>فضاهای بزرگ <span>↔</span> تجربهٔ مقیاس انسانی</div><div>آسایش شهری <span>↔</span> بازده اقتصادی</div></div>
+<p class="sa-note">نکتهٔ مهم در ص. ۴۳: طرح باید ساختار پایدار و مشخصی برای فضاهای عمومی داشته باشد، اما نسبت به تغییر شرایط اقتصادی، سیاست‌ها، پروژه‌ها و طراحان انعطاف‌پذیر بماند. این بخش نتایج محقق‌شده را ارزیابی نمی‌کند.</p></div>
 </section>
 
 
@@ -736,6 +751,13 @@ ldi:['لولین دیویس اینترنشنال · طرح جامع نهایی',
 root.querySelectorAll('[data-design-stage]').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.designStage,r=designStages[v];root.querySelectorAll('[data-design-stage]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));root.querySelector('#sa-designer-name').textContent=r[0];root.querySelector('#sa-designer-copy').textContent=r[1];root.querySelector('#sa-designer-status').textContent=r[2];root.querySelector('#sa-designer-link').href=r[3];}));
 
 
+
+root.querySelectorAll('[data-principle-view]').forEach(button=>button.addEventListener('click',()=>{
+ const view=button.dataset.principleView;let count=0;
+ root.querySelectorAll('[data-principle-view]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+ root.querySelectorAll('[data-principle-kind]').forEach(card=>{card.hidden=view!=='all'&&card.dataset.principleKind!==view;if(!card.hidden)count++;});
+ root.querySelector('#sa-principle-count').textContent=count.toLocaleString('fa-IR')+' هدف';
+}));
 const topicIndex=[
 ['طرح و کاربری','sa-explore','طرح جامع نقشه میدان شاه ملت فرهنگ پارک فضای باز کاربری'],
 ['موقعیت عباس‌آباد','sa-geo-title','نقشه جغرافیا تهران تپه ونک تجریش آزادی پل طبیعت سپه شهناز'],
@@ -751,6 +773,7 @@ const topicIndex=[
 ['آراتا ایسوزاکی','sa-design-history-title','آراتا ایزوزاکی ایسوزاکی arata isozaki معمار تلفیق طراحی ۱۹۷۴','[data-design-stage=isozaki]'],
 ['لولین دیویس','sa-design-history-title','لولین لولین دیویس llewelyn davies ldi دفتر معماری طرح جامع ۱۳۵۵','[data-design-stage=ldi]'],
 ['مدل سه‌بعدی و فضای شهری','sa-model-title','مدل سه بعدی 3d خیابان حیاط برج حجم ساختمان پیاده'],
+['ده هدف طراحی شهری','sa-principles-title','اصول طراحی اهداف معیار معماری شهرسازی مقیاس انسانی فضای عمومی تعادل انعطاف'],
 ['پیش‌بینی سفر و سهم حمل‌ونقل','sa-mobility-title','سفر روزانه ترافیک اتوبوس حمل و نقل ۶۵ درصد ۱۳۷۰','[data-mob-view=trips]'],
 ['مترو و ایستگاه‌ها','sa-mobility-title','مترو خط یک ایستگاه روزولت تخت طاووس قطار فرودگاه','[data-mob-view=metro]'],
 ['معابر و توقفگاه خودرو','sa-mobility-title','پارکینگ پارک خودرو جاده خیابان معبر تردد ۶۱٬۳۳۵ 61335','[data-mob-view=roads]'],
