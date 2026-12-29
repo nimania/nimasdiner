@@ -98,7 +98,7 @@ export function addAtlases(pages){
  page(shahRoute,shahTitle,shahIntro,pick(shahSource,/<main>([\s\S]*?)<\/main>/),pick(shahSource,/(<style>[\s\S]*?<\/style>)/),pick(shahSource,/(<script>[\s\S]*?<\/script>)/));
  const shahPage=pages.find(p=>p.path==='atlas/shahestan/index.html');
  shahPage.lastmod='2026-12-30';
- const shahOG='https://nimania.net/assets/personal/shahestan-og.jpg';
+ const shahOG='https://nimania.net/assets/atlas/shahestan-og.jpg';
  const shahAlt='تهرانی که ساخته نشد؛ اطلس شهستان پهلوی، طرح جامع ۱۳۵۵، با شماتیک مفهومی و شاخص‌های زمین و زیربنا.';
  const oldOG='<meta property="og:image" content="https://nimania.net/assets/personal/og.jpg">';
  if(!shahPage.content.includes(oldOG))throw Error('Missing Shahestan share image metadata');
