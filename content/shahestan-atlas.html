@@ -296,6 +296,33 @@
 .shah-atlas .sa-precedent-detail p{margin:6px 0}
 .shah-atlas .sa-precedent-theme{font-weight:700;color:#264c3d}
 @media(max-width:700px){.shah-atlas .sa-precedent-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.shah-atlas #sa-print-brief{display:none}
+.shah-atlas .sa-print-action{display:block;width:100%;margin:12px 0;padding:10px 12px;border:1px solid #857d6b;background:#fff;border-radius:6px;color:#273331;font:inherit;text-align:right;cursor:pointer}
+.shah-atlas .sa-print-action:hover,.shah-atlas .sa-print-action:focus-visible{outline:2px solid #81602b;background:#f7ecd5}
+@media print{
+ @page{size:A4;margin:13mm}
+ html,body{background:white!important;color:#202a2d!important;margin:0!important;padding:0!important}
+ body>*:not(main){display:none!important}
+ main,.wrap.page,.page,#shahestan{width:100%!important;max-width:none!important;margin:0!important;padding:0!important;background:white!important;overflow:visible!important}
+ #shahestan>*:not(#sa-print-brief){display:none!important}
+ #shahestan #sa-print-brief{display:block!important;direction:rtl;font-family:Estedad,sans-serif;font-size:10pt;line-height:1.75;color:#202a2d}
+ #sa-print-brief .sa-print-sheet{break-after:page;padding:0;margin:0;min-height:0}
+ #sa-print-brief .sa-print-sheet:last-child{break-after:auto}
+ #sa-print-brief .sa-print-kicker{font-size:9pt;color:#526759;border-bottom:1pt solid #526759;padding-bottom:8pt;margin:0 0 12pt}
+ #sa-print-brief h2{color:#202a2d!important;font-size:24pt!important;line-height:1.4;margin:0 0 8pt}
+ #sa-print-brief h3{font-size:13pt!important;color:#264c3d!important;margin:10pt 0 4pt;border-bottom:1pt solid #ddd;padding-bottom:4pt}
+ #sa-print-brief p{margin:4pt 0}
+ #sa-print-brief table{border-collapse:collapse;width:100%;font-size:9.5pt;margin:8pt 0}
+ #sa-print-brief th,#sa-print-brief td{padding:5pt 6pt;border:1px solid #ccc;text-align:right;vertical-align:top}
+ #sa-print-brief th{font-weight:750;background:#f0f3f0!important}
+ #sa-print-brief tr,#sa-print-brief li{break-inside:avoid}
+ #sa-print-brief ul{padding-right:18pt;margin:4pt 0}
+ #sa-print-brief .sa-print-note{border-right:3pt solid #b68b3d;padding:5pt 9pt;margin:9pt 0;background:#f8f6f1!important;print-color-adjust:exact}
+ #sa-print-brief .sa-print-foot{font-size:8pt;color:#525c54;border-top:1pt solid #ccc;padding-top:6pt;margin-top:12pt}
+ #sa-print-brief a{color:#234e42;text-decoration:underline}
+ #sa-print-brief bdi{direction:ltr}
+}
 </style></head>
 <body><main>
 <div class="shah-atlas" id="shahestan">
@@ -307,6 +334,7 @@
 <div class="sa-stats"><div class="sa-stat"><b>۵۵۴</b><small>هکتار زمین در دستور کار طرح</small></div><div class="sa-stat"><b>۱۳۵۵</b><small>سال انتشار گزارش جامع</small></div><div class="sa-stat"><b>۳</b><small>مرحلهٔ پیشنهادی توسعه</small></div></div>
 </div>
 <nav class="sa-contents" aria-labelledby="sa-contents-title"><h2 id="sa-contents-title">راهنمای اطلس</h2><div class="sa-contents-links"><a href="#sa-explore"><b>۰۱</b>طرح و کاربری</a><a href="#sa-geo-title"><b>۰۲</b>نقشهٔ جغرافیایی</a><a href="#sa-phase-title"><b>۰۳</b>سه مرحلهٔ اجرا</a><a href="#sa-data-title"><b>۰۴</b>آمار زیربنا</a><a href="#sa-district-title"><b>۰۵</b>گردش در محلات</a><a href="#sa-history-title"><b>۰۶</b>تاریخ دو دوره</a><a href="#sa-model-title"><b>۰۷</b>مدل سه‌بعدی</a><a href="#sa-mobility-title"><b>۰۸</b>حمل‌ونقل</a><a href="#sa-services-title"><b>۰۹</b>خدمات شهری</a><a href="#sa-read-title"><b>۱۰</b>راهنمای سند</a><a href="#sa-sources"><b>۱۱</b>منابع و داده‌ها</a></div></nav>
+<button id="sa-print-button" class="sa-print-action" type="button" hidden>⎙ نسخهٔ چاپی دوصفحه‌ای؛ چاپ یا ذخیره به PDF</button>
 <div class="sa-topic-search" id="sa-topic-search" role="search" aria-label="راهنمای جست‌وجوی موضوعی" hidden><label for="sa-topic-query">دنبال چه موضوعی هستید؟</label><input id="sa-topic-query" type="search" placeholder="مثلاً مترو، لوئیس کان یا مسکن" autocomplete="off" aria-controls="sa-topic-results"><small id="sa-topic-count" role="status" aria-live="polite">جست‌وجو در نمایهٔ موضوعی اطلس؛ برای دیدن جزئیات، نتیجه را انتخاب کنید.</small><ul id="sa-topic-results"></ul></div>
 <section aria-labelledby="sa-explore"><p class="sa-label">۰۱ / فضای شهری</p><h2 id="sa-explore">طرح چه شکل و منطقی داشت؟</h2>
 <p>یکی از نقاط یا موضوع‌های نمودار را انتخاب کنید. این نمودار، بازنمایی مفهومی روابط کاربری‌های مستند است؛ مرز قطعات، مقیاس و جهت جغرافیایی آن نقشه‌برداری دقیق نیست.</p>
@@ -550,10 +578,54 @@
 <li><a href="https://asmaneh.com/posts/iswqb/" target="_blank" rel="noopener">آسمانه، معرفی گزارش‌ها، پلان‌ها و نقشه‌های مجموعه شهستان پهلوی</a>؛ زمینه و همسایگی معابر تاریخی.</li><li><a href="https://books.google.com/books/about/Shahestan_Pahlavi_The_urban_design.html?id=as4B0AEACAAJ" target="_blank" rel="noopener">سابقهٔ کتاب‌شناختی کتاب دوم، The Urban Design (۱۹۷۶)</a>؛ نسخهٔ کامل در دسترس این اطلس نیست.</li><li><a href="https://www.archnet.org/publications/10179" target="_blank" rel="noopener">فرشید امامی، پژوهش تاریخی طرح مرکز تهران، ۲۰۱۴</a>؛ مسیر طراحی‌های بدیل و توقف ساخت.</li><li><a href="https://www.archnet.org/sites/15126" target="_blank" rel="noopener">آرک‌نت، پروندهٔ معماری پل طبیعت</a>؛ ساخته‌شدن در ۲۰۱۴ و جایزهٔ ۲۰۱۶.</li></ol>
 <p class="sa-note">این نسخه در حال تکمیل است: اسکن اصلی به‌دلیل روشن نبودن وضعیت مجوز بازنشر ارائه نشده، شکل‌ها اصل طراحی گرافیکی این اطلس‌اند و تطبیق مقدماتی پنج نقطهٔ راهنما انجام شده، اما مرز هندسی و قطعات دقیق همچنان نیاز به بررسی دارند. طراحی سه‌بعدی و کتاب دوم پس از دسترسی به اسناد بیشتر و احراز حقوق تصاویر تکمیل خواهند شد.</p>
 </section>
+
+<div id="sa-print-brief" aria-label="خلاصهٔ پژوهشی قابل چاپ" hidden>
+<article class="sa-print-sheet">
+<p class="sa-print-kicker">اطلس‌های نیمانیا / ایرانِ ساخته‌نشده / خلاصهٔ پژوهشی</p>
+<h2>تهرانی که ساخته نشد</h2><p><strong>شهستان پهلوی؛ مرکز جدید شهری تهران در طرح جامع ۱۳۵۵</strong></p>
+<p>طرح شهستان در پهنهٔ عباس‌آباد برای پاسخ به رشد شهر، فشار بر مرکز قدیمی و ترکیب فعالیت‌های ملی و محلی برنامه‌ریزی شد. شهر جدید به شکل کامل ساخته نشد؛ این برگه وضعیت تاریخی، پیشنهادهای سند و برآوردهای مشروط را از یکدیگر تفکیک می‌کند.</p>
+<h3>۱. شاخص‌های اصلی گزارش</h3>
+<table><thead><tr><th>شاخص</th><th>مقدار</th><th>نوع و مرجع</th></tr></thead><tbody>
+<tr><td>زمین موضوع طرح</td><td>۵۵۴ هکتار</td><td>گزارش طرح، ص. ۱۲</td></tr>
+<tr><td>رشد جمعیت تهران</td><td><bdi dir="ltr">۵–۶٪</bdi> سالانه</td><td>میانگین ۲۰ سال پیش از گزارش، ص. ۲۰</td></tr>
+<tr><td>سهم خودروی شخصی</td><td>۴۱٪</td><td>سفر با وسایل نقلیه در سال ۱۳۵۰، ص. ۲۹</td></tr>
+<tr><td>زیربنا</td><td>۵٬۱۳۰٬۰۰۰ متر مربع</td><td>پیشنهاد، جدول ۳ ص. ۵۹؛ نه ساخت واقعی</td></tr>
+<tr><td>اداری دولتی و تجاری / مسکونی</td><td>۴۴٫۸٪ / ۳۱٫۲٪</td><td>سهم محاسبه‌شده از مجموع زیربنا، همان جدول</td></tr>
+<tr><td>سفرهای روزانه در سال ۱۳۷۰</td><td>۱٬۵۲۴٬۰۰۰</td><td>برآورد برنامه، کتاب اول ص. ۹۱–۱۱۴؛ نه آمار واقعی</td></tr>
+<tr><td>سهم حمل‌ونقل عمومی در اوج ۱۳۷۰</td><td>۶۵٪</td><td>هدف پیشنهادی مشروط به اجرای شبکه، همان فصل</td></tr>
+<tr><td>توقفگاه خودرو در ۱۳۷۰</td><td>۶۱٬۳۳۵ فضا</td><td>جمع دو جدول مسکونی و غیرمسکونی، همان فصل</td></tr>
+</tbody></table>
+<h3>۲. سه مرحلهٔ پیشنهادی ساخت</h3>
+<table><thead><tr><th>مرحله</th><th>زیربنای پیشنهادی</th><th>بازهٔ برنامه</th></tr></thead><tbody><tr><td>اول</td><td>۱٬۹۳۰٬۰۰۰</td><td><bdi dir="ltr">۱۹۷۶–۱۹۸۰</bdi></td></tr><tr><td>دوم</td><td>۱٬۶۲۷٬۰۰۰</td><td><bdi dir="ltr">۱۹۸۱–۱۹۸۵</bdi></td></tr><tr><td>سوم</td><td>۱٬۵۷۳٬۰۰۰</td><td>از ۱۹۸۶ به بعد</td></tr></tbody></table>
+<p class="sa-print-note">در تصویر ۳۶ ص. ۱۳۹، جمع ردیف‌های قابل‌خواندن مرحلهٔ اول ۱٬۸۴۰٬۰۰۰ متر مربع است؛ ۹۰ هزار کمتر از رقم کل چاپ‌شده. این اختلاف در اطلس حفظ و توضیح داده شده است.</p>
+<p class="sa-print-foot">برگهٔ ۱ از ۲ | نسخهٔ تعاملی با داده‌های قابل دانلود: <a href="https://nimania.net/atlas/shahestan/">nimania.net/atlas/shahestan/</a></p>
+</article>
+<article class="sa-print-sheet">
+<p class="sa-print-kicker">اطلس‌های نیمانیا / شهستان پهلوی / شواهد و محدودیت‌ها</p>
+<h2>تاریخ، طرح و واقعیت</h2>
+<h3>۳. مسیر تاریخی</h3>
+<table><thead><tr><th>دوره</th><th>رخداد</th></tr></thead><tbody>
+<tr><td><bdi dir="ltr">۱۳۴۸–۱۳۵۰</bdi></td><td>پیشنهاد مرکز نو در طرح جامع تهران و تأسیس شرکت نوسازی.</td></tr>
+<tr><td><bdi dir="ltr">۱۳۵۲–۱۳۵۳</bdi></td><td>طرح‌های لوئیس کان و کنزو تانگه؛ سپس مرحلهٔ تلفیق به دست آراتا ایسوزاکی.</td></tr>
+<tr><td>۲۸ مرداد ۱۳۵۴</td><td>آغاز رسمی پروژه؛ نه ساخت کامل مجموعه.</td></tr>
+<tr><td>آذر ۱۳۵۵</td><td>انتشار کتاب اول طرح جامع شرکت لولین دیویس اینترنشنال.</td></tr>
+<tr><td>۱۳۵۷</td><td>توقف روند اجرای طرح اصلی در جریان تحولات انقلاب.</td></tr>
+<tr><td>۱۳۸۵ / ۱۳۹۳</td><td>طرح جامع جدید عباس‌آباد / پل طبیعت؛ دو نمونه از تاریخ بعدی منطقه، نه بناهای طرح ۱۳۵۵.</td></tr>
+</tbody></table>
+<h3>۴. آنچه هنوز قطعی نیست</h3>
+<ul><li>۵۵۴ هکتار مبنای گزارش طرح است؛ ۵۴۴ و حدود ۵۶۰ هکتار در دو منبع دیگر آمده‌اند. تعریف و مرز دقیق هر سه عدد هنوز تطبیق نداده شده است.</li><li>تطبیق جغرافیایی پنج نقطهٔ کنترل با نقشهٔ امروز خطای برازش حدود ۲۱۰ متر دارد؛ نمایش اطلس نقشهٔ ثبتی نیست.</li><li>آرشیو کتاب دوم (طراحی شهری، رکورد JICA J1070) شناسایی شده، اما متن کامل آن هنوز در اختیار پژوهش نیست.</li><li>مدل سه‌بعدی اطلس یک مدل آموزشی مستقل است، نه بازسازی هندسهٔ واقعی طرح؛ تصاویر و نقشه‌های تاریخیِ فاقد مجوز بازنشر نشده‌اند.</li></ul>
+<h3>۵. منابع گزیده برای ادامهٔ پژوهش</h3>
+<p>لولین دیویس اینترنشنال، <em>شهستان پهلوی: یک مرکز جدید شهری برای تهران، کتاب اول: طرح جامع</em>، آذر ۱۳۵۵؛ ص. ۱۲، ۲۰–۴۳، ۵۴–۵۹، ۹۱–۱۱۴، ۱۳۹–۱۴۱.</p>
+<p><a href="https://asmaneh.com/posts/iswqb/">آسمانه: معرفی مجموعهٔ اسناد شهستان</a> · <a href="https://www.ldavies.com/projects/shahestan-pahlavi-iran/">دفتر طراح</a> · <a href="https://www.archnet.org/publications/10179">پژوهش فرشید امامی</a> · <a href="https://doi.org/10.1525/jsah.2015.74.4.485">پژوهش شیما مهاجری</a> · <a href="https://discovery.ucl.ac.uk/id/eprint/10208016/">پژوهش تحولات عباس‌آباد، UCL</a></p>
+<p class="sa-print-note">از میان پیشنهادها، نتیجه‌ها و تفسیرهای تاریخی، فقط آنچه به منبع آن متصل است باید مبنای پژوهش قرار گیرد. این خلاصه جایگزین سند اصلی نیست.</p>
+<p class="sa-print-foot">برگهٔ ۲ از ۲ | نیما افشارنادری · <a href="https://nimania.net/atlas/shahestan/">اطلس شهستان پهلوی</a></p>
+</article>
+</div>
 </div></main>
 <script>
 (()=>{
 const root=document.querySelector('#shahestan');if(!root)return;
+const printButton=root.querySelector('#sa-print-button');if(printButton){printButton.hidden=false;printButton.addEventListener('click',()=>window.print());}
 const info={
 square:['طرح مستند · فضای عمومی','میدان شاه و ملت','میدان بزرگ تشریفاتی در پیوند با ساختمان‌های مهم و محور مرکزی پیش‌بینی شده بود. طراحان بر جدایی حرکت خودرو از عابران پیاده در این بخش تأکید داشتند.','کتاب اول، ص. ۶۳، تصویر ۱۲ و متن همراه آن.'],
 culture:['طرح مستند · فرهنگ','تسهیلات فرهنگی','فرهنگ جزئی از یک مجموعهٔ کاربری مختلط بود؛ در نقشهٔ طرح جامع، بخش‌های فرهنگی در رگهٔ مرکزی مشخص شده‌اند.','کتاب اول، ص. ۶۱، تصویر ۱۱؛ معرفی رسمی دفتر طراح.'],
