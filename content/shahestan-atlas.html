@@ -150,6 +150,33 @@
 .shah-atlas .sa-downloads .sa-pills{margin:8px 0}
 .shah-atlas .sa-downloads button{background:#fff;text-align:right}
 @media(max-width:700px){.shah-atlas .sa-contents-links{grid-template-columns:repeat(2,minmax(0,1fr))}.shah-atlas .sa-contents{padding:12px}.shah-atlas .sa-contents-links a{font-size:.77rem;padding:6px;gap:4px}}
+
+.shah-atlas .sa-mob-panel{border:1px solid var(--sa-line);border-radius:5px;background:white;padding:18px;margin:12px 0}
+.shah-atlas .sa-mob-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:15px 0}
+.shah-atlas .sa-mob-panel h3{margin:0 0 8px;font-size:1.13rem}
+.shah-atlas .sa-trip-row{display:grid;grid-template-columns:105px 1fr 105px;align-items:center;gap:8px;margin:14px 0;font-size:.88rem}
+.shah-atlas .sa-trip-row b{font-variant-numeric:tabular-nums;text-align:left}
+.shah-atlas .sa-trip-bar{height:20px;overflow:hidden;background:#e8e4d8;border-radius:4px;direction:rtl}
+.shah-atlas .sa-trip-bar span{display:block;height:100%;background:#52775e}
+.shah-atlas .sa-modebar{display:flex;direction:rtl;height:48px;border-radius:4px;overflow:hidden;margin:12px 0}
+.shah-atlas .sa-modebar span{display:flex;align-items:center;justify-content:center;line-height:1.4;color:white;font-size:.85rem;font-weight:700}
+.shah-atlas .sa-modebar span:nth-child(1){background:#456d59}
+.shah-atlas .sa-modebar span:nth-child(2){background:#94703e}
+.shah-atlas .sa-mob-metric{background:#f5f3eb;border:1px solid var(--sa-line);border-radius:5px;padding:12px}
+.shah-atlas .sa-mob-metric strong{display:block;color:#315646;font-size:1.5rem}
+.shah-atlas .sa-metro-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:15px;margin-top:12px;align-items:start}
+.shah-atlas .sa-metro-list{display:grid;gap:9px;position:relative;padding:0 0 0 5px}
+.shah-atlas .sa-metro-list:before{content:"";position:absolute;inset:23px 15px 23px auto;border-right:4px solid #779b7d}
+.shah-atlas .sa-metro-list button{display:flex;gap:10px;align-items:center;position:relative;text-align:right;padding:8px 9px;border-color:#c3ceb9;background:white}
+.shah-atlas .sa-metro-list button b{width:26px;height:26px;flex-shrink:0;border-radius:50%;display:grid;place-items:center;background:#567d61;color:#fff}
+.shah-atlas .sa-metro-list button[aria-pressed=true]{background:#263b32;color:white;border-color:#263b32}
+.shah-atlas .sa-metro-list button[aria-pressed=true] b{background:#e5b848;color:#263b32}
+.shah-atlas .sa-metro-info{background:#f5f3eb;border-radius:5px;border:1px solid var(--sa-line);padding:16px;min-height:180px}
+.shah-atlas .sa-metro-info h4{font-size:1.15rem;margin:6px 0}
+.shah-atlas .sa-park-bar{display:flex;height:24px;direction:rtl;border-radius:4px;overflow:hidden;background:#ede9de;margin-top:9px}
+.shah-atlas .sa-park-bar i{display:block;background:#52775e}.shah-atlas .sa-park-bar i+i{background:#d6b77c}
+.shah-atlas .sa-mob-table{min-width:500px}
+@media(max-width:700px){.shah-atlas .sa-mob-panel{padding:10px}.shah-atlas .sa-mob-grid,.shah-atlas .sa-metro-grid{grid-template-columns:1fr}.shah-atlas .sa-trip-row{grid-template-columns:1fr auto}.shah-atlas .sa-trip-bar{grid-row:2;grid-column:1/-1}.shah-atlas .sa-mob-metric strong{font-size:1.35rem}}
 </style></head>
 <body><main>
 <div class="shah-atlas" id="shahestan">
@@ -160,7 +187,7 @@
 <p>در میانهٔ تهران، روی تپه‌های عباس‌آباد، قرار بود یک مرکز تازهٔ شهری شکل بگیرد: شهستان پهلوی. این اطلس بر مبنای گزارش طرح جامع سال ۱۳۵۵، منطق پروژه، کاربری‌های پیشنهادی و برنامهٔ اجرا را از وضعیت کنونی شهر جداگانه بررسی می‌کند.</p>
 <div class="sa-stats"><div class="sa-stat"><b>۵۵۴</b><small>هکتار زمین در دستور کار طرح</small></div><div class="sa-stat"><b>۱۳۵۵</b><small>سال انتشار گزارش جامع</small></div><div class="sa-stat"><b>۳</b><small>مرحلهٔ پیشنهادی توسعه</small></div></div>
 </div>
-<nav class="sa-contents" aria-labelledby="sa-contents-title"><h2 id="sa-contents-title">راهنمای اطلس</h2><div class="sa-contents-links"><a href="#sa-explore"><b>۰۱</b>طرح و کاربری</a><a href="#sa-geo-title"><b>۰۲</b>نقشهٔ جغرافیایی</a><a href="#sa-phase-title"><b>۰۳</b>سه مرحلهٔ اجرا</a><a href="#sa-data-title"><b>۰۴</b>آمار زیربنا</a><a href="#sa-district-title"><b>۰۵</b>گردش در محلات</a><a href="#sa-history-title"><b>۰۶</b>تاریخ دو دوره</a><a href="#sa-model-title"><b>۰۷</b>مدل سه‌بعدی</a><a href="#sa-read-title"><b>۰۸</b>راهنمای سند</a><a href="#sa-sources"><b>۰۹</b>منابع و داده‌ها</a></div></nav>
+<nav class="sa-contents" aria-labelledby="sa-contents-title"><h2 id="sa-contents-title">راهنمای اطلس</h2><div class="sa-contents-links"><a href="#sa-explore"><b>۰۱</b>طرح و کاربری</a><a href="#sa-geo-title"><b>۰۲</b>نقشهٔ جغرافیایی</a><a href="#sa-phase-title"><b>۰۳</b>سه مرحلهٔ اجرا</a><a href="#sa-data-title"><b>۰۴</b>آمار زیربنا</a><a href="#sa-district-title"><b>۰۵</b>گردش در محلات</a><a href="#sa-history-title"><b>۰۶</b>تاریخ دو دوره</a><a href="#sa-model-title"><b>۰۷</b>مدل سه‌بعدی</a><a href="#sa-mobility-title"><b>۰۸</b>حمل‌ونقل</a><a href="#sa-read-title"><b>۰۹</b>راهنمای سند</a><a href="#sa-sources"><b>۱۰</b>منابع و داده‌ها</a></div></nav>
 <section aria-labelledby="sa-explore"><p class="sa-label">۰۱ / فضای شهری</p><h2 id="sa-explore">طرح چه شکل و منطقی داشت؟</h2>
 <p>یکی از نقاط یا موضوع‌های نمودار را انتخاب کنید. این نمودار، بازنمایی مفهومی روابط کاربری‌های مستند است؛ مرز قطعات، مقیاس و جهت جغرافیایی آن نقشه‌برداری دقیق نیست.</p>
 <div class="sa-pills" role="group" aria-label="انتخاب نمای اطلس">
@@ -292,7 +319,25 @@
 <details class="sa-method"><summary>مرز میان مدل و سند</summary><p>در گزارش اصلی، ساختمان‌های نسبتاً کوتاه و حجیم دارای حیاط داخلی به‌عنوان راه‌حلی برای حفظ یکپارچگی فضای عمومی و چشم‌اندازها پیشنهاد می‌شوند. طرح سه‌بعدی این اطلس فقط یک نمونهٔ شماتیک از این اصل است و مدل برج‌های جداگانه نیز صرفاً ابزار مقایسهٔ آموزشی است، نه یک طرح بدیل تاریخی. هیچ تصویر آرشیوی یا هندسهٔ پلان تاریخی بازنشر نشده است.</p></details>
 </section>
 
-<section aria-labelledby="sa-read-title"><p class="sa-label">۰۸ / خواندن سند</p><h2 id="sa-read-title">چهار مسئله در کتاب اول</h2>
+
+<section aria-labelledby="sa-mobility-title"><p class="sa-label">۰۸ / حمل‌ونقل و زیرساخت</p><h2 id="sa-mobility-title">شهستان برای رفت‌وآمد روزانه چگونه طراحی شد؟</h2>
+<p>طراحان استفادهٔ روزانهٔ بیش از ۳۰۰ هزار نفر را برای زندگی، کار، خرید یا دیدار پیش‌بینی کردند و بر کاهش وابستگی به خودروی شخصی تأکید داشتند. این رقم <strong>تعداد افراد</strong> است؛ سفرهای هر نفر می‌تواند چند بار در روز شمرده شود (کتاب اول، ص. ۹۱ و ۹۵).</p>
+<div class="sa-pills" role="group" aria-label="لایه حمل و نقل"><button type="button" data-mob-view="trips" aria-pressed="true">پیش‌بینی سفر</button><button type="button" data-mob-view="metro" aria-pressed="false">مترو و اتوبوس</button><button type="button" data-mob-view="roads" aria-pressed="false">پارکینگ و معابر</button></div>
+<div class="sa-mob-panel" data-mob-panel="trips">
+<div class="sa-mob-grid"><div><h3>تعداد سفرهای روزانهٔ مرتبط با شهستان</h3><div class="sa-trip-row"><span>۱۳۶۴ / ۱۹۸۵</span><div class="sa-trip-bar"><span style="width:61.15%"></span></div><b>۹۳۲٬۰۰۰</b></div><div class="sa-trip-row"><span>۱۳۷۰ / ۱۹۹۱</span><div class="sa-trip-bar"><span style="width:100%"></span></div><b>۱٬۵۲۴٬۰۰۰</b></div><p class="sa-note">پیش‌بینی ترددهایی که مبدأ یا مقصدشان شهستان است، نه آمار اندازه‌گیری‌شده. حدود ۳۵٪ درون محدوده پیش‌بینی شده بود. (ص. ۹۵–۹۶، جدول ۷)</p></div>
+<div><h3>هدف سهم شیوه‌های سفر در ساعات اوج ۱۳۷۰</h3><div class="sa-modebar"><span style="width:65%">۶۵٪ عمومی</span><span style="width:35%">۳۵٪ خودرو و تاکسی</span></div><p>رسیدن به این نسبت به تکمیل شبکهٔ مترو، اصلاح شبکهٔ اتوبوس و ظرفیت جاده‌ها وابسته بود. این درصدها فرض برنامه‌ریزیِ ساعات ازدحام‌اند، نه سهم واقعی امروز یا کل روز. (ص. ۹۷ و ۱۰۴)</p></div></div></div>
+<div class="sa-mob-panel" data-mob-panel="metro" hidden>
+<h3>پنج ایستگاه پیشنهادی خط شمارهٔ ۱</h3><p>این توالی فقط روابط ایستگاه‌های توصیف‌شده در ص. ۱۱۰ را نشان می‌دهد؛ مکان دقیق، نام مصوب ایستگاه و انطباق با شماره‌های متروی تهران امروز احراز نشده است.</p>
+<div class="sa-metro-grid"><div class="sa-metro-list" role="group" aria-label="پنج ایستگاه تاریخی"><button type="button" data-mob-station="0" aria-pressed="true"><b>۱</b>روزولت و تخت طاووس</button><button type="button" data-mob-station="1" aria-pressed="false"><b>۲</b>عباس‌آباد و روزولت</button><button type="button" data-mob-station="2" aria-pressed="false"><b>۳</b>شاهنشاه و داریوش</button><button type="button" data-mob-station="3" aria-pressed="false"><b>۴</b>میدان شاه و ملت</button><button type="button" data-mob-station="4" aria-pressed="false"><b>۵</b>انتهای شمالی</button></div>
+<div class="sa-metro-info" aria-live="polite"><p class="sa-label">خط ۱ · از جنوب به شمال</p><h4 id="sa-metro-name">روزولت و تخت طاووس</h4><p id="sa-metro-desc">تنها ایستگاه از پنج ایستگاه که در بیرون مرز طرح قرار می‌گرفت؛ برای دسترسی به وزارتخانه‌ها و مسکن در بخش جنوبی.</p><p class="sa-note">کتاب اول، ص. ۱۱۰.</p></div></div>
+<div class="sa-mob-grid"><div class="sa-mob-metric"><h3>خطوط تکمیلی</h3><p>خط ۳ از زیر خیابان عباس‌آباد در مرحلهٔ اول توسعهٔ مترو، سپس خط ۶ در زیر بلوار داریوش و گسترش خط ۱ به تجریش در مرحلهٔ بعد پیشنهاد شده بود. (ص. ۱۱۰–۱۱۱)</p></div><div class="sa-mob-metric"><h3>اتوبوس و فرودگاه</h3><p>اتوبوس‌های اکسپرس با توقفگاه پارک و سوار در حاشیهٔ شهر و اولویت حرکت، همراه با یک پایانهٔ ریلی پیشنهادی برای اتصال به فرودگاه در شمال شهستان. (ص. ۱۱۱–۱۱۴)</p></div></div></div>
+<div class="sa-mob-panel" data-mob-panel="roads" hidden>
+<h3>۶۱٬۳۳۵ جای پارک در برنامهٔ سال ۱۳۷۰</h3><p>جمع حساب‌شدهٔ دو جدول مجزای سند، مسکونی و غیرمسکونی؛ واحد شمارش «فضای پارک» است نه مترمربع.</p>
+<div class="sa-mob-grid"><div class="sa-mob-metric"><strong>۵۰٬۲۳۵</strong>غیرمسکونی<div class="sa-park-bar"><i style="width:87.61%"></i><i style="width:12.39%"></i></div><p class="sa-note">۴۴٬۰۱۰ داخل محور مرکزی · ۶٬۲۲۵ خارج</p></div><div class="sa-mob-metric"><strong>۱۱٬۱۰۰</strong>مسکونی<div class="sa-park-bar"><i style="width:28.83%"></i><i style="width:71.17%"></i></div><p class="sa-note">۳٬۲۰۰ داخل محور مرکزی · ۷٬۹۰۰ خارج</p></div></div><div class="sa-model-legend"><span style="--swatch:#52775e">داخل رگهٔ مرکزی</span><span style="--swatch:#d6b77c">خارج رگهٔ مرکزی</span></div><p class="sa-note">ص. ۱۰۸، جدول‌های ۱۱ و ۱۲. سیاست پیشنهادی، محدودتر کردن پارکینگ بلندمدت پس از توسعهٔ حمل‌ونقل عمومی و کاهش استفاده از خودرو بود (ص. ۱۰۴–۱۰۵).</p>
+<h3>چهار ردهٔ طراحی خیابان</h3><div class="sa-table-frame" role="region" aria-label="جدول سلسله مراتب جاده‌ها" tabindex="0"><table class="sa-data-table sa-mob-table"><thead><tr><th scope="col">نوع معبر</th><th scope="col">سرعت طراحی (کیلومتر بر ساعت)</th><th scope="col">ورود مستقیم</th></tr></thead><tbody><tr><th scope="row">شاهراه ناحیه‌ای</th><td>۸۰</td><td>ممنوع</td></tr><tr><th scope="row">خیابان اصلی درجهٔ یک</th><td>۶۰</td><td>محدود</td></tr><tr><th scope="row">خیابان اصلی درجهٔ دو</th><td>۵۰</td><td>محدود</td></tr><tr><th scope="row">خیابان فرعی محلی</th><td>۳۰</td><td>آزاد</td></tr></tbody></table></div><p class="sa-note">معیار پیشنهادی سال ۱۳۵۵، ص. ۱۰۱، جدول ۹؛ سرعت مجاز قانونی امروز نیست. بارگیری کالا در خارج ساعات ازدحام نیز پیشنهاد شده بود (ص. ۱۰۹–۱۱۰).</p></div>
+</section>
+
+<section aria-labelledby="sa-read-title"><p class="sa-label">۰۹ / خواندن سند</p><h2 id="sa-read-title">چهار مسئله در کتاب اول</h2>
 <div class="sa-cards">
 <article class="sa-card"><h3>تهران و نیاز به مرکز تازه</h3><p>تحلیل وضع شهر، توزیع فعالیت و محدودیت‌های مرکز موجود. ص. ۱۷ تا ۴۶.</p></article>
 <article class="sa-card"><h3>طرح جامع و کاربری‌ها</h3><p>رگهٔ مرکزی، محلات، فرهنگ، فضای باز، تراکم و برنامهٔ ساختمان‌ها. ص. ۴۷ تا ۹۰.</p></article>
@@ -300,10 +345,10 @@
 <article class="sa-card"><h3>اجرا و مرحله‌بندی</h3><p>مراحل زمانی و تقسیم کار میان بخش دولتی و خصوصی. ص. ۱۳۱ تا پایان متن اصلی.</p></article>
 </div>
 </section>
-<section id="sa-sources"><p class="sa-label">۰۹ / منابع و روش</p><h2>از کجا می‌دانیم؟</h2>
+<section id="sa-sources"><p class="sa-label">۱۰ / منابع و روش</p><h2>از کجا می‌دانیم؟</h2>
 <div class="sa-downloads"><h3>داده‌های قابل استفاده برای پژوهش</h3><p>مقادیر استخراج‌شده و مشخصات نقاط راهنما را می‌توانید به صورت CSV دریافت کنید. فاصله‌ها و مختصات نقاط تاریخی تقریبی‌اند و مرز قطعات را نشان نمی‌دهند.</p><div class="sa-pills"><button type="button" data-atlas-export="program">جدول ۱۱ کاربری و سه فاز · CSV</button><button type="button" data-atlas-export="geo">۷ نقطهٔ نقشهٔ راهنما · CSV</button></div><p class="sa-note">جدول داده‌ها برای پژوهش و بازبینی مستقل فراهم شده؛ ردیف فاقد رقم در مرحلهٔ اول خالی است، مقادیر خط تیره با صفر محاسباتی در جدول می‌آیند. اسکن اصلی یا تصاویر تاریخی در این فایل‌ها وجود ندارند.</p></div>
 <ol class="sa-sources">
-<li>لولین دیویس اینترنشنال، <em>شهستان پهلوی: یک مرکز جدید شهری برای تهران، کتاب اول؛ طرح جامع</em>، تهیه‌شده برای شرکت سهامی نوسازی شهستان پهلوی، آذر ۲۵۳۵ شاهنشاهی (۱۳۵۵ خورشیدی / ۱۹۷۶). ص. ۱۲ (۵۵۴ هکتار)، تصویر ۱ (برگ دیجیتال ۲۰، موقعیت منطقه)، ص. ۵۹، جدول ۳ (برنامهٔ زیربنا)، ص. ۶۱ و ۶۳ (کاربری و فضاهای باز)، ص. ۶۶ (منطق فرم و ارتفاع)، ص. ۶۷ تا ۷۸ (هشت ناحیه و شرح آنها)، ص. ۹۳ و ۱۰۵ (حمل‌ونقل و خیابان)، ص. ۱۳۷ و ۱۳۹ تا ۱۴۱ (مراحل اجرا). شماره‌ها شمارهٔ چاپی کتاب‌اند؛ PDF اسکن‌شده ۱۵۸ برگ دیجیتال دارد.</li>
+<li>لولین دیویس اینترنشنال، <em>شهستان پهلوی: یک مرکز جدید شهری برای تهران، کتاب اول؛ طرح جامع</em>، تهیه‌شده برای شرکت سهامی نوسازی شهستان پهلوی، آذر ۲۵۳۵ شاهنشاهی (۱۳۵۵ خورشیدی / ۱۹۷۶). ص. ۱۲ (۵۵۴ هکتار)، تصویر ۱ (برگ دیجیتال ۲۰، موقعیت منطقه)، ص. ۵۹، جدول ۳ (برنامهٔ زیربنا)، ص. ۶۱ و ۶۳ (کاربری و فضاهای باز)، ص. ۶۶ (منطق فرم و ارتفاع)، ص. ۶۷ تا ۷۸ (هشت ناحیه و شرح آنها)، ص. ۹۱–۱۱۴ (حمل‌ونقل)، ص. ۹۵–۹۶ (تردد)، ص. ۱۰۱ و ۱۰۸ (خیابان و پارکینگ)، ص. ۱۱۰–۱۱۴ (مترو و اتوبوس)، ص. ۱۳۷ و ۱۳۹ تا ۱۴۱ (مراحل اجرا). شماره‌ها شمارهٔ چاپی کتاب‌اند؛ PDF اسکن‌شده ۱۵۸ برگ دیجیتال دارد.</li>
 <li><a href="https://www.ldavies.com/projects/shahestan-pahlavi-iran/" target="_blank" rel="noopener">معرفی پروژه توسط دفتر طراح، Llewelyn Davies</a>؛ ساختار محور مرکزی و ترکیب فعالیت‌ها.</li>
 <li><a href="https://s3.amazonaws.com/media.archnet.org/system/publications/contents/2613/original/DPC0056.pdf?1384766662=" target="_blank" rel="noopener">گزارش طراحان: Shahestan Pahlavi: Steps Toward a New Iranian Centre</a>؛ محدوده و پیوند طراحی با اجرا.</li>
 <li><a href="https://discovery.ucl.ac.uk/id/eprint/10208016/" target="_blank" rel="noopener">پژوهش بازخوانی تحولات عباس‌آباد</a>؛ زمینهٔ تاریخی و تغییرات پس از انقلاب.</li>
@@ -475,6 +520,23 @@ root.querySelectorAll('[data-atlas-export]').forEach(b=>b.addEventListener('clic
  const rows=[['نقطه','نوع','عرض تقریبی','طول تقریبی','توضیح'],...Object.values(gdata).map(r=>[r[1],r[0],r[3],r[4],r[2]])];
  atlasCSV('shahestan-reference-points.csv',rows);
  }
+}));
+
+
+const mobStations=[
+ ['روزولت و تخت طاووس','تنها ایستگاه از پنج ایستگاه که در بیرون مرز طرح قرار می‌گرفت؛ برای دسترسی به وزارتخانه‌ها و مسکن در بخش جنوبی.'],
+ ['عباس‌آباد و روزولت','در خدمت ادارات و ساختمان‌های اطراف پارک شهرداری؛ در طرح با خط شمارهٔ ۳ تقاطع داشت.'],
+ ['شاهنشاه و داریوش','در خدمت مرکز تجاری، گالری خرید، مرکز بانکی و وزارتخانه‌ها.'],
+ ['میدان شاه و ملت','در خدمت ساختمان شهرداری، هتل‌ها، ساختمان‌های اداری و خرده‌فروشی؛ نقطهٔ دسترسی بازدیدکنندگان.'],
+ ['انتهای شمالی','در خدمت مرکز فرهنگی، پایانهٔ هوایی پیشنهادی، هتل و تسهیلات تجاری.']
+];
+root.querySelectorAll('[data-mob-view]').forEach(b=>b.addEventListener('click',()=>{
+ const v=b.dataset.mobView;root.querySelectorAll('[data-mob-view]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+ root.querySelectorAll('[data-mob-panel]').forEach(x=>x.hidden=x.dataset.mobPanel!==v);
+}));
+root.querySelectorAll('[data-mob-station]').forEach(b=>b.addEventListener('click',()=>{
+ const i=+b.dataset.mobStation;root.querySelectorAll('[data-mob-station]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+ root.querySelector('#sa-metro-name').textContent=mobStations[i][0];root.querySelector('#sa-metro-desc').textContent=mobStations[i][1];
 }));
 
 })();
