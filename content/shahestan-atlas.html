@@ -409,6 +409,21 @@
 .shah-atlas .sa-culture-card p{margin:6px 0;line-height:1.85}
 .shah-atlas .sa-culture-card small{display:block;color:#685d43;font-weight:650;font-size:.81rem}
 @media(max-width:700px){.shah-atlas .sa-culture-grid{grid-template-columns:1fr}}
+
+.shah-atlas .sa-finance{margin:18px 0;padding:16px;background:#f6f4eb;border:1px solid var(--sa-line);border-radius:5px}
+.shah-atlas .sa-finance h4{margin:0 0 8px;font-size:1.16rem}
+.shah-atlas .sa-finance-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.shah-atlas .sa-finance-flow article{background:#e5ebe1;border-radius:4px;padding:12px;color:#31493e}
+.shah-atlas .sa-finance-flow article:nth-child(2){background:#eee3c9;color:#654a2b}
+.shah-atlas .sa-finance-flow article:last-child{background:#263b32;color:white}
+.shah-atlas .sa-finance-flow b{display:block;font-size:1.08rem;line-height:1.65}
+.shah-atlas .sa-finance-flow article:last-child b{color:#e5b848}
+.shah-atlas .sa-finance-flow p{margin:5px 0 0;font-size:.86rem;line-height:1.8}
+.shah-atlas .sa-finance-gov{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;list-style:none;padding:0;counter-reset:finance-role}
+.shah-atlas .sa-finance-gov li{display:flex;align-items:flex-start;gap:8px;background:white;border-radius:4px;padding:10px;counter-increment:finance-role;line-height:1.75;font-size:.88rem}
+.shah-atlas .sa-finance-gov li:before{content:counter(finance-role, persian);background:#315646;color:white;width:26px;height:26px;display:grid;place-items:center;flex-shrink:0;border-radius:4px;font-weight:650}
+.shah-atlas .sa-finance-gov b{display:block;color:#315646}
+@media(max-width:700px){.shah-atlas .sa-finance-flow,.shah-atlas .sa-finance-gov{grid-template-columns:1fr}}
 </style></head>
 <body><main>
 <div class="shah-atlas" id="shahestan">
@@ -551,6 +566,9 @@
 <h4>چهار گروه زمین برای مرحله‌بندی ساخت</h4><div class="sa-parcel-seq" role="group" aria-label="چهار گروه زمین پیشنهادی"><button type="button" data-parcel-step="0" aria-pressed="true"><b>۰۱</b>لبه‌های متصل به شهر</button><button type="button" data-parcel-step="1" aria-pressed="false"><b>۰۲</b>ارتباط با خیابان‌های موجود</button><button type="button" data-parcel-step="2" aria-pressed="false"><b>۰۳</b>رگهٔ مرکزی</button><button type="button" data-parcel-step="3" aria-pressed="false"><b>۰۴</b>ناحیهٔ شمالی</button></div>
 <div class="sa-exec-note" aria-live="polite"><h4 id="sa-parcel-name">گروه اول؛ حاشیهٔ آماده</h4><p id="sa-parcel-copy">قطعات نزدیک معابر موجود بدون سرمایه‌گذاری سنگینِ اولیه در تمام شبکه قابل شروع بودند. این گروه از پیرامون طرح به تدریج توسعه می‌یافت.</p><p class="sa-note">کتاب اول، ص. ۱۳۳–۱۳۴، تصویر ۳۴؛ ترتیب مفهومی بدون بازنشر نقشهٔ اصلی.</p></div>
 <div class="sa-exec-grid"><article class="sa-exec-card"><h4>بخش دولتی</h4><strong>هدف ۱۲ ساله</strong><p>شهرداری و شرکت نوسازی برای تکمیل ساختمان‌های دولتی و تأمین زیرساخت و فضاهای عمومی هدفی سریع‌تر از بخش خصوصی پیش‌بینی می‌کردند.</p><p class="sa-note">ص. ۱۳۶.</p></article><article class="sa-exec-card"><h4>بخش خصوصی</h4><strong>۱۵ تا ۲۰ سال</strong><p>مدت احتمالی تکمیل ساختمان‌های خصوصی وابسته به دسترسی به سرمایه، مصالح، مستأجران و وضعیت بازار بود. گزارش طول فاز پایانی را نامعین گذاشت.</p><p class="sa-note">ص. ۱۳۲، ۱۳۶ و ۱۳۸.</p></article></div>
+<div class="sa-finance" aria-labelledby="sa-finance-title"><p class="sa-label">اقتصاد اجرا و مدیریت / کتاب اول، ص. ۱۴۴–۱۴۶</p><h4 id="sa-finance-title">هزینهٔ ساخت شهر قرار بود چگونه تأمین شود؟</h4><p>گزارش تأکید داشت که آغاز کار با سرمایه‌گذاری عمومی در زیرساخت و سپس درآمد از واگذاری زمین و خدمات همراه است. مطالعهٔ مالی در زمان تدوین کتاب هنوز در جریان بود؛ بنابراین نمی‌توان هزینهٔ نهایی یا سود واقعی پروژه را از این فصل استخراج کرد.</p>
+<div class="sa-finance-flow"><article><b>ورودی احتمالی</b><p>فروش و واگذاری زمین و حق استفاده؛ دریافت عوارض یا حق استفاده از پارکینگ و خدمات شهری؛ بررسی امکان انتشار سهام و اوراق برای سرمایهٔ اولیه.</p></article><article><b>خروجی و تعهدات</b><p>آماده‌سازی زمین، ساخت راه‌ها و شبکه‌های خدماتی، طراحی و مدیریت پروژه، و نگهداری پس از ساخت.</p></article><article><b>کنترل جریان نقدی</b><p>برنامهٔ بودجه برای ۱ تا ۵ سال اول و به‌روزکردن برآورد دخل و خرج، برای هماهنگی دریافت‌ها و هزینه‌ها.</p></article></div>
+<h4>هفت وظیفهٔ سازمان اجرایی پیشنهادی</h4><ol class="sa-finance-gov"><li><div><b>سیاست و روابط خارجی سازمان</b>تعیین خط‌مشی، هماهنگی با نهادها و روابط عمومی.</div></li><li><div><b>ادارهٔ فنی روزانه</b>هماهنگی امور طراحی، راه‌ها، بازرسی ساخت و عملیات.</div></li><li><div><b>ادارهٔ مالی</b>حسابداری، نظارت منابع و تحلیل اقتصادی.</div></li><li><div><b>انتقال مالکیت زمین</b>مدیریت قراردادها و سند واگذاری.</div></li><li><div><b>خدمات فنی و کنترل طرح‌ها</b>بازبینی طرح، انطباق و نظارت بر کیفیت ساخت.</div></li><li><div><b>مدیریت پروژه</b>برنامه‌ریزی و کنترل هزینه‌ها و اجزای عمدهٔ ساخت.</div></li><li><div><b>عملیات مداوم</b>تعمیر راه‌ها، نگهداری تأسیسات و خدمات شهری.</div></li></ol><p class="sa-note">این نمودار، جمع‌بندی مستقل از سازوکار پیشنهادی است. «درآمد احتمالی» با درآمد تحقق‌یافته و «بودجهٔ پیشنهادی» با بودجهٔ مصوب یکسان نیست.</p></div>
 <p class="sa-note">این مدت‌ها برنامه‌های پیشنهادی و نه زمان واقعی اجرا هستند. برآورد کلی ۱۰–۱۵ سال در معرفی سند آرشیوی دامنهٔ متفاوتی دارد؛ زمان پایان همهٔ فعالیت‌های خصوصی را نباید از آن نتیجه گرفت.</p></div>
 </section>
 
@@ -1024,6 +1042,7 @@ const topicIndex=[
 ['زمین و قیود تاریخی','sa-terrain-title','توپوگرافی شیب تپه دره زمین شناسی زلزله منظر درخت آب مدرسه سن لوئی هنرستان مخزن سفارت ۲۷ قطعه ۱۴۰۰'],
 ['چرا تهران به مرکز تازه نیاز داشت؟','sa-urban-context-title','رشد جمعیت تهران پرتراکم ترافیک مرکز قدیم طرح جامع کرج تهران پارس ۹ مرکز ۱۳۴۹ ۱۳۵۰ ۱۹۹۱'],
 ['سه مرحلهٔ اجرا','sa-phase-title','مرحله اول دوم سوم زمان بندی ساخت ۱۳۵۵ ۱۳۷۰'],
+['تأمین مالی و سازمان اجرایی','sa-finance-title','هزینه درآمد سرمایه بودجه نقدینگی جریان نقدی دخل خرج فروش زمین حق استفاده پارکینگ سهام اوراق مدیریت نگهداری'],
 ['مالکیت و سرمایه‌گذاری','sa-implementation-title','زمین قطعه مالکیت دولت خصوصی سرمایه گذاری توسعه ارگانیک یکپارچه'],
 ['آمار زیربنا و کاربری‌ها','sa-data-title','مساحت متر مربع زیربنا هکتار ساختمان جدول ۵٫۱۳ ۵.۱۳'],
 ['تخصیص زمین و فضای باز','sa-land-title','زمین هکتار ۵۵۴ ۲۲۲ ۱۹۹ ۱۳۳ فضای باز پارک میدان معابر سرانه ۶۲ تراکم مسکونی ۹۷'],
