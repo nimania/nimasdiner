@@ -97,6 +97,16 @@ export function addAtlases(pages){
    pick(source,/(<style>[\s\S]*?<\/style>)/),pick(source,/(<script>[\s\S]*?<\/script>)/));
  page(shahRoute,shahTitle,shahIntro,pick(shahSource,/<main>([\s\S]*?)<\/main>/),pick(shahSource,/(<style>[\s\S]*?<\/style>)/),pick(shahSource,/(<script>[\s\S]*?<\/script>)/));
  pages.find(p=>p.path==='atlas/shahestan/index.html').lastmod='2026-12-30';
+ // Export the exact in-page dataset as a direct, no-script CSV, without a second data source.
+ const factMatch=shahSource.match(/const atlasFactLedger=(\[[^\n]+\]);\nfunction atlasCSV/);
+ if(!factMatch)throw Error('Missing Shahestan facts');
+ const facts=JSON.parse(factMatch[1]);
+ if(!Array.isArray(facts)||!facts.length||facts.some(r=>r.length!==8)||new Set(facts.map(r=>r[0])).size!==facts.length)throw Error('Invalid Shahestan fact ledger');
+ const csvHeader=['شناسه','بخش','شاخص','مقدار','واحد','نوع شاهد','منبع','ملاحظه'];
+ const csvEscape=v=>'"'+String(v??'').replaceAll('"','""')+'"';
+ const factCSV='\uFEFF'+[csvHeader,...facts].map(row=>row.map(csvEscape).join(',')).join('\r\n');
+ pages.push({path:'atlas/shahestan/shahestan-fact-ledger-1976.csv',content:factCSV,index:false});
+
 
  // Build a fully standalone, noindex edition from the same authoritative atlas source.
  // The embedded font is SIL OFL; include its full license in the downloadable HTML.
@@ -106,7 +116,7 @@ export function addAtlases(pages){
  html{color-scheme:light;scroll-behavior:smooth}*{box-sizing:border-box}body{margin:0;background:#f8f6f1;color:#222725;font-family:Estedad,Tahoma,sans-serif;font-size:16px;line-height:1.9;direction:rtl}
  main.page{width:min(1150px,100%);margin:0 auto;padding:24px 18px 48px}a{color:#8f393a;text-decoration:underline;text-underline-offset:3px}button{font-family:inherit}h1,h2,h3,h4{line-height:1.6}p{margin:.65em 0}main.page .sa-mast{margin-top:10px}.shah-atlas .more{font-weight:650}
  .sa-offline-notice{margin:12px 0;padding:12px;border:1px solid #bba97d;border-radius:5px;background:#eee9d9;font-size:.86rem}
- .shah-atlas #sa-osm{display:none!important}.shah-atlas .sa-offline-link{display:none}
+ .shah-atlas #sa-osm{display:none!important}.shah-atlas .sa-offline-link,.shah-atlas .sa-static-ledger{display:none}
  @media(max-width:700px){main.page{padding:10px 12px 32px}body{font-size:15px}}
  @media print{body{background:white}main.page{width:100%;padding:0}.shah-atlas button,.shah-atlas .sa-pills{display:none}.sa-offline-notice{border:0}.shah-atlas .sa-card,.shah-atlas .sa-detail{break-inside:avoid}}
  `;
@@ -116,7 +126,9 @@ export function addAtlases(pages){
    .replace('<a class="more" href="/atlas/">اطلس‌ها ←</a>','<a class="more" href="https://nimania.net/atlas/shahestan/">نسخهٔ آنلاین اطلس ↗</a><p class="sa-offline-notice">نسخهٔ مستقل برای مطالعهٔ بدون اینترنت؛ همهٔ داده‌های تعاملی داخل همین فایل هستند. نقشهٔ زندهٔ OSM و پیوند منابع بیرونی فقط با اینترنت باز می‌شوند. فایل‌های CSV را می‌توانید بدون اینترنت نیز دریافت کنید.</p>')
    .replace(/data-src="https:\/\/www\.openstreetmap\.org\/export\/embed\.html[^"]*"/,'data-src="about:blank"')
    .replace('<div class="sa-mapbox" id="sa-today" hidden>','<div class="sa-mapbox" id="sa-today" hidden><p class="sa-offline-notice">نقشهٔ زنده در نسخهٔ مستقل بارگذاری نمی‌شود؛ لینک نقشه پس از اتصال به اینترنت قابل استفاده است.</p>')
-   .replace(/<a id="sa-offline-link"[^>]*>[\s\S]*?<\/a>/,'');
+   .replace(/<a id="sa-offline-link"[^>]*>[\s\S]*?<\/a>/,'')
+   .replace(/<p class="sa-note sa-static-ledger">[\s\S]*?<\/p>/,'')
+   .replace(/<noscript>[\s\S]*?<\/noscript>/,'<noscript><style>.shah-atlas [data-atlas-export]{display:none!important}</style><p class="sa-note">بخش‌های اصلی متن قابل خواندن‌اند؛ برای نمودارها، جست‌وجو و خروجی آفلاین CSV جاوااسکریپت را فعال کنید.</p></noscript>');
  if(!offlineSource.includes('data:font/woff2;base64,')||!offlineSource.includes('noindex,follow')||offlineSource.includes('data-src="https://www.openstreetmap.org/export/embed.html'))throw Error('Offline atlas self-containment');
  pages.push({path:'atlas/shahestan/shahestan-atlas-offline.html',content:offlineSource,index:false});
 
