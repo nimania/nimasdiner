@@ -138,6 +138,18 @@
 .shah-atlas .sa-model-angles{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}
 .shah-atlas .sa-model-angles button{flex:1}
 @media(max-width:700px){.shah-atlas .sa-model-grid{grid-template-columns:1fr}.shah-atlas .sa-model-figure{padding:7px}.shah-atlas .sa-model-card{padding:14px}}
+
+.shah-atlas .sa-contents{padding:14px 16px;margin:0 0 25px;border:1px solid var(--sa-line);border-radius:5px;background:#fff}
+.shah-atlas .sa-contents h2{font-size:1.04rem!important;margin:0 0 8px}
+.shah-atlas .sa-contents-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.shah-atlas .sa-contents-links a{display:flex;align-items:center;gap:8px;min-height:44px;background:#f6f4ee;padding:8px;border-radius:4px;color:#31493e;font-size:.86rem;font-weight:650;text-decoration:none}
+.shah-atlas .sa-contents-links a:hover{background:#e5e9db}
+.shah-atlas .sa-contents-links b{color:#8f7133;font-size:.79rem}
+.shah-atlas :is(h2,h3)[id]{scroll-margin-top:100px}
+.shah-atlas .sa-downloads{border:1px solid var(--sa-line);border-radius:5px;background:#f8f6ef;margin:18px 0;padding:14px}
+.shah-atlas .sa-downloads .sa-pills{margin:8px 0}
+.shah-atlas .sa-downloads button{background:#fff;text-align:right}
+@media(max-width:700px){.shah-atlas .sa-contents-links{grid-template-columns:repeat(2,minmax(0,1fr))}.shah-atlas .sa-contents{padding:12px}.shah-atlas .sa-contents-links a{font-size:.77rem;padding:6px;gap:4px}}
 </style></head>
 <body><main>
 <div class="shah-atlas" id="shahestan">
@@ -148,6 +160,7 @@
 <p>در میانهٔ تهران، روی تپه‌های عباس‌آباد، قرار بود یک مرکز تازهٔ شهری شکل بگیرد: شهستان پهلوی. این اطلس بر مبنای گزارش طرح جامع سال ۱۳۵۵، منطق پروژه، کاربری‌های پیشنهادی و برنامهٔ اجرا را از وضعیت کنونی شهر جداگانه بررسی می‌کند.</p>
 <div class="sa-stats"><div class="sa-stat"><b>۵۵۴</b><small>هکتار زمین در دستور کار طرح</small></div><div class="sa-stat"><b>۱۳۵۵</b><small>سال انتشار گزارش جامع</small></div><div class="sa-stat"><b>۳</b><small>مرحلهٔ پیشنهادی توسعه</small></div></div>
 </div>
+<nav class="sa-contents" aria-labelledby="sa-contents-title"><h2 id="sa-contents-title">راهنمای اطلس</h2><div class="sa-contents-links"><a href="#sa-explore"><b>۰۱</b>طرح و کاربری</a><a href="#sa-geo-title"><b>۰۲</b>نقشهٔ جغرافیایی</a><a href="#sa-phase-title"><b>۰۳</b>سه مرحلهٔ اجرا</a><a href="#sa-data-title"><b>۰۴</b>آمار زیربنا</a><a href="#sa-district-title"><b>۰۵</b>گردش در محلات</a><a href="#sa-history-title"><b>۰۶</b>تاریخ دو دوره</a><a href="#sa-model-title"><b>۰۷</b>مدل سه‌بعدی</a><a href="#sa-read-title"><b>۰۸</b>راهنمای سند</a><a href="#sa-sources"><b>۰۹</b>منابع و داده‌ها</a></div></nav>
 <section aria-labelledby="sa-explore"><p class="sa-label">۰۱ / فضای شهری</p><h2 id="sa-explore">طرح چه شکل و منطقی داشت؟</h2>
 <p>یکی از نقاط یا موضوع‌های نمودار را انتخاب کنید. این نمودار، بازنمایی مفهومی روابط کاربری‌های مستند است؛ مرز قطعات، مقیاس و جهت جغرافیایی آن نقشه‌برداری دقیق نیست.</p>
 <div class="sa-pills" role="group" aria-label="انتخاب نمای اطلس">
@@ -279,7 +292,7 @@
 <details class="sa-method"><summary>مرز میان مدل و سند</summary><p>در گزارش اصلی، ساختمان‌های نسبتاً کوتاه و حجیم دارای حیاط داخلی به‌عنوان راه‌حلی برای حفظ یکپارچگی فضای عمومی و چشم‌اندازها پیشنهاد می‌شوند. طرح سه‌بعدی این اطلس فقط یک نمونهٔ شماتیک از این اصل است و مدل برج‌های جداگانه نیز صرفاً ابزار مقایسهٔ آموزشی است، نه یک طرح بدیل تاریخی. هیچ تصویر آرشیوی یا هندسهٔ پلان تاریخی بازنشر نشده است.</p></details>
 </section>
 
-<section><p class="sa-label">۰۸ / خواندن سند</p><h2>چهار مسئله در کتاب اول</h2>
+<section aria-labelledby="sa-read-title"><p class="sa-label">۰۸ / خواندن سند</p><h2 id="sa-read-title">چهار مسئله در کتاب اول</h2>
 <div class="sa-cards">
 <article class="sa-card"><h3>تهران و نیاز به مرکز تازه</h3><p>تحلیل وضع شهر، توزیع فعالیت و محدودیت‌های مرکز موجود. ص. ۱۷ تا ۴۶.</p></article>
 <article class="sa-card"><h3>طرح جامع و کاربری‌ها</h3><p>رگهٔ مرکزی، محلات، فرهنگ، فضای باز، تراکم و برنامهٔ ساختمان‌ها. ص. ۴۷ تا ۹۰.</p></article>
@@ -288,6 +301,7 @@
 </div>
 </section>
 <section id="sa-sources"><p class="sa-label">۰۹ / منابع و روش</p><h2>از کجا می‌دانیم؟</h2>
+<div class="sa-downloads"><h3>داده‌های قابل استفاده برای پژوهش</h3><p>مقادیر استخراج‌شده و مشخصات نقاط راهنما را می‌توانید به صورت CSV دریافت کنید. فاصله‌ها و مختصات نقاط تاریخی تقریبی‌اند و مرز قطعات را نشان نمی‌دهند.</p><div class="sa-pills"><button type="button" data-atlas-export="program">جدول ۱۱ کاربری و سه فاز · CSV</button><button type="button" data-atlas-export="geo">۷ نقطهٔ نقشهٔ راهنما · CSV</button></div><p class="sa-note">جدول داده‌ها برای پژوهش و بازبینی مستقل فراهم شده؛ ردیف فاقد رقم در مرحلهٔ اول خالی است، مقادیر خط تیره با صفر محاسباتی در جدول می‌آیند. اسکن اصلی یا تصاویر تاریخی در این فایل‌ها وجود ندارند.</p></div>
 <ol class="sa-sources">
 <li>لولین دیویس اینترنشنال، <em>شهستان پهلوی: یک مرکز جدید شهری برای تهران، کتاب اول؛ طرح جامع</em>، تهیه‌شده برای شرکت سهامی نوسازی شهستان پهلوی، آذر ۲۵۳۵ شاهنشاهی (۱۳۵۵ خورشیدی / ۱۹۷۶). ص. ۱۲ (۵۵۴ هکتار)، تصویر ۱ (برگ دیجیتال ۲۰، موقعیت منطقه)، ص. ۵۹، جدول ۳ (برنامهٔ زیربنا)، ص. ۶۱ و ۶۳ (کاربری و فضاهای باز)، ص. ۶۶ (منطق فرم و ارتفاع)، ص. ۶۷ تا ۷۸ (هشت ناحیه و شرح آنها)، ص. ۹۳ و ۱۰۵ (حمل‌ونقل و خیابان)، ص. ۱۳۷ و ۱۳۹ تا ۱۴۱ (مراحل اجرا). شماره‌ها شمارهٔ چاپی کتاب‌اند؛ PDF اسکن‌شده ۱۵۸ برگ دیجیتال دارد.</li>
 <li><a href="https://www.ldavies.com/projects/shahestan-pahlavi-iran/" target="_blank" rel="noopener">معرفی پروژه توسط دفتر طراح، Llewelyn Davies</a>؛ ساختار محور مرکزی و ترکیب فعالیت‌ها.</li>
@@ -445,6 +459,23 @@ function drawModel(){
 root.querySelectorAll('[data-model-pattern]').forEach(b=>b.addEventListener('click',()=>{modelPattern=b.dataset.modelPattern;drawModel();}));
 root.querySelectorAll('[data-model-angle]').forEach(b=>b.addEventListener('click',()=>{modelAngle=+b.dataset.modelAngle;drawModel();}));
 drawModel();
+
+
+function atlasCSV(name,rows){
+ const esc=v=>'"'+String(v??'').replaceAll('"','""')+'"';
+ const data='\uFEFF'+rows.map(row=>row.map(esc).join(',')).join('\r\n');
+ const url=URL.createObjectURL(new Blob([data],{type:'text/csv;charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+root.querySelectorAll('[data-atlas-export]').forEach(b=>b.addEventListener('click',()=>{
+ if(b.dataset.atlasExport==='program'){
+ const rows=[['کاربری','جامع (متر مربع)','فاز ۱','فاز ۲','فاز ۳','منبع'],...drows.map(r=>[...r,'کتاب اول، ص.۵۹ و تصاویر ۳۶–۳۸']),['کل چاپ‌شده',5130000,1930000,1627000,1573000,'جمع کل سند'],['جمع ردیف‌های قابل خواندن',5130000,1840000,1627000,1573000,'محاسبه اطلس؛ فاز اول ۹۰٬۰۰۰ اختلاف دارد']];
+ atlasCSV('shahestan-program-1976.csv',rows);
+ }else{
+ const rows=[['نقطه','نوع','عرض تقریبی','طول تقریبی','توضیح'],...Object.values(gdata).map(r=>[r[1],r[0],r[3],r[4],r[2]])];
+ atlasCSV('shahestan-reference-points.csv',rows);
+ }
+}));
 
 })();
 </script></body></html>
