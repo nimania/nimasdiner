@@ -138,6 +138,12 @@ assert.match(shah,/id="sa-district-title"/);
 assert.match(shah,/id="sa-history-title"/);
 assert.match(shah,/id="sa-model-title"/);
 assert.match(shah,/id="sa-contents-title"/);
+assert.match(shah,/id="sa-topic-query"/);
+assert.match(shah,/id="sa-topic-results"/);
+assert.match(shah,/const topicIndex=\[/);
+assert.ok(shah.includes('[data-mob-view=metro]') && shah.includes('[data-design-stage=tange]'));
+assert.ok(shah.includes('normalizeTopic') && shah.includes('sa-return'));
+
 const offlineShah=read('atlas/shahestan/shahestan-atlas-offline.html');
 assert.ok(shah.includes('download="shahestan-atlas-offline.html"'));
 assert.ok(offlineShah.includes('data:font/woff2;base64,') && offlineShah.includes('SIL OPEN FONT LICENSE'));
