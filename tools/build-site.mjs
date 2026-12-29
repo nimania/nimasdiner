@@ -155,29 +155,45 @@ function renderSite(data, editorial = {articles: []}, keywordMap = {targets: {}}
   add("","نیما داینر؛ مدیریت رستوران، کافه و صنعت غذا","مرجع تخصصی فارسی مدیریت رستوران و کافه: کتابخانه، مجله داینر، مهندسی منو، فودکاست، ابزارهای مدیریتی و راه‌اندازی کسب‌وکار غذا.",home,{head:`<link rel="preload" as="image" href="${link("assets/cover.webp")}" fetchpriority="high">`,structured:[{"@context":"https://schema.org","@type":"WebSite",name:"نیما داینر",alternateName:"NIMA'S DINER",url:ORIGIN+"/",inLanguage:"fa",publisher:{"@type":"Organization",name:"نیما داینر",logo:{"@type":"ImageObject",url:ORIGIN+"/assets/logo-512.png"}},potentialAction:{"@type":"SearchAction",target:{"@type":"EntryPoint",urlTemplate:ORIGIN+"/search/?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@context":"https://schema.org","@type":"Organization",name:"نیما داینر",alternateName:"NIMA'S DINER",url:ORIGIN+"/",logo:ORIGIN+"/assets/logo-512.png",image:OG_DEFAULT,description:"مرجع مستقل و فارسیِ مدیریت رستوران، کافه و کسب‌وکار غذا؛ کتاب، مجله، دانشنامه و ابزارهای مدیریتی.",founder:{"@type":"Person",name:"نیما افشارنادری"},sameAs:["https://www.instagram.com/nimasdiner","https://t.me/nimasdiner","https://t.me/nimaafsharnaderi"]}]});
   const sixBookOffer=()=>{
     const books=[1,2,3,4,5,6].map(n=>bs.find(b=>b.n===n));
-    if(books.some(b=>!b)) return "";
+    const prices=pricing.bundleSix;
+    if(!prices || books.some(b=>!b)) return {hero:"",cards:""};
     const names=books.map(b=>b.n===1?"۱۰۱ قانون طلایی مدیریت رستوران":b.title);
-    const order=format=>{
-      const message="سلام، برای سفارش مجموعهٔ ۶ جلدی داینر (نسخهٔ "+format+") پیام می‌دهم. لطفاً قیمت بسته و روش پرداخت را بفرمایید.\n"+names.join("، ");
-      return `<a class="button ${format==="چاپی"?"button-dark":"button-outline"}" href="${esc(pricing.orderChannel)}?text=${encodeURIComponent(message)}" target="_blank" rel="noopener noreferrer">استعلام قیمت و سفارش ${format} ←</a>`;
+    const card=(kind,format)=>{
+      const both=kind==="both", physical=kind!=="digital";
+      const price=prices[kind];
+      const original=books.length*(both?pricing.single.print+pricing.single.digital:pricing.single[kind]);
+      const saving=original-price;
+      const message="سلام، مجموعهٔ شش‌جلدی داینر ("+format+") را به قیمت "+money(price)+" سفارش می‌دهم. لطفاً روش پرداخت را بفرمایید.\n"+names.join("، ");
+      return `<article class="bundle-card ${physical?"bundle-print":"bundle-digital"}" style="display:flex;flex-direction:column;align-items:flex-start;${both?"grid-column:1/-1;background:#fff8de;":""}">
+        <div class="bundle-card-top" style="width:100%"><span class="kicker">${both?"پیشنهاد ویژهٔ داینر":"مجموعهٔ شش‌جلدی"}</span><span class="bundle-save">صرفه‌جویی ${percent(100*saving/original)}</span></div>
+        <h3>${both?"۶ کتاب چاپی همراه با نسخهٔ الکترونیکی هر ۶ کتاب":"هر ۶ کتاب "+format}</h3>
+        <p class="bundle-was">قیمت خرید جداگانه <s>${money(original)}</s></p>
+        <strong class="bundle-price">${money(price)}</strong>
+        <p class="bundle-savings">${money(saving)} کمتر از خرید تکی${physical&&printShippingLabel?" · "+printShippingLabel:""}</p>
+        ${both?`<p>با ${money(price-prices.print)} بیشتر از بستهٔ چاپی، فایل هر ۶ کتاب را هم دریافت کن.</p>`:""}
+        <a class="button ${physical?"button-dark":"button-outline"}" style="margin-top:auto" href="${esc(pricing.orderChannel)}?text=${encodeURIComponent(message)}" target="_blank" rel="noopener noreferrer">سفارش ۶ جلد ${format} ←</a>
+      </article>`;
     };
-    return `<section class="wrap" id="six-books" aria-labelledby="six-books-title">
+    const cards=`<div id="six-prices" style="scroll-margin-top:100px"><p class="kicker">پیشنهاد موقت · مجموعهٔ شش‌جلدی</p><p>${names.map(esc).join("، ")}</p>
+      <div class="bundle-grid">${card("print","چاپی")}${card("digital","الکترونیکی")}${card("both","چاپی و الکترونیکی")}</div></div>`;
+    const hero=`<section class="wrap" id="six-books" aria-labelledby="six-books-title">
       <div class="bundle-card bundle-print">
         <p class="kicker">پیشنهاد موقت</p>
         <h2 id="six-books-title">۶ کتاب مدیریت رستوران را یک‌جا سفارش بده</h2>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(clamp(13%, 760px - 100%, 28%),1fr));gap:10px;margin:20px auto;max-width:960px">
           ${books.map((b,i)=>`<a href="${link(bookURL(b))}" style="text-align:center;font-size:14px;font-weight:700"><img src="${link(bookCover(b))}" alt="جلد ${esc(b.title)}" width="330" height="468" decoding="async" style="display:block;width:100%;height:auto;aspect-ratio:330/468;object-fit:contain;margin-bottom:8px">${esc(names[i])}</a>`).join("")}
         </div>
-        <p>نسخهٔ چاپی یا الکترونیکی را انتخاب کن. قیمت مجموعه و نحوهٔ پرداخت را در تلگرام هماهنگ می‌کنیم.</p>
-        <div style="display:flex;flex-wrap:wrap;gap:12px">${order("چاپی")}${order("الکترونیکی")}</div>
+        <a class="button button-dark" href="#six-prices">مقایسهٔ قیمت و سفارش ۶ کتاب ←</a>
       </div>
     </section>`;
+    return {hero,cards};
   };
+  const six=sixBookOffer();
   const library=`<section class="pagehead wrap">${crumbs([["کتابخانه",null]])}<p class="eyebrow">کتابخانه نیما داینر</p><h1>از شروع کوچک تا مدیریت حرفه‌ای</h1><p class="lead">کتاب‌های منتشرشده و مسیر پیشنهادی عنوان‌های آینده. انتشار هر عنوان همراه با صفحه اختصاصی، مطالب مرتبط و ابزارهای اجرایی خواهد بود.</p></section>`
-    +sixBookOffer()
+    +six.hero
     +renderCoachingPromo({link})
     +section("منتشرشده",`${({3:"سه",4:"چهار",5:"پنج"})[bs.length]||bs.length} کتاب، یک مسیر`,`<p class="rich">هر کتاب برای یک مرحله از کسب‌وکار غذا نوشته شده است؛ جلدها را ببین، موضوع را مقایسه کن و و سپس نسخهٔ چاپی یا الکترونیکی را سفارش بده.</p><div class="cards three book-showcase-grid">${bs.map(bookCard).join("")}</div>`)
-    +section("خرید مجموعه","هر سه کتاب با قیمت بسته",`<p class="rich">برای کسانی که می‌خواهند مسیر راه‌اندازی، مدیریت و تاب‌آوری را یک‌جا داشته باشند، خرید بستهٔ سه‌جلدی اقتصادی‌تر است.</p>${bundleCards()}`)
+    +section("خرید مجموعه","بسته‌های سه‌جلدی و شش‌جلدی",`<p class="rich">بستهٔ سه‌جلدی شامل «۱۰۱ قانون طلایی مدیریت رستوران»، «کوچک شروع کن» و «دوام بیاور» است.</p>${bundleCards()}<div style="margin-top:36px">${six.cards}</div>`)
     +section("پیش رو","خط زمانی کتابخانه",`<p class="muted">این ترتیب یک نقشه توسعه است. ${({6:"شش",7:"هفت"})[planned.length]||planned.length} عنوان آینده هنوز در دست طراحی‌اند و در نتایج جست‌وجو به‌عنوان کتاب منتشرشده معرفی نمی‌شوند.</p>${timeline}`);
   add("library/","کتابخانه تخصصی مدیریت رستوران و کافه","فهرست کتاب‌های نیما داینر: ۱۰۱ قانون مدیریت رستوران، کوچک شروع کن، دوام بیاور و عناوین پیشنهادی مهندسی منو و مقررات.",library+section("کتابخانه جهان غذا","کتاب‌های خارجی و ایرانی را هم بشناسید",`<div class="cards two"><article class="card"><span class="kicker">کتاب‌های خارجی</span><h3><a href="${link("books/foreign/")}">آثار خارجی صنعت غذا و رستوران‌داری</a></h3><p>معرفی مستقل و مرور کاربردی کتاب‌های خارجی درباره مدیریت، آشپزی و مهمان‌نوازی.</p><a class="textlink" href="${link("books/foreign/")}">دیدن کتاب‌ها ←</a></article><article class="card"><span class="kicker">کتاب‌های ایرانی دیگران</span><h3><a href="${link("books/iranian/")}">آثار نویسندگان ایرانی</a></h3><p>کتاب‌های آشپزی، رسپی، فرهنگ خوراک و میراث غذایی ایران.</p><a class="textlink" href="${link("books/iranian/")}">دیدن کتاب‌ها ←</a></article></div><p><a class="textlink" href="${link("books/")}">ورود به کتابخانه جهان غذا ←</a></p>`)+section("قدم بعد از مطالعه","وقتی مسئله به تصمیم نیاز دارد",`<div class="consult-library-crosssell"><div><h3>جلسهٔ ۹۰ دقیقه‌ای مشاورهٔ داینر</h3><p>اگر برای راه‌اندازی، اصلاح قیمت، تیم یا عبور از یک وضعیت دشوار نیاز به بررسی اختصاصی داری، شرح کامل جلسه، تعرفه‌ها و روش رزرو را ببین.</p></div><a class="button button-dark" href="${link("consultation/")}">مشاهدهٔ مشاورهٔ ۹۰ دقیقه‌ای ←</a></div>`));
   renderWorldBooks({add, section, crumbs, link, esc});
