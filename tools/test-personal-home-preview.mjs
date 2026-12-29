@@ -139,6 +139,8 @@ assert.match(shah,/id="sa-history-title"/);
 assert.match(shah,/id="sa-model-title"/);
 assert.match(shah,/id="sa-contents-title"/);
 assert.match(shah,/id="sa-archive-title"/);
+assert.match(shah,/id="sa-services-title"/);
+assert.equal((shah.match(/data-light-view="[012]"/g)||[]).length,3);
 assert.equal((shah.match(/class="sa-archive-card" data-archive-kind="[a-z]+"/g)||[]).length,9);
 assert.equal((shah.match(/data-archive-view="[a-z]+"/g)||[]).length,5);
 assert.match(shah,/id="sa-mobility-title"/);
