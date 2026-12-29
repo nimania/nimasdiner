@@ -136,6 +136,9 @@ assert.ok(shah.includes('۹۵۰ متر') && shah.includes('مرز دقیق زم�
 assert.ok(shah.includes('https://www.openstreetmap.org/node/5894949558') && shah.includes('https://asmaneh.com/posts/iswqb/'));
 console.log('Shahestan geographical anchor layer, uncertainty disclosure and links verified.');
 assert.match(shah,/id="sa-data-title"/);
+assert.match(shah,/id="sa-land-title"/);
+assert.equal((shah.match(/data-land-view="[a-z]+"/g)||[]).length,3);
+assert.ok(shah.includes("۲۲۲ + ۱۹۹ + حدود ۱۳۳ = ۵۵۴") && shah.includes("۱۲۱ + ۴۰ + ۴۳ + ۱۸ = ۲۲۲"));
 assert.match(shah,/id="sa-district-title"/);
 assert.match(shah,/id="sa-history-title"/);
 assert.match(shah,/id="sa-precedents-title"/);
