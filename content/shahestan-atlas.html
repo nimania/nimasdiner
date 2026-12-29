@@ -70,6 +70,23 @@
 .shah-atlas .sa-method{border-top:1px solid var(--sa-line);padding:10px 0;margin-top:12px}
 .shah-atlas .sa-method summary{cursor:pointer;font-weight:650}
 @media(max-width:700px){.shah-atlas .sa-geogrid{grid-template-columns:1fr}.shah-atlas .sa-geo-card{padding:10px}.shah-atlas .sa-geo-list button{padding:8px}}
+
+.shah-atlas .sa-data-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.shah-atlas .sa-data-stat{background:#242d2d;color:white;border-radius:4px;padding:18px}
+.shah-atlas .sa-data-stat b{display:block;color:#e5b848;font-size:clamp(23px,3vw,34px);line-height:1.55}.shah-atlas .sa-data-stat span{font-size:.87rem}
+.shah-atlas .sa-databox{border:1px solid var(--sa-line);border-radius:5px;background:#fff;padding:18px}
+.shah-atlas .sa-dchart{display:grid;gap:12px;margin:16px 0}
+.shah-atlas .sa-drow{display:grid;grid-template-columns:minmax(155px,1fr) 2fr minmax(100px,.55fr);align-items:center;gap:12px}
+.shah-atlas .sa-drow span{font-size:.87rem;line-height:1.65}
+.shah-atlas .sa-drow strong{white-space:nowrap;font-size:.88rem;text-align:left}
+.shah-atlas .sa-dbar{height:17px;border-radius:3px;background:#eeeae0;overflow:hidden}.shah-atlas .sa-dbar i{display:block;height:100%;background:#52775e;border-radius:3px}
+.shah-atlas .sa-data-alert{border-inline-start:4px solid #ba8c36;background:#f8f2e3;padding:12px 16px;margin:16px 0;font-size:.88rem}
+.shah-atlas .sa-table-frame{overflow:auto;max-width:100%;border:1px solid var(--sa-line);border-radius:4px}
+.shah-atlas .sa-data-table{border-collapse:collapse;min-width:685px;width:100%;background:white;font-size:.85rem}
+.shah-atlas .sa-data-table th,.shah-atlas .sa-data-table td{padding:10px;border-bottom:1px solid var(--sa-line);text-align:right;white-space:nowrap}
+.shah-atlas .sa-data-table thead th{background:#273331;color:#fff}.shah-atlas .sa-data-table td:not(:first-child){font-variant-numeric:tabular-nums}
+.shah-atlas .sa-data-table tbody tr:nth-child(even){background:#f4f2eb}.shah-atlas .sa-data-table tfoot th,.shah-atlas .sa-data-table tfoot td{background:#f7ecd5;font-weight:700}
+@media(max-width:700px){.shah-atlas .sa-data-summary{grid-template-columns:1fr}.shah-atlas .sa-data-stat{padding:12px}.shah-atlas .sa-databox{padding:12px}.shah-atlas .sa-drow{grid-template-columns:1fr auto;gap:3px 8px}.shah-atlas .sa-drow .sa-dbar{grid-column:1/-1;grid-row:2}.shah-atlas .sa-drow strong{grid-column:2;grid-row:1}}
 </style></head>
 <body><main>
 <div class="shah-atlas" id="shahestan">
@@ -166,10 +183,25 @@
 <button class="sa-phase" data-phase="1" aria-pressed="false"><span>مرحلهٔ دوم</span><b>۱٬۶۲۷٬۰۰۰</b><small>متر مربع</small><div class="sa-bar" aria-hidden="true"><span style="width:84.3%"></span></div><small>۱۹۸۱ تا ۱۹۸۵</small></button>
 <button class="sa-phase" data-phase="2" aria-pressed="false"><span>مرحلهٔ سوم</span><b>۱٬۵۷۳٬۰۰۰</b><small>متر مربع</small><div class="sa-bar" aria-hidden="true"><span style="width:81.5%"></span></div><small>از ۱۹۸۶ به بعد*</small></button>
 </div>
-<div class="sa-card" aria-live="polite"><h3 id="sa-phase-head">مرحلهٔ اول؛ آغاز شبکه و رگهٔ مرکزی</h3><p id="sa-phase-copy">شروع و تکمیل بخش‌هایی از شریان‌های اصلی، میدان و محور شهری، همراه با ادارات، تجارت و مسکن، در برنامه قرار داشت.</p><p class="sa-note" id="sa-phase-ref">ص. ۱۳۷ و ۱۳۹، تصویر ۳۶. رقم کل چاپ‌شده برای مرحلهٔ اول با جمع برخی ردیف‌های خوانده‌شده تطبیق قطعی نشده است؛ از ارائهٔ سهم تفصیلی خودداری کرده‌ایم.</p></div>
+<div class="sa-card" aria-live="polite"><h3 id="sa-phase-head">مرحلهٔ اول؛ آغاز شبکه و رگهٔ مرکزی</h3><p id="sa-phase-copy">شروع و تکمیل بخش‌هایی از شریان‌های اصلی، میدان و محور شهری، همراه با ادارات، تجارت و مسکن، در برنامه قرار داشت.</p><p class="sa-note" id="sa-phase-ref">ص. ۱۳۷ و ۱۳۹، تصویر ۳۶. رقم کل چاپ‌شده برای مرحلهٔ اول با جمع برخی ردیف‌های خوانده‌شده تطبیق قطعی نشده است؛ ردیف‌های خوانده‌شده و اختلاف در بخش اقتصاد و برنامهٔ ساختمان نمایش داده شده‌اند.</p></div>
 <p class="sa-note">* در متن ص. ۱۳۷ آغاز مرحلهٔ سوم ۱۹۸۶ آمده است؛ عنوان تصویر ۳۸ و متن حاشیهٔ ص. ۱۴۱ در سال شاهنشاهی اختلاف دارند. تاریخ مرحلهٔ سوم فعلاً بر اساس متن ص. ۱۳۷ ارائه شده است.</p>
 </section>
-<section><p class="sa-label">۰۴ / تاریخ</p><h2>از تصمیم تا توقف</h2>
+
+<section aria-labelledby="sa-data-title"><p class="sa-label">۰۴ / اقتصاد و برنامهٔ ساختمان</p><h2 id="sa-data-title">پنج میلیون متر مربع برای چه کارهایی؟</h2>
+<p>جدول شمارهٔ ۳ کتاب اول، برنامهٔ زیربنای ناخالص نهایی را در یازده گروه ارائه کرده است. اداری و مسکونی در مجموع حدود سه‌چهارم این برنامه را تشکیل می‌دهند. اعداد، هدف طراحی‌اند؛ ساخت واقعی گزارش نشده است.</p>
+<div class="sa-data-summary"><div class="sa-data-stat"><b>۵٬۱۳۰٬۰۰۰</b><span>متر مربع زیربنای کل پیشنهادی</span></div><div class="sa-data-stat"><b>۴۴٫۸٪</b><span>ادارات دولتی و تجاری از کل</span></div><div class="sa-data-stat"><b>۳۱٫۲٪</b><span>سهم زیربنای مسکونی از کل</span></div></div>
+<div class="sa-databox">
+<h3 id="sa-dtitle">برنامهٔ جامع · یازده کاربری</h3>
+<div role="group" class="sa-pills" aria-label="انتخاب برنامه یا مرحلهٔ ساخت"><button data-program-view="0" aria-pressed="true">طرح جامع</button><button data-program-view="1" aria-pressed="false">مرحلهٔ اول</button><button data-program-view="2" aria-pressed="false">مرحلهٔ دوم</button><button data-program-view="3" aria-pressed="false">مرحلهٔ سوم</button></div>
+<p class="sa-note" id="sa-dunit">همهٔ مقادیر متر مربع؛ طول میله نسبت به بزرگ‌ترین مقدار همین نما است.</p>
+<div class="sa-dchart" id="sa-dchart" aria-live="polite"><div class="sa-drow"><span>بناهای مسکونی</span><div class="sa-dbar"><i style="width:100.000%"></i></div><strong>۱٬۶۰۰٬۰۰۰</strong></div><div class="sa-drow"><span>ادارات دولتی</span><div class="sa-dbar"><i style="width:71.875%"></i></div><strong>۱٬۱۵۰٬۰۰۰</strong></div><div class="sa-drow"><span>ادارات تجاری</span><div class="sa-dbar"><i style="width:71.875%"></i></div><strong>۱٬۱۵۰٬۰۰۰</strong></div><div class="sa-drow"><span>پارکینگ‌های چندطبقه</span><div class="sa-dbar"><i style="width:18.750%"></i></div><strong>۳۰۰٬۰۰۰</strong></div><div class="sa-drow"><span>تسهیلات فرهنگی</span><div class="sa-dbar"><i style="width:15.625%"></i></div><strong>۲۵۰٬۰۰۰</strong></div><div class="sa-drow"><span>خرده‌فروشی</span><div class="sa-dbar"><i style="width:15.000%"></i></div><strong>۲۴۰٬۰۰۰</strong></div><div class="sa-drow"><span>هتل‌ها</span><div class="sa-dbar"><i style="width:13.125%"></i></div><strong>۲۱۰٬۰۰۰</strong></div><div class="sa-drow"><span>تسهیلات عمومی</span><div class="sa-dbar"><i style="width:6.875%"></i></div><strong>۱۱۰٬۰۰۰</strong></div><div class="sa-drow"><span>سفارتخانه‌ها و بناهای وابسته</span><div class="sa-dbar"><i style="width:3.750%"></i></div><strong>۶۰٬۰۰۰</strong></div><div class="sa-drow"><span>خدمات شهری</span><div class="sa-dbar"><i style="width:3.125%"></i></div><strong>۵۰٬۰۰۰</strong></div><div class="sa-drow"><span>مراکز کنفرانس</span><div class="sa-dbar"><i style="width:0.625%"></i></div><strong>۱۰٬۰۰۰</strong></div></div>
+<p id="sa-dnote" class="sa-note">منبع: ص. ۵۹، جدول ۳؛ جمع ردیف‌ها و مقدار کل چاپ‌شده هر دو ۵٬۱۳۰٬۰۰۰ هستند.</p>
+</div>
+<div class="sa-data-alert"><strong>۹۰ هزار متر مربع اختلاف در مرحلهٔ اول</strong><p>جمع ارقام قابل‌خواندن تصویر ۳۶ برابر ۱٬۸۴۰٬۰۰۰ است؛ کل چاپ‌شده ۱٬۹۳۰٬۰۰۰. مقایسه با جدول کل، ۸۵٬۰۰۰ اختلاف در تسهیلات فرهنگی و ۵٬۰۰۰ در تسهیلات عمومی نشان می‌دهد. ردیف تسهیلات عمومی در تصویر مرحلهٔ اول چاپ نشده است؛ علت اختلاف روشن نیست و اعداد به‌طور حدسی اصلاح نشده‌اند.</p></div>
+<details class="sa-method"><summary>جدول داده‌ها و محاسبات (متر مربع)</summary><div class="sa-table-frame" role="region" aria-label="جدول زیربنای پیشنهادی در سه مرحله" tabindex="0"><table class="sa-data-table"><thead><tr><th scope="col">کاربری</th><th scope="col">طرح جامع</th><th scope="col">مرحلهٔ اول</th><th scope="col">مرحلهٔ دوم</th><th scope="col">مرحلهٔ سوم</th></tr></thead><tbody><tr><th scope="row">ادارات دولتی</th><td>۱٬۱۵۰٬۰۰۰</td><td>۶۳۰٬۰۰۰</td><td>۳۸۰٬۰۰۰</td><td>۱۴۰٬۰۰۰</td></tr><tr><th scope="row">ادارات تجاری</th><td>۱٬۱۵۰٬۰۰۰</td><td>۶۳۰٬۰۰۰</td><td>۳۷۰٬۰۰۰</td><td>۱۵۰٬۰۰۰</td></tr><tr><th scope="row">خرده‌فروشی</th><td>۲۴۰٬۰۰۰</td><td>۶۰٬۰۰۰</td><td>۶۷٬۰۰۰</td><td>۱۱۳٬۰۰۰</td></tr><tr><th scope="row">بناهای مسکونی</th><td>۱٬۶۰۰٬۰۰۰</td><td>۳۲۰٬۰۰۰</td><td>۵۷۰٬۰۰۰</td><td>۷۱۰٬۰۰۰</td></tr><tr><th scope="row">هتل‌ها</th><td>۲۱۰٬۰۰۰</td><td>۷۰٬۰۰۰</td><td>۱۰۵٬۰۰۰</td><td>۳۵٬۰۰۰</td></tr><tr><th scope="row">مراکز کنفرانس</th><td>۱۰٬۰۰۰</td><td>خط تیره</td><td>۱۰٬۰۰۰</td><td>خط تیره</td></tr><tr><th scope="row">سفارتخانه‌ها و بناهای وابسته</th><td>۶۰٬۰۰۰</td><td>۱۵٬۰۰۰</td><td>۳۰٬۰۰۰</td><td>۱۵٬۰۰۰</td></tr><tr><th scope="row">تسهیلات فرهنگی</th><td>۲۵۰٬۰۰۰</td><td>۵٬۰۰۰</td><td>۵۰٬۰۰۰</td><td>۱۱۰٬۰۰۰</td></tr><tr><th scope="row">تسهیلات عمومی</th><td>۱۱۰٬۰۰۰</td><td>ذکر نشده</td><td>۴۵٬۰۰۰</td><td>۶۰٬۰۰۰</td></tr><tr><th scope="row">خدمات شهری</th><td>۵۰٬۰۰۰</td><td>۵۰٬۰۰۰</td><td>خط تیره</td><td>خط تیره</td></tr><tr><th scope="row">پارکینگ‌های چندطبقه</th><td>۳۰۰٬۰۰۰</td><td>۶۰٬۰۰۰</td><td>خط تیره</td><td>۲۴۰٬۰۰۰</td></tr></tbody><tfoot><tr><th scope="row">جمع ارقام خوانده‌شده</th><td>۵٬۱۳۰٬۰۰۰</td><td>۱٬۸۴۰٬۰۰۰</td><td>۱٬۶۲۷٬۰۰۰</td><td>۱٬۵۷۳٬۰۰۰</td></tr><tr><th scope="row">کل چاپ‌شده در سند</th><td>۵٬۱۳۰٬۰۰۰</td><td>۱٬۹۳۰٬۰۰۰</td><td>۱٬۶۲۷٬۰۰۰</td><td>۱٬۵۷۳٬۰۰۰</td></tr></tfoot></table></div><p class="sa-note">«خط تیره» یعنی سند برای آن مرحله خط تیره چاپ کرده؛ «ذکر نشده» یعنی ردیف در تصویر چاپی نیامده. برای نمودار، هیچ مقدار مفقودی صفر فرض نشده است. منبع: کتاب اول ص. ۵۹، جدول ۳ و ص. ۱۳۹ تا ۱۴۱، تصاویر ۳۶ تا ۳۸. جدول ۳ برای فضای عمومی پارک ورزشی و در پارکینگ چندطبقه ساختمان‌های مستقلِ پارکینگ را لحاظ می‌کند.</p></details>
+</section>
+
+<section><p class="sa-label">۰۵ / تاریخ</p><h2>از تصمیم تا توقف</h2>
 <ul class="sa-timeline">
 <li><b>دههٔ ۱۳۴۰ خورشیدی</b> بحث گسترش و توزیع مرکزیت شهری در طرح جامع تهران، زمینهٔ ایجاد یک مرکز جدید را فراهم کرد.</li>
 <li><b>۱۳۵۳ تا ۱۳۵۵</b> لولین دیویس اینترنشنال طرح توسعهٔ عباس‌آباد را تدوین کرد. در آذر ۱۳۵۵ کتاب اول گزارش جامع منتشر شد.</li>
@@ -177,7 +209,7 @@
 <li><b>تهران امروز</b> عباس‌آباد همچنان کاربری‌های عمومی، فرهنگی، گردشگری و اداری دارد. نسبت دقیق هر پروژهٔ کنونی با طرح قدیم باید جداگانه مستند شود.</li>
 </ul>
 </section>
-<section><p class="sa-label">۰۵ / خواندن سند</p><h2>چهار مسئله در کتاب اول</h2>
+<section><p class="sa-label">۰۶ / خواندن سند</p><h2>چهار مسئله در کتاب اول</h2>
 <div class="sa-cards">
 <article class="sa-card"><h3>تهران و نیاز به مرکز تازه</h3><p>تحلیل وضع شهر، توزیع فعالیت و محدودیت‌های مرکز موجود. ص. ۱۷ تا ۴۶.</p></article>
 <article class="sa-card"><h3>طرح جامع و کاربری‌ها</h3><p>رگهٔ مرکزی، محلات، فرهنگ، فضای باز، تراکم و برنامهٔ ساختمان‌ها. ص. ۴۷ تا ۹۰.</p></article>
@@ -185,9 +217,9 @@
 <article class="sa-card"><h3>اجرا و مرحله‌بندی</h3><p>مراحل زمانی و تقسیم کار میان بخش دولتی و خصوصی. ص. ۱۳۱ تا پایان متن اصلی.</p></article>
 </div>
 </section>
-<section id="sa-sources"><p class="sa-label">۰۶ / منابع و روش</p><h2>از کجا می‌دانیم؟</h2>
+<section id="sa-sources"><p class="sa-label">۰۷ / منابع و روش</p><h2>از کجا می‌دانیم؟</h2>
 <ol class="sa-sources">
-<li>لولین دیویس اینترنشنال، <em>شهستان پهلوی: یک مرکز جدید شهری برای تهران، کتاب اول؛ طرح جامع</em>، تهیه‌شده برای شرکت سهامی نوسازی شهستان پهلوی، آذر ۲۵۳۵ شاهنشاهی (۱۳۵۵ خورشیدی / ۱۹۷۶). ص. ۱۲ (۵۵۴ هکتار)، تصویر ۱ (برگ دیجیتال ۲۰، موقعیت منطقه)، ص. ۶۱ و ۶۳ (کاربری و فضاهای باز)، ص. ۹۳ و ۱۰۵ (حمل‌ونقل و خیابان)، ص. ۱۳۷ و ۱۳۹ تا ۱۴۱ (مراحل اجرا). شماره‌ها شمارهٔ چاپی کتاب‌اند؛ PDF اسکن‌شده ۱۵۸ برگ دیجیتال دارد.</li>
+<li>لولین دیویس اینترنشنال، <em>شهستان پهلوی: یک مرکز جدید شهری برای تهران، کتاب اول؛ طرح جامع</em>، تهیه‌شده برای شرکت سهامی نوسازی شهستان پهلوی، آذر ۲۵۳۵ شاهنشاهی (۱۳۵۵ خورشیدی / ۱۹۷۶). ص. ۱۲ (۵۵۴ هکتار)، تصویر ۱ (برگ دیجیتال ۲۰، موقعیت منطقه)، ص. ۵۹، جدول ۳ (برنامهٔ زیربنا)، ص. ۶۱ و ۶۳ (کاربری و فضاهای باز)، ص. ۹۳ و ۱۰۵ (حمل‌ونقل و خیابان)، ص. ۱۳۷ و ۱۳۹ تا ۱۴۱ (مراحل اجرا). شماره‌ها شمارهٔ چاپی کتاب‌اند؛ PDF اسکن‌شده ۱۵۸ برگ دیجیتال دارد.</li>
 <li><a href="https://www.ldavies.com/projects/shahestan-pahlavi-iran/" target="_blank" rel="noopener">معرفی پروژه توسط دفتر طراح، Llewelyn Davies</a>؛ ساختار محور مرکزی و ترکیب فعالیت‌ها.</li>
 <li><a href="https://s3.amazonaws.com/media.archnet.org/system/publications/contents/2613/original/DPC0056.pdf?1384766662=" target="_blank" rel="noopener">گزارش طراحان: Shahestan Pahlavi: Steps Toward a New Iranian Centre</a>؛ محدوده و پیوند طراحی با اجرا.</li>
 <li><a href="https://discovery.ucl.ac.uk/id/eprint/10208016/1/Abbas-Abad%20paper%20SPACEPOL.pdf" target="_blank" rel="noopener">پژوهش بازخوانی تحولات عباس‌آباد</a>؛ زمینهٔ تاریخی و تغییرات پس از انقلاب.</li>
@@ -225,7 +257,7 @@ root.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{
  if(today){const f=root.querySelector('#sa-osm');if(!f.src)f.src=f.dataset.src;setDetail('today');}else setDetail(current);
 }));
 const phases=[
-['مرحلهٔ اول؛ آغاز شبکه و رگهٔ مرکزی','شروع و تکمیل بخش‌هایی از شریان‌های اصلی، میدان و محور شهری، همراه با ادارات، تجارت و مسکن، در برنامه قرار داشت.','ص. ۱۳۷ و ۱۳۹، تصویر ۳۶. رقم کل چاپ‌شده برای مرحلهٔ اول با جمع برخی ردیف‌های خوانده‌شده تطبیق قطعی نشده است؛ از ارائهٔ سهم تفصیلی خودداری کرده‌ایم.'],
+['مرحلهٔ اول؛ آغاز شبکه و رگهٔ مرکزی','شروع و تکمیل بخش‌هایی از شریان‌های اصلی، میدان و محور شهری، همراه با ادارات، تجارت و مسکن، در برنامه قرار داشت.','ص. ۱۳۷ و ۱۳۹، تصویر ۳۶. رقم کل چاپ‌شده برای مرحلهٔ اول با جمع برخی ردیف‌های خوانده‌شده تطبیق قطعی نشده است؛ ردیف‌های خوانده‌شده و اختلاف در بخش اقتصاد و برنامهٔ ساختمان نمایش داده شده‌اند.'],
 ['مرحلهٔ دوم؛ گسترش محلات و ساختمان‌ها','طرح، تکمیل پارک شهبانو و گسترش محلات مسکونی، هتل و ادارات در محور شهری را پیش‌بینی می‌کرد؛ ساخت تمام مرکز فرهنگی هنوز در برنامهٔ بعدی بود.','ص. ۱۳۷ و ۱۴۰، تصویر ۳۷.'],
 ['مرحلهٔ سوم؛ تکمیل بخش باقی‌مانده','در مرحلهٔ نهایی، زمین‌های خالی باقیمانده، مسکن بیشتر، تسهیلات فرهنگی و ادارات و تجارت تکمیل می‌شدند.','ص. ۱۳۷ و ۱۴۱، تصویر ۳۸؛ تاریخ آغاز در عنوان و متن حاشیه اختلاف دارد.']
 ];
@@ -243,6 +275,21 @@ const geoEls=[...root.querySelectorAll('[data-geo]')];
 const geoFormat=new Intl.NumberFormat('fa-IR',{maximumFractionDigits:3,minimumFractionDigits:3,useGrouping:false});
 function showGeo(k){const a=gdata[k];if(!a)return;geoEls.forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.geo===k)));root.querySelector('#sa-geo-label').textContent=a[0];root.querySelector('#sa-geo-name').textContent=a[1];root.querySelector('#sa-geo-desc').textContent=a[2];root.querySelector('#sa-geo-coord').textContent='حدود '+geoFormat.format(a[3])+' شمالی، '+geoFormat.format(a[4])+' شرقی';root.querySelector('#sa-geo-link').href='https://www.openstreetmap.org/?mlat='+a[3]+'&mlon='+a[4]+'#map=15/'+a[3]+'/'+a[4];}
 geoEls.forEach(x=>{x.addEventListener('click',()=>showGeo(x.dataset.geo));if(x.tagName.toLowerCase()!=='button')x.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showGeo(x.dataset.geo);}});});
+
+
+const drows=[["ادارات دولتی", 1150000, 630000, 380000, 140000], ["ادارات تجاری", 1150000, 630000, 370000, 150000], ["خرده‌فروشی", 240000, 60000, 67000, 113000], ["بناهای مسکونی", 1600000, 320000, 570000, 710000], ["هتل‌ها", 210000, 70000, 105000, 35000], ["مراکز کنفرانس", 10000, 0, 10000, 0], ["سفارتخانه‌ها و بناهای وابسته", 60000, 15000, 30000, 15000], ["تسهیلات فرهنگی", 250000, 5000, 50000, 110000], ["تسهیلات عمومی", 110000, null, 45000, 60000], ["خدمات شهری", 50000, 50000, 0, 0], ["پارکینگ‌های چندطبقه", 300000, 60000, 0, 240000]];
+const dfmt=new Intl.NumberFormat('fa-IR');
+const dnotes=['منبع: ص. ۵۹، جدول ۳؛ جمع ردیف‌ها و مقدار کل چاپ‌شده هر دو ۵٬۱۳۰٬۰۰۰ هستند.','ص. ۱۳۹، تصویر ۳۶؛ جمع مقادیر قابل‌خواندن ۱٬۸۴۰٬۰۰۰ در برابر کل چاپ‌شده ۱٬۹۳۰٬۰۰۰. ردیف عمومی ذکر نشده است.','ص. ۱۴۰، تصویر ۳۷؛ جمع ردیف‌های دارای رقم و کل چاپ‌شده ۱٬۶۲۷٬۰۰۰.','ص. ۱۴۱، تصویر ۳۸؛ جمع ردیف‌های دارای رقم و کل چاپ‌شده ۱٬۵۷۳٬۰۰۰.'];
+const scopes=['برنامهٔ جامع','مرحلهٔ اول','مرحلهٔ دوم','مرحلهٔ سوم'];
+function showData(i){
+ root.querySelectorAll('[data-program-view]').forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.programView===i)));
+ root.querySelector('#sa-dtitle').textContent=scopes[i]+' · یازده کاربری';
+ const col=i+1, values=[...drows].sort((a,b)=>(b[col]??-1)-(a[col]??-1)), max=Math.max(...values.map(x=>x[col]??0),1);
+ const chart=root.querySelector('#sa-dchart');chart.replaceChildren();
+ for(const r of values){const row=document.createElement('div');row.className='sa-drow';const name=document.createElement('span');name.textContent=r[0];const bar=document.createElement('div');bar.className='sa-dbar';bar.setAttribute('aria-hidden','true');const fill=document.createElement('i');fill.style.width=r[col]==null?'0%':(r[col]/max*100)+'%';bar.append(fill);const num=document.createElement('strong');num.textContent=r[col]===null?'ذکر نشده':r[col]===0?'خط تیره':dfmt.format(r[col]);row.append(name,bar,num);chart.append(row);}
+ root.querySelector('#sa-dnote').textContent=dnotes[i];
+}
+root.querySelectorAll('[data-program-view]').forEach(b=>b.addEventListener('click',()=>showData(+b.dataset.programView)));
 
 })();
 </script></body></html>
