@@ -435,11 +435,18 @@ const bookPrices=JSON.parse(fs.readFileSync(path.join(process.cwd(),"content/boo
 assert.equal(bookPrices.single.print,1500000);
 assert.equal(bookPrices.printShippingFree,true);
 assert.equal(bookPrices.single.digital,500000);
-assert.equal(bookPrices.bundleAllThree.print,2500000);
+assert.deepEqual(bookPrices.bundleSix,{print:5500000,digital:1900000,both:6000000});
+assert.match(orderPage,/مجموعاً ۱٬۵۰۰٬۰۰۰ تومان کمتر از خرید تکی/);
+const libraryOffers=read("library/index.html");
+for(const amount of ["۵٬۵۰۰٬۰۰۰","۱٬۹۰۰٬۰۰۰","۶٬۰۰۰٬۰۰۰"]){
+ assert.ok(libraryOffers.includes(amount+" تومان"),"Missing six-book price: "+amount);
+ assert.ok(libraryOffers.includes(encodeURIComponent("به قیمت "+amount+" تومان")),"Missing Telegram price: "+amount);
+}
+assert.equal(bookPrices.bundleAllThree.print,3000000);
 assert.equal(bookPrices.bundleAllThree.digital,1200000);
-assert.equal(3*bookPrices.single.print-bookPrices.bundleAllThree.print,2000000);
+assert.equal(3*bookPrices.single.print-bookPrices.bundleAllThree.print,1500000);
 assert.equal(3*bookPrices.single.digital-bookPrices.bundleAllThree.digital,300000);
-for(const amount of ["۱٬۵۰۰٬۰۰۰","۵۰۰٬۰۰۰","۲٬۵۰۰٬۰۰۰","۱٬۲۰۰٬۰۰۰","۲٬۰۰۰٬۰۰۰","۳۰۰٬۰۰۰"]){
+for(const amount of ["۱٬۵۰۰٬۰۰۰","۵۰۰٬۰۰۰","۳٬۰۰۰٬۰۰۰","۱٬۲۰۰٬۰۰۰","۳۰۰٬۰۰۰"]){
  assert.ok(orderPage.includes(amount),"Missing price in order page: "+amount);
 }
 for(const n of ["01","02","03","04","05","06"]){
