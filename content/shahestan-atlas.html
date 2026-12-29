@@ -238,6 +238,21 @@
 .shah-atlas .sa-demand-note h4{margin:0 0 6px}
 .shah-atlas .sa-demand .sa-data-table{min-width:430px}
 @media(max-width:700px){.shah-atlas .sa-demand{padding:12px}.shah-atlas .sa-demand-summary,.shah-atlas .sa-scenario-buttons{grid-template-columns:1fr}}
+
+.shah-atlas .sa-design-history{border:1px solid var(--sa-line);border-radius:5px;background:white;padding:16px;margin:18px 0}
+.shah-atlas .sa-design-history h3{margin:0 0 7px;font-size:1.24rem}
+.shah-atlas .sa-design-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}
+.shah-atlas .sa-design-steps button{min-height:84px;font-size:.81rem;line-height:1.65;text-align:right;padding:8px}
+.shah-atlas .sa-design-steps b{display:block;color:#8f7133;font-size:.75rem}
+.shah-atlas .sa-design-steps button[aria-pressed=true] b{color:#e5b848}
+.shah-atlas .sa-designer-details{padding:14px 16px;background:#f4f3ec;border-inline-start:4px solid #52775e}
+.shah-atlas .sa-designer-details h4{margin:0 0 5px}
+.shah-atlas .sa-designer-details a,.shah-atlas .sa-design-history a{color:#8f393a;font-size:.85rem;text-decoration:underline}
+.shah-atlas .sa-critique-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.shah-atlas .sa-critique-grid article{padding:12px;border-top:3px solid #bba97d;background:#f8f6ef;border-radius:4px}
+.shah-atlas .sa-critique-grid h4{margin:0 0 4px;font-size:1rem}
+.shah-atlas .sa-critique-grid p{margin:0 0 8px;font-size:.87rem;line-height:1.85}
+@media(max-width:700px){.shah-atlas .sa-design-history{padding:12px}.shah-atlas .sa-design-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.shah-atlas .sa-critique-grid{grid-template-columns:1fr}}
 </style></head>
 <body><main>
 <div class="shah-atlas" id="shahestan">
@@ -384,7 +399,15 @@
 <div><b>حدود ۵۶۰</b><p>مساحت تقریبی که در معرفی سند آرشیوی ذکر شده.</p><a href="https://asmaneh.com/posts/iswqb/" target="_blank" rel="noopener">منبع ↗</a></div>
 <div><b>۵۴۴ هکتار</b><p>عدد پژوهش متأخر دربارهٔ پروژهٔ عباس‌آباد، ص. ۵.</p><a href="https://discovery.ucl.ac.uk/id/eprint/10208016/" target="_blank" rel="noopener">منبع ↗</a></div></div>
 <p class="sa-note">محدودهٔ ثبتی هر سه گزارش هنوز با نقشه‌های دقیق تطبیق داده نشده؛ اختلاف می‌تواند به تعریف محدوده یا گرد کردن مربوط باشد، اما علت آن را اثبات نکرده‌ایم. برآورد تاریخی معرفی سند، ۱۰ تا ۱۵ سال و ۲۵۰ میلیارد ریالِ همان دوره است، نه هزینهٔ تحقق‌یافته یا ارزش پول امروز.</p>
-<details class="sa-method"><summary>طراحی انجام شد یا شهر ساخته شد؟</summary><p>معرفی پروژه در وب‌سایت دفتر لولین دیویس وضعیت کار را تکمیل‌شده معرفی می‌کند؛ محتوای آن دربارهٔ مأموریت طرح جامع و طراحی شهری است. در مقابل، پژوهش مستقل امامی از شروع عملیات در ۱۹۷۵ و توقف آن در آستانهٔ انقلاب سخن می‌گوید. این دو گزاره باید با توجه به تفاوت تکمیل طراحی و ساخت واقعی خوانده شوند.</p><a href="https://www.ldavies.com/projects/shahestan-pahlavi-iran/" target="_blank" rel="noopener">دفتر طراح</a> · <a href="https://www.archnet.org/publications/10179" target="_blank" rel="noopener">مقالهٔ پژوهشی</a></details></section>
+<details class="sa-method"><summary>طراحی انجام شد یا شهر ساخته شد؟</summary><p>معرفی پروژه در وب‌سایت دفتر لولین دیویس وضعیت کار را تکمیل‌شده معرفی می‌کند؛ محتوای آن دربارهٔ مأموریت طرح جامع و طراحی شهری است. در مقابل، پژوهش مستقل امامی از شروع عملیات در ۱۹۷۵ و توقف آن در آستانهٔ انقلاب سخن می‌گوید. این دو گزاره باید با توجه به تفاوت تکمیل طراحی و ساخت واقعی خوانده شوند.</p><a href="https://www.ldavies.com/projects/shahestan-pahlavi-iran/" target="_blank" rel="noopener">دفتر طراح</a> · <a href="https://www.archnet.org/publications/10179" target="_blank" rel="noopener">مقالهٔ پژوهشی</a></details>
+<div class="sa-design-history" aria-labelledby="sa-design-history-title"><h3 id="sa-design-history-title">قبل از طرح ۱۳۵۵، چه طرح‌های دیگری وجود داشت؟</h3><p>پروژهٔ عباس‌آباد از ابتدا به شکل نهایی شهستان پهلوی تعریف نشده بود. مطالعات اولیه، پیشنهادهای جداگانهٔ معماران و تلاش برای ترکیب آن‌ها، پیش از مأموریت لولین دیویس قرار داشتند.</p>
+<div class="sa-design-steps" role="group" aria-label="نسخه‌های تاریخی طرح"><button type="button" data-design-stage="kahn" aria-pressed="true"><b><bdi dir="ltr">۱۹۷۳–۱۹۷۴</bdi></b>لوئیس کان</button><button type="button" data-design-stage="tange" aria-pressed="false"><b><bdi dir="ltr">۱۹۷۳–۱۹۷۴</bdi></b>کنزو تانگه</button><button type="button" data-design-stage="isozaki" aria-pressed="false"><b>۱۹۷۴</b>آراتا ایسوزاکی</button><button type="button" data-design-stage="ldi" aria-pressed="false"><b><bdi dir="ltr">۱۹۷۴–۱۹۷۶</bdi></b>لولین دیویس</button></div>
+<div class="sa-designer-details" aria-live="polite"><h4 id="sa-designer-name">لوئیس کان · پیشنهاد ناتمام</h4><p id="sa-designer-copy">پیشنهاد کان به فضای عمومی و پیوند نهادهای فرهنگی با حرکت شهری توجه داشت. شیما مهاجری در پژوهش خود آن را خوانشی انتقادی از رابطهٔ فرهنگ و قدرت می‌داند؛ این تفسیر محقق است، نه نقل قول مستقیم از کان.</p><p id="sa-designer-status" class="sa-note">پیشنهاد مستقل در فوریهٔ ۱۹۷۴ ارائه شد؛ کان در مارس همان سال درگذشت.</p><a id="sa-designer-link" href="https://doi.org/10.1525/jsah.2015.74.4.485" target="_blank" rel="noopener">مقاله و تصاویر ارجاع‌شده در منبع ↗</a></div>
+<p class="sa-note">این مقایسه بر تاریخچه و توصیف منابع متمرکز است، نه بازسازی پلان؛ داده‌های کمّی اطلس از طرح نهایی ۱۳۵۵ هستند و نباید به پیشنهادهای اولیه نسبت داده شوند.</p>
+<h3>طرح در همان زمان هم بدون نقد نبود</h3>
+<div class="sa-critique-grid"><article><h4>نقد برنامه‌ریزیِ هم‌دوره، ۱۹۷۷</h4><p>طبق رسالهٔ المیرا جعفری (ص. ۱۷۵)، کارشناسان شورای توسعهٔ تهران پیشنهاد کردند حجم اداری و تجاری کاهش یابد، سهم مسکن و تفریح افزایش پیدا کند و ساخت با توان بازار و منابع دولتی هماهنگ‌تر شود.</p><a href="https://doi.org/10.7480/abe.2022.11" target="_blank" rel="noopener">رسالهٔ دانشگاه دلفت؛ بازخوانی گزارش ۱۹۷۷ ↗</a></article><article><h4>خوانش تاریخی بعدی، ۲۰۱۴</h4><p>فرشید امامی در پژوهش خود بر تفاوت میان هدف ایجاد مرکز عمومی و محل آن در شمال شهر، و بر نقش سیاست و شکوه تشریفاتی در پروژه تأکید دارد. این تحلیل تاریخیِ نویسنده است، نه گزارهٔ بی‌مناقشهٔ سند.</p><a href="https://www.archnet.org/publications/10179" target="_blank" rel="noopener">مقالهٔ پژوهشی امامی ↗</a></article></div>
+</div>
+</section>
 
 <section aria-labelledby="sa-model-title"><p class="sa-label">۰۷ / تجربهٔ فضایی</p><h2 id="sa-model-title">چرا شهر را این‌گونه طراحی می‌کردند؟</h2>
 <p>طرح جامع بر ساختمان‌های نسبتاً کم‌ارتفاع و پیوسته، حیاط درونی، مغازه در تراز عابر و فضاهای باز تأکید داشت؛ مدل زیر این منطق فضایی را با یک نمونهٔ آموزشی سه‌بعدی نشان می‌دهد.</p>
@@ -661,6 +684,15 @@ base:['برآورد میانی','فرض رشد ادامه‌دار اقتصاد 
 high:['برآورد بالا','تغییر عوامل غیرعادی و افزایش تقاضا؛ گزارش، احتمال میزبانی بازی‌های المپیک ۱۹۸۴ در تهران را صرفاً نمونه‌ای فرضی برای این وضعیت نام برده بود. تهران میزبان آن دوره نشد.']
 };
 root.querySelectorAll('[data-demand-scenario]').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.demandScenario;root.querySelectorAll('[data-demand-scenario]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));root.querySelector('#sa-demand-name').textContent=dem[v][0];root.querySelector('#sa-demand-copy').textContent=dem[v][1];}));
+
+
+const designStages={
+kahn:['لوئیس کان · پیشنهاد ناتمام','پیشنهاد کان به فضای عمومی و پیوند نهادهای فرهنگی با حرکت شهری توجه داشت. شیما مهاجری در پژوهش خود آن را خوانشی انتقادی از رابطهٔ فرهنگ و قدرت می‌داند؛ این تفسیر محقق است، نه نقل قول مستقیم از کان.','پیشنهاد مستقل در فوریهٔ ۱۹۷۴ ارائه شد؛ کان در مارس همان سال درگذشت.','https://doi.org/10.1525/jsah.2015.74.4.485'],
+tange:['کنزو تانگه · ساختار خطی بزرگ‌مقیاس','به توصیف فرشید امامی، در طرح مستقل تانگه از ساختاری بسیار بزرگ در امتداد محور شمالی–جنوبی و حجم‌های بلند مسکونی استفاده می‌شد. این کار با پیش‌طرح کان یکسان نبود.','پیشنهاد مستقل در فوریهٔ ۱۹۷۴؛ سرنخ متن معاصر در Japan Architect، شمارهٔ ۵۱، ۱۹۷۶، ص. ۱۰۴–۱۰۹.','https://www.archnet.org/publications/10179'],
+isozaki:['آراتا ایسوزاکی · مرحلهٔ ترکیب','به روایت مهاجری، دفتر تانگه پس از گفت‌وگوهای میان دو معمار، نقشه‌ای برای تلفیق عناصر پیشنهادهایشان تهیه کرد که ایسوزاکی آن را تکمیل کرد.','شکل ۲ مقالهٔ ۲۰۱۵، طرح تلفیقی ۱۹۷۴؛ نه همان طرح جامع نهایی سال ۱۳۵۵.','https://doi.org/10.1525/jsah.2015.74.4.485'],
+ldi:['لولین دیویس اینترنشنال · طرح جامع نهایی','طرح نهایی محور مرکزیِ مختلطی با وزارتخانه‌ها، مراکز تجاری، مسکن، تفریح و فرهنگ و الگوی فضاهای باز شهری داشت. این گزارش سال ۱۳۵۵ مبنای اصلی اطلس حاضر است.','کار طراحی در دفتر لولین دیویس تکمیل شد؛ ساخت کل مجموعه تحقق نیافت.','https://www.ldavies.com/projects/shahestan-pahlavi-iran/']
+};
+root.querySelectorAll('[data-design-stage]').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.designStage,r=designStages[v];root.querySelectorAll('[data-design-stage]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));root.querySelector('#sa-designer-name').textContent=r[0];root.querySelector('#sa-designer-copy').textContent=r[1];root.querySelector('#sa-designer-status').textContent=r[2];root.querySelector('#sa-designer-link').href=r[3];}));
 
 })();
 </script></body></html>
