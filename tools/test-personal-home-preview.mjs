@@ -163,6 +163,8 @@ assert.equal((shah.match(/data-principle-view="[a-z]+"/g)||[]).length,4);
 assert.match(shah,/id="sa-contents-title"/);
 assert.match(shah,/id="sa-print-button"/);
 assert.equal((shah.match(/class="sa-print-sheet"/g)||[]).length,2);
+const briefPrint=shah.split('<div id="sa-print-brief"')[1].split("</div>")[0];
+assert.ok(briefPrint.includes("۲۹ مهر ۱۳۵۳") && briefPrint.includes("۲٫۳ کیلومتر تونل") && briefPrint.includes("۲۰۰ میلیون ریال") && briefPrint.includes("دو گزارش منظر و تقاضا"));
 assert.ok(shah.includes("@media print") && shah.includes("window.print()"));
 assert.match(shah,/id="sa-topic-query"/);
 assert.match(shah,/id="sa-topic-results"/);
