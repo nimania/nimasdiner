@@ -205,7 +205,7 @@ assert.equal((shah.match(/data-design-stage="[a-z]+"/g)||[]).length,4);
 assert.equal((shah.match(/data-demand-scenario="[a-z]+"/g)||[]).length,3);
 assert.equal((shah.match(/data-parcel-step="[0-3]"/g)||[]).length,4);
 assert.equal((shah.match(/data-light-view="[012]"/g)||[]).length,3);
-assert.equal((shah.match(/class="sa-archive-card" data-archive-kind="[a-z]+"/g)||[]).length,19);
+assert.equal((shah.match(/class="sa-archive-card" data-archive-kind="[a-z]+"/g)||[]).length,20);
 assert.ok(shah.includes('<meta property="og:image" content="https://nimania.net/assets/atlas/shahestan-og.jpg">'));
 assert.ok(shah.includes('<meta property="og:image:width" content="1200">'));
 assert.ok(shah.includes('<meta property="og:image:height" content="630">'));
@@ -259,7 +259,9 @@ for(const [name,lines,pattern] of [
 }
 assert.match(shah,/shahestan-archive-sources.csv/);
 const sourceCSV=read("atlas/shahestan/shahestan-archive-sources.csv");
-assert.equal(sourceCSV.split("\r\n").length,27);
+assert.equal(sourceCSV.split("\r\n").length,30);
+assert.match(sourceCSV,/oldid=97802/);
+assert.match(shah,/id="sa-legal-history-title"/);
 assert.match(sourceCSV,/c69d436a-355a-458e-b961-11bf113c0a3c/);
 assert.match(shah,/id="sa-archive-roadmap-title"/);
 assert.match(sourceCSV,/pirraz-consulting.html/);
