@@ -104,7 +104,7 @@ export function addAtlases(pages){
  // Album: our own conceptual renders, plus 1970s press and works images republished with their archive credited.
  const albumRoute=shahRoute+'album/', albumTitle='آلبوم شهستان پهلوی';
  const albumSource=fs.readFileSync(new URL('../content/shahestan-album.html',import.meta.url),'utf8');
- page(albumRoute,albumTitle,'بازسازی سه‌بعدی شهستان پهلوی روی تپه‌های عباس‌آباد تهران، همراه عکس، نقشه و بریدهٔ روزنامه از سال‌های ۱۳۵۳ تا ۱۳۵۷.',
+ page(albumRoute,albumTitle,'عکس‌های مراسم سنگ بنا، نقشه‌های کتاب طرح جامع، ماکت‌ها و بریده‌های روزنامه از شهستان پهلوی، همراه بازسازی سه‌بعدی شهر.',
    pick(albumSource,/<main>([\s\S]*?)<\/main>/),pick(albumSource,/(<style>[\s\S]*?<\/style>)/),pick(albumSource,/(<script>[\s\S]*?<\/script>)/));
  const albumPage=pages.find(p=>p.path==='atlas/shahestan/album/index.html');
  albumPage.lastmod='2026-12-30';
