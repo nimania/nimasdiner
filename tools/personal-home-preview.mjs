@@ -101,6 +101,16 @@ export function addAtlases(pages){
  const shahOG='https://nimania.net/assets/atlas/shahestan-og.jpg';
  const shahAlt='تهرانی که ساخته نشد؛ اطلس شهستان پهلوی، بازسازی مفهومی سه‌بعدی طرح جامع ۱۳۵۵ روی تپه‌های عباس‌آباد.';
  const oldOG='<meta property="og:image" content="https://nimania.net/assets/personal/og.jpg">';
+ // Album of our own conceptual renders; third-party historical photographs are linked, never copied.
+ const albumRoute=shahRoute+'album/', albumTitle='آلبوم شهستان پهلوی';
+ const albumSource=fs.readFileSync(new URL('../content/shahestan-album.html',import.meta.url),'utf8');
+ page(albumRoute,albumTitle,'یازده تصویر بازسازی‌شده از شهستان پهلوی روی تپه‌های عباس‌آباد تهران، همراه نشانی عکس‌های تاریخی پروژه در آرشیوها.',
+   pick(albumSource,/<main>([\s\S]*?)<\/main>/),pick(albumSource,/(<style>[\s\S]*?<\/style>)/),pick(albumSource,/(<script>[\s\S]*?<\/script>)/));
+ const albumPage=pages.find(p=>p.path==='atlas/shahestan/album/index.html');
+ albumPage.lastmod='2026-12-30';
+ const albumOG='https://nimania.net/assets/atlas/album/shahestan-05-shahr-kamel.jpg', albumAlt='بازسازی مفهومی شهستان پهلوی، اگر ساخته می‌شد.';
+ if(!albumPage.content.includes(oldOG))throw Error('Missing album share image metadata');
+ albumPage.content=albumPage.content.replace(oldOG,'<meta property="og:image" content="'+albumOG+'"><meta property="og:image:width" content="2400"><meta property="og:image:height" content="1500"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:alt" content="'+albumAlt+'"><meta name="twitter:image" content="'+albumOG+'"><meta name="twitter:image:alt" content="'+albumAlt+'">');
  if(!shahPage.content.includes(oldOG))throw Error('Missing Shahestan share image metadata');
  shahPage.content=shahPage.content.replace(oldOG,'<meta property="og:image" content="'+shahOG+'"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:alt" content="'+shahAlt+'"><meta name="twitter:image" content="'+shahOG+'"><meta name="twitter:image:alt" content="'+shahAlt+'">');
 
