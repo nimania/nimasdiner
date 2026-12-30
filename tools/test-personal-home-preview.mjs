@@ -301,3 +301,9 @@ assert.equal((shah.match(/data-program-view="[0123]"/g)||[]).length,4);
 assert.ok(shah.includes('۵٬۱۳۰٬۰۰۰') && shah.includes('۱٬۸۴۰٬۰۰۰') && shah.includes('۹۰ هزار متر مربع اختلاف'));
 assert.ok(shah.includes('ذکر نشده') && shah.includes('۴۴٫۸٪') && shah.includes('۳۱٫۲٪'));
 console.log('Shahestan master use programme, phase discrepancy and explicit missing value verified.');
+// Scroll-driven 3D story on top of the Shahestan research file.
+assert.ok(shah.includes('id="sa-story"') && shah.includes('id="st-canvas"') && offlineShah.includes('id="st-canvas"'));
+assert.equal((shah.match(/data-st="[a-z0-9]+"/g)||[]).length,11);
+assert.ok((shah.match(/<details class="file">/g)||[]).length>=38);
+assert.ok(shah.includes('جای تک‌تک ساختمان‌ها') && shah.includes('Copernicus DEM') && shah.includes('id="sa-cite"'));
+console.log('Shahestan 3D story, disclosed assumptions, collapsible research file and citation verified.');
