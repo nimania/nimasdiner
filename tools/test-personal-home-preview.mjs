@@ -207,7 +207,7 @@ assert.equal((shah.match(/data-design-stage="[a-z]+"/g)||[]).length,4);
 assert.equal((shah.match(/data-demand-scenario="[a-z]+"/g)||[]).length,3);
 assert.equal((shah.match(/data-parcel-step="[0-3]"/g)||[]).length,4);
 assert.equal((shah.match(/data-light-view="[012]"/g)||[]).length,3);
-assert.equal((shah.match(/class="sa-archive-card" data-archive-kind="[a-z]+"/g)||[]).length,25);
+assert.equal((shah.match(/class="sa-archive-card" data-archive-kind="[a-z]+"/g)||[]).length,26);
 assert.ok(shah.includes('<meta property="og:image" content="https://nimania.net/assets/atlas/shahestan-og.jpg">'));
 assert.ok(shah.includes('<meta property="og:image:width" content="1200">'));
 assert.ok(shah.includes('<meta property="og:image:height" content="630">'));
@@ -261,10 +261,12 @@ for(const [name,lines,pattern] of [
 }
 assert.match(shah,/shahestan-archive-sources.csv/);
 const sourceCSV=read("atlas/shahestan/shahestan-archive-sources.csv");
-assert.equal(sourceCSV.split("\r\n").length,40);
+assert.equal(sourceCSV.split("\r\n").length,43);
 assert.match(sourceCSV,/loc.gov\/loc\/lcib\/0408\/iran.html/);
 assert.match(shah,/id="sa-architect-testimony-title"/);
 assert.match(shah,/id="sa-early-plan-title"/);
+assert.match(shah,/id="sa-later-plans-title"/);
+assert.match(sourceCSV,/hoghogh.ai\/circulars\/c-ecf2705d/);
 assert.match(shah,/id="sa-parliament-debate-title"/);
 assert.match(sourceCSV,/amagestate.com\/legal\/abbasabad-tehran-master-plan-compensation/);
 assert.match(sourceCSV,/Tehran-Metro-2019.pdf/);
