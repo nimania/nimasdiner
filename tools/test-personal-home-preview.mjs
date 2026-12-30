@@ -315,10 +315,10 @@ console.log('Shahestan 3D story, disclosed assumptions, collapsible research fil
  assert.ok(sitemap.includes('<loc>https://nimania.net/atlas/shahestan/album/</loc>'));
  assert.ok(shah.includes('href="https://nimania.net/atlas/shahestan/album/"'));
  const files=[...new Set([...album.matchAll(/\/assets\/atlas\/album\/[\w.-]+/g)].map(m=>m[0]))];
- assert.equal(files.filter(f=>f.endsWith('.jpg')).length,34);
- assert.equal(files.filter(f=>f.endsWith('.webp')).length,68);
+ assert.equal(files.filter(f=>f.endsWith('.jpg')).length,35);
+ assert.equal(files.filter(f=>f.endsWith('.webp')).length,70);
  for(const f of files)assert.ok(fs.statSync(path.join(dist,f)).size>10000,f);
  assert.equal((album.match(/بازسازی مفهومی" ?(?:loading|decoding)|بازسازی مفهومی"/g)||[]).length>=11,true);
  assert.ok(album.includes('https://mashruteh.org/wiki/')&&album.includes('آرشیو مشروطه')&&album.includes('کتاب اول طرح جامع'));
- console.log('Shahestan album: 11 labelled renders, 23 credited historical images, assets, sitemap and atlas link verified.');
+ console.log('Shahestan album: 11 labelled renders, 24 credited historical images, assets, sitemap and atlas link verified.');
 }
