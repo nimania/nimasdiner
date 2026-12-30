@@ -479,6 +479,22 @@ if(line.startsWith('#')){group=document.createElement('details');group.open=!box
 else if(group){const p=document.createElement('p');p.textContent=line;group.append(p)}
 else status.textContent=(group===undefined?'':status.textContent+' • ')+line,group=null;
 }
+const ev=document.createElement('details');
+const evTitle=document.createElement('summary');evTitle.textContent='مشاهدهٔ داخلی سالن — ۹ دی ۱۴۰۵';ev.append(evTitle);
+const evNote=document.createElement('p');evNote.textContent='تصویر ارسالی مالک از ساعت درج‌شده روی دوربین ۲۰:۳۷:۰۱، ۲۹ دسامبر ۲۰۲۶؛ فقط برای بررسی داخلی. یک فریم برای سنجش نرخ اشغال، فروش یا زمان سرو کافی نیست.';ev.append(evNote);
+const evStatus=document.createElement('p');evStatus.textContent='تصویر رمزگذاری‌شده در حال بارگذاری است…';ev.append(evStatus);box.append(ev);
+try {
+  const res=await fetch('./evidence-20261229.jpeg.aesgcm.b64',{cache:'no-store'});
+  if(!res.ok)throw Error('evidence unavailable');
+  const enc=decode((await res.text()).trim());
+  const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:enc.slice(0,12)},key,enc.slice(12));
+  const obj=URL.createObjectURL(new Blob([plain],{type:'image/jpeg'}));
+  const img=document.createElement('img');img.src=obj;img.alt='تصویر داخلی سالن برای تحلیل چیدمان و مسیر سرو';img.style.cssText='max-width:100%;height:auto;border-radius:12px;display:block;margin:10px auto';
+  img.addEventListener('load',()=>{evStatus.textContent='فقط برای مشاهدهٔ داخلی پروژه؛ از بازنشر تصویر مشتریان خودداری شود.'},{once:true});
+  img.addEventListener('error',()=>{evStatus.textContent='تصویر داخلی باز نشد.';URL.revokeObjectURL(obj)},{once:true});
+  window.addEventListener('pagehide',()=>URL.revokeObjectURL(obj),{once:true});
+  ev.append(img);
+} catch {evStatus.textContent='تصویر داخلی بارگذاری نشد؛ نشانی کامل را بررسی کنید.'}
 }catch{status.textContent='گزارش داخلی باز نشد. نشانی کامل را بررسی کنید.'}
 })();
 </script></body></html>
