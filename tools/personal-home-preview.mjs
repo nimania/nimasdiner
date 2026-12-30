@@ -99,7 +99,7 @@ export function addAtlases(pages){
  const shahPage=pages.find(p=>p.path==='atlas/shahestan/index.html');
  shahPage.lastmod='2026-12-30';
  const shahOG='https://nimania.net/assets/atlas/shahestan-og.jpg';
- const shahAlt='تهرانی که ساخته نشد؛ اطلس شهستان پهلوی، طرح جامع ۱۳۵۵، با شماتیک مفهومی و شاخص‌های زمین و زیربنا.';
+ const shahAlt='تهرانی که ساخته نشد؛ اطلس شهستان پهلوی، بازسازی مفهومی سه‌بعدی طرح جامع ۱۳۵۵ روی تپه‌های عباس‌آباد.';
  const oldOG='<meta property="og:image" content="https://nimania.net/assets/personal/og.jpg">';
  if(!shahPage.content.includes(oldOG))throw Error('Missing Shahestan share image metadata');
  shahPage.content=shahPage.content.replace(oldOG,'<meta property="og:image" content="'+shahOG+'"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:alt" content="'+shahAlt+'"><meta name="twitter:image" content="'+shahOG+'"><meta name="twitter:image:alt" content="'+shahAlt+'">');
