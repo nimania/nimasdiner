@@ -320,5 +320,7 @@ console.log('Shahestan 3D story, disclosed assumptions, collapsible research fil
  for(const f of files)assert.ok(fs.statSync(path.join(dist,f)).size>10000,f);
  assert.equal((album.match(/بازسازی مفهومی" ?(?:loading|decoding)|بازسازی مفهومی"/g)||[]).length>=11,true);
  assert.ok(album.includes('https://mashruteh.org/wiki/')&&album.includes('آرشیو مشروطه')&&album.includes('کتاب اول طرح جامع'));
+ assert.match(album,/<video controls playsinline preload="none"[^>]*poster="\/assets\/atlas\/film\/shahestan-film-poster\.jpg"/);assert.doesNotMatch(album,/autoplay/i);
+ for(const f of ['shahestan-film.mp4','shahestan-film-poster.jpg'])assert.ok(fs.statSync(path.join(dist,'assets/atlas/film',f)).size>20000,f);
  console.log('Shahestan album: 11 labelled renders, 24 credited historical images, assets, sitemap and atlas link verified.');
 }
