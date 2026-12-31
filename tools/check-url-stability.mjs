@@ -32,6 +32,15 @@ const indexable = html => !/<meta\s+[^>]*name\s*=\s*["']robots["'][^>]*content\s
   && !/<meta\s+[^>]*content\s*=\s*["'][^"']*\bnoindex\b[^"']*["'][^>]*name\s*=\s*["']robots["']/i.test(html);
 const sitemapLocs = root => new Set([...read(root, "sitemap.xml").matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/g)].map(m => m[1].replaceAll("&amp;", "&")));
 
+// Owner approved on 2026-12-31 (the day this page was first published): one page moved into
+// «اطلس ایران». The old address must stay and forward to the new, indexable page.
+const moved = {"protest/baharestan/index.html":"iran/baharestan/index.html"};
+const movedOk = rel => {
+  const to = moved[rel];
+  if (!to || !newPaths.has(to) || !newPaths.has(rel)) return false;
+  const url = "https://nimania.net/" + to.replace(/index\.html$/, ""), old = read(afterRoot, rel), page = read(afterRoot, to);
+  return canon(old) === url && old.includes('content="0;url=' + new URL(url).pathname + '"') && canon(page) === url && indexable(page) && newLocs.has(url);
+};
 const oldPaths = listHtml(beforeRoot);
 const newPaths = new Set(listHtml(afterRoot));
 const oldLocs = sitemapLocs(beforeRoot);
@@ -48,7 +57,7 @@ for (const rel of oldPaths) {
   }
   const previous = read(beforeRoot, rel);
   const current = read(afterRoot, rel);
-  if(retiredPhoto(rel,current))continue;
+  if(retiredPhoto(rel,current) || movedOk(rel))continue;
   const oldCanonical = canon(previous), newCanonical = canon(current);
   if (oldCanonical && oldCanonical !== newCanonical)
     problems.push("Changed canonical: /" + rel + " [" + oldCanonical + " => " + newCanonical + "]");
@@ -58,7 +67,7 @@ for (const rel of oldPaths) {
 for (const url of oldLocs) if (!newLocs.has(url)){
   const parsed=new URL(url);
   const rel=parsed.pathname.slice(1).replace(/\/$/,"/index.html");
-  if(parsed.origin==="https://nimania.net" && newPaths.has(rel) && retiredPhoto(rel,read(afterRoot,rel)))continue;
+  if(parsed.origin==="https://nimania.net" && newPaths.has(rel) && (retiredPhoto(rel,read(afterRoot,rel)) || movedOk(rel)))continue;
   problems.push("Removed indexed sitemap URL: " + url);
 }
 

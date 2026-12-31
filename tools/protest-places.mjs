@@ -1,4 +1,4 @@
-// Place pages of the protest atlas: /protest/<slug>/ from content/protest-places/<slug>.json.
+// Pages of «اطلس ایران»: /iran/<slug>/ from content/protest-places/<slug>.json.
 // Events are plain HTML (readable without scripts); the script only traces one person or group.
 import fs from 'node:fs';
 const dir=new URL('../content/protest-places/',import.meta.url);
@@ -11,6 +11,28 @@ const TOP={build:4,law:24,life:44,street:64,armed:84};
 export function protestPlaces(atlas){
  const cases=Object.fromEntries([...atlas.matchAll(/<details id="event-(\d+)"[^>]*><summary><time>([^<]+)<\/time><strong>([^<]+)/g)].map(m=>[m[1],{date:m[2],title:m[3]}]));
  return fs.readdirSync(dir).filter(f=>f.endsWith('.json')).sort().map(f=>render(JSON.parse(fs.readFileSync(new URL(f,dir),'utf8')),cases));
+}
+// «اطلس ایران» front page. Every tick is a real event of the page it belongs to.
+export function iranHub(){
+ const P=fs.readdirSync(dir).filter(f=>f.endsWith('.json')).sort().map(f=>JSON.parse(fs.readFileSync(new URL(f,dir),'utf8')));
+ const row=p=>{const E=p.events,last=1407,first=E[0].year-2,R={},T=E.map(e=>R[e.kind]=Math.max(e.year,(R[e.kind]||0)+.9));
+  return `<section class="hub"><h2><a href="/iran/${p.slug}/">${esc(p.name)}</a></h2><p class="intro">${esc(p.hub)}</p>
+<div class="hs" data-hs="/iran/${p.slug}/" aria-hidden="true">${E.map((e,i)=>`<i class="k-${e.kind}" data-n="e${e.id}" data-t="${esc(e.date+'؛ '+e.title)}" style="right:${((T[i]-first)/(last-first)*100).toFixed(2)}%;top:${TOP[e.kind]*1.3}px"></i>`).join('')}</div>
+<p class="hr" data-hr>${fa(E.length)} رویداد، از ${fa(E[0].year)} تا امروز</p><div class="lg">${Object.keys(KIND).map(k=>`<span class="k-${k}">${KIND[k]}</span>`).join('')}</div>
+<p class="hg"><a class="hb" href="/iran/${p.slug}/">سرگذشت ${esc(p.name)}</a></p></section>`};
+ const body=`<div class="place"><h1>اطلس ایران</h1><p class="intro">سرگذشت مکان‌ها، آدم‌ها و نام‌های ایران؛ هر رویداد با تاریخ و منبع. از تهران شروع شده و کم‌کم کامل می‌شود.</p>
+${P.map(row).join('')}
+<section class="hub"><h2><a href="/atlas/shahestan/">شهستان پهلوی</a></h2><p class="intro">قرار بود روی تپه‌های عباس‌آباد شهری تازه بسازند، با اپرا، موزه و مترو. این پرونده همان شهر را از روی سند ۱۳۵۵ نشان می‌دهد.</p><a class="hi" href="/atlas/shahestan/" tabindex="-1"><img src="/assets/atlas/shahestan-og.jpg" alt="بازسازی مفهومی شهستان پهلوی روی تپه‌های عباس‌آباد" width="1200" height="630" loading="lazy"></a><p class="hg"><a class="hb" href="/atlas/shahestan/">شهری که ساخته نشد</a></p></section></div>`;
+ const css=`.page .place section.hub{display:block;border-top:1px solid var(--line);margin-top:44px;padding-top:26px}.place .hub h2{font-size:clamp(34px,5vw,58px);line-height:1.35;margin:0 0 6px}.place .hub h2 a{color:#fff;text-decoration:none}.place .hub h2 a:hover{color:var(--gold)}
+.hs{position:relative;height:136px;margin:22px 0 4px;cursor:pointer;touch-action:pan-y}.hs i{position:absolute;width:5px;height:21px;margin-right:-2px;border-radius:2px;background:var(--pc)}.hs i.on{outline:2px solid #fff;outline-offset:2px}.place .hr{min-height:32px;font-weight:600;color:var(--gold)}.place .hg{margin-top:18px}.place .hi{display:block;margin-top:18px}.place .hi img{display:block;width:100%;height:auto;border-radius:4px}.place .hb{display:inline-block;background:var(--gold);color:#191a1b;font-weight:700;padding:11px 20px;border-radius:5px;text-decoration:none}</style>`;
+ const script=`<script>
+document.querySelectorAll('[data-hs]').forEach(h=>{const out=h.parentNode.querySelector('[data-hr]'),base=out.textContent,I=[...h.children];let on=null,tapped=null,type='mouse';
+const near=e=>I.map(i=>{const r=i.getBoundingClientRect();return[Math.hypot(e.clientX-r.x-r.width/2,e.clientY-r.y-r.height/2),i]}).sort((a,b)=>a[0]-b[0])[0][1];
+const set=i=>{if(on)on.classList.remove('on');on=i;if(i)i.classList.add('on');out.textContent=i?i.dataset.t:base};
+h.addEventListener('pointerdown',e=>type=e.pointerType);h.addEventListener('pointermove',e=>set(near(e)));h.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')set(null)});
+h.addEventListener('click',e=>{const i=near(e);if(type==='mouse'||i===tapped)location.href=h.dataset.hs+'#'+i.dataset.n;else{set(i);tapped=i}})});
+</script>`;
+ return {route:'/iran/',title:'اطلس ایران',description:'اطلس ایران: سرگذشت مکان‌ها، آدم‌ها و نام‌ها با تاریخ و منبع. از بهارستان و شهستان پهلوی شروع کنید.',lastmod:'2026-12-31',body,style:STYLE.replace('</style>',()=>part('dark.css')+css),script};
 }
 function render(p,cases){
  const E=p.events,N=p.entities,caseLink=n=>{if(!cases[n])throw Error('No case '+n);return '/atlas/protests/#event-'+n};
@@ -40,13 +62,13 @@ function render(p,cases){
   E.map((e,i)=>[e,i,e.roles.find(r=>r[0]===k)]).filter(x=>x[2]).map(([e,i,r])=>`<a class="rel" href="#e${e.id}"><strong>${esc(r[1])}</strong><small>${esc(e.title)}، ${esc(e.date)}</small></a>`).join('')+
   (N[k].elsewhere.length?`<p class="mute" style="margin-top:10px">در پرونده‌های دیگر اطلس</p>`+N[k].elsewhere.map(x=>`<a class="rel" href="${caseLink(x.case)}"><strong>${esc(x.role)}</strong><small>${esc(cases[x.case].title)}، ${esc(cases[x.case].date)}</small></a>`).join(''):'')+
   `<button type="button" class="pn" data-clear>پاک‌کردن</button></div>`).join('');
- const body=`<div class="place"><a class="more" href="/atlas/">اطلس‌ها ←</a><p class="kick">${esc(p.kicker)}</p><h1>${esc(p.title).replace(/؛ (.+)$/,'؛ <span style="display:inline-block">$1</span>')}</h1>
+ const body=`<div class="place"><a class="more" href="/iran/">اطلس ایران ←</a><p class="kick">${esc(p.kicker)}</p><h1>${esc(p.title).replace(/؛ (.+)$/,'؛ <span style="display:inline-block">$1</span>')}</h1>
 <p class="intro">${fa(E.length)} ${esc(p.intro)}</p>
 <div class="pf" role="group" aria-label="چه رویدادهایی دیده شود"><button type="button" class="pn" data-f="" aria-pressed="true"><b>همه</b> <small>${fa(E.length)}</small></button>${Object.keys(KIND).map(k=>`<button type="button" class="pn k-${k}" data-f="${k}" aria-pressed="false"><b>${KIND[k]}</b> <small>${fa(count(k))}</small></button>`).join('')}</div>
 ${p.live?part('live.html'):''}${strip}
 <div class="pw"><div>${list}</div><aside class="pside" aria-label="آدم‌ها و گروه‌ها"><div aria-live="polite">${cards}</div><p class="mute">روی هر نام بزنید تا رد او در میدان و در پرونده‌های دیگر بیاید.</p><h2>آدم‌ها</h2><div class="rl">${names('person')}</div><h2>گروه‌ها و نیروها</h2><div class="rl">${names('group')}</div></aside></div>
 <p class="mute note">آمدن نام هر کس فقط یعنی منبع، نقش نوشته‌شده را برایش ثبت کرده است؛ نه داوری دربارهٔ او. فهرست کامل نیست و رویدادی که منبع نداشته نیامده است. روش و محدودیت‌ها در <a href="/atlas/protests/#method">اطلس اعتراضات</a> آمده است.</p></div>`;
- return {route:`/protest/${p.slug}/`,title:p.title,description:p.description,lastmod:p.lastmod,body,style:p.live?STYLE.replace('</style>',()=>part('live.css')+part('dark.css')+'</style>'):STYLE.replace('</style>',()=>part('dark.css')+'</style>'),script:p.live?SCRIPT+liveScript(p):SCRIPT};
+ return {route:`/iran/${p.slug}/`,title:p.title,description:p.description,lastmod:p.lastmod,body,style:p.live?STYLE.replace('</style>',()=>part('live.css')+part('dark.css')+'</style>'):STYLE.replace('</style>',()=>part('dark.css')+'</style>'),script:p.live?SCRIPT+liveScript(p):SCRIPT};
 }
 // The living square: same events, crowd sizes as dots. See content/protest-places/live.js.
 function liveScript(p){
