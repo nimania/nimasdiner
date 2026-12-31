@@ -13,12 +13,13 @@ const esc=v=>String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'
 const names=Object.fromEntries([...html.matchAll(/\b([a-z]{2}):\['([^']+)',\d\]/g)].map(m=>[m[1],m[2]]));
 const block=/<details id="event-(\d+)"[^>]*>[\s\S]*?<\/details>/g;
 const attr=(b,n)=>(b.match(new RegExp(' data-'+n+'="([^"]*)"'))||[])[1]||'';
-const links=urls=>urls.map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(new URL(u).hostname.replace(/^www\./,''))}</a>`).join(' ');
+const links=urls=>urls.map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(new URL(u).hostname.replace(/^www\./,''))}</a>${/(^|\.)(ncr-iran|iranncr)\.org$/.test(new URL(u).hostname)?' (وابسته به رجوی‌ها)':''}`).join(' ');
 function check(i){
  if(!/^[\w-]{3,80}$/.test(i.id||''))throw Error('Bad id '+i.id);
  const urls=[...new Set(i.s||[])];
  if(!urls.length||urls.some(u=>!u.startsWith('https://')||!URL.canParse(u)))throw Error('Bad sources in '+i.id);
  for(const n of[...(i.c||[]),...(i.p||[])])if(typeof n!=='string'||n.includes(','))throw Error('Bad place in '+i.id);
+ if(/شورای ملی مقاومت(?! \(وابسته به رجوی‌ها\))/.test([i.title,i.place,i.x].join(' ')))throw Error('Missing owner label after the council name in '+i.id);
  if(i.update_of)return urls;
  for(const k of['date','title','place','x'])if(typeof i[k]!=='string'||!i[k].trim())throw Error('Missing '+k+' in '+i.id);
  if(!(i.y>=1284&&i.y<=1500&&i.m>=1&&i.m<=12&&i.d>=1&&i.d<=31))throw Error('Bad date in '+i.id);
