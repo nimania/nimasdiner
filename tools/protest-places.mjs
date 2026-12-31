@@ -2,6 +2,7 @@
 // Events are plain HTML (readable without scripts); the script only traces one person or group.
 import fs from 'node:fs';
 const dir=new URL('../content/protest-places/',import.meta.url);
+const part=f=>fs.readFileSync(new URL(f,dir),'utf8');
 const fa=v=>String(v).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 const esc=v=>String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const host=u=>new URL(u).hostname.replace(/^www\./,'');
@@ -40,10 +41,16 @@ function render(p,cases){
   `<button type="button" class="pn" data-clear>پاک‌کردن</button></div>`).join('');
  const body=`<div class="place"><a class="more" href="/atlas/protests/">اطلس اعتراضات ایران ←</a><h1>${esc(p.title)}</h1>
 <p class="intro">${fa(E.length)} رویداد با منبع در یک میدان: ${fa(count('street'))} بار مردم آنجا جمع شدند، ${fa(count('armed'))} بار ترور یا حملهٔ مسلحانه رخ داد و ${fa(count('place'))} بار خود مکان عوض شد.</p>
-${strip}<div class="lg">${Object.keys(KIND).map(k=>`<span class="k-${k}">${KIND[k]}</span>`).join('')}</div>
+${p.live?part('live.html'):''}${strip}<div class="lg">${Object.keys(KIND).map(k=>`<span class="k-${k}">${KIND[k]}</span>`).join('')}</div>
 <div class="pw"><div>${list}</div><aside class="pside" aria-label="آدم‌ها و گروه‌ها"><div aria-live="polite">${cards}</div><p class="mute">روی هر نام بزنید تا رد او در میدان و در پرونده‌های دیگر بیاید.</p><h2>آدم‌ها</h2><div class="rl">${names('person')}</div><h2>گروه‌ها و نیروها</h2><div class="rl">${names('group')}</div></aside></div>
 <p class="mute note">آمدن نام هر کس فقط یعنی منبع، نقش نوشته‌شده را برایش ثبت کرده است؛ نه داوری دربارهٔ او. فهرست کامل نیست و رویدادی که منبع نداشته نیامده است. روش و محدودیت‌ها در <a href="/atlas/protests/#method">اطلس اعتراضات</a> آمده است.</p></div>`;
- return {route:`/protest/${p.slug}/`,title:p.title,description:p.description,lastmod:p.lastmod,body,style:STYLE,script:SCRIPT};
+ return {route:`/protest/${p.slug}/`,title:p.title,description:p.description,lastmod:p.lastmod,body,style:p.live?STYLE.replace('</style>',()=>part('live.css')+'</style>'):STYLE,script:p.live?SCRIPT+liveScript(p):SCRIPT};
+}
+// The living square: same events, crowd sizes as dots. See content/protest-places/live.js.
+function liveScript(p){
+ const data={...p.live,events:p.events.map(({year,title,kind,say,crowd,fx,long})=>({year,title,kind,say,crowd,fx,long}))};
+ for(const e of p.events)if(e.crowd&&(e.crowd.length!==3||e.crowd[0]>e.crowd[1]))throw Error('Check crowd '+e.title);
+ return '<script>\n'+part('live.js')+"livePlace(document.querySelector('[data-live]'),"+JSON.stringify(data).replace(/</g,'\\u003c')+",i=>{const e=document.getElementById('e'+(i+1));e.open=true;e.scrollIntoView({block:'start'})});\n</script>";
 }
 const STYLE=`<style>
 .place{--ink:#191a1b;--mute:#5c5f63;--line:#d5d5cf;--soft:#edebe4;--gold:#e3bd4d;--red:#8f2430;--bg:#f8f7f2;font-size:16px;line-height:1.75}.place *{box-sizing:border-box;min-width:0}.place p{margin:0}.place .intro{max-width:62ch}.place .mute{color:var(--mute);font-size:14px}.place .note{max-width:76ch;margin-top:20px}.place a{color:var(--red)}

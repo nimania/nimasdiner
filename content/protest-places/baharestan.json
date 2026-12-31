@@ -31,7 +31,8 @@
    "sources": [
     "https://www.kojaro.com/attraction/8736-baharestan-mansion-tehran/",
     "https://iranicaonline.org/articles/baharestan-central-tehran"
-   ]
+   ],
+   "say": "عمارت بهارستان چراغش را برای نمایندگان روشن کرد."
   },
   {
    "year": 1286,
@@ -51,7 +52,8 @@
     "https://dynamic-rsnz.natlib.govt.nz/newspapers/DOM19071017.2.14",
     "https://www.kojaro.com/attraction/29507-میدان-بهارستان/",
     "https://en.wikipedia.org/wiki/Mirza_Ali_Asghar_Khan_Amin_al-Soltan"
-   ]
+   ],
+   "say": "امین‌السلطان جلوی مجلس با گلوله کشته شد."
   },
   {
    "year": 1287,
@@ -110,7 +112,10 @@
     "https://iranicaonline.org/articles/baharestan-central-tehran",
     "https://iichs.ir/en/news/1530/the-bombardemant-of-majlis-june-23rd-1908",
     "https://www.executedtoday.com/?p=8483"
-   ]
+   ],
+   "say": "بریگاد قزاق مجلس را به توپ بست. مجلس تعطیل شد.",
+   "fx": "flash",
+   "long": true
   },
   {
    "year": 1288,
@@ -128,7 +133,8 @@
    ],
    "sources": [
     "https://iranicaonline.org/articles/baharestan-central-tehran"
-   ]
+   ],
+   "say": "مشروطه‌خواهان تهران را گرفتند و به باغ مجلس برگشتند."
   },
   {
    "year": 1290,
@@ -152,6 +158,12 @@
     "https://openscholarship.wustl.edu/cgi/viewcontent.cgi?article=1928&context=etd",
     "https://dadabase.ca/crowd.pdf",
     "https://iranprism.com/strangling-of-persia/"
+   ],
+   "say": "روسیه مهلت داده بود. مجلس گفت نه.",
+   "crowd": [
+    0,
+    50000,
+    "۵۰ هزار نفر در کل راهپیمایی تهران؛ سهم میدان معلوم نیست"
    ]
   },
   {
@@ -176,6 +188,12 @@
     "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/0427AC32500BD8D3D9DCC2AF99941B92/S002085900500194Xa.pdf/popular-protest-disorder-and-riot-in-iran-the-tehran-crowd-and-the-rise-of-riza-khan-1921-1925.pdf",
     "https://mideast-africa.tau.ac.il/sites/humanities.tau.ac.il/files/media_server/mideast_africa/untitled%20folder/4.3%20The%20Ulama-State%20Relations%201921-1941.pdf",
     "https://afsa.org/lethal-encounter-tehran-attack-us-vice-consul-robert-w-imbrie-and-its-aftermath"
+   ],
+   "say": "جمعیت تا داخل محوطهٔ مجلس رفت.",
+   "crowd": [
+    5000,
+    5000,
+    "بیش از ۵ هزار نفر، به نوشتهٔ کرونین"
    ]
   },
   {
@@ -190,6 +208,12 @@
    "sources": [
     "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/0427AC32500BD8D3D9DCC2AF99941B92/S002085900500194Xa.pdf/popular-protest-disorder-and-riot-in-iran-the-tehran-crowd-and-the-rise-of-riza-khan-1921-1925.pdf",
     "https://paperspast.natlib.govt.nz/newspapers/HAWST19250924.2.61"
+   ],
+   "say": "نان نبود. بیش از نیمی از جمعیت زن بودند.",
+   "crowd": [
+    5000,
+    5000,
+    "بیش از ۵ هزار نفر در برخی ساعت‌ها، به نوشتهٔ کرونین"
    ]
   },
   {
@@ -209,7 +233,9 @@
    "sources": [
     "https://www.hamshahrionline.ir/news/829248/",
     "https://iris.polito.it/retrieve/handle/11583/2645327/117031"
-   ]
+   ],
+   "say": "مجسمه‌ای که بعدها دو بار پایین کشیده شد.",
+   "fx": "mark"
   },
   {
    "year": 1310,
@@ -222,7 +248,9 @@
    "roles": [],
    "sources": [
     "https://iris.polito.it/retrieve/handle/11583/2645327/117031"
-   ]
+   ],
+   "say": "ساختمان سوخت و دوباره ساخته شد.",
+   "fx": "fire"
   },
   {
    "year": 1321,
@@ -248,7 +276,8 @@
     "https://psri.ir/?id=tfrbo6df",
     "https://historydocuments.ir/?id=4122&page=post",
     "https://www.cambridge.org/core/journals/international-journal-of-middle-east-studies/article/anatomy-of-an-iranian-political-crowd-the-tehran-bread-riot-of-december-1942/FF80470B8A5468F6F10A84015DA5A233"
-   ]
+   ],
+   "say": "سال اشغال. دانش‌آموزان هم در جمعیت بودند."
   },
   {
    "year": 1327,
@@ -280,7 +309,8 @@
     "https://fa.wikifeqh.ir/عبدالحسین_هژیر",
     "https://www.taadolnewspaper.ir/fa/news/125862/",
     "https://fa.wikisource.org/wiki/%D8%A8%D8%B1%DA%AF%D9%87:%D8%AE%D8%A7%D8%B7%D8%B1%D8%A7%D8%AA_%D9%88_%D8%AE%D8%B7%D8%B1%D8%A7%D8%AA.pdf/%DB%B4%DB%B7%DB%B6"
-   ]
+   ],
+   "say": "چند روز تظاهرات علیه نخست‌وزیر تازه."
   },
   {
    "year": 1330,
@@ -314,6 +344,12 @@
     "https://history.state.gov/historicaldocuments/frus1952-54v10/d41",
     "https://content.time.com/time/subscriber/article/0,33009,890160,00.html",
     "https://www.rouydad24.ir/fa/news/375940/%D8%AF%D8%B1-%D8%AA%D8%B8%D8%A7%D9%87%D8%B1%D8%A7%D8%AA-%DB%B2%DB%B3-%D8%AA%DB%8C%D8%B1-%DB%B1%DB%B3%DB%B3%DB%B0-%DA%86%D9%87-%D8%A7%D8%AA%D9%81%D8%A7%D9%82%DB%8C-%D8%A7%D9%81%D8%AA%D8%A7%D8%AF"
+   ],
+   "say": "نمایندهٔ آمریکا برای مذاکرهٔ نفت رسید. حزب توده و مخالفانش در میدان درگیر شدند.",
+   "crowd": [
+    10000,
+    20000,
+    "حدود ۱۰ هزار نفر، به گزارش آمریکا و مجلهٔ تایم؛ نزدیک ۲۰ هزار، به روایت موزهٔ نفت"
    ]
   },
   {
@@ -354,7 +390,9 @@
    "sources": [
     "https://www.entekhab.ir/fa/news/629038/سی-ام-تیر-1331-در-میدان-بهارستان-و-اطراف-آن-چه-گذشت",
     "https://www.entekhab.ir/fa/amp/news/490820"
-   ]
+   ],
+   "say": "به جمعیت تیراندازی شد. مصدق به نخست‌وزیری برگشت.",
+   "long": true
   },
   {
    "year": 1340,
@@ -391,7 +429,8 @@
     "https://www.iranicaonline.org/articles/basgah-e-mehragan-mehragan-club-an-organization-founded-in-1952-in-tehran-by-the-executive-committee-of-the-iran-teac/",
     "https://time.com/archive/6810034/iran-next/",
     "https://history.state.gov/historicaldocuments/frus1961-63v17/d41"
-   ]
+   ],
+   "say": "ابوالحسن خانعلی، معلم، با تیر پلیس کشته شد."
   },
   {
    "year": 1343,
@@ -423,7 +462,8 @@
     "https://history.state.gov/historicaldocuments/frus1964-68v22/d67",
     "https://en.wikipedia.org/wiki/Hassan_Ali_Mansur",
     "https://en.wikipedia.org/wiki/Mohammad_Bokharaei"
-   ]
+   ],
+   "say": "نخست‌وزیر جلوی مجلس هدف گلوله قرار گرفت."
   },
   {
    "year": 1357,
@@ -442,7 +482,8 @@
    "sources": [
     "https://iranicaonline.org/articles/baharestan-central-tehran",
     "https://www.bartarinha.ir/بخش-%D8%A7%D8%AE%D8%A8%D8%A7%D8%B1-%D8%B1%D9%88%D8%B2-20/57421-%D8%AF%DB%8C%D8%AF%D8%A7%D8%B1-%D8%AD%D8%B3%D9%86-%D8%B1%D9%88%D8%AD%D8%A7%D9%86%DB%8C-%D8%A8%D8%A7-%D8%B5%D9%86%D8%AF%D9%84%DB%8C-%D8%B3%D8%A7%D8%A8%D9%82"
-   ]
+   ],
+   "say": "انقلاب شد و قانون‌گذاری به ساختمان دیگری رفت."
   },
   {
    "year": 1382,
@@ -456,7 +497,8 @@
    "sources": [
     "https://www.bartarinha.ir/بخش-%D8%A7%D8%AE%D8%A8%D8%A7%D8%B1-%D8%B1%D9%88%D8%B2-20/57421-%D8%AF%DB%8C%D8%AF%D8%A7%D8%B1-%D8%AD%D8%B3%D9%86-%D8%B1%D9%88%D8%AD%D8%A7%D9%86%DB%8C-%D8%A8%D8%A7-%D8%B5%D9%86%D8%AF%D9%84%DB%8C-%D8%B3%D8%A7%D8%A8%D9%82",
     "https://www.kojaro.com/attraction/8736-baharestan-mansion-tehran/"
-   ]
+   ],
+   "say": "ساختمان تازه، در همان مجموعه."
   },
   {
    "year": 1385,
@@ -464,14 +506,26 @@
    "kind": "street",
    "title": "تجمع‌های معلمان",
    "text": "معلمان چند بار جلوی مجلس برای دستمزد و شرایط کار جمع شدند. در ۲۳ اسفند پلیس صدها نفر را بازداشت کرد و همه بعد آزاد شدند.",
-   "figures": [],
+   "figures": [
+    [
+     "بیش از ۳ هزار نفر",
+     "ایلنا، به نقل عصر ایران"
+    ]
+   ],
    "case": 22,
    "roles": [],
    "sources": [
     "https://www.ei-ie.org/en/item/16983%3Aei-deeply-concerned-by-the-repression-of-teacher-union-activists-during-recent-protest-marches-in-tehran",
     "https://www.hrw.org/news/2007/04/13/iran-release-detained-teachers",
     "https://www.ei-ie.org/en/item/17003:iran-ei-condemns-arrest-of-over-300-teachers",
-    "https://www.rferl.org/a/1075361.html"
+    "https://www.rferl.org/a/1075361.html",
+    "https://www.asriran.com/fa/amp/news/13404"
+   ],
+   "say": "معلمان برای دستمزد آمدند.",
+   "crowd": [
+    3000,
+    3000,
+    "بیش از ۳ هزار نفر، به گزارش ایلنا"
    ]
   },
   {
@@ -481,6 +535,10 @@
    "title": "درگیری پس از انتخابات",
    "text": "معترضان به نتیجهٔ انتخابات جلوی مجلس جمع شدند. شاهدان از باتوم، گاز اشک‌آور و تیر هوایی گفتند.",
    "figures": [
+    [
+     "حدود هزار نفر",
+     "شاهدان، به نقل کانترورتکس"
+    ],
     [
      "صدها نفر",
      "سه شاهد، به نقل آسوشیتدپرس"
@@ -500,6 +558,12 @@
    "sources": [
     "https://www.wbur.org/news/2009/06/24/iran-clashes",
     "https://classic.countervortex.org/node/7489"
+   ],
+   "say": "اعتراض به نتیجهٔ انتخابات.",
+   "crowd": [
+    200,
+    1000,
+    "حدود ۲۰۰ نفر، به گفتهٔ پرس‌تی‌وی؛ حدود هزار نفر، به گفتهٔ شاهدان"
    ]
   },
   {
@@ -517,7 +581,8 @@
     "https://www.ecoi.net/en/document/288921",
     "https://iranhumanrights.org/?p=18797",
     "https://iranprimer.usip.org/node/1227"
-   ]
+   ],
+   "say": "خواستند به اسیدپاشی اصفهان رسیدگی شود."
   },
   {
    "year": 1396,
@@ -541,7 +606,8 @@
    "sources": [
     "https://www.npr.org/sections/thetwo-way/2017/06/08/532061625/death-toll-in-tehran-attack-rises-iranian-official-calls-u-s-response-repugnant",
     "https://iranprimer.usip.org/node/4101?page=1"
-   ]
+   ],
+   "say": "داعش مسئولیت حمله را پذیرفت."
   },
   {
    "year": 1396,
@@ -564,6 +630,12 @@
    ],
    "sources": [
     "https://www.radiofarda.com/a/iran_tehran_majlis_retired_demonstration/28690364.html"
+   ],
+   "say": "بازنشستگان برای حقوقشان آمدند.",
+   "crowd": [
+    1000,
+    1000,
+    "نزدیک هزار نفر، به گفتهٔ اتحادیهٔ آزاد کارگران"
    ]
   },
   {
@@ -579,7 +651,8 @@
     "https://en.radiofarda.com/a/iran-protesters-confront-police-at-parliament/29318512.html",
     "https://www.timesofisrael.com/iran-protesters-confront-police-at-parliament-in-tehran/",
     "https://iranprimer.usip.org/node/5171"
-   ]
+   ],
+   "say": "بازار بست و جمعیت تا مجلس راه رفت. گزارش‌ها از صدها تا هزاران نفر می‌گویند."
   },
   {
    "year": 1403,
@@ -592,7 +665,8 @@
    "roles": [],
    "sources": [
     "https://ecoiran.com/fa/tiny/news-76559"
-   ]
+   ],
+   "say": "معلمانی که بازنشسته شده بودند، دوباره آمدند."
   }
  ],
  "entities": {
@@ -847,6 +921,260 @@
    "name": "اتحادیهٔ آزاد کارگران ایران",
    "note": "تشکل صنفی",
    "elsewhere": []
+  }
+ },
+ "live": {
+  "silence": 15,
+  "quiet": [
+   "مجلس اینجا نیست",
+   "۲۵ سال. در منبع‌های ما هیچ تجمعی در این میدان نیست."
+  ],
+  "closing": [
+   "یک میدان، همهٔ این سال‌ها",
+   "از مشروطه تا امروز، آدم‌هایی با خواسته‌های متفاوت به همین میدان آمدند."
+  ],
+  "sum": "همهٔ جمعیت‌هایی که عدد دارند، روی هم. راهپیمایی ۱۲۹۰ حساب نشده، چون سهم میدان معلوم نیست.",
+  "eras": [
+   [
+    1310,
+    "#ffc95c"
+   ],
+   [
+    1345,
+    "#ff7f50"
+   ],
+   [
+    1500,
+    "#5cc9b0"
+   ]
+  ],
+  "plan": {
+   "box": [
+    185,
+    128,
+    825,
+    712
+   ],
+   "step": 3.85,
+   "gate": [
+    528,
+    500
+   ],
+   "center": [
+    425,
+    540
+   ],
+   "square": [
+    [
+     180,
+     452
+    ],
+    [
+     512,
+     500
+    ],
+    [
+     500,
+     632
+    ],
+    [
+     440,
+     612
+    ],
+    [
+     165,
+     520
+    ]
+   ],
+   "streets": [
+    {
+     "name": "بهارستان",
+     "at": [
+      522,
+      262
+     ],
+     "line": [
+      [
+       676,
+       40
+      ],
+      [
+       592,
+       290
+      ],
+      [
+       520,
+       515
+      ]
+     ],
+     "width": 38
+    },
+    {
+     "name": "شاه‌آباد، بعد جمهوری",
+     "at": [
+      292,
+      432
+     ],
+     "line": [
+      [
+       -40,
+       400
+      ],
+      [
+       90,
+       440
+      ],
+      [
+       230,
+       484
+      ]
+     ],
+     "width": 78
+    },
+    {
+     "name": "سیروس، بعد مصطفی خمینی",
+     "at": [
+      372,
+      800
+     ],
+     "line": [
+      [
+       440,
+       1000
+      ],
+      [
+       486,
+       790
+      ],
+      [
+       505,
+       610
+      ]
+     ],
+     "width": 36
+    }
+   ],
+   "buildings": [
+    {
+     "name": "مجلس",
+     "at": [
+      820,
+      385
+     ],
+     "lit": [
+      [
+       0,
+       2
+      ],
+      [
+       3,
+       15
+      ]
+     ],
+     "shape": [
+      [
+       668,
+       308
+      ],
+      [
+       746,
+       318
+      ],
+      [
+       746,
+       346
+      ],
+      [
+       782,
+       350
+      ],
+      [
+       794,
+       310
+      ],
+      [
+       866,
+       326
+      ],
+      [
+       870,
+       366
+      ],
+      [
+       904,
+       370
+      ],
+      [
+       908,
+       344
+      ],
+      [
+       985,
+       354
+      ],
+      [
+       974,
+       426
+      ],
+      [
+       657,
+       378
+      ]
+     ]
+    },
+    {
+     "name": "مجلس تازه",
+     "at": [
+      815,
+      250
+     ],
+     "lit": [
+      [
+       16,
+       99
+      ]
+     ],
+     "from": 16,
+     "shape": [
+      [
+       777,
+       196
+      ],
+      [
+       925,
+       196
+      ],
+      [
+       940,
+       226
+      ],
+      [
+       1010,
+       310
+      ],
+      [
+       1010,
+       328
+      ],
+      [
+       880,
+       316
+      ],
+      [
+       760,
+       298
+      ],
+      [
+       637,
+       268
+      ],
+      [
+       768,
+       172
+      ]
+     ]
+    }
+   ]
   }
  }
 }
