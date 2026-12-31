@@ -103,3 +103,27 @@ dialog{color:#1a2023}
 .t-air main{padding-inline:22px}.t-air main h2{font-size:15px;color:#6b6b6b;font-weight:400;margin:52px 0 10px}.t-air .dish{padding:20px 0;border-bottom:1px solid #ececec}.t-air .txt h3{font-size:21px;font-weight:400}.t-air .row strong{font-weight:400}.t-air .star{background:none;color:#a8501f;padding:0;font-size:13px}.t-air .qty button{border-color:#c9c9c9;border-radius:99px}.t-air #bar{background:#1a1a1a;border-radius:99px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .t-diner .ph{display:grid;place-items:center;width:112px;flex:none;background:var(--teal);color:var(--ink);border-inline-end:2px solid var(--ink)}
+
+/* ---------- options, bookings, feedback, language, seasons ---------- */
+s{font-size:.8em;font-weight:400;opacity:.65}.disc{background:#c62f2f!important;color:#fff!important;padding:0 7px!important}
+.acts{margin-top:14px!important}.acts button{min-height:46px;padding:0 20px;border:1px solid currentColor;background:none;color:inherit;border-radius:8px;font-weight:700}
+.top,.cover{position:relative}#lang{position:absolute;z-index:3;top:14px;inset-inline-end:14px;min-height:44px;padding:0 14px;border:0;border-radius:8px;background:#fff;color:#1a2023;font-weight:700}
+.hint{font-size:14px;color:#555d61}.send a,.send button,#pickAdd,dialog .plain{display:flex;width:100%;min-height:48px;align-items:center;justify-content:center;border:1px solid #1a2023;border-radius:8px;margin-top:8px;background:#fff;color:#1a2023;text-decoration:none;font-weight:700}.send .main,#pickAdd{background:#1a2023;color:#fff}dialog .plain{border-color:transparent}
+.t-diner .send .main,.t-diner #pickAdd{background:var(--red);border-color:var(--ink)}
+dialog select{width:100%;min-height:46px;border:1px solid #bdb6a7;border-radius:8px;padding:0 12px;font:inherit;font-size:16px;background:#fff;color:inherit}
+dialog input[type=radio],dialog input[type=checkbox]{width:22px;min-height:22px;height:22px;margin:0;flex:none}
+fieldset{border:0;padding:0;margin:12px 0 0}legend{font-weight:700;font-size:14px;padding:0}
+.opts label{display:flex;align-items:center;gap:10px;min-height:48px;margin:0;border-bottom:1px solid #eee7d9;font-weight:400;font-size:16px}.opts label span{flex:1}
+.seg{display:flex;flex-wrap:wrap;gap:8px}.seg legend{margin-bottom:6px}.seg label{flex:1;display:flex;align-items:center;gap:8px;min-height:48px;margin:0;padding:0 12px;border:1px solid #bdb6a7;border-radius:8px}
+.rate{display:flex;gap:6px;flex-wrap:wrap}.rate legend{margin-bottom:4px}.rate label{position:relative;flex:1;margin:0}.rate input{position:absolute;inset:0;width:100%!important;height:100%!important;opacity:0}.rate span{display:grid;place-items:center;min-height:46px;border:1px solid #bdb6a7;border-radius:8px}.rate input:checked+span{background:#1a2023;color:#fff}.rate input:focus-visible+span{outline:3px solid #2467a8;outline-offset:2px}
+.line{align-items:center}.ends{display:flex;align-items:center;gap:6px;flex:none}.step{width:44px;height:44px;border:1px solid #bdb6a7;border-radius:8px;background:#fff;color:inherit}
+.season{position:absolute;inset:0;overflow:hidden;pointer-events:none}.season svg{position:absolute;width:44px;height:44px;top:var(--y);inset-inline-start:var(--x);animation:sway 7s ease-in-out infinite alternate}
+.season svg:nth-child(1){--x:5%;--y:7%}.season svg:nth-child(2){--x:80%;--y:16%;width:32px;animation-delay:-2s}.season svg:nth-child(3){--x:16%;--y:76%;width:34px;animation-delay:-4s}.season svg:nth-child(4){--x:86%;--y:66%;animation-delay:-1s}.season svg:nth-child(5){--x:46%;--y:4%;width:26px;animation-delay:-5s}.season svg:nth-child(6){--x:2%;--y:42%;width:28px;animation-delay:-3s}.season svg:nth-child(7){--x:62%;--y:86%;width:30px;animation-delay:-6s}
+@keyframes sway{from{transform:translateY(-8px) rotate(-14deg)}to{transform:translateY(12px) rotate(16deg)}}
+.top>:not(.season):not(#lang):not(.hero){position:relative}.wish{font-weight:700}.t-tile .season{display:none}
+[data-motion] .cover .hero{animation:zoom 24s ease-in-out infinite alternate}@keyframes zoom{to{transform:scale(1.14)}}
+[data-motion].t-night .cats,[data-motion].t-night .cover{animation:drift 60s linear infinite}@keyframes drift{to{background-position:calc(50% + 420px) 50%}}
+[data-motion].t-tile .cover{animation:tiles 40s linear infinite}@keyframes tiles{to{background-position:calc(50% + 80px) calc(50% + 80px)}}
+[data-motion].t-grid .cats{animation:none}[data-motion] .dish img{transition:transform .5s}[data-motion] .dish:hover img{transform:scale(1.04)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+[dir=ltr] .t-zigzag .hero,[dir=ltr] .t-zigzag{direction:ltr}
