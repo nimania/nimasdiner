@@ -23,5 +23,6 @@ export function menusazPages(){
 export function copyMenusaz(root,out){
   const to=path.join(out,"diner","menusaz");fs.mkdirSync(to,{recursive:true});
   for(const f of ["core.mjs","app.mjs","guest.js","guest.css","qrcode.js"])fs.copyFileSync(path.join(root,"diner","menusaz",f),path.join(to,f));
+  fs.cpSync(path.join(root,"diner","menusaz","sample"),path.join(to,"sample"),{recursive:true});
   for(const m of menus())for(const x of pics(m))if(x){const d=path.join(to,"m",m.slug);fs.mkdirSync(d,{recursive:true});fs.writeFileSync(path.join(d,x.file),x.data);}
 }

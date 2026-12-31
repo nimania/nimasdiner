@@ -17,3 +17,15 @@ dialog{border:0;border-radius:14px;width:min(94vw,440px);padding:20px;color:inhe
 .line{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #eee7d9;padding:7px 0}label{display:block;font-size:14px;font-weight:700;margin-top:12px}input{width:100%;min-height:46px;border:1px solid #bdb6a7;border-radius:8px;padding:0 12px;font-size:16px}
 #hint{font-size:14px;color:#555d61}#send a,#send button,.plain{display:flex;width:100%;min-height:48px;align-items:center;justify-content:center;border:1px solid #1a2023;border-radius:8px;margin-top:8px;background:#fff;color:#1a2023;text-decoration:none;font-weight:700}#send .main{background:#1a2023;color:#fff}.plain{border-color:transparent}
 .show{font-size:22px}.empty{text-align:center;padding:50px 0}footer{text-align:center;color:#555d61;font-size:13px;padding:20px}footer p{margin:4px}footer a{color:inherit}
+
+/* Diner skin: cherry red, turquoise, mustard, checkerboard and the triple neon line. */
+.diner{--red:#d82638;--teal:#1cb6c8;--mustard:#f4b92f;--ink:#2b1a1c;--cream:#fff8ea;--check:conic-gradient(var(--red) 25%,#fff 0 50%,var(--red) 0 75%,#fff 0) 0 0/16px 16px;background:var(--cream);color:var(--ink)}
+.diner .top{background:var(--cream);color:var(--ink);padding:0 0 20px}.diner .hero{display:block;width:100%;height:clamp(190px,42vw,330px);object-fit:cover;object-position:50% 24%;background:#1c0508}
+.diner .top::after{content:"";display:block;height:16px;background:var(--check);margin-top:20px}.diner .top{padding-bottom:0}
+.diner .logo{display:block;width:min(270px,70vw);height:auto;margin:22px auto 8px}.diner .top p{font-weight:700}.diner #tableTag{display:inline-block;background:var(--teal);color:var(--ink);border-radius:6px;padding:2px 14px;margin-top:10px}
+.diner .cats{background:var(--cream);border-color:var(--ink);border-bottom-width:2px}.diner .cats a{border:2px solid var(--ink);background:#fff}.diner .cats a:hover{background:var(--mustard)}
+.diner h2{color:var(--red);font-size:26px;line-height:1.5}.diner main h2::after{content:"";display:block;height:14px;margin-top:4px;background:repeating-linear-gradient(var(--red) 0 2px,transparent 2px 6px)}
+.diner .dish{border:2px solid var(--ink);border-radius:12px;padding:0;overflow:hidden;align-items:stretch}.diner .row strong{white-space:nowrap}.diner .qty{gap:3px}.diner .dish img{width:112px;height:auto;min-height:124px;border-radius:0;border-inline-end:2px solid var(--ink)}.diner .txt{padding:10px 0 10px 12px;display:flex;flex-direction:column}.diner .row{margin-top:auto}
+.diner .txt h3{font-size:18px}.diner .star{background:var(--mustard);color:var(--ink)}.diner .qty button{border:2px solid var(--ink);color:var(--ink)}.diner .qty button:hover{background:var(--teal)}
+.diner #bar{background:var(--red);border:2px solid var(--ink)}.diner #send .main{background:var(--red);border-color:var(--ink)}.diner dialog{border:2px solid var(--ink)}
+.diner footer{margin-top:28px;color:var(--ink);padding:0 0 20px}.diner footer::before{content:"";display:block;height:16px;background:var(--check);margin-bottom:16px}.diner footer p{max-width:560px;margin:4px auto;padding:0 18px}
