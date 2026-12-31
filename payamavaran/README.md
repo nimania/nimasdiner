@@ -2,7 +2,8 @@
 
 میز کار پروژهٔ مشتری.
 
-- صفحهٔ مادر: https://nimania.net/payamavaran/ (تبلیغات فعال؛ کنسرت و VOD در دست راه‌اندازی).
+- صفحهٔ مادر: https://nimania.net/payamavaran/ (تبلیغات و کنسرت در دسترس؛ VOD در دست راه‌اندازی).
+- نشانی کنسرت: https://nimania.net/payamavaran/concert/؛ پیوند به نسخهٔ میزبانی‌شدهٔ کرمان کنسرت در https://kerman-concert.iran.chatgpt.site .
 - نشانی کاری بخش تبلیغات: https://nimania.net/payamavaran/advertise/
 - عمداً `noindex,nofollow` است و در sitemap و منوی سایت نیست.
 - به خواست مالک (۱۰ دی ۱۴۰۵) ظاهر، متن و فرم‌ها مطابق نسخهٔ اولیهٔ مشتری (payamavaran-kerman) است و قابلیت‌های تازه روی همان اضافه می‌شود.
