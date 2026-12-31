@@ -72,3 +72,24 @@
 @media(max-width:700px){.consult-purpose-cards{grid-template-columns:1fr!important}.consult-prices,.consult-deliver-grid{grid-template-columns:1fr}.consult-library-crosssell{flex-wrap:wrap}.consult-hero-layout{padding-block:28px 46px}.consult-hero-board{box-shadow:8px 8px 0 #be3c31}.consult-bottom-sticky{display:flex;position:sticky;bottom:0;z-index:15;background:#171d20;padding:10px 20px;align-items:center;justify-content:space-between;gap:12px;color:white;font-size:11px}.consult-bottom-sticky .button{background:#ffce25;color:#15191b;min-height:40px;padding:7px 11px;font-size:11px;white-space:nowrap}}
 @media(max-width:480px){.consult-hero h1{font-size:29px}.consult-hero-board{padding:24px}.consult-timeline,.consult-how-grid,.consult-topic-cards{grid-template-columns:1fr!important}.consult-price-card{padding:23px}.consult-bottom-sticky span{max-width:130px;line-height:1.6}.consult-reserve-box{flex-direction:column;align-items:stretch}.consult-reserve-box .button{width:100%}}
 @media(prefers-reduced-motion:reduce){.consult-faq summary span{transform:none!important}}
+
+/* Library-to-service paths: used only on the library and service landing pages. */
+.library-pathways{margin-block:18px 36px;padding:clamp(20px,3vw,38px);background:#f3e8c7;border:1px solid #d5bd79;border-radius:20px;box-shadow:0 12px 30px #3a2f1710}
+.library-pathways-intro{margin-bottom:20px;max-width:760px}
+.library-pathways-intro h2{margin:4px 0 8px;line-height:1.55;font-size:clamp(23px,3vw,35px)}
+.library-pathways-intro>p:last-child{margin:0;color:#504a3c;line-height:2}
+.library-pathways-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.library-pathway{border-radius:15px;padding:clamp(20px,2.4vw,30px);display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}
+.library-pathway-consult{background:#19232c;color:#fff;border:1px solid #19232c}
+.library-pathway-coach{background:#ffcf32;color:#20221f;border:1px solid #d6a80c}
+.library-pathway-tag{font-size:.82rem;font-weight:750;border:1px solid currentColor;border-radius:100px;padding:3px 11px;opacity:.9}
+.library-pathway h3{margin:4px 0 0;font-size:clamp(21px,2.2vw,29px);line-height:1.55}
+.library-pathway p{margin:0 0 8px;line-height:1.9;flex:1}
+.library-pathway-link{display:inline-flex;align-items:center;gap:10px;justify-content:center;min-height:44px;padding:9px 16px;border-radius:8px;font-weight:750;text-decoration:none!important;line-height:1.6}
+.library-pathway-consult .library-pathway-link{background:#ffcf32;color:#181d21}
+.library-pathway-coach .library-pathway-link{background:#19232c;color:#fff}
+.library-pathway-link:hover{text-decoration:underline!important;outline:2px solid currentColor;outline-offset:2px}
+.library-pathway-link:focus-visible,.library-return-link:focus-visible{outline:3px solid #a93d2c;outline-offset:3px}
+.library-return-link{font-weight:750!important;border-width:2px!important}
+.consult-hero .actions{flex-wrap:wrap}
+@media(max-width:700px){.library-pathways{padding:18px;border-radius:14px}.library-pathways-grid{grid-template-columns:1fr}.library-pathway-link{width:100%;box-sizing:border-box}.library-return-link{white-space:normal}}
