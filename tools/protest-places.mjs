@@ -19,7 +19,7 @@ function render(p,cases){
   for(const [k] of e.roles)if(!N[k])throw Error('Unknown entity '+k);
  }
  const last=1407,X=y=>(last-y)/124*100,count=k=>E.filter(e=>e.kind===k).length;
- const at=E.map(e=>e.year+E.filter(o=>o.year===e.year&&o.kind===e.kind).indexOf(e)*.9);
+ const lastOf={},at=E.map(e=>lastOf[e.kind]=Math.max(e.year,(lastOf[e.kind]||0)+.9));
  const btn=(k,small)=>`<button type="button" class="pn" data-pe="${k}" aria-pressed="false"><b>${esc(N[k].name)}</b>${small?` <small>${esc(small)}</small>`:''}</button>`;
  const strip=`<div class="pls" aria-hidden="true"><div class="aw" style="right:${100-X(p.away[0])}%;width:${X(p.away[0])-X(p.away[1])}%">${p.away[2]}</div>`+
   E.map((e,i)=>`<i class="k-${e.kind}" data-i="${i}" style="right:${(100-X(at[i])).toFixed(2)}%;top:${TOP[e.kind]}px"></i>`).join('')+
