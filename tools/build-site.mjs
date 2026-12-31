@@ -1,3 +1,4 @@
+import {menusazPages,copyMenusaz} from "./menusaz-pages.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import {renderReviews} from "./review-pages.mjs";
@@ -390,6 +391,7 @@ function renderSite(data, editorial = {articles: []}, keywordMap = {targets: {}}
   // Owner-approved unlisted QR demonstration: no public navigation or search/sitemap entry.
   pages.push({path:"diner/menu/mermaid/index.html",content:fs.readFileSync(new URL("../diner/menu/mermaid/index.html",import.meta.url),"utf8"),index:false});
   for(const branch of ["tajrish","daneshjoo"]){pages.push({path:`diner/menu/mermaid/${branch}/index.html`,content:fs.readFileSync(new URL(`../diner/menu/mermaid/${branch}/index.html`,import.meta.url),"utf8"),index:false});}
+  pages.push(...menusazPages());
   // Standalone Diner Sound Lab; no changes to legacy routes, navigation or QR demo.
   // Count actual Spotify playlist placements once; do not sum mirrored platform entries.
   const soundData=JSON.parse(fs.readFileSync(new URL("../content/sound-lab.json",import.meta.url),"utf8"));
@@ -431,6 +433,7 @@ const out=path.join(root,"site-dist");
 fs.rmSync(out,{recursive:true,force:true});
 fs.mkdirSync(out,{recursive:true});
 for(const file of ["site-global.css","download.html","privacy.html","style.css","app.js","site-v2.css","site-v2.js","article-calculators.js","persian-digits.js","journal.mjs","journal-model.mjs",".nojekyll"]){fs.copyFileSync(path.join(root,file),path.join(out,file));}
+copyMenusaz(root,out);
 for(const dir of ["assets","consulting","advisor","app","investment","sarvino","mermaid","menu-lab","kerman-csr","kerman"]){fs.cpSync(path.join(root,dir),path.join(out,dir),{recursive:true});}
 // Publicly reachable, unlisted client project brief; kept outside navigation and sitemap.
 fs.cpSync(path.join(root,"diner","roge"),path.join(out,"diner","roge"),{recursive:true});
@@ -502,6 +505,7 @@ function finishHTML(dir){
   // but still receive the shared Persian numeral localization below.
   const clientDesk=["mermaid","casa-de-tapas","kerman-csr","kerman"].some(d=>path.relative(out,full).startsWith(d+path.sep))
     || path.relative(out,full).startsWith(path.join("diner","menu","mermaid")+path.sep)
+    || path.relative(out,full).startsWith(path.join("diner","menusaz","m")+path.sep)
     || path.relative(out,full).startsWith(path.join("diner","roge")+path.sep)
     || path.relative(out,full).startsWith(path.join("diner","casa-de-tapas")+path.sep);
   const selfContainedAtlas=path.relative(out,full)===path.join("atlas","shahestan","shahestan-atlas-offline.html");
