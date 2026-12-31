@@ -12,27 +12,32 @@ export function protestPlaces(atlas){
  const cases=Object.fromEntries([...atlas.matchAll(/<details id="event-(\d+)"[^>]*><summary><time>([^<]+)<\/time><strong>([^<]+)/g)].map(m=>[m[1],{date:m[2],title:m[3]}]));
  return fs.readdirSync(dir).filter(f=>f.endsWith('.json')).sort().map(f=>render(JSON.parse(fs.readFileSync(new URL(f,dir),'utf8')),cases));
 }
-// «اطلس ایران» front page. Every tick is a real event of the page it belongs to.
+// Front pages: every subject is one card with one picture and one link.
+const CARDS=`.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 32px;margin-top:40px}.place .card{display:block;color:var(--ink);text-decoration:none}.card .pic{display:block;aspect-ratio:16/9;background:#1b1e22;border-radius:6px;overflow:hidden}.card .pic>*{display:block;width:100%;height:100%;object-fit:cover}.place .card h2{color:#fff;font-size:clamp(26px,3vw,36px);line-height:1.4;margin:16px 0 4px;transition:color .15s}.place .card p{color:#c9c8c2;font-size:17px;line-height:1.8;max-width:52ch}.place .card:hover h2,.place .card:focus-visible h2{color:var(--gold)}@media(max-width:700px){.cards{grid-template-columns:minmax(0,1fr);gap:36px;margin-top:28px}}</style>`;
+const card=(href,name,text,pic,id='')=>`<a class="card" href="${href}"${id?` id="${id}"`:''}><span class="pic">${pic}</span><h2>${esc(name)}</h2><p>${esc(text)}</p></a>`;
+const frontStyle=()=>STYLE.replace('</style>',()=>part('dark.css')+CARDS);
+const shahestan=()=>card('/atlas/shahestan/','شهستان پهلوی','شهری که قرار بود روی تپه‌های عباس‌آباد ساخته شود و نشد. بازسازی مفهومی از روی سند ۱۳۵۵.','<img src="/assets/atlas/shahestan-card.webp" alt="" width="1200" height="675">','shahestan');
+// A still of the living square, drawn from the same plan.
+function squarePic(p){
+ const g=p.live.plan,pts=a=>a.map(v=>v.join()).join(' '),b=g.buildings[0];let sd=11,dots='';const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+ const inside=(x,y,q)=>{let c=false;for(let i=0,j=q.length-1;i<q.length;j=i++)if((q[i][1]>y)!==(q[j][1]>y)&&x<(q[j][0]-q[i][0])*(y-q[i][1])/(q[j][1]-q[i][1])+q[i][0])c=!c;return c};
+ for(let n=0;n<2600;n++){const x=230+rnd()*285,y=440+rnd()*200;if(inside(x,y,g.square)&&Math.hypot(x-g.gate[0],y-g.gate[1])<120+rnd()*150)dots+=`M${x.toFixed(1)} ${y.toFixed(1)}h3v3h-3z`}
+ return `<svg viewBox="200 215 825 464" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="0" y="0" width="1300" height="1000" fill="#1b1e22"/>${g.streets.map(t=>`<polyline points="${pts(t.line)}" fill="none" stroke="#2c2f35" stroke-width="${t.width}" stroke-linejoin="round" stroke-linecap="round"/>`).join('')}<polygon points="${pts(g.square)}" fill="#2c2f35"/><path d="${dots}" fill="#ffc95c"/><polygon points="${pts(b.shape)}" fill="#d9b872" stroke="#ffe5ae" stroke-width="2" style="filter:drop-shadow(0 0 16px rgba(255,217,138,.75))"/></svg>`;
+}
 export function iranHub(){
  const P=fs.readdirSync(dir).filter(f=>f.endsWith('.json')).sort().map(f=>JSON.parse(fs.readFileSync(new URL(f,dir),'utf8')));
- const row=p=>{const E=p.events,last=1407,first=E[0].year-2,R={},T=E.map(e=>R[e.kind]=Math.max(e.year,(R[e.kind]||0)+.9));
-  return `<section class="hub"><h2><a href="/iran/${p.slug}/">${esc(p.name)}</a></h2><p class="intro">${esc(p.hub)}</p>
-<div class="hs" data-hs="/iran/${p.slug}/" aria-hidden="true">${E.map((e,i)=>`<i class="k-${e.kind}" data-n="e${e.id}" data-t="${esc(e.date+'؛ '+e.title)}" style="right:${((T[i]-first)/(last-first)*100).toFixed(2)}%;top:${TOP[e.kind]*1.3}px"></i>`).join('')}</div>
-<p class="hr" data-hr>${fa(E.length)} رویداد، از ${fa(E[0].year)} تا امروز</p><div class="lg">${Object.keys(KIND).map(k=>`<span class="k-${k}">${KIND[k]}</span>`).join('')}</div>
-<p class="hg"><a class="hb" href="/iran/${p.slug}/">سرگذشت ${esc(p.name)}</a></p></section>`};
- const body=`<div class="place"><h1>اطلس ایران</h1><p class="intro">سرگذشت مکان‌ها، آدم‌ها و نام‌های ایران؛ هر رویداد با تاریخ و منبع. از تهران شروع شده و کم‌کم کامل می‌شود.</p>
-${P.map(row).join('')}
-<section class="hub"><h2><a href="/atlas/shahestan/">شهستان پهلوی</a></h2><p class="intro">قرار بود روی تپه‌های عباس‌آباد شهری تازه بسازند، با اپرا، موزه و مترو. این پرونده همان شهر را از روی سند ۱۳۵۵ نشان می‌دهد.</p><a class="hi" href="/atlas/shahestan/" tabindex="-1"><img src="/assets/atlas/shahestan-og.jpg" alt="بازسازی مفهومی شهستان پهلوی روی تپه‌های عباس‌آباد" width="1200" height="630" loading="lazy"></a><p class="hg"><a class="hb" href="/atlas/shahestan/">شهری که ساخته نشد</a></p></section></div>`;
- const css=`.page .place section.hub{display:block;border-top:1px solid var(--line);margin-top:44px;padding-top:26px}.place .hub h2{font-size:clamp(34px,5vw,58px);line-height:1.35;margin:0 0 6px}.place .hub h2 a{color:#fff;text-decoration:none}.place .hub h2 a:hover{color:var(--gold)}
-.hs{position:relative;height:136px;margin:22px 0 4px;cursor:pointer;touch-action:pan-y}.hs i{position:absolute;width:5px;height:21px;margin-right:-2px;border-radius:2px;background:var(--pc)}.hs i.on{outline:2px solid #fff;outline-offset:2px}.place .hr{min-height:32px;font-weight:600;color:var(--gold)}.place .hg{margin-top:18px}.place .hi{display:block;margin-top:18px}.place .hi img{display:block;width:100%;height:auto;border-radius:4px}.place .hb{display:inline-block;background:var(--gold);color:#191a1b;font-weight:700;padding:11px 20px;border-radius:5px;text-decoration:none}</style>`;
- const script=`<script>
-document.querySelectorAll('[data-hs]').forEach(h=>{const out=h.parentNode.querySelector('[data-hr]'),base=out.textContent,I=[...h.children];let on=null,tapped=null,type='mouse';
-const near=e=>I.map(i=>{const r=i.getBoundingClientRect();return[Math.hypot(e.clientX-r.x-r.width/2,e.clientY-r.y-r.height/2),i]}).sort((a,b)=>a[0]-b[0])[0][1];
-const set=i=>{if(on)on.classList.remove('on');on=i;if(i)i.classList.add('on');out.textContent=i?i.dataset.t:base};
-h.addEventListener('pointerdown',e=>type=e.pointerType);h.addEventListener('pointermove',e=>set(near(e)));h.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')set(null)});
-h.addEventListener('click',e=>{const i=near(e);if(type==='mouse'||i===tapped)location.href=h.dataset.hs+'#'+i.dataset.n;else{set(i);tapped=i}})});
-</script>`;
- return {route:'/iran/',title:'اطلس ایران',description:'اطلس ایران: سرگذشت مکان‌ها، آدم‌ها و نام‌ها با تاریخ و منبع. از بهارستان و شهستان پهلوی شروع کنید.',lastmod:'2026-12-31',body,style:STYLE.replace('</style>',()=>part('dark.css')+css),script};
+ const body=`<div class="place"><a class="more" href="/atlas/">اطلس‌ها ←</a><h1>اطلس ایران</h1><p class="intro">سرگذشت مکان‌ها، آدم‌ها و نام‌های ایران؛ هر رویداد با تاریخ و منبع. از تهران شروع شده و کم‌کم کامل می‌شود.</p>
+<div class="cards">${P.map(p=>card(`/iran/${p.slug}/`,p.name,p.hub,squarePic(p))).join('\n')}
+${shahestan()}</div></div>`;
+ return {route:'/iran/',title:'اطلس ایران',description:'اطلس ایران: سرگذشت مکان‌ها، آدم‌ها و نام‌ها با تاریخ و منبع. از بهارستان و شهستان پهلوی شروع کنید.',lastmod:'2026-12-31',body,style:frontStyle(),script:''};
+}
+// The list of atlases at /atlas/.
+export function atlasHub(atlas){
+ const prov=JSON.parse(atlas.match(/MAP=\{"prov":(\[\[.*?\]\]),"city"/s)[1]),[x,y]=JSON.parse(atlas.match(/"تهران":(\[[\d.,]+\])/)[1]);
+ const map=`<svg viewBox="-222 -22 1154 649" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${prov.map(v=>`<path d="${v[1]}" fill="#2c3036" stroke="#4a4f57" stroke-width="1"/>`).join('')}<circle cx="${x}" cy="${y}" r="26" fill="#ffc95c" opacity=".22"/><circle cx="${x}" cy="${y}" r="9" fill="#ffc95c"/></svg>`;
+ return {style:frontStyle(),body:`<div class="place"><a class="more" href="/projects/">پروژه‌ها ←</a><h1>اطلس‌ها</h1><p class="intro">تاریخ ایران روی نقشه و خط زمان، با منبع هر روایت.</p>
+<div class="cards">${card('/iran/','اطلس ایران','سرگذشت مکان‌ها، آدم‌ها و نام‌ها. از میدان بهارستان شروع شده است.',map)}
+${shahestan()}</div></div>`};
 }
 function render(p,cases){
  const E=p.events,N=p.entities,caseLink=n=>{if(!cases[n])throw Error('No case '+n);return '/atlas/protests/#event-'+n};

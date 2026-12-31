@@ -1,7 +1,7 @@
 // Personal home at / and /nima/; legacy Diner landing at /diner/.
 // HTML is imported from nimania/nimaafsharnaderi with tools/import-personal-home.py.
 import fs from 'node:fs';
-import {protestPlaces,iranHub} from './protest-places.mjs';
+import {protestPlaces,iranHub,atlasHub} from './protest-places.mjs';
 const read=name=>fs.readFileSync(new URL('../content/personal-home/'+name,import.meta.url),'utf8');
 const pick=(html,re)=>{const m=html.match(re);if(!m)throw Error('Personal page metadata missing');return m[1];};
 function personalPages(date){
@@ -100,9 +100,7 @@ export function addAtlases(pages){
  openLegacyCase(); window.addEventListener('hashchange',openLegacyCase);
  </script>`;
  page('/atlas/','اطلس‌ها','مجموعهٔ اطلس‌های تعاملی نیما افشارنادری برای بررسی رویدادها، مقایسهٔ روندها و دسترسی به منابع.',
-   '<a class="more" href="/projects/">پروژه‌ها ←</a><h1>اطلس‌ها</h1><p class="intro">در هر اطلس می‌توانید رویدادها را روی خط زمان دنبال کنید و به منابع هر روایت برسید.</p>'+
-   (listProtests?'<section id="protests"><h2>'+link+'</h2><div class="prose"><p>'+intro+'</p><p><a href="'+child+'">مشاهدهٔ نمودار و پرونده‌ها ←</a></p></div></section>':'')+
-   '<section id="shahestan"><h2>'+shahLink+'</h2><div class="prose"><p>'+shahIntro+'</p><p><a href="'+shahRoute+'">کاوش در اطلس ←</a></p></div></section>','',legacy);
+   atlasHub(source).body+(listProtests?'<section id="protests"><h2>'+link+'</h2><div class="prose"><p>'+intro+'</p></div></section>':''),atlasHub(source).style,legacy);
  page(child,name,intro,pick(source,/<main>([\s\S]*?)<\/main>/),
    pick(source,/(<style>[\s\S]*?<\/style>)/),pick(source,/(<script>[\s\S]*?<\/script>)/));
  pages.find(p=>p.path==='atlas/protests/index.html').lastmod='2026-12-31';
