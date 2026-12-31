@@ -80,7 +80,7 @@ for(const file of ["station-in-the-rain-480.webp","station-in-the-rain-1600.webp
  assert.ok(fs.existsSync(path.join(process.cwd(),"assets","photography",file)),"Source photography asset must remain available");
 }
 console.log("Photography gallery temporarily withdrawn; legacy routes, résumé, private reactivation source and noindex verified");
-for(const filename of ["library/index.html","books/index.html","consultation/index.html"]){
+for(const filename of ["books/index.html","consultation/index.html"]){
  const html=read(filename);
  assert.ok(html.includes('class="coaching-promo wrap"'));
  assert.ok(html.includes('href="/diner/coaching/"'));
@@ -759,6 +759,15 @@ const dinerLandingFooter=read("diner/index.html").match(/<footer\b[^>]*>[\s\S]*?
 assert.ok(dinerLandingFooter.includes('href="/diner/music/"'),"Diner landing footer must link to Sound Lab");
 assert.ok(dinerLandingFooter.includes("آزمایشگاه صدا و پلی‌لیست‌های داینر"),"Sound Lab footer label missing");
 assert.equal((dinerLandingFooter.match(/href="\/diner\/music\/"/g)||[]).length,1,"Sound Lab footer link must appear once");
+// Reciprocal links are visible near the top of the three service/library pages.
+const libraryServices=read("library/index.html").match(/<section\b[^>]*id="library-services"[\s\S]*?<\/section>/i)?.[0]||"";
+assert.ok(libraryServices.includes('href="/consultation/"')&&libraryServices.includes('href="/diner/coaching/"'),"Library service links missing");
+assert.ok(libraryServices.includes("library-pathway-consult")&&libraryServices.includes("library-pathway-coach"),"Both library service cards must render");
+for(const page of ["consultation/index.html","diner/coaching/index.html"]){
+  const html=read(page);
+  assert.ok(html.includes('class="button button-outline library-return-link" href="/library/"'),page+" must link to the library from its hero");
+}
+assert.match(read("library/index.html"),/href="\/assets\/consultation\.css"/,"Library service styles missing");
 const soundLab=read("diner/music/index.html");
 assert.match(soundLab,/<html lang="fa" dir="rtl">/);
 assert.match(soundLab,/<link rel="canonical" href="https:\/\/nimania\.net\/diner\/music\/">/);

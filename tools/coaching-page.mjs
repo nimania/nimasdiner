@@ -14,7 +14,7 @@ export function renderCoaching({add,section,crumbs,link,esc}){
     <p class="eyebrow">داینر نیما · کوچینگ کسب‌وکار غذا</p><h1><mark>کوچینگ کسب‌وکارهای هورکا</mark>؛ از تصمیم تا نتیجه</h1>
     <p class="lead">همراهی حرفه‌ای و مستمر برای صاحبان و مدیران کسب‌وکارهای صنعت غذا، رستوران و کافه؛ تا مسئله‌های واقعی را بشناسند، تصمیم‌های بهتر بگیرند، آن‌ها را اجرا و نتیجه را ارزیابی کنند.</p>
     <div class="consult-pills"><span>همراهی مستمر</span><span>تصمیم‌گیری مبتنی بر داده</span><span>پیگیری و بازخورد</span><span>HORECA</span></div>
-    <div class="actions">${cta("درخواست کوچینگ")}<a class="button button-outline" href="#coaching-process">روش کار ↓</a></div>
+    <div class="actions">${cta("درخواست کوچینگ")}<a class="button button-outline" href="#coaching-process">روش کار ↓</a><a class="button button-outline library-return-link" href="${link("library/")}">کتابخانهٔ داینر ←</a></div>
     <p class="consult-under-cta">درخواست اولیه برای شناخت نیاز و بررسی تناسب همکاری است؛ بدون تعهد یا پرداخت خودکار.</p></div>
     <div class="consult-hero-board"><p class="consult-board-kicker" dir="ltr">HORECA BUSINESS COACHING</p><strong>تصمیم، اجرا، یادگیری</strong><ol><li><b>۰۱</b><span>شناخت وضعیت واقعی</span></li><li><b>۰۲</b><span>اقدام‌های اولویت‌دار</span></li><li><b>۰۳</b><span>سنجش و اصلاح مسیر</span></li></ol><div class="consult-board-foot">هدف این است که مدیر در طول زمان مستقل‌تر و دقیق‌تر تصمیم بگیرد.</div></div></div></section>
     ${section("برای چه کسانی؟","از ایدهٔ اولیه تا کسب‌وکار فعال",cards([

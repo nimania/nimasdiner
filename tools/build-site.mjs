@@ -5,7 +5,6 @@ import {renderReviews} from "./review-pages.mjs";
 import {renderManagerPages} from "./manager-pages.mjs";
 import {renderConsultation} from "./consultation-page.mjs";
 import {renderCoaching} from "./coaching-page.mjs";
-import {renderCoachingPromo} from "./coaching-promo.mjs";
 import {renderAdvertising} from "./advertising-page.mjs";
 import {renderBrandTopicPages} from "./brand-topic-pages.mjs";
 import {renderKnowledgeSidebar} from "./knowledge-sidebar.mjs";
@@ -191,13 +190,19 @@ function renderSite(data, editorial = {articles: []}, keywordMap = {targets: {}}
     return {hero,cards};
   };
   const six=sixBookOffer();
+  const libraryServices=`<section class="library-pathways wrap" id="library-services" aria-labelledby="library-services-title">
+    <div class="library-pathways-intro"><p class="eyebrow">از مطالعه تا اجرا</p><h2 id="library-services-title">برای مسئلهٔ کسب‌وکارت کدام مسیر مناسب است؟</h2><p>کتاب‌ها نقطهٔ شروع‌اند؛ برای بررسی مسئلهٔ خودت، یکی از این دو مسیر را ببین.</p></div>
+    <div class="library-pathways-grid">
+      <article class="library-pathway library-pathway-consult"><span class="library-pathway-tag">۰۱ · جلسهٔ تشخیصی</span><h3>مشاورهٔ ۹۰ دقیقه‌ای</h3><p>یک مسئلهٔ مشخص را با هم بررسی می‌کنیم و برای قدم‌های بعدی اولویت می‌گذاریم.</p><a class="library-pathway-link" href="${link("consultation/")}">مشاهدهٔ مشاورهٔ ۹۰ دقیقه‌ای <span aria-hidden="true">←</span></a></article>
+      <article class="library-pathway library-pathway-coach"><span class="library-pathway-tag">۰۲ · همراهی مستمر</span><h3>کوچینگ کسب‌وکارهای هورکا</h3><p>در اجرای تصمیم‌ها همراهت هستیم و نتیجه را در طول زمان می‌سنجیم.</p><a class="library-pathway-link" href="${link("diner/coaching/")}">آشنایی با کوچینگ هورکا <span aria-hidden="true">←</span></a></article>
+    </div></section>`;
   const library=`<section class="pagehead wrap">${crumbs([["کتابخانه",null]])}<p class="eyebrow">کتابخانه نیما داینر</p><h1>از شروع کوچک تا مدیریت حرفه‌ای</h1><p class="lead">کتاب‌های منتشرشده و مسیر پیشنهادی عنوان‌های آینده. انتشار هر عنوان همراه با صفحه اختصاصی، مطالب مرتبط و ابزارهای اجرایی خواهد بود.</p></section>`
+    +libraryServices
     +six.hero
-    +renderCoachingPromo({link})
     +section("منتشرشده",`${({3:"سه",4:"چهار",5:"پنج"})[bs.length]||bs.length} کتاب، یک مسیر`,`<p class="rich">هر کتاب برای یک مرحله از کسب‌وکار غذا نوشته شده است؛ جلدها را ببین، موضوع را مقایسه کن و و سپس نسخهٔ چاپی یا الکترونیکی را سفارش بده.</p><div class="cards three book-showcase-grid">${bs.map(bookCard).join("")}</div>`)
     +section("خرید مجموعه","بسته‌های سه‌جلدی و شش‌جلدی",`<p class="rich">بستهٔ سه‌جلدی شامل «۱۰۱ قانون طلایی مدیریت رستوران»، «کوچک شروع کن» و «دوام بیاور» است.</p>${bundleCards()}<div style="margin-top:36px">${six.cards}</div>`)
     +section("پیش رو","خط زمانی کتابخانه",`<p class="muted">این ترتیب یک نقشه توسعه است. ${({6:"شش",7:"هفت"})[planned.length]||planned.length} عنوان آینده هنوز در دست طراحی‌اند و در نتایج جست‌وجو به‌عنوان کتاب منتشرشده معرفی نمی‌شوند.</p>${timeline}`);
-  add("library/","کتابخانه تخصصی مدیریت رستوران و کافه","فهرست کتاب‌های نیما داینر: ۱۰۱ قانون مدیریت رستوران، کوچک شروع کن، دوام بیاور و عناوین پیشنهادی مهندسی منو و مقررات.",library+section("کتابخانه جهان غذا","کتاب‌های خارجی و ایرانی را هم بشناسید",`<div class="cards two"><article class="card"><span class="kicker">کتاب‌های خارجی</span><h3><a href="${link("books/foreign/")}">آثار خارجی صنعت غذا و رستوران‌داری</a></h3><p>معرفی مستقل و مرور کاربردی کتاب‌های خارجی درباره مدیریت، آشپزی و مهمان‌نوازی.</p><a class="textlink" href="${link("books/foreign/")}">دیدن کتاب‌ها ←</a></article><article class="card"><span class="kicker">کتاب‌های ایرانی دیگران</span><h3><a href="${link("books/iranian/")}">آثار نویسندگان ایرانی</a></h3><p>کتاب‌های آشپزی، رسپی، فرهنگ خوراک و میراث غذایی ایران.</p><a class="textlink" href="${link("books/iranian/")}">دیدن کتاب‌ها ←</a></article></div><p><a class="textlink" href="${link("books/")}">ورود به کتابخانه جهان غذا ←</a></p>`)+section("قدم بعد از مطالعه","وقتی مسئله به تصمیم نیاز دارد",`<div class="consult-library-crosssell"><div><h3>جلسهٔ ۹۰ دقیقه‌ای مشاورهٔ داینر</h3><p>اگر برای راه‌اندازی، اصلاح قیمت، تیم یا عبور از یک وضعیت دشوار نیاز به بررسی اختصاصی داری، شرح کامل جلسه، تعرفه‌ها و روش رزرو را ببین.</p></div><a class="button button-dark" href="${link("consultation/")}">مشاهدهٔ مشاورهٔ ۹۰ دقیقه‌ای ←</a></div>`));
+  add("library/","کتابخانه تخصصی مدیریت رستوران و کافه","فهرست کتاب‌های نیما داینر: ۱۰۱ قانون مدیریت رستوران، کوچک شروع کن، دوام بیاور و عناوین پیشنهادی مهندسی منو و مقررات.",library+section("کتابخانه جهان غذا","کتاب‌های خارجی و ایرانی را هم بشناسید",`<div class="cards two"><article class="card"><span class="kicker">کتاب‌های خارجی</span><h3><a href="${link("books/foreign/")}">آثار خارجی صنعت غذا و رستوران‌داری</a></h3><p>معرفی مستقل و مرور کاربردی کتاب‌های خارجی درباره مدیریت، آشپزی و مهمان‌نوازی.</p><a class="textlink" href="${link("books/foreign/")}">دیدن کتاب‌ها ←</a></article><article class="card"><span class="kicker">کتاب‌های ایرانی دیگران</span><h3><a href="${link("books/iranian/")}">آثار نویسندگان ایرانی</a></h3><p>کتاب‌های آشپزی، رسپی، فرهنگ خوراک و میراث غذایی ایران.</p><a class="textlink" href="${link("books/iranian/")}">دیدن کتاب‌ها ←</a></article></div><p><a class="textlink" href="${link("books/")}">ورود به کتابخانه جهان غذا ←</a></p>`)+section("قدم بعد از مطالعه","وقتی مسئله به تصمیم نیاز دارد",`<div class="consult-library-crosssell"><div><h3>جلسهٔ ۹۰ دقیقه‌ای مشاورهٔ داینر</h3><p>اگر برای راه‌اندازی، اصلاح قیمت، تیم یا عبور از یک وضعیت دشوار نیاز به بررسی اختصاصی داری، شرح کامل جلسه، تعرفه‌ها و روش رزرو را ببین.</p></div><a class="button button-dark" href="${link("consultation/")}">مشاهدهٔ مشاورهٔ ۹۰ دقیقه‌ای ←</a></div>`),{head:`<link rel="stylesheet" href="${link("assets/consultation.css")}">`});
   renderWorldBooks({add, section, crumbs, link, esc});
   renderCoursePages({add, link, crumbs, esc, section, data:data.courses});
   for(const b of bs){
