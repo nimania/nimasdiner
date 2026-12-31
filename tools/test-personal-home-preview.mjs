@@ -84,7 +84,7 @@ for (const [slug,sec] of [['hirschman-exit-voice-loyalty',423],['olson-logic-of-
  const book=read('references/'+slug+'/index.html');
  assert.ok(book.includes('https://youtu.be/7qCwncYLfoI?t='+sec));
  assert.ok(book.includes('اشاره‌شده در برنامهٔ نیما'));
- assert.ok(book.includes('aria-current="page">ارجاعات و منابع'));
+ assert.match(book,/aria-current="(?:page|location)">ارجاعات و منابع/);
  assert.ok(read('references/index.html').includes('href="/references/'+slug+'/"'));
 }
 for (const page of ['index.html','ketab/index.html','videos/index.html','jan-kalam/index.html']) assert.ok(read(page).includes('href="/references/"'),page+' references link');

@@ -525,12 +525,18 @@ function finishHTML(dir){
     html=html.replace(/<body([^>]*)>/i,(match,attrs)=>'<body'+attrs+'>'+sharedNav);
    }
   }
-  // «اطلس‌ها» sits beside «پروژه‌ها» in the main menu of every personal page (owner, 31 Dec 2026).
-  // It goes to the list of atlases only, never straight to the protest atlas.
-  const rel=path.relative(out,full).split(path.sep).join("/"),inAtlas=/^(atlas|iran)\//.test(rel);
-  const cur=rel==="atlas/index.html"?' aria-current="page"':inAtlas?' aria-current="location"':"";
-  html=html.replace(/<li><a href="\/projects\/"([^>]*)>پروژه‌ها<\/a><\/li>/,(m,a)=>`<li><a href="/projects/"${inAtlas?"":a}>پروژه‌ها</a></li>\n<li><a href="/atlas/"${cur}>اطلس‌ها</a></li>`)
-   .replace(/(<nav aria-label="ناوبری اصلی" class="person-nav">.*?)(<a href="https:\/\/www\.youtube)/,'$1<a href="/atlas/">اطلس‌ها</a>$2');
+  // One header for every personal page (owner, 31 Dec 2026): eight items, no search box.
+  // The rest (جدول، مسئولیت اجتماعی، نامه، جست‌وجو) sit in the footer. «اطلس‌ها» goes to the
+  // list of atlases only, never straight to the protest atlas.
+  const rel="/"+path.relative(out,full).split(path.sep).join("/").replace(/index\.html$/,"");
+  if(html.includes('<header class="top">')&&html.includes('<li class="find-link">')){
+   const at=rel.startsWith("/iran/")?"/atlas/":rel;
+   const item=([to,name])=>`<li><a href="${to}"${to===rel?' aria-current="page"':at.startsWith(to)?' aria-current="location"':""}>${name}</a></li>`;
+   const menu=[["/videos/","ویدئوها"],["/writing/","نوشته‌ها"],["/ketab/","کتاب‌ها"],["/projects/","پروژه‌ها"],["/atlas/","اطلس‌ها"],["/diner/","نیما داینر"],["/nima/","دربارهٔ من"],["#contact","تماس"]];
+   html=html.replace(/(<nav aria-label="ناوبری اصلی">)<ul>[\s\S]*?<\/ul>/,(m,a)=>a+"<ul>\n"+menu.map(x=>x[0]==="/diner/"&&/<li><a class="diner-nav-link".*?<\/li>/.exec(m)?.[0]||item(x)).join("\n")+"\n</ul>");
+   html=html.replace(/<ul class="links">([\s\S]*?)<\/ul>/,(m,a)=>'<ul class="links">'+a+[["/references/","ارجاعات و منابع"],["/jadval/","جدول"],["/social-responsibility/","مسئولیت اجتماعی"],["/nameh/","نامه"],["/jostoju/","جست‌وجو"]].filter(x=>!a.includes('"'+x[0]+'"')).map(item).join("\n")+"\n</ul>");
+  }
+  html=html.replace(/(<nav aria-label="ناوبری اصلی" class="person-nav">.*?)(<a href="https:\/\/www\.youtube)/,'$1<a href="/atlas/">اطلس‌ها</a>$2');
   // Browser-side localization catches results generated after page load.
   if(!selfContainedAtlas&&!html.includes('src="/nimasdiner/persian-digits.js"')){
     html=html.replace(new RegExp("</body>","i"),'<script defer src="/nimasdiner/persian-digits.js"></script></body>');
