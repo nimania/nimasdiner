@@ -113,3 +113,28 @@ dialog{max-height:calc(100% - 32px);overflow:auto}
 .box>.actions{margin-top:12px}
 .box .grid+p{margin-top:12px}
 @media(max-width:520px){.owner-search{flex-wrap:wrap}}
+/* quieter layout, owner request 31 Dec 2026 */
+.top{padding:14px 0}
+.top nav{gap:2px;flex:1}
+.top nav button{padding:8px 11px;font-weight:500}
+.top nav [aria-current]{background:#e3eef2;font-weight:700}
+.brand{white-space:nowrap}
+.brand small{font-weight:400}
+.hero{min-height:0;padding:30px 40px;border-radius:18px}
+.hero h1{font-size:clamp(28px,3.4vw,42px)}
+.art{height:150px}
+.tile-main{width:120px;height:120px;transform:none;box-shadow:none}
+.tile-main img{width:92px;height:92px}
+.demo{font-size:13px;margin:12px 0 26px}
+.inner-page .hero,.inner-page .trust{display:none}
+.section-head h2{font-size:24px}
+.card,.box{border-color:#e1eaee}
+.card .row{border-top:0;padding-top:4px}
+.icon{width:42px;height:42px;border-radius:11px;font-size:19px}
+.card-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid #e8eff2;padding-top:8px}
+.card-foot .pick{font-weight:400}
+.card [data-saved]{align-self:end;border:0;background:none;padding:6px 8px;font-size:14px;font-weight:500}
+.card [data-saved][aria-pressed=true]{font-weight:700;color:#14577b}
+@media(max-width:1000px){.top{flex-wrap:wrap}.top .brand{margin-inline-end:auto}.top nav{order:3;flex:none;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.top nav button{flex:none}}
+@media(max-width:800px){.hero{padding:24px}}
+@media(max-width:520px){.top>.outline{padding:7px 10px;font-size:14px}.brand small{display:none}.brand-mark{width:40px;height:40px}.brand{font-size:19px}}

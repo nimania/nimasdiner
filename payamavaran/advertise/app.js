@@ -12,7 +12,6 @@ const listings = [
   {name:'کرمان نو',channel:'وب',city:'کرمان',field:'خبر شهری و رویدادها',views:null,rate:0,icon:'ک',desc:'ثبت درخواست انتشار در کرمان نو؛ مبلغ پس از بررسی اعلام می‌شود.'}
 ];
 const SAMPLE_LISTINGS = listings.length;
-const ranks = listings.filter(item => item.views !== null).sort((a,b) => b.views - a.views);
 const channels = ['اینستاگرام','وب','تلگرام','ایتا','بله','روبیکا'];
 const services = ['نریشن و خواندن متن','اجرا جلوی دوربین','تصویربرداری','تدوین ویدیو','طراحی قالب و یونیفرم بصری','ساخت ویدیوی اختصاصی','اعزام گوینده یا مجری به محل','آفیش دوربین و تجهیزات','سناریونویسی','مدیریت صفحه و کانال'];
 const $ = selector => document.querySelector(selector);
@@ -195,9 +194,8 @@ function renderMarket() {
   const cards = matches.map(item => `<article class="card"><div class="row card-top"><span class="icon" style="--accent:${item.accent || '#e2f2df'}">${safe(item.icon)}</span><span class="meta">${item.channel} · ${safe(item.city)}</span></div>
     <h3>${safe(item.name)}</h3><p class="meta">${safe(item.field)}</p><p>${item.desc}</p>
     ${item.views !== null ? `<p class="meta">${item.own ? 'بازدید ماهانه' : 'میانگین بازدید'} · ${fmt.format(item.views)}${item.followers ? ' | دنبال‌کننده · ' + fmt.format(item.followers) : ''}</p>` : ''}
-    ${item.views !== null && !item.own ? `<p class="meta">رتبهٔ نمونهٔ بازدید · ${fmt.format(ranks.indexOf(listings[item.i]) + 1)} از ${fmt.format(ranks.length)}</p>` : ''}
     <div class="row"><strong>${item.rate ? (item.own ? 'از ' : '') + cash(item.rate) : 'استعلام قیمت'}</strong>${button(item.rate ? 'تعرفه و سفارش' : item.own ? 'ثبت سفارش' : 'ثبت سفارش کرمان نو','ad',item.i)}</div>
-    ${item.rate ? `<label class="pick"><input type="checkbox" data-pick="${item.i}" ${selected.has(item.i) ? 'checked' : ''}> افزودن به همکاری چندرسانه‌ای</label>` : ''}${savedControl('savedMedia',item.i)}</article>`).join('');
+    <div class="card-foot">${item.rate ? `<label class="pick"><input type="checkbox" data-pick="${item.i}" ${selected.has(item.i) ? 'checked' : ''}> همکاری چندرسانه‌ای</label>` : '<span></span>'}${savedControl('savedMedia',item.i)}</div></article>`).join('');
   return heading('بازار تبلیغات','رسانه‌ها را بر اساس موضوع، جغرافیا، بازدید و تعرفه مقایسه کنید.',button(`جدول همکاری (${fmt.format(selected.size)})`,'collab',0,'primary')) +
     `<div class="filters catalog-filters">${controls}</div><div class="filters saved-market">${savedFilter('savedMedia',savedMediaOnly)}</div>` +
     (cards ? `<div class="grid">${cards}</div>` : '<p class="box">رسانه‌ای با این فیلترها پیدا نشد.</p>');
@@ -335,7 +333,7 @@ function createAdOrder(index) {
 const briefFields = '<label>توضیحات سفارش<textarea name="brief" required maxlength="1500" rows="4"></textarea></label><div class="actions"><button type="button" data-assist="text">الگوی متن تبلیغ</button><button type="button" data-assist="image">الگوی سفارش تصویر</button></div><p class="meta">این الگوها برای پیش‌نویس‌اند. دستیار هوش مصنوعی هنوز متصل نیست.</p>';
 function openCollab() {
   const items = [...selected].map(i => listings[i]).filter(item => item && !item.hidden);
-  if (!items.length) return openForm('جدول همکاری','<p>از کارت رسانه‌ها، گزینهٔ افزودن به همکاری چندرسانه‌ای را انتخاب کنید.</p>',() => {});
+  if (!items.length) return openForm('جدول همکاری','<p>از کارت رسانه‌ها، گزینهٔ «همکاری چندرسانه‌ای» را انتخاب کنید.</p>',() => {});
   const table = `<table><thead><tr><th>رسانه</th><th>تعرفه</th></tr></thead><tbody>${items.map(item => `<tr><td>${safe(item.name)}</td><td>${cash(item.rate)}</td></tr>`).join('')}</tbody><tfoot><tr><th>مجموع</th><td>${cash(items.reduce((sum,item) => sum + item.rate,0))}</td></tr></tfoot></table>`;
   requireOrderSession(() => openForm('همکاری چندرسانه‌ای',table + briefFields,data => {
     if (items.length < 2) throw new Error('برای همکاری چندرسانه‌ای دست‌کم دو رسانه انتخاب کنید.');
@@ -560,11 +558,12 @@ function render() {
   panel.innerHTML = pages[tab]();
   void loadVoiceAttachments();
   document.body.classList.toggle('owner-page',tab === 'owner');
+  document.body.classList.toggle('inner-page',tab !== 'market');
   $('#owner-link').hidden = !isAdmin();
   $('#account-link').textContent = me() ? me().display : 'حساب کاربری';
   document.querySelectorAll('nav [data-tab]').forEach(control => { if (control.dataset.tab === tab) control.setAttribute('aria-current','page'); else control.removeAttribute('aria-current'); });
 }
-function go(page) { tab = page; render(); panel.focus({preventScroll:true}); panel.scrollIntoView({block:'start'}); }
+function go(page) { tab = page; render(); panel.focus({preventScroll:true}); if (page === 'market') panel.scrollIntoView({block:'start'}); else scrollTo(0,0); }
 function openForm(title, content, handler, label = 'ثبت') {
   fields.innerHTML = `<h2>${title}</h2>${content}`; error.textContent = ''; submit = handler;
   form.querySelector('[type=submit]').textContent = label;
