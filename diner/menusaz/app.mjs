@@ -77,7 +77,7 @@ const does={
   qr(){const a=Math.max(1,Math.floor(num($("#qrFrom").value))),z=Math.min(500,Math.floor(num($("#qrTo").value)));if(z<a)return say("شمارهٔ میزها را درست وارد کنید.");if(z-a>199)return say("هر بار تا ۲۰۰ میز چاپ کنید.");
     printQR(Array.from({length:z-a+1},(_,k)=>[a+k,`میز ${fa(a+k)}`]));},
   qrDoor(){printQR([[0,"منو و سفارش بیرون‌بر"]],true);},
-  domain(){const d=domain(s.domain);if(!d)return say("دامنه را کامل بنویسید، مثل menu.cafename.ir");open("https://t.me/nimaafsharnaderi?text="+encodeURIComponent(`درخواست دامنهٔ اختصاصی منوساز\nرستوران: ${s.name||"-"}\nنشانی منو: ${s.slug||"-"}\nدامنه: ${d}`),"_blank","noopener");}
+  domain(){const d=domain(s.domain);if(!d)return say("دامنه را کامل بنویسید، مثل menu.cafename.ir");open("https://t.me/nimaafsharnaderi?text="+encodeURIComponent(`درخواست دامنهٔ اختصاصی منوبین\nرستوران: ${s.name||"-"}\nنشانی منو: ${s.slug||"-"}\nدامنه: ${d}`),"_blank","noopener");}
 };
 function printQR(list,big){
   if(!slugOK(s.slug))return say("اول نشانی منو را وارد کنید.");
@@ -87,5 +87,5 @@ function printQR(list,big){
 document.addEventListener("click",e=>{const t=e.target.closest("[data-tab]"),b=e.target.closest("[data-do]");if(t){tab=t.dataset.tab;draw();}else if(b)does[b.dataset.do](b);});
 panel.addEventListener("input",e=>{const t=e.target;if(t.dataset.k){let v=t.value;if(t.dataset.k==="slug"){v=latin(v).toLowerCase().replace(/[\s_]+/g,"-").replace(/[^a-z0-9-]/g,"");t.value=v;$("#url").textContent=`nimania.net/diner/menusaz/m/${v||"cafe-name"}/`;}s[t.dataset.k]=t.dataset.k==="tables"?num(v):v;save();}else if(t.dataset.cat2){s.cats2[t.dataset.cat2]=t.value;save();}else if(t.dataset.sold){s.draft[t.dataset.sold]=latin(t.value);save();}});
 panel.addEventListener("change",async e=>{const t=e.target;if(t.dataset.on){s[t.dataset.on]=t.checked;save();return;}if(t.dataset.k==="lang2"){draw();return;}if(t.dataset.photo&&t.files[0]){try{s[t.dataset.photo]=await shrink(t.files[0],t.dataset.photo);save();draw();}catch{say("این عکس باز نشد. یک فایل JPG یا PNG انتخاب کنید.");}return;}if(t.id==="rise"){rise=Math.min(500,num(t.value));draw();}if(t.id==="target"){s.target=Math.min(90,num(t.value)||35);save();draw();}
-  if(t.id==="restore"&&t.files[0]){try{const x=JSON.parse(await t.files[0].text());if(!Array.isArray(x?.items))throw 0;s=clean(x);save();draw();say("پشتیبان باز شد.");}catch{say("این فایل پشتیبان منوساز نیست.");}}});
+  if(t.id==="restore"&&t.files[0]){try{const x=JSON.parse(await t.files[0].text());if(!Array.isArray(x?.items))throw 0;s=clean(x);save();draw();say("پشتیبان باز شد.");}catch{say("این فایل پشتیبان منوبین نیست.");}}});
 draw();preview();
