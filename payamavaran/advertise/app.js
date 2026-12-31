@@ -109,7 +109,7 @@ function demoSeed() {
   if (missing(DEMO.buyer)) {
     db.users.push({...base,id:DEMO.buyer,role:'buyer',display:'مشتری نمونه',business:'کافهٔ نمونه'});
     const now = new Date().toISOString();
-    db.orders.unshift({id:crypto.randomUUID(),buyer:DEMO.buyer,to:DEMO.owner,title:'استوری در نبض شهر کرمان',supplier:'نبض شهر کرمان',amount:1600000,status:'review',brief:'معرفی شعبهٔ تازه',ad:{caption:'شعبهٔ دوم ما باز شد. هفتهٔ اول با تخفیف منتظرتان هستیم.',tag:'',format:'استوری',assets:[]},contactMobile:base.mobile,created:now,history:[{status:'review',at:now}]});
+    db.orders.unshift({id:crypto.randomUUID(),buyer:DEMO.buyer,to:DEMO.owner,title:'استوری در نبض شهر کرمان',supplier:'نبض شهر کرمان',amount:1600000,status:'pending',brief:'معرفی شعبهٔ تازه',ad:{caption:'شعبهٔ دوم ما باز شد. هفتهٔ اول با تخفیف منتظرتان هستیم.',tag:'',format:'استوری',assets:[]},contactMobile:base.mobile,created:now,history:[{status:'pending',at:now}]});
   }
   saveDb();
 }
@@ -348,9 +348,9 @@ function openCollab() {
 
 /* ---------- order life cycle ---------- */
 const ownerStages = {
-  review:['در انتظار بررسی','بررسی و تصمیم‌گیری'], pending:['تأیید شده','پذیرش از طرف ناشر یا ثبت شروع'], quoted:['در انتظار تأیید هزینه','تأیید هزینه از طرف سفارش‌دهنده'],
+  review:['در انتظار بررسی','بررسی و تصمیم‌گیری'], pending:['در انتظار پذیرش','پذیرش از طرف ناشر'], quoted:['در انتظار تأیید هزینه','تأیید هزینه از طرف سفارش‌دهنده'],
   accepted:['در حال اجرا','ثبت تحویل یا لینک انتشار'], delivered:['تحویل شده','پیگیری تأیید مشتری و بستن سفارش'], complete:['تکمیل شده','سفارش بسته شده است'],
-  rejected:['رد شده','دلیل رد ثبت شده است'], cancelled:['لغو شده','سفارش‌دهنده آن را لغو کرده است']
+  rejected:['انجام نشد','دلیل آن ثبت شده است'], cancelled:['لغو شده','سفارش‌دهنده آن را لغو کرده است']
 };
 const orderValue = order => order.amount || order.quote || 0;
 const feeOf = order => Math.round(orderValue(order)/10);
@@ -358,9 +358,10 @@ function postOrders(orders) {
   const buyer = me();
   if (buyer?.role !== 'buyer') throw new Error('برای ثبت سفارش ابتدا وارد حساب سفارش‌دهنده شوید.');
   const created = new Date().toISOString();
-  for (const order of orders) db.orders.unshift({...order,id:order.id || crypto.randomUUID(),buyer:buyer.id,contactMobile:buyer.mobile,status:'review',created,history:[{status:'review',at:created}]});
+  for (const order of orders) { const status = userOf(order.to)?.status === 'ok' ? 'pending' : 'review'; db.orders.unshift({...order,id:order.id || crypto.randomUUID(),buyer:buyer.id,contactMobile:buyer.mobile,status,created,history:[{status,at:created}]}); }
   saveDb();
 }
+/* An order for a member goes straight to that member; only orders without one wait for an admin. */
 /* `open` notes are visible to everyone on the order; other notes only to admins. */
 function transition(order, status, note, open = false) {
   order.status = status;
@@ -372,7 +373,7 @@ function attachments(order) {
   return files.map((id,i) => `<a class="site-link" data-voice-file="${safe(id)}" aria-disabled="true">پیوست ${fmt.format(i+1)}</a>`).join('');
 }
 function orderBody(order) {
-  return `<p class="voice-brief">${safe(order.brief)}</p>${order.rejection && order.status === 'rejected' ? `<p>دلیل رد · ${safe(order.rejection)}</p>` : ''}${order.revision && order.status === 'accepted' ? `<p>درخواست اصلاح · ${safe(order.revision)}</p>` : ''}${productionSummary(order)}
+  return `<p class="voice-brief">${safe(order.brief)}</p>${order.rejection && order.status === 'rejected' ? `<p>دلیل · ${safe(order.rejection)}</p>` : ''}${order.revision && order.status === 'accepted' ? `<p>درخواست اصلاح · ${safe(order.revision)}</p>` : ''}${productionSummary(order)}
     ${order.voice ? `<p class="meta">فرمت درخواستی · ${safe(order.output)}</p>` : ''}${order.script ? `<details><summary>متن خوانش</summary><p class="voice-brief">${safe(order.script)}</p></details>` : ''}
     ${order.ad ? `<details><summary>محتوای تبلیغ</summary><p>${safe(order.ad.format)}</p><p class="voice-brief">${safe(order.ad.caption)}</p>${order.ad.tag ? `<p>شناسهٔ تگ · <bdi>${safe(order.ad.tag)}</bdi></p>` : ''}${order.ad.source ? `<p><a href="${safe(order.ad.source)}" target="_blank" rel="noopener noreferrer">محتوای اصلی</a></p>` : ''}</details>` : ''}
     ${order.deliveryUrl ? `<p><a href="${safe(order.deliveryUrl)}" target="_blank" rel="noopener noreferrer">مشاهدهٔ لینک تحویل یا انتشار</a></p>` : ''}${order.deliveryKey ? `<audio class="voice-audio" data-voice-file="${safe(order.deliveryKey)}" controls aria-label="فایل اجرا"></audio>` : ''}`;
@@ -385,7 +386,7 @@ function renderOrders() {
   if (!user) return heading('پیگیری سفارش‌ها','سفارش‌دهنده‌ها و ناشران سفارش‌های خود را اینجا می‌بینند.') + signInBox('برای دیدن سفارش‌ها وارد شوید.');
   if (user.role === 'admin') return heading('پیگیری سفارش‌ها','سفارش‌ها در پیشخوان مالک مدیریت می‌شوند.') + `<div class="box">${button('باز کردن پیشخوان مالک','tab-owner',0,'primary')}</div>`;
   const publisher = isPublisher(user);
-  const cards = db.orders.map((order,i) => ({order,i})).filter(({order}) => publisher ? order.to === user.id && !['review','rejected'].includes(order.status) : order.buyer === user.id).map(({order,i}) => {
+  const cards = db.orders.map((order,i) => ({order,i})).filter(({order}) => publisher ? order.to === user.id && order.status !== 'review' : order.buyer === user.id).map(({order,i}) => {
     let actions = '';
     if (publisher && user.status === 'ok') {
       if (order.status === 'pending') actions = button('پذیرش سفارش','accept',i,'primary') + button('نمی‌پذیرم','decline',i);
@@ -397,12 +398,12 @@ function renderOrders() {
     }
     const value = orderValue(order), buyer = userOf(order.buyer);
     return `<article class="box"><div class="row"><h3>${safe(order.title)}</h3><strong class="owner-status">${ownerStages[order.status][0]}</strong></div>
-      <p>${publisher ? 'سفارش‌دهنده · ' + safe(buyer?.business || buyer?.display) : safe(order.supplier)} · ${value ? cash(value) : 'در انتظار اعلام هزینه'}${publisher && value ? ` · سهم شما ${cash(value - feeOf(order))}` : ''}</p>
+      <p>${publisher ? 'سفارش‌دهنده · ' + safe(buyer?.business || buyer?.display) : safe(order.supplier)} · ${value ? cash(value) : 'در انتظار اعلام هزینه'}${publisher && value ? ` · سهم شما پس از کارمزد ${cash(value - feeOf(order))}` : ''}</p>
       <p class="meta">شناسه <bdi>${safe(order.id)}</bdi></p>${['accepted','delivered','complete'].includes(order.status) ? paidLine(order) : ''}${publisher && order.settled ? '<p class="meta">سهم شما تسویه شده است.</p>' : ''}
       ${orderBody(order)}${orderHistory(order)}<div class="actions">${actions}${attachments(order)}</div></article>`;
   }).join('');
   const waiting = publisher && user.status !== 'ok' ? `<p class="box" role="status">${user.status === 'wait' ? 'عضویت شما در انتظار تأیید است. پس از تأیید، در فهرست دیده می‌شوید و سفارش می‌گیرید.' : 'عضویت شما رد شد' + (user.reason ? ' · ' + safe(user.reason) : '') + '. پروفایل را اصلاح کنید تا دوباره بررسی شود.'}</p>` : '';
-  return heading(publisher ? 'پنل ' + safe(user.display) : 'سفارش‌های من',publisher ? 'سفارش‌هایی که پیام‌آوران به شما ارجاع داده است.' : 'وضعیت هر سفارش و کاری که باید انجام دهید.') + waiting + (cards || '<p class="box">هنوز سفارشی ثبت نشده است.</p>');
+  return heading(publisher ? 'پنل ' + safe(user.display) : 'سفارش‌های من',publisher ? 'سفارش‌ها مستقیم به شما می‌رسند. کارمزد فقط از سفارش تکمیل‌شده کم می‌شود.' : 'وضعیت هر سفارش و کاری که باید انجام دهید.') + waiting + (cards || '<p class="box">هنوز سفارشی ثبت نشده است.</p>');
 }
 
 /* ---------- registration forms, one per role ---------- */
@@ -468,7 +469,7 @@ function openRegistration(role, next) {
 }
 const roleCard = (role, title, style = 'outline') => `<article class="card"><div class="row card-top">${brandIcon(roleIcons[role])}<h3>${title}</h3></div>${button(me()?.role === role ? 'ویرایش پروفایل' : 'ثبت‌نام','register-role',Object.keys(accountRoles).indexOf(role),style)}</article>`;
 function renderPartners() {
-  return heading('همکاری با پیام‌آوران','نوع همکاری را انتخاب کنید و درخواست خود را برای بررسی بفرستید.',me() ? '' : button('قبلاً ثبت‌نام کرده‌ام','login-owner')) + '<div class="grid account-grid">' + roleCard('owner','صاحب پیج و کانال','primary') + roleCard('influencer','اینفلوئنسر','primary') + roleCard('voice','گوینده','primary') + roleCard('presenter','مجری','primary') + '</div>';
+  return heading('همکاری با پیام‌آوران','ثبت‌نام و ساخت پروفایل رایگان است. کارمزد فقط از سفارش تکمیل‌شده کم می‌شود.',me() ? '' : button('قبلاً ثبت‌نام کرده‌ام','login-owner')) + '<div class="grid account-grid">' + roleCard('owner','صاحب پیج و کانال','primary') + roleCard('influencer','اینفلوئنسر','primary') + roleCard('voice','گوینده','primary') + roleCard('presenter','مجری','primary') + '</div>';
 }
 function renderInfluencers() {
   return heading('همکاری با اینفلوئنسرها','برای حضور در ویدیوی تبلیغاتی، از میان پروفایل‌های نمونه انتخاب کنید.') + '<div class="grid">' + people.influencer.map((name,i) => `<article class="card"><div class="row card-top">${brandIcon(roleIcons.presenter)}<h3>${safe(name)}</h3></div><p class="meta">${accountByLabel[name] ? 'عضو تأییدشده' : 'پروفایل نمونه'}</p>${button('انتخاب برای سفارش','pick-influencer',i,'primary')}</article>`).join('') + '</div>';
@@ -495,7 +496,7 @@ function renderAccount() {
   return top + heading('پنل سفارش و تسویه','برای بررسی گردش سفارش، نقش آزمایشی را تغییر دهید.') + `<div class="grid">
     <article class="card"><h3>حساب آزمایشی</h3><p class="meta">${user && Object.values(DEMO).includes(user.id) ? demoLabels[user.role] : 'بدون ثبت‌نام، سایت را از نگاه هر نقش ببینید.'}</p><div class="row">${button('تنظیم حساب و نقش','profile')}</div></article>
     <article class="card"><h3>کیف پول مشتری</h3><strong>${cash(state.balance)}</strong><p class="meta">افزایش موجودی شبیه‌سازی می‌شود.</p><div class="row">${button('شارژ آزمایشی','topup')}</div></article>
-    <article class="card"><h3>تسویهٔ آزمایشی</h3><p>سهم مجریان · ${cash(income)}</p><p>پورسانت پلتفرم · ${cash(fee)}</p><p class="meta">نرخ نمونهٔ پورسانت · ۱۰ درصد</p></article></div>`;
+    <article class="card"><h3>تسویهٔ آزمایشی</h3><p>سهم مجریان · ${cash(income)}</p><p>پورسانت پلتفرم · ${cash(fee)}</p><p class="meta">نرخ نمونه · ۱۰ درصد، فقط از سفارش‌های تکمیل‌شده</p></article></div>`;
 }
 
 /* ---------- owner desk ---------- */
@@ -523,7 +524,7 @@ function ownerDashboard() {
       (can('money') && value && !order.paid && ['accepted','delivered','complete'].includes(order.status) ? button('ثبت دریافت وجه','paid',index) : '') + (can('money') && order.paid && order.to && !order.settled && order.status === 'complete' ? button('ثبت تسویه با ناشر','settled',index) : '');
     return `<article class="box"><div class="row"><h3>${safe(order.title)}</h3><strong class="owner-status">${stage[0]}</strong></div><p class="meta">شناسه <bdi>${safe(order.id)}</bdi> · ثبت ${dateTime.format(new Date(order.created))}</p>
       <p>سفارش‌دهنده · ${safe(buyer?.display)} · تماس <bdi>${safe(order.contactMobile)}</bdi></p><p>مسیر سفارش · ${safe(order.supplier || 'در انتظار تعیین مجری')}${to ? ` · ناشر ${safe(to.display)} <bdi>${safe(to.mobile)}</bdi>` : ' · بدون حساب ناشر، هماهنگی با مدیر'}</p>
-      <p>${value ? `${cash(value)} · سهم ناشر ${cash(value - feeOf(order))} · پورسانت ${cash(feeOf(order))}` : 'هزینه اعلام نشده'}${order.settled ? ' · تسویه شده' : ''}</p>${['accepted','delivered','complete'].includes(order.status) ? paidLine(order) : ''}
+      <p>${value ? `پرداختی مشتری ${cash(value)} · سهم ناشر ${cash(value - feeOf(order))} · پورسانت ${cash(feeOf(order))}` : 'هزینه اعلام نشده'}${order.settled ? ' · تسویه شده' : ''}</p>${['accepted','delivered','complete'].includes(order.status) ? paidLine(order) : ''}
       <p>اقدام بعدی · ${stage[1]}</p>${orderBody(order)}${orderHistory(order,true)}<div class="actions owner-actions">${actions}${attachments(order)}</div></article>`;
   }).join('');
   const counts = [['all','همهٔ سفارش‌ها'],...Object.entries(ownerStages).map(([name,value]) => [name,value[0]])].map(([name,label]) => `<button class="outline" data-owner-filter="${name}" aria-pressed="${ownerFilter === name}"><strong>${fmt.format(name === 'all' ? db.orders.length : db.orders.filter(order => order.status === name).length)}</strong><span>${label}</span></button>`).join('');
@@ -599,8 +600,8 @@ const buyerSteps = {
   cancel:order => openForm('لغو سفارش','<p>این سفارش لغو شود؟ پس از لغو باید سفارش تازه ثبت کنید.</p>',() => transition(order,'cancelled'),'لغو سفارش')
 };
 const publisherSteps = {
-  accept:order => orderValue(order) ? openForm('پذیرش سفارش',`<p>مبلغ سفارش · ${cash(orderValue(order))}</p><p>سهم شما · ${cash(orderValue(order) - feeOf(order))}</p>`,() => transition(order,'accepted'),'پذیرش') : openForm('پذیرش و اعلام هزینه',numericInput('هزینهٔ پیشنهادی به تومان','quote','','required'),data => { const quote = groupedValue(data,'quote',1000,1000000000); if (!quote) throw new Error('مبلغ را وارد کنید.'); order.quote = quote; transition(order,'quoted'); }),
-  decline:order => openForm('نپذیرفتن سفارش','<p>سفارش برای تعیین ناشر دیگر به مدیر برمی‌گردد.</p><label>دلیل<textarea name="reason" required maxlength="500" rows="3"></textarea></label>',data => { const name = me().display; order.to = null; transition(order,'review',name + ' نپذیرفت · ' + data.get('reason').trim()); }),
+  accept:order => orderValue(order) ? openForm('پذیرش سفارش',`<p>مبلغ سفارش · ${cash(orderValue(order))}</p><p>سهم شما پس از کارمزد نمونهٔ ۱۰ درصد · ${cash(orderValue(order) - feeOf(order))}</p>`,() => transition(order,'accepted'),'پذیرش') : openForm('پذیرش و اعلام هزینه',numericInput('هزینهٔ پیشنهادی به تومان','quote','','required'),data => { const quote = groupedValue(data,'quote',1000,1000000000); if (!quote) throw new Error('مبلغ را وارد کنید.'); order.quote = quote; transition(order,'quoted'); }),
+  decline:order => openForm('نپذیرفتن سفارش','<p>سفارش بسته می‌شود و کارمزدی ندارد. دلیل را سفارش‌دهنده می‌بیند.</p><label>دلیل<textarea name="reason" required maxlength="500" rows="3"></textarea></label>',data => { const reason = data.get('reason').trim(); if (!reason) throw new Error('دلیل را بنویسید.'); order.rejection = reason; transition(order,'rejected',reason,true); }),
   deliver:order => openForm('ثبت لینک تحویل','<label>لینک انتشار یا فایل خروجی<input name="url" type="url" required placeholder="https://" dir="ltr"></label>',data => { order.deliveryUrl = httpsLink(data.get('url'),'لینک باید با HTTPS آغاز شود.'); transition(order,'delivered'); }),
   'voice-deliver':order => openForm('تحویل فایل ' + safe(order.output),`<label>فایل ضبط‌شده<input name="audio" type="file" accept=".${safe(order.output.toLowerCase())}" required></label><p class="meta">حداکثر ۲۵ مگابایت در این پیش‌نمایش.</p>`,async data => {
     const file = data.get('audio');
