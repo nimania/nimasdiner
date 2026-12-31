@@ -1,6 +1,7 @@
 // منوساز: static builder page plus one published page per content/menusaz/<slug>.json.
 import fs from "node:fs";
 import path from "node:path";
+import {createHash} from "node:crypto";
 import {publicMenu,renderGuest,slugOK,fa} from "../diner/menusaz/core.mjs";
 const at=p=>new URL("../"+p,import.meta.url);
 function menus(){
@@ -11,14 +12,17 @@ function menus(){
     return m;
   });
 }
-const pics=m=>m.items.map((i,k)=>{const x=/^data:image\/(\w+);base64,(.+)$/.exec(i.img);return x?{file:`${k}.${x[1]}`,data:Buffer.from(x[2],"base64")}:null;});
+// Names follow the content, so a changed menu never shows a cached photo of another dish.
+const hash=b=>createHash("sha256").update(b).digest("hex").slice(0,12);
+const pics=m=>m.items.map(i=>{const x=/^data:image\/(\w+);base64,(.+)$/.exec(i.img);if(!x)return null;const data=Buffer.from(x[2],"base64");return {file:`${hash(data)}.${x[1]}`,data};});
 export function menusazPages(){
   const c=JSON.parse(fs.readFileSync(at("content/menusaz-config.json"),"utf8"));
   if(c.open&&!(c.monthlyPriceToman>0))throw new Error("Menusaz: set monthlyPriceToman before opening");
   const plan=c.monthlyPriceToman>0?`ساخت و پیش‌نمایش رایگان است. انتشار منو و QR میزها ماهی ${fa(c.monthlyPriceToman)} تومان است و در تلگرام هماهنگ می‌شود.`:"ساخت و پیش‌نمایش رایگان است. انتشار منو اشتراک ماهانه دارد و هزینه‌اش هنگام هماهنگی در تلگرام اعلام می‌شود.";
+  const v=hash(Buffer.concat(["guest.css","guest.js"].map(f=>fs.readFileSync(at("diner/menusaz/"+f)))));
   const content=fs.readFileSync(at("diner/menusaz/index.html"),"utf8").replace("{{ROBOTS}}",c.open?"index,follow":"noindex,follow").replace("{{PLAN}}",plan);
   return [{path:"diner/menusaz/index.html",content,index:!!c.open,title:"منوساز نیما داینر",description:"ساخت منوی دیجیتال رستوران، QR میز و گزارش هفتگی سود غذاها.",searchText:"منوساز منوی دیجیتال رستوران کافه QR مهندسی منو"},
-    ...menus().map(m=>({path:`diner/menusaz/m/${m.slug}/index.html`,index:false,content:renderGuest(m,{images:pics(m).map(x=>x&&`/diner/menusaz/m/${m.slug}/${x.file}`)})}))];
+    ...menus().map(m=>({path:`diner/menusaz/m/${m.slug}/index.html`,index:false,content:renderGuest(m,{v:"?v="+v,images:pics(m).map(x=>x&&`/diner/menusaz/m/${m.slug}/${x.file}`)})}))];
 }
 export function copyMenusaz(root,out){
   const to=path.join(out,"diner","menusaz");fs.mkdirSync(to,{recursive:true});
