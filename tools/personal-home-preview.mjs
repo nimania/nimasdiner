@@ -27,6 +27,13 @@ export function stagePersonalHome(pages, catalog, collections, date){
  // A dedicated return link on the Diner landing; other Diner pages and canonical URLs remain untouched.
  diner.content=diner.content.replace('<main id="main">','<main id="main"><div class="wrap diner-back-home"><a href="/">خانه نیمانیا · سایت شخصی نیما افشارنادری <span aria-hidden="true">←</span></a></div>');
  diner.content=diner.content.replace('</head>','<style>.diner-back-home{padding-top:.75rem;padding-bottom:.1rem}.diner-back-home a{display:inline-flex;align-items:center;gap:.45rem;color:inherit;font-weight:650;font-size:.86rem;text-decoration:underline;text-underline-offset:.2em}.diner-back-home a:focus-visible{outline:2px solid currentColor;outline-offset:4px}</style></head>');
+ // Keep the music link on the Diner landing footer only, not the personal homepage.
+ const footerMatch=diner.content.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/i);
+ if(!footerMatch)throw Error('Diner footer missing');
+ const footerAnchor='<a href="/nimasdiner/about/">';
+ if(!footerMatch[0].includes(footerAnchor))throw Error('Diner footer navigation missing');
+ const musicFooter=footerMatch[0].replace(footerAnchor,'<a href="/nimasdiner/diner/music/">آزمایشگاه صدا و پلی‌لیست‌های داینر</a>'+footerAnchor);
+ diner.content=diner.content.replace(footerMatch[0],()=>musicFooter);
  diner.lastmod=date;
  // New root preserves the established root URL and legacy anchors; old Diner pages remain intact.
  // Repoint only navigation anchors, never the canonical, sitemap or deep-link targets.
