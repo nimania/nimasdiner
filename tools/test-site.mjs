@@ -74,6 +74,11 @@ assert.match(read("nima/index.html"),/عکاسی و تصویرسازی/);
 assert.match(read("nima/index.html"),/Shutterstock/);
 {
  const bio=read("nima/index.html");
+ assert.equal((bio.match(/id="persian-blogging"/g)||[]).length,1,"Persian blogging entry must appear once");
+ assert.ok(bio.includes("به روایت خودم، سومین وبلاگ‌نویس فارسی بودم"),"Blogging rank must remain attributed");
+}
+{
+ const bio=read("nima/index.html");
  assert.equal((bio.match(/id="forough-editorial"/g)||[]).length,1,"Forough CV entry must appear once");
  assert.ok(bio.includes("دبیر تحریریهٔ فروغ")&&bio.includes("https://rasekhoon.net/article/show/146667"),"Forough role and reference must survive imports");
  assert.ok(bio.includes("/assets/brand-references/le-monde-diplomatique.svg"),"Forough reference logo missing");

@@ -48,6 +48,13 @@ if 'id="forough-editorial"' not in nima:
         raise ValueError("Cannot place the approved Forough CV entry")
     insert += len("<ul>")
     nima = nima[:insert] + "\n" + forough + "\n" + nima[insert:]
+# Retain the attributed early-blogging account across personal-site imports.
+blogging = (out / "blogging-cv.fragment").read_text("utf-8").strip()
+if 'id="persian-blogging"' not in nima:
+    pattern = r"<li(?:\s[^>]*)?>\s*<h3>وبلاگ‌نویسی</h3>[\s\S]*?</li>"
+    nima, count = re.subn(pattern, lambda _: blogging, nima, count=1)
+    if count != 1:
+        raise ValueError("Review the Persian-blogging CV entry before importing")
 (out / "nima.html").write_text(nima, "utf-8")
 # Keep site-maintained reference panel while updating the live upstream video grid.
 video_path = out / "videos.html"
