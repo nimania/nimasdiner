@@ -77,3 +77,12 @@ Read `docs/URL-STABILITY.md` before any routing, SEO, navigation or deployment c
 ## Protest atlas daily additions (owner instruction, 31 Dec 2026)
 - `/atlas/protests/` is `content/iran-atlas.html`. A daily scheduled run adds only cases accepted in the owner's private review page (since 31 Dec 2026 he lets Claude accept clear, well-sourced ones), with `node tools/atlas-add-cases.mjs approved.json`. Never add unapproved cases, renumber `#event-N` anchors, or rewrite existing case texts.
 - Owner instruction (31 Dec 2026): wherever «شورای ملی مقاومت» is named or its site is linked in this atlas, follow it with «(وابسته به رجوی‌ها)».
+- Neutrality rules (owner approved, 31 Dec 2026). The atlas supports no political current, for or against the government. These apply to every new case, title, tag, relation and statistic:
+  1. Name the organisation itself, never «کُردها» or «گروه‌های کُرد» as a whole. Do not equate Kurdish protesters with members of armed groups.
+  2. Write «مسلح» only if the group had an armed wing at that time and a cited source says so.
+  3. State a group's political goal in its own terms: autonomy (خودمختاری), federalism (فدرالیسم) and independence (استقلال) are different things.
+  4. Use «تجزیه‌طلب» only if the group itself seeks independence, or inside a quotation with the speaker named (for example «حکومت این گروه را تجزیه‌طلب می‌خواند»).
+  5. The same rules apply to Baluch, Arab, Turkic and every other armed group.
+  6. Contested figures and accounts carry the speaker's name and date, and the official account stands beside the critics' account. Prefer «کشته‌شدگان», «اعتراض» and «موج» to loaded words.
+  7. 28 Mordad 1332 is «واقعهٔ ۲۸ مرداد» in titles; the case text states both namings, «کودتا» and «قیام ملی».
+  8. The «(وابسته به رجوی‌ها)» label above is the owner's deliberate exception; keep it.
