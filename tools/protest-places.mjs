@@ -41,6 +41,8 @@ function figure(f){
 }
 // No thumbnail beside a title when the photo is not from that day; its caption says so.
 const thumb=e=>e.photo&&!e.photo.notThatDay;
+// Private message to the owner instead of open comments (owner, 1 Jan 2027). Nothing is published by itself.
+const tip=(p,e)=>'https://t.me/nimaafsharnaderi?text='+encodeURIComponent(`دربارهٔ «${e.title}» (${e.date})، ${p.name}\nhttps://nimania.net/iran/${p.slug}/#e${e.id}\n\nسند، عکس یا اصلاح من: `);
 function render(p,cases){
  const E=p.events,N=p.entities,caseLink=n=>{if(!cases[n])throw Error('No case '+n);return '/atlas/protests/#event-'+n};
  for(const e of E){
@@ -61,7 +63,7 @@ function render(p,cases){
    e.figures.map(v=>`<p><b>${esc(v[0])}</b> <span class="mute">${esc(v[1])}</span></p>`).join('')+
    (e.roles.length?`<div class="rl">${e.roles.map(r=>btn(r[0],r[1])).join('')}</div>`:'')+
    (e.case?`<p><a href="${caseLink(e.case)}">پروندهٔ این رویداد در اطلس ←</a></p>`:'')+
-   `<p class="mute">منابع: ${[...new Set(e.sources)].map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(host(u))}</a>`).join('، ')}</p></div></details>`;
+   `<p class="mute">منابع: ${[...new Set(e.sources)].map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(host(u))}</a>`).join('، ')}</p><p><a class="tip" href="${tip(p,e)}" target="_blank" rel="noopener noreferrer">سند، عکس یا اصلاحی دارید؟</a></p></div></details>`;
  }).join('\n');
  const times=k=>E.filter(e=>e.roles.some(r=>r[0]===k)).length;
  const names=t=>Object.keys(N).filter(k=>N[k].type===t).map(k=>[k,times(k)]).sort((a,b)=>b[1]-a[1]).map(([k,c])=>btn(k,c>1?fa(c)+' بار':'')).join('');
@@ -75,6 +77,7 @@ function render(p,cases){
 <div class="pf" role="group" aria-label="چه رویدادهایی دیده شود"><button type="button" class="pn" data-f="" aria-pressed="true"><b>همه</b> <small>${fa(E.length)}</small></button>${Object.keys(KIND).map(k=>`<button type="button" class="pn k-${k}" data-f="${k}" aria-pressed="false"><b>${KIND[k]}</b> <small>${fa(count(k))}</small></button>`).join('')}</div>
 ${p.live?part('live.html'):''}${gallery}${strip}
 <div class="pw"><div>${list}</div><aside class="pside" aria-label="آدم‌ها و گروه‌ها"><div aria-live="polite">${cards}</div><p class="mute">روی هر نام بزنید تا رویدادهای او روشن شود و صفحه به اولین آن‌ها برود.</p><h2>آدم‌ها</h2><div class="rl">${names('person')}</div><h2>گروه‌ها و نیروها</h2><div class="rl">${names('group')}</div></aside></div>
+<p class="mute note">سند، عکس یا اصلاحی دارید؟ دکمهٔ زیر هر رویداد، تلگرام نیما افشارنادری را باز می‌کند. پیام خصوصی است و خودکار در این صفحه منتشر نمی‌شود. لطفاً منبع را هم بنویسید.</p>
 <p class="mute note">آمدن نام هر کس فقط یعنی منبع، نقش نوشته‌شده را برایش ثبت کرده است؛ نه داوری دربارهٔ او. فهرست کامل نیست و رویدادی که منبع نداشته نیامده است. روش و محدودیت‌ها در <a href="/atlas/protests/#method">اطلس اعتراضات</a> آمده است.</p></div>`;
  return {route:`/iran/${p.slug}/`,title:p.title,description:p.description,lastmod:p.lastmod,body,style:p.live?STYLE.replace('</style>',()=>part('live.css')+part('dark.css')+'</style>'):STYLE.replace('</style>',()=>part('dark.css')+'</style>'),script:p.live?SCRIPT+liveScript(p):SCRIPT};
 }
