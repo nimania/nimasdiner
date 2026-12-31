@@ -1,0 +1,852 @@
+{
+ "slug": "baharestan",
+ "name": "بهارستان",
+ "title": "بهارستان؛ یک میدان، ۱۲۰ سال",
+ "description": "میدان بهارستان تهران از مشروطه تا امروز: ۲۴ رویداد با منبع، آدم‌ها و گروه‌هایی که در آن نقش داشتند و پیوند هر کدام به اطلس اعتراضات ایران.",
+ "lastmod": "2026-12-31",
+ "away": [
+  1357,
+  1382,
+  "مجلس<br>اینجا نبود"
+ ],
+ "gap": {
+  "before": 1385,
+  "text": "پس از ۱۳۴۰ تا ۱۳۸۵ در منبع‌های ما تجمعی در این میدان ثبت نشده است. بیشترِ این سال‌ها مجلس هم جای دیگری بود. نبودن در فهرست به معنای رخ‌ندادن نیست."
+ },
+ "events": [
+  {
+   "year": 1285,
+   "date": "۲۴ مهر ۱۲۸۵",
+   "kind": "place",
+   "title": "عمارت بهارستان خانهٔ مجلس شد",
+   "text": "چند ماه پس از فرمان مشروطه، صدراعظم به نمایندگان اعلام کرد جلسه‌های مجلس فعلاً در عمارت بهارستان برگزار شود.",
+   "figures": [],
+   "case": 1,
+   "roles": [
+    [
+     "moshir",
+     "محل مجلس را اعلام کرد"
+    ]
+   ],
+   "sources": [
+    "https://www.kojaro.com/attraction/8736-baharestan-mansion-tehran/",
+    "https://iranicaonline.org/articles/baharestan-central-tehran"
+   ]
+  },
+  {
+   "year": 1286,
+   "date": "۸ شهریور ۱۲۸۶",
+   "kind": "armed",
+   "title": "نخست‌وزیر هنگام خروج از مجلس کشته شد",
+   "text": "میرزا علی‌اصغرخان امین‌السلطان (اتابک) جلوی مجلس با گلوله کشته شد. قتل را به تندروهای مخالف نسبت داده‌اند؛ دست‌داشتن محمدعلی‌شاه هم مطرح شده است.",
+   "figures": [],
+   "case": null,
+   "roles": [
+    [
+     "atabak",
+     "کشته شد"
+    ]
+   ],
+   "sources": [
+    "https://dynamic-rsnz.natlib.govt.nz/newspapers/DOM19071017.2.14",
+    "https://www.kojaro.com/attraction/29507-میدان-بهارستان/",
+    "https://en.wikipedia.org/wiki/Mirza_Ali_Asghar_Khan_Amin_al-Soltan"
+   ]
+  },
+  {
+   "year": 1287,
+   "date": "۲ تیر ۱۲۸۷",
+   "kind": "armed",
+   "title": "به توپ بستن مجلس",
+   "text": "بریگاد قزاق مجلس و مسجد سپهسالار را، که اعضای مسلح انجمن‌ها در آن سنگر گرفته بودند، به توپ بست. مجلس تعطیل شد. بیشتر منابع فرماندهی را با لیاخوف می‌دانند؛ ایرانیکا از امیربهادر نام می‌برد.",
+   "figures": [
+    [
+     "حدود ۶۰۰ کشته و زخمی",
+     "گزارش نظامی بریتانیا"
+    ],
+    [
+     "حدود ۲۰۰ کشته و ۵۰۰ زخمی",
+     "ویکی‌شیعه"
+    ]
+   ],
+   "case": null,
+   "roles": [
+    [
+     "mali",
+     "حمله به فرمان او بود"
+    ],
+    [
+     "liakhov",
+     "فرمانده بریگاد قزاق"
+    ],
+    [
+     "behbahani",
+     "هنگام حمله در مجلس بود"
+    ],
+    [
+     "tabatabai",
+     "هنگام حمله در مجلس بود"
+    ],
+    [
+     "malek",
+     "دستگیر و اعدام شد"
+    ],
+    [
+     "jahangir",
+     "دستگیر و اعدام شد"
+    ],
+    [
+     "cossack",
+     "حمله کرد"
+    ],
+    [
+     "anjoman",
+     "از مجلس دفاع مسلحانه کرد"
+    ]
+   ],
+   "sources": [
+    "https://www.qdl.qa/archive/81055/vdc_100059348670.0x000028",
+    "https://en.wikishia.net/view/1908_bombardment_of_the_Majlis_(Iran)",
+    "https://iranicaonline.org/articles/baharestan-central-tehran",
+    "https://iichs.ir/en/news/1530/the-bombardemant-of-majlis-june-23rd-1908",
+    "https://www.executedtoday.com/?p=8483"
+   ]
+  },
+  {
+   "year": 1288,
+   "date": "تیر ۱۲۸۸",
+   "kind": "street",
+   "title": "جشن مشروطه‌خواهان در باغ بهارستان",
+   "text": "مشروطه‌خواهان پس از گرفتن تهران در باغ بهارستان جشن گرفتند. سه روز بعد محمدعلی‌شاه برکنار و پسرش احمد شاه شد.",
+   "figures": [],
+   "case": 2,
+   "roles": [
+    [
+     "mali",
+     "برکنار شد"
+    ]
+   ],
+   "sources": [
+    "https://iranicaonline.org/articles/baharestan-central-tehran"
+   ]
+  },
+  {
+   "year": 1290,
+   "date": "آذر ۱۲۹۰",
+   "kind": "street",
+   "title": "تجمع علیه اولتیماتوم روسیه",
+   "text": "جمعیت بزرگی جلوی مجلس جمع شد و انجمن‌های زنان هم در ۹ آذر تظاهرات کردند. مجلس اولتیماتوم را رد کرد، ولی چند هفته بعد دولت آن را پذیرفت و مجلس بسته شد.",
+   "figures": [],
+   "case": 76,
+   "roles": [
+    [
+     "shuster",
+     "روسیه اخراج او را می‌خواست"
+    ],
+    [
+     "women",
+     "تظاهرات کردند"
+    ]
+   ],
+   "sources": [
+    "https://openscholarship.wustl.edu/cgi/viewcontent.cgi?article=1928&context=etd",
+    "https://dadabase.ca/crowd.pdf",
+    "https://iranprism.com/strangling-of-persia/"
+   ]
+  },
+  {
+   "year": 1303,
+   "date": "۲ فروردین ۱۳۰۳",
+   "kind": "street",
+   "title": "تظاهرات علیه طرح جمهوری",
+   "text": "جمعیت مخالف طرح جمهوری رضاخان وارد محوطهٔ مجلس شد و سربازان آن را بیرون راندند. ده روز بعد رضاخان از طرح گذشت.",
+   "figures": [],
+   "case": 78,
+   "roles": [
+    [
+     "reza",
+     "نخست‌وزیر؛ از طرح جمهوری گذشت"
+    ],
+    [
+     "modarres",
+     "مخالف طرح در مجلس"
+    ]
+   ],
+   "sources": [
+    "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/0427AC32500BD8D3D9DCC2AF99941B92/S002085900500194Xa.pdf/popular-protest-disorder-and-riot-in-iran-the-tehran-crowd-and-the-rise-of-riza-khan-1921-1925.pdf",
+    "https://mideast-africa.tau.ac.il/sites/humanities.tau.ac.il/files/media_server/mideast_africa/untitled%20folder/4.3%20The%20Ulama-State%20Relations%201921-1941.pdf",
+    "https://afsa.org/lethal-encounter-tehran-attack-us-vice-consul-robert-w-imbrie-and-its-aftermath"
+   ]
+  },
+  {
+   "year": 1304,
+   "date": "۱ تا ۳ مهر ۱۳۰۴",
+   "kind": "street",
+   "title": "اعتراض به کمبود نان",
+   "text": "مردم در اعتراض به کمبود نان وارد مجلس شدند. بیش از نیمی از جمعیت زن بودند.",
+   "figures": [],
+   "case": 80,
+   "roles": [],
+   "sources": [
+    "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/0427AC32500BD8D3D9DCC2AF99941B92/S002085900500194Xa.pdf/popular-protest-disorder-and-riot-in-iran-the-tehran-crowd-and-the-rise-of-riza-khan-1921-1925.pdf",
+    "https://paperspast.natlib.govt.nz/newspapers/HAWST19250924.2.61"
+   ]
+  },
+  {
+   "year": 1304,
+   "date": "۱۳۰۴",
+   "kind": "place",
+   "title": "مجسمهٔ رضاشاه در میدان",
+   "text": "به نوشتهٔ همشهری، نخستین مجسمهٔ میدان در این سال نصب شد و بعدها دو بار پایین کشیده شد.",
+   "figures": [],
+   "case": null,
+   "roles": [
+    [
+     "reza",
+     "مجسمه‌اش در میدان نصب شد"
+    ]
+   ],
+   "sources": [
+    "https://www.hamshahrionline.ir/news/829248/",
+    "https://iris.polito.it/retrieve/handle/11583/2645327/117031"
+   ]
+  },
+  {
+   "year": 1310,
+   "date": "۱۹۳۱ میلادی (۱۳۰۹ یا ۱۳۱۰)",
+   "kind": "place",
+   "title": "آتش‌سوزی ساختمان مجلس",
+   "text": "ساختمان مجلس در آتش سوخت و ایوانش به سبک ایران باستان بازسازی شد.",
+   "figures": [],
+   "case": null,
+   "roles": [],
+   "sources": [
+    "https://iris.polito.it/retrieve/handle/11583/2645327/117031"
+   ]
+  },
+  {
+   "year": 1321,
+   "date": "۱۷ آذر ۱۳۲۱",
+   "kind": "street",
+   "title": "بلوای نان",
+   "text": "کمبود نان در دورهٔ اشغال، دانش‌آموزان و مردم را به بهارستان کشاند. مغازه‌ها و خانهٔ نخست‌وزیر غارت شد و نیروهای نظامی تیراندازی کردند.",
+   "figures": [
+    [
+     "۲۰ تا ۷۰ کشته",
+     "در منابع مختلف؛ جزئیات در پرونده"
+    ]
+   ],
+   "case": 56,
+   "roles": [
+    [
+     "qavam",
+     "نخست‌وزیر؛ خانه‌اش غارت شد"
+    ]
+   ],
+   "sources": [
+    "https://psri.ir/?id=aqwm89up",
+    "https://psri.ir/?id=tfrbo6df",
+    "https://historydocuments.ir/?id=4122&page=post",
+    "https://www.cambridge.org/core/journals/international-journal-of-middle-east-studies/article/anatomy-of-an-iranian-political-crowd-the-tehran-bread-riot-of-december-1942/FF80470B8A5468F6F10A84015DA5A233"
+   ]
+  },
+  {
+   "year": 1327,
+   "date": "خرداد ۱۳۲۷",
+   "kind": "street",
+   "title": "تظاهرات علیه نخست‌وزیری هژیر",
+   "text": "دانشجویان، کسبه و روحانیان چند روز جلوی مجلس به نخست‌وزیری عبدالحسین هژیر اعتراض کردند. در زدوخورد با پلیس از دو طرف زخمی شدند.",
+   "figures": [],
+   "case": 100,
+   "roles": [
+    [
+     "hazhir",
+     "هدف اعتراض"
+    ],
+    [
+     "kashani",
+     "رئیس مجلس او را مسبب تظاهرات دانست"
+    ],
+    [
+     "navvab",
+     "رهبری تجمع روز چهارم"
+    ],
+    [
+     "fadaiyan",
+     "در تظاهرات حضور داشت"
+    ]
+   ],
+   "sources": [
+    "https://fa.wikifeqh.ir/عبدالحسین_هژیر",
+    "https://www.taadolnewspaper.ir/fa/news/125862/",
+    "https://fa.wikisource.org/wiki/%D8%A8%D8%B1%DA%AF%D9%87:%D8%AE%D8%A7%D8%B7%D8%B1%D8%A7%D8%AA_%D9%88_%D8%AE%D8%B7%D8%B1%D8%A7%D8%AA.pdf/%DB%B4%DB%B7%DB%B6"
+   ]
+  },
+  {
+   "year": 1330,
+   "date": "۲۳ تیر ۱۳۳۰",
+   "kind": "street",
+   "title": "تظاهرات روز ورود هریمن",
+   "text": "حزب توده در سالگرد اعتصاب نفت تظاهرات کرد. در میدان میان آن‌ها و مخالفانشان زدوخورد شد و پلیس و ارتش وارد شدند.",
+   "figures": [
+    [
+     "دست‌کم ۱۰ تا حدود ۲۰ کشته",
+     "در منابع مختلف؛ جزئیات در پرونده"
+    ]
+   ],
+   "case": 74,
+   "roles": [
+    [
+     "mosaddegh",
+     "نخست‌وزیر بود"
+    ],
+    [
+     "harriman",
+     "فرستادهٔ آمریکا؛ هدف شعارها"
+    ],
+    [
+     "tudeh",
+     "برگزارکنندهٔ تظاهرات"
+    ]
+   ],
+   "sources": [
+    "https://www.nybooks.com/articles/2018/06/07/enigma-of-iranianism/",
+    "https://history.state.gov/historicaldocuments/frus1952-54v10/d41",
+    "https://content.time.com/time/subscriber/article/0,33009,890160,00.html",
+    "https://www.rouydad24.ir/fa/news/375940/%D8%AF%D8%B1-%D8%AA%D8%B8%D8%A7%D9%87%D8%B1%D8%A7%D8%AA-%DB%B2%DB%B3-%D8%AA%DB%8C%D8%B1-%DB%B1%DB%B3%DB%B3%DB%B0-%DA%86%D9%87-%D8%A7%D8%AA%D9%81%D8%A7%D9%82%DB%8C-%D8%A7%D9%81%D8%AA%D8%A7%D8%AF"
+   ]
+  },
+  {
+   "year": 1331,
+   "date": "۳۰ تیر ۱۳۳۱",
+   "kind": "street",
+   "title": "تیراندازی جلوی مجلس",
+   "text": "خبرنگاران باختر امروز، روزنامهٔ نزدیک به مصدق، نوشتند نخستین تیر از داخل مجلس شلیک شد و بعد رگبار در میدان شروع شد. قوام کنار رفت و مصدق برگشت.",
+   "figures": [
+    [
+     "۶۹ کشته و بیش از ۷۵۰ زخمی",
+     "تاریخ‌نگاری داخلی سیا؛ کل رویداد، نه فقط میدان"
+    ]
+   ],
+   "case": 4,
+   "roles": [
+    [
+     "mosaddegh",
+     "به نخست‌وزیری برگشت"
+    ],
+    [
+     "qavam",
+     "نخست‌وزیر؛ استعفا کرد"
+    ],
+    [
+     "kashani",
+     "مردم را به خیابان دعوت کرد"
+    ],
+    [
+     "mrs",
+     "دستور آماده‌باش ارتش را داد"
+    ],
+    [
+     "army",
+     "به جمعیت تیراندازی کرد"
+    ]
+   ],
+   "sources": [
+    "https://www.entekhab.ir/fa/news/629038/سی-ام-تیر-1331-در-میدان-بهارستان-و-اطراف-آن-چه-گذشت",
+    "https://www.entekhab.ir/fa/amp/news/490820"
+   ]
+  },
+  {
+   "year": 1340,
+   "date": "۱۲ اردیبهشت ۱۳۴۰",
+   "kind": "street",
+   "title": "کشته‌شدن یک معلم",
+   "text": "معلمان در اعتراض به دستمزد کم در میدان جمع شدند. ابوالحسن خانعلی با تیر پلیس کشته شد و دولت شریف‌امامی استعفا کرد.",
+   "figures": [
+    [
+     "۱ کشته و ۳ زخمی",
+     "پروندهٔ اطلس"
+    ]
+   ],
+   "case": 51,
+   "roles": [
+    [
+     "khanali",
+     "معلم؛ کشته شد"
+    ],
+    [
+     "derakhshesh",
+     "رئیس جامعهٔ معلمان؛ بعد وزیر فرهنگ شد"
+    ],
+    [
+     "sharif",
+     "نخست‌وزیر؛ استعفا کرد"
+    ],
+    [
+     "teachers",
+     "به اعتصاب دعوت کرد"
+    ]
+   ],
+   "sources": [
+    "https://www.iranicaonline.org/articles/basgah-e-mehragan-mehragan-club-an-organization-founded-in-1952-in-tehran-by-the-executive-committee-of-the-iran-teac/",
+    "https://time.com/archive/6810034/iran-next/",
+    "https://history.state.gov/historicaldocuments/frus1961-63v17/d41"
+   ]
+  },
+  {
+   "year": 1343,
+   "date": "۱ بهمن ۱۳۴۳",
+   "kind": "armed",
+   "title": "ترور حسنعلی منصور",
+   "text": "نخست‌وزیر هنگام رسیدن به مجلس هدف گلوله قرار گرفت و پنج روز بعد درگذشت. محمد بخارایی و سه نفر دیگر اعدام شدند. منابع او را یا از فداییان اسلام یا از هیئت‌های مؤتلفه دانسته‌اند.",
+   "figures": [],
+   "case": null,
+   "roles": [
+    [
+     "mansur",
+     "نخست‌وزیر؛ کشته شد"
+    ],
+    [
+     "bokharai",
+     "تیراندازی کرد؛ اعدام شد"
+    ],
+    [
+     "fadaiyan",
+     "در برخی منابع، وابستگی ضارب"
+    ],
+    [
+     "motalefeh",
+     "در برخی منابع، وابستگی ضارب"
+    ]
+   ],
+   "sources": [
+    "https://history.state.gov/historicaldocuments/frus1964-68v22/d67",
+    "https://en.wikipedia.org/wiki/Hassan_Ali_Mansur",
+    "https://en.wikipedia.org/wiki/Mohammad_Bokharaei"
+   ]
+  },
+  {
+   "year": 1357,
+   "date": "۱۳۵۷",
+   "kind": "place",
+   "title": "مجلس از میدان رفت",
+   "text": "پس از انقلاب، قانون‌گذاری به ساختمان مجلس سنای پیشین منتقل شد و مجموعهٔ بهارستان در اختیار کمیتهٔ مرکزی انقلاب اسلامی قرار گرفت.",
+   "figures": [],
+   "case": null,
+   "roles": [
+    [
+     "komite",
+     "در بهارستان مستقر شد"
+    ]
+   ],
+   "sources": [
+    "https://iranicaonline.org/articles/baharestan-central-tehran",
+    "https://www.bartarinha.ir/بخش-%D8%A7%D8%AE%D8%A8%D8%A7%D8%B1-%D8%B1%D9%88%D8%B2-20/57421-%D8%AF%DB%8C%D8%AF%D8%A7%D8%B1-%D8%AD%D8%B3%D9%86-%D8%B1%D9%88%D8%AD%D8%A7%D9%86%DB%8C-%D8%A8%D8%A7-%D8%B5%D9%86%D8%AF%D9%84%DB%8C-%D8%B3%D8%A7%D8%A8%D9%82"
+   ]
+  },
+  {
+   "year": 1382,
+   "date": "حدود ۱۳۸۲",
+   "kind": "place",
+   "title": "مجلس به میدان برگشت",
+   "text": "ساختمان تازهٔ مجلس در همان مجموعهٔ بهارستان آماده شد. یک منبع پایان کار در ساختمان قدیم را ۱۳۸۲ می‌نویسد و منبع دیگر فقط «دههٔ ۸۰».",
+   "figures": [],
+   "case": null,
+   "roles": [],
+   "sources": [
+    "https://www.bartarinha.ir/بخش-%D8%A7%D8%AE%D8%A8%D8%A7%D8%B1-%D8%B1%D9%88%D8%B2-20/57421-%D8%AF%DB%8C%D8%AF%D8%A7%D8%B1-%D8%AD%D8%B3%D9%86-%D8%B1%D9%88%D8%AD%D8%A7%D9%86%DB%8C-%D8%A8%D8%A7-%D8%B5%D9%86%D8%AF%D9%84%DB%8C-%D8%B3%D8%A7%D8%A8%D9%82",
+    "https://www.kojaro.com/attraction/8736-baharestan-mansion-tehran/"
+   ]
+  },
+  {
+   "year": 1385,
+   "date": "اسفند ۱۳۸۵",
+   "kind": "street",
+   "title": "تجمع‌های معلمان",
+   "text": "معلمان چند بار جلوی مجلس برای دستمزد و شرایط کار جمع شدند. در ۲۳ اسفند پلیس صدها نفر را بازداشت کرد و همه بعد آزاد شدند.",
+   "figures": [],
+   "case": 22,
+   "roles": [],
+   "sources": [
+    "https://www.ei-ie.org/en/item/16983%3Aei-deeply-concerned-by-the-repression-of-teacher-union-activists-during-recent-protest-marches-in-tehran",
+    "https://www.hrw.org/news/2007/04/13/iran-release-detained-teachers",
+    "https://www.ei-ie.org/en/item/17003:iran-ei-condemns-arrest-of-over-300-teachers",
+    "https://www.rferl.org/a/1075361.html"
+   ]
+  },
+  {
+   "year": 1388,
+   "date": "۳ تیر ۱۳۸۸",
+   "kind": "street",
+   "title": "درگیری پس از انتخابات",
+   "text": "معترضان به نتیجهٔ انتخابات جلوی مجلس جمع شدند. شاهدان از باتوم، گاز اشک‌آور و تیر هوایی گفتند.",
+   "figures": [
+    [
+     "صدها نفر",
+     "سه شاهد، به نقل آسوشیتدپرس"
+    ],
+    [
+     "حدود ۲۰۰ نفر",
+     "پرس‌تی‌وی، شبکهٔ دولتی ایران"
+    ]
+   ],
+   "case": 24,
+   "roles": [
+    [
+     "mousavi",
+     "سایت رسمی‌اش از برنامهٔ تجمع خبر داد"
+    ]
+   ],
+   "sources": [
+    "https://www.wbur.org/news/2009/06/24/iran-clashes",
+    "https://classic.countervortex.org/node/7489"
+   ]
+  },
+  {
+   "year": 1393,
+   "date": "مهر ۱۳۹۳",
+   "kind": "street",
+   "title": "اعتراض به اسیدپاشی",
+   "text": "پس از اسیدپاشی به چند زن در اصفهان، گروهی جلوی مجلس جمع شدند و رسیدگی خواستند.",
+   "figures": [],
+   "case": 26,
+   "roles": [],
+   "sources": [
+    "https://www.radiofarda.com/a/f12-tehran-isfahan-protest-acid-throwing/26649925.html",
+    "https://www.nbcnews.com/news/world/iran-protest-demands-end-acid-attacks-women-n232151",
+    "https://www.ecoi.net/en/document/288921",
+    "https://iranhumanrights.org/?p=18797",
+    "https://iranprimer.usip.org/node/1227"
+   ]
+  },
+  {
+   "year": 1396,
+   "date": "۱۷ خرداد ۱۳۹۶",
+   "kind": "armed",
+   "title": "حملهٔ داعش به مجلس",
+   "text": "چند مهاجم مسلح به ساختمان مجلس حمله کردند. هم‌زمان به آرامگاه آیت‌الله خمینی هم حمله شد و داعش مسئولیت هر دو را پذیرفت.",
+   "figures": [
+    [
+     "۱۷ کشته در هر دو حمله",
+     "رسانهٔ دولتی ایران، به نقل ان‌پی‌آر"
+    ]
+   ],
+   "case": null,
+   "roles": [
+    [
+     "isis",
+     "مسئولیت حمله را پذیرفت"
+    ]
+   ],
+   "sources": [
+    "https://www.npr.org/sections/thetwo-way/2017/06/08/532061625/death-toll-in-tehran-attack-rises-iranian-official-calls-u-s-response-repugnant",
+    "https://iranprimer.usip.org/node/4101?page=1"
+   ]
+  },
+  {
+   "year": 1396,
+   "date": "۳۱ مرداد ۱۳۹۶",
+   "kind": "street",
+   "title": "تجمع بازنشستگان",
+   "text": "بازنشستگان دولتی برای همسان‌سازی حقوق جلوی مجلس جمع شدند.",
+   "figures": [
+    [
+     "نزدیک ۱۰۰۰ نفر",
+     "اتحادیهٔ آزاد کارگران ایران، به نقل رادیو فردا"
+    ]
+   ],
+   "case": null,
+   "roles": [
+    [
+     "azad",
+     "از معلمان و کارگران حاضر گزارش داد"
+    ]
+   ],
+   "sources": [
+    "https://www.radiofarda.com/a/iran_tehran_majlis_retired_demonstration/28690364.html"
+   ]
+  },
+  {
+   "year": 1397,
+   "date": "۴ تیر ۱۳۹۷",
+   "kind": "street",
+   "title": "از بازار تا مجلس",
+   "text": "با افت ارزش پول، بازار تهران بسته شد و گروهی تا مجلس راه رفتند. پلیس گاز اشک‌آور زد. فارس نوشت کسبه از نمایندگان خواستند جلوی گرانی را بگیرند.",
+   "figures": [],
+   "case": 101,
+   "roles": [],
+   "sources": [
+    "https://en.radiofarda.com/a/iran-protesters-confront-police-at-parliament/29318512.html",
+    "https://www.timesofisrael.com/iran-protesters-confront-police-at-parliament-in-tehran/",
+    "https://iranprimer.usip.org/node/5171"
+   ]
+  },
+  {
+   "year": 1403,
+   "date": "۳۰ آبان ۱۴۰۳",
+   "kind": "street",
+   "title": "تجمع معلمان بازنشسته",
+   "text": "معلمان بازنشستهٔ سال ۱۴۰۰ به شیوهٔ رتبه‌بندی و همسان‌سازی حقوق اعتراض کردند.",
+   "figures": [],
+   "case": null,
+   "roles": [],
+   "sources": [
+    "https://ecoiran.com/fa/tiny/news-76559"
+   ]
+  }
+ ],
+ "entities": {
+  "moshir": {
+   "type": "person",
+   "name": "نصرالله مشیرالدوله",
+   "note": "صدراعظم",
+   "elsewhere": []
+  },
+  "atabak": {
+   "type": "person",
+   "name": "امین‌السلطان (اتابک)",
+   "note": "نخست‌وزیر",
+   "elsewhere": []
+  },
+  "mali": {
+   "type": "person",
+   "name": "محمدعلی‌شاه",
+   "note": "شاه قاجار",
+   "elsewhere": [
+    {
+     "case": 2,
+     "role": "به سفارت روسیه پناه برد"
+    }
+   ]
+  },
+  "liakhov": {
+   "type": "person",
+   "name": "ولادیمیر لیاخوف",
+   "note": "افسر روس",
+   "elsewhere": []
+  },
+  "behbahani": {
+   "type": "person",
+   "name": "سید عبدالله بهبهانی",
+   "note": "روحانی مشروطه‌خواه",
+   "elsewhere": []
+  },
+  "tabatabai": {
+   "type": "person",
+   "name": "سید محمد طباطبایی",
+   "note": "روحانی مشروطه‌خواه",
+   "elsewhere": []
+  },
+  "malek": {
+   "type": "person",
+   "name": "ملک‌المتکلمین",
+   "note": "خطیب مشروطه‌خواه",
+   "elsewhere": []
+  },
+  "jahangir": {
+   "type": "person",
+   "name": "میرزا جهانگیرخان",
+   "note": "روزنامه‌نگار",
+   "elsewhere": []
+  },
+  "shuster": {
+   "type": "person",
+   "name": "مورگان شوستر",
+   "note": "مستشار مالی آمریکایی",
+   "elsewhere": []
+  },
+  "reza": {
+   "type": "person",
+   "name": "رضاخان، بعد رضاشاه",
+   "note": "نخست‌وزیر، سپس شاه",
+   "elsewhere": [
+    {
+     "case": 79,
+     "role": "خاکسپاری عشقی به اعتراض علیه قدرت‌گرفتن او بدل شد"
+    },
+    {
+     "case": 73,
+     "role": "کارگران زندانی به او نامه نوشتند"
+    },
+    {
+     "case": 29,
+     "role": "نامش در شعارها آمد"
+    }
+   ]
+  },
+  "modarres": {
+   "type": "person",
+   "name": "سید حسن مدرس",
+   "note": "نمایندهٔ مجلس",
+   "elsewhere": []
+  },
+  "qavam": {
+   "type": "person",
+   "name": "احمد قوام",
+   "note": "نخست‌وزیر",
+   "elsewhere": []
+  },
+  "hazhir": {
+   "type": "person",
+   "name": "عبدالحسین هژیر",
+   "note": "نخست‌وزیر",
+   "elsewhere": []
+  },
+  "kashani": {
+   "type": "person",
+   "name": "سید ابوالقاسم کاشانی",
+   "note": "روحانی و سیاستمدار",
+   "elsewhere": []
+  },
+  "navvab": {
+   "type": "person",
+   "name": "نواب صفوی",
+   "note": "رهبر فداییان اسلام",
+   "elsewhere": []
+  },
+  "mosaddegh": {
+   "type": "person",
+   "name": "محمد مصدق",
+   "note": "نخست‌وزیر",
+   "elsewhere": [
+    {
+     "case": 5,
+     "role": "واحدهای نظامی به خانه‌اش حمله کردند"
+    }
+   ]
+  },
+  "harriman": {
+   "type": "person",
+   "name": "آورل هریمن",
+   "note": "فرستادهٔ آمریکا",
+   "elsewhere": []
+  },
+  "mrs": {
+   "type": "person",
+   "name": "محمدرضاشاه پهلوی",
+   "note": "شاه",
+   "elsewhere": []
+  },
+  "khanali": {
+   "type": "person",
+   "name": "ابوالحسن خانعلی",
+   "note": "معلم",
+   "elsewhere": []
+  },
+  "derakhshesh": {
+   "type": "person",
+   "name": "محمد درخشش",
+   "note": "رئیس جامعهٔ معلمان",
+   "elsewhere": []
+  },
+  "sharif": {
+   "type": "person",
+   "name": "جعفر شریف‌امامی",
+   "note": "نخست‌وزیر",
+   "elsewhere": [
+    {
+     "case": 58,
+     "role": "دولتش حکومت نظامی اعلام کرد"
+    }
+   ]
+  },
+  "mansur": {
+   "type": "person",
+   "name": "حسنعلی منصور",
+   "note": "نخست‌وزیر",
+   "elsewhere": []
+  },
+  "bokharai": {
+   "type": "person",
+   "name": "محمد بخارایی",
+   "note": "ضارب منصور",
+   "elsewhere": []
+  },
+  "mousavi": {
+   "type": "person",
+   "name": "میرحسین موسوی",
+   "note": "نامزد انتخابات ۱۳۸۸",
+   "elsewhere": [
+    {
+     "case": 25,
+     "role": "به تجمع فراخوان داد"
+    }
+   ]
+  },
+  "cossack": {
+   "type": "group",
+   "name": "بریگاد قزاق",
+   "note": "نیروی نظامی",
+   "elsewhere": []
+  },
+  "anjoman": {
+   "type": "group",
+   "name": "انجمن‌های مشروطه",
+   "note": "گروه‌های سیاسی",
+   "elsewhere": []
+  },
+  "women": {
+   "type": "group",
+   "name": "انجمن‌های زنان",
+   "note": "گروه‌های اجتماعی",
+   "elsewhere": []
+  },
+  "fadaiyan": {
+   "type": "group",
+   "name": "فداییان اسلام",
+   "note": "گروه مذهبی مسلح",
+   "elsewhere": []
+  },
+  "tudeh": {
+   "type": "group",
+   "name": "حزب توده",
+   "note": "حزب کمونیست",
+   "elsewhere": [
+    {
+     "case": 3,
+     "role": "اتحادیهٔ نزدیک به آن در اعتصاب بود"
+    },
+    {
+     "case": 14,
+     "role": "گردهمایی برگزار کرد"
+    }
+   ]
+  },
+  "army": {
+   "type": "group",
+   "name": "ارتش",
+   "note": "نیروی نظامی",
+   "elsewhere": []
+  },
+  "teachers": {
+   "type": "group",
+   "name": "جامعهٔ معلمان ایران",
+   "note": "تشکل صنفی",
+   "elsewhere": []
+  },
+  "motalefeh": {
+   "type": "group",
+   "name": "هیئت‌های مؤتلفهٔ اسلامی",
+   "note": "گروه مذهبی",
+   "elsewhere": []
+  },
+  "komite": {
+   "type": "group",
+   "name": "کمیتهٔ مرکزی انقلاب اسلامی",
+   "note": "نهاد انقلابی",
+   "elsewhere": []
+  },
+  "isis": {
+   "type": "group",
+   "name": "داعش",
+   "note": "گروه مسلح",
+   "elsewhere": []
+  },
+  "azad": {
+   "type": "group",
+   "name": "اتحادیهٔ آزاد کارگران ایران",
+   "note": "تشکل صنفی",
+   "elsewhere": []
+  }
+ }
+}

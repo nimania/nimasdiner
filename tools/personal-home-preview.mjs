@@ -1,6 +1,7 @@
 // Personal home at / and /nima/; legacy Diner landing at /diner/.
 // HTML is imported from nimania/nimaafsharnaderi with tools/import-personal-home.py.
 import fs from 'node:fs';
+import {protestPlaces} from './protest-places.mjs';
 const read=name=>fs.readFileSync(new URL('../content/personal-home/'+name,import.meta.url),'utf8');
 const pick=(html,re)=>{const m=html.match(re);if(!m)throw Error('Personal page metadata missing');return m[1];};
 function personalPages(date){
@@ -106,6 +107,12 @@ export function addAtlases(pages){
    pick(source,/(<style>[\s\S]*?<\/style>)/),pick(source,/(<script>[\s\S]*?<\/script>)/));
  pages.find(p=>p.path==='atlas/protests/index.html').lastmod='2026-12-31';
  pages.find(p=>p.path==='atlas/protests/index.html').unlisted=!listProtests;
+ // Owner address (31 Dec 2026): /protest/ is the short address of the atlas and the base of its place pages.
+ for(const x of protestPlaces(source)){
+   page(x.route,x.title,x.description,x.body,x.style,x.script);
+   Object.assign(pages.find(p=>p.path===x.route.slice(1)+'index.html'),{lastmod:x.lastmod,unlisted:!listProtests});
+ }
+ pages.push({path:'protest/index.html',index:false,content:'<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+name+'</title><link rel="canonical" href="https://nimania.net'+child+'"><meta http-equiv="refresh" content="0;url='+child+'"><script>location.replace("'+child+'"+location.hash)</script></head><body><p><a href="'+child+'">'+name+'</a></p></body></html>'});
  page(shahRoute,shahTitle,shahIntro,pick(shahSource,/<main>([\s\S]*?)<\/main>/),pick(shahSource,/(<style>[\s\S]*?<\/style>)/),pick(shahSource,/(<script>[\s\S]*?<\/script>)/));
  const shahPage=pages.find(p=>p.path==='atlas/shahestan/index.html');
  shahPage.lastmod='2026-12-30';
