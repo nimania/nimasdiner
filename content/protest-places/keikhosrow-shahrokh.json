@@ -11,6 +11,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:Arbab_kaykhosro_shahrokh.jpg"
  },
  "name": "ارباب کیخسرو شاهرخ",
+ "about": "Person",
+ "sameAs": [
+  "https://en.wikipedia.org/wiki/Keikhosrow_Shahrokh"
+ ],
  "title": "ارباب کیخسرو؛ از کرمان تا توس",
  "hub": "معلمی از کرمان که کتابخانهٔ مجلس و شرکت تلفن را اداره کرد و قبر فردوسی را پیدا کرد.",
  "kicker": "این که بود؟ / پروندهٔ ۰۱",
@@ -360,8 +364,7 @@
    "at": "majles",
    "cam": "tehran",
    "see": [
-    "/iran/baharestan/#e32",
-    "متمم قانون اساسی، در صفحهٔ بهارستان"
+    "/iran/baharestan/#e32"
    ],
    "photo": {
     "src": "/assets/atlas/baharestan/majles-1906.webp",
@@ -404,7 +407,7 @@
    "date": "۱۲۸۸",
    "kind": "law",
    "title": "نمایندهٔ زرتشتیان در مجلس",
-   "text": "از دورهٔ دوم به جای ارباب جمشید نمایندهٔ زرتشتیان شد و تا مرگ در این جایگاه ماند. در همهٔ این سال‌ها ادارهٔ کارهای مجلس هم با او بود.",
+   "text": "از دورهٔ دوم به جای ارباب جمشید نمایندهٔ زرتشتیان شد و تا مرگ در این جایگاه ماند. در همهٔ این سال‌ها ادارهٔ کارهای مجلس هم با او بود. به نوشتهٔ علیزاده، کاخ مجلس به سبک معماری قدیم ایران زیر نظر او ساخته شد.",
    "figures": [
     [
      "۱۱ دوره",
@@ -429,7 +432,11 @@
    ],
    "say": "سی سال نمایندگی، تا روز مرگ.",
    "at": "majles",
-   "cam": "tehran"
+   "cam": "tehran",
+   "see": [
+    "/iran/baharestan/#e1",
+    "/iran/baharestan/#e9"
+   ]
   },
   {
    "id": 12,
@@ -477,8 +484,7 @@
    "at": "majles",
    "cam": "tehran",
    "see": [
-    "/iran/baharestan/#e33",
-    "کتابخانه، در صفحهٔ بهارستان"
+    "/iran/baharestan/#e33"
    ],
    "photo": {
     "src": "/assets/atlas/baharestan/zemestan-1914.webp",
@@ -983,11 +989,7 @@
    ],
    "say": "مجلس برای خانواده‌اش مستمری گذاشت.",
    "at": "majles",
-   "cam": "tehran",
-   "see": [
-    "/iran/baharestan/",
-    "بهارستان؛ یک میدان، ۱۵۰ سال"
-   ]
+   "cam": "tehran"
   }
  ],
  "entities": {

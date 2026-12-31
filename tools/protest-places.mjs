@@ -11,7 +11,8 @@ const TOP={build:4,law:24,life:44,street:64,armed:84};
 export function protestPlaces(atlas){
  const cases=Object.fromEntries([...atlas.matchAll(/<details id="event-(\d+)"[^>]*><summary><time>([^<]+)<\/time><strong>([^<]+)/g)].map(m=>[m[1],{date:m[2],title:m[3]}]));
  const prov=JSON.parse(atlas.match(/MAP=\{"prov":(\[\[.*?\]\]),"city"/s)[1]).map(v=>v[1]);
- return fs.readdirSync(dir).filter(f=>f.endsWith('.json')).sort().map(f=>render(JSON.parse(fs.readFileSync(new URL(f,dir),'utf8')),cases,prov));
+ const all=fs.readdirSync(dir).filter(f=>f.endsWith('.json')).sort().map(f=>JSON.parse(fs.readFileSync(new URL(f,dir),'utf8')));
+ return all.map(p=>render(p,cases,prov,links(p,all)));
 }
 // Front pages: one calm list. Every subject is one row: picture, name, sentence, one link.
 const CARDS=`.place.hub{max-width:980px}.place.hub h1{font-size:clamp(34px,4.4vw,54px);margin:14px 0 6px}.place.hub .intro{font-size:18px;line-height:1.9;color:var(--mute)}.cards{margin-top:34px;border-bottom:1px solid var(--line)}.place .card{display:grid;grid-template-columns:320px minmax(0,1fr);gap:0 32px;align-items:center;padding:24px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}.card .pic{display:block;aspect-ratio:16/9;background:#1b1e22;border-radius:4px;overflow:hidden}.card .pic>*{display:block;width:100%;height:100%;object-fit:cover}.card .pic img{filter:grayscale(1);transition:filter .2s}.card:hover .pic img,.card:focus-visible .pic img{filter:none}.place .card h2{color:#fff;font-size:26px;line-height:1.5;margin:0 0 4px;transition:color .15s}.place .card p{color:#c9c8c2;font-size:16px;line-height:1.85;max-width:48ch}.place .card:hover h2,.place .card:focus-visible h2{color:var(--gold)}@media(max-width:700px){.place .card{grid-template-columns:minmax(0,1fr);gap:14px;padding:20px 0 22px}.place .card h2{font-size:24px}}</style>`;
@@ -34,6 +35,22 @@ export function atlasHub(atlas){
 <div class="cards">${card('/iran/','اطلس ایران','سرگذشت مکان‌ها، آدم‌ها و نام‌ها. از میدان بهارستان شروع شده است.',map)}
 ${shahestan()}</div></div>`};
 }
+// Links between pages, both ways. One side is written: `see` on an event, or `page` on a person; the other side is made here.
+function links(p,all){
+ const url=o=>`/iran/${o.slug}/`,ev={},rel=new Map(),put=(o,why)=>{if(!rel.has(o))rel.set(o,[]);if(why&&!rel.get(o).includes(why))rel.get(o).push(why)};
+ const hit=u=>{const m=u.match(/^\/iran\/([a-z-]+)\/#e(\d+)$/),o=m&&all.find(x=>x.slug===m[1]),e=o&&o.events.find(x=>x.id===+m[2]);if(!e)throw Error('Bad link '+u);return [o,e]};
+ const add=(id,o,e)=>{(ev[id]=ev[id]||[]).push([url(o)+'#e'+e.id,o.name+': '+e.title])};
+ for(const e of p.events)for(const u of e.see||[]){const [o,t]=hit(u);add(e.id,o,t);put(o,t.title)}
+ for(const o of all)if(o!==p)for(const e of o.events)for(const u of e.see||[]){const [t,x]=hit(u);if(t===p){add(x.id,o,e);put(o,e.title)}}
+ for(const o of all)if(o!==p&&(Object.values(p.entities).some(n=>n.page===url(o))||Object.values(o.entities).some(n=>n.page===url(p))))put(o);
+ const cards=[...rel].map(([o,why])=>`<a class="kin" href="${url(o)}"><img src="${(o.portrait||{src:o.card}).src}" alt="" width="84" height="84" loading="lazy"><span><strong>${esc(o.name)}</strong><small>${esc(why.slice(0,3).join('، '))}</small></span></a>`).join('');
+ return {ev,box:cards?`<nav class="kins" aria-label="صفحه‌های مرتبط"><h2>صفحه‌های مرتبط</h2>${cards}</nav>`:'',others:[...rel.keys()]};
+}
+// For search engines: what the page is about and which other pages of the atlas it speaks of.
+function schema(p,others){
+ const id=o=>({'@type':o.about,'@id':`https://nimania.net/iran/${o.slug}/#about`,name:o.name,url:`https://nimania.net/iran/${o.slug}/`,...(o.sameAs?{sameAs:o.sameAs}:{})}),img=(p.portrait||{src:p.card}).src;
+ return '<script type="application/ld+json">'+JSON.stringify({'@context':'https://schema.org','@graph':[{'@type':'Article',headline:p.title,description:p.description,inLanguage:'fa',dateModified:p.lastmod,mainEntityOfPage:`https://nimania.net/iran/${p.slug}/`,image:'https://nimania.net'+img,author:{'@type':'Person',name:'نیما افشارنادری',url:'https://nimania.net/nima/'},about:{...id(p),description:p.hub},mentions:others.map(id)},{'@type':'BreadcrumbList',itemListElement:[['اطلس‌ها','/atlas/'],['اطلس ایران','/iran/'],[p.name,`/iran/${p.slug}/`]].map((x,i)=>({'@type':'ListItem',position:i+1,name:x[0],item:'https://nimania.net'+x[1]}))}]}).replace(/</g,'\\u003c')+'</script>';
+}
 // Photos: only public domain or free licences; author, licence and the source page stay under each one.
 function figure(f){
  for(const k of ['src','w','h','when','alt','caption','credit','license','page'])if(!f[k])throw Error('Photo needs '+k);
@@ -49,7 +66,7 @@ function face(f){
  if(!fs.existsSync(new URL('..'+f.src,import.meta.url)))throw Error('No portrait '+f.src);
  return `<figure><img src="${f.src}" alt="${esc(f.alt)}" width="${f.w}" height="${f.h}"><figcaption>${esc(f.caption)} عکس: ${esc(f.credit)}، ${esc(f.license)}، <a href="${f.page}" target="_blank" rel="noopener noreferrer">ویکی‌مدیا</a></figcaption></figure>`;
 }
-function render(p,cases,prov){
+function render(p,cases,prov,kin){
  const KIND=p.kinds||KINDS;
  const E=p.events,N=p.entities,caseLink=n=>{if(!cases[n])throw Error('No case '+n);return '/atlas/protests/#event-'+n};
  for(const e of E){
@@ -69,13 +86,13 @@ function render(p,cases,prov){
   return g+`<details class="pv k-${e.kind}${thumb(e)?' ph':''}" id="e${e.id}" data-i="${i}" data-k="${e.kind}" data-who="${e.roles.map(r=>r[0]).join(' ')}"${e.id===p.open?' open':''}><summary><time>${esc(e.date)}</time><strong>${esc(e.title)}</strong>${thumb(e)?`<img class="th" src="${e.photo.src}" alt="" width="96" height="60" loading="lazy">`:''}</summary><div class="pb"><p>${esc(e.text)}</p>`+(e.photo?figure(e.photo):'')+
    e.figures.map(v=>`<p><b>${esc(v[0])}</b> <span class="mute">${esc(v[1])}</span></p>`).join('')+
    (e.roles.length?`<div class="rl">${e.roles.map(r=>btn(r[0],r[1])).join('')}</div>`:'')+
-   (e.see?`<p><a href="${esc(e.see[0])}">${esc(e.see[1])} ←</a></p>`:'')+
+   (kin.ev[e.id]||[]).map(v=>`<p><a href="${esc(v[0])}">${esc(v[1])} ←</a></p>`).join('')+
    (e.case?`<p><a href="${caseLink(e.case)}">پروندهٔ این رویداد در اطلس ←</a></p>`:'')+
    `<p class="mute">منابع: ${[...new Set(e.sources)].map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(host(u))}</a>`).join('، ')}</p><p><a class="tip" href="${tip(p,e)}" target="_blank" rel="noopener noreferrer">سند، عکس یا اصلاحی دارید؟</a></p></div></details>`;
  }).join('\n');
  const times=k=>E.filter(e=>e.roles.some(r=>r[0]===k)).length;
  const names=t=>Object.keys(N).filter(k=>N[k].type===t).map(k=>[k,times(k)]).sort((a,b)=>b[1]-a[1]).map(([k,c])=>btn(k,c>1?fa(c)+' بار':'')).join('');
- const cards=Object.keys(N).map(k=>`<div class="pec" data-card="${k}" hidden><h2>${esc(N[k].name)}</h2><p class="mute">${esc(N[k].note)}</p>${N[k].page?`<p><a href="${N[k].page}">صفحهٔ او در اطلس ایران ←</a></p>`:''}`+
+ const cards=Object.keys(N).map(k=>`<div class="pec" data-card="${k}" hidden><h2>${esc(N[k].name)}</h2><p class="mute">${esc(N[k].note)}</p>${N[k].page?`<p><a href="${N[k].page}">صفحهٔ ${esc(N[k].name)} ←</a></p>`:''}`+
   E.map((e,i)=>[e,i,e.roles.find(r=>r[0]===k)]).filter(x=>x[2]).map(([e,i,r])=>`<a class="rel" href="#e${e.id}"><strong>${esc(r[1])}</strong><small>${esc(e.title)}، ${esc(e.date)}</small></a>`).join('')+
   (N[k].elsewhere.length?`<p class="mute" style="margin-top:10px">در پرونده‌های دیگر اطلس</p>`+N[k].elsewhere.map(x=>`<a class="rel" href="${caseLink(x.case)}"><strong>${esc(x.role)}</strong><small>${esc(cases[x.case].title)}، ${esc(cases[x.case].date)}</small></a>`).join(''):'')+
   `<button type="button" class="pn" data-clear>پاک‌کردن</button></div>`).join('');
@@ -84,10 +101,10 @@ function render(p,cases,prov){
 <p class="intro">${fa(E.length)} ${esc(p.intro)}</p>${p.portrait?`</div>${face(p.portrait)}</div>`:''}
 <div class="pf" role="group" aria-label="چه رویدادهایی دیده شود"><button type="button" class="pn" data-f="" aria-pressed="true"><b>همه</b> <small>${fa(E.length)}</small></button>${Object.keys(KIND).filter(count).map(k=>`<button type="button" class="pn k-${k}" data-f="${k}" aria-pressed="false"><b>${KIND[k]}</b> <small>${fa(count(k))}</small></button>`).join('')}</div>
 ${p.live?part('live.html'):p.life?part('life.html'):''}${gallery}${strip}
-<div class="pw"><div>${list}</div><aside class="pside" aria-label="آدم‌ها و گروه‌ها"><div aria-live="polite">${cards}</div><p class="mute">روی هر نام بزنید تا رویدادهای او روشن شود و صفحه به اولین آن‌ها برود.</p><h2>آدم‌ها</h2><div class="rl">${names('person')}</div><h2>گروه‌ها و نیروها</h2><div class="rl">${names('group')}</div></aside></div>
+<div class="pw"><div>${list}</div><aside class="pside" aria-label="آدم‌ها و گروه‌ها">${kin.box}<div aria-live="polite">${cards}</div><p class="mute">روی هر نام بزنید تا رویدادهای او روشن شود و صفحه به اولین آن‌ها برود.</p><h2>آدم‌ها</h2><div class="rl">${names('person')}</div><h2>گروه‌ها و نیروها</h2><div class="rl">${names('group')}</div></aside></div>
 <p class="mute note">سند، عکس یا اصلاحی دارید؟ دکمهٔ زیر هر رویداد، تلگرام نیما افشارنادری را باز می‌کند. پیام خصوصی است و خودکار در این صفحه منتشر نمی‌شود. لطفاً منبع را هم بنویسید.</p>
 <p class="mute note">آمدن نام هر کس فقط یعنی منبع، نقش نوشته‌شده را برایش ثبت کرده است؛ نه داوری دربارهٔ او. فهرست کامل نیست و رویدادی که منبع نداشته نیامده است. روش و محدودیت‌ها در <a href="/atlas/protests/#method">اطلس اعتراضات</a> آمده است.</p></div>`;
- return {route:`/iran/${p.slug}/`,title:p.title,description:p.description,lastmod:p.lastmod,body,style:p.live||p.life?STYLE.replace('</style>',()=>part('live.css')+part('dark.css')+'</style>'):STYLE.replace('</style>',()=>part('dark.css')+'</style>'),script:p.live||p.life?SCRIPT+liveScript(p,prov):SCRIPT};
+ return {route:`/iran/${p.slug}/`,title:p.title,description:p.description,lastmod:p.lastmod,body,style:schema(p,kin.others)+(p.live||p.life?STYLE.replace('</style>',()=>part('live.css')+part('dark.css')+'</style>'):STYLE.replace('</style>',()=>part('dark.css')+'</style>')),script:p.live||p.life?SCRIPT+liveScript(p,prov):SCRIPT};
 }
 // The living square: same events, crowd sizes as dots. See content/protest-places/live.js.
 function liveScript(p,prov){

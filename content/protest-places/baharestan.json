@@ -117,11 +117,17 @@
     [
      "mali",
      "متمم را امضا کرد"
+    ],
+    [
+     "keykhosrow",
+     "برابری زرتشتیان در برابر قانون را پی گرفت"
     ]
    ],
    "sources": [
     "https://iranicaonline.org/articles/constitutional-revolution-iii",
-    "https://fis-iran.org/document/iran-1906-constitution/"
+    "https://fis-iran.org/document/iran-1906-constitution/",
+    "https://www.kojaro.com/2016/7/2/120212/arbab-keikhosro-shahrokh/",
+    "https://ensani.ir/fa/article/download/218839"
    ],
    "say": "حدود قدرت شاه روی کاغذ آمد.",
    "photo": {
@@ -405,9 +411,15 @@
    "text": "ساختمان مجلس در آتش سوخت و ایوانش به سبک ایران باستان بازسازی شد.",
    "figures": [],
    "case": null,
-   "roles": [],
+   "roles": [
+    [
+     "keykhosrow",
+     "به نوشتهٔ علیزاده، کاخ مجلس زیر نظر او ساخته شد"
+    ]
+   ],
    "sources": [
-    "https://iris.polito.it/retrieve/handle/11583/2645327/117031"
+    "https://iris.polito.it/retrieve/handle/11583/2645327/117031",
+    "https://ensani.ir/fa/article/download/218839"
    ],
    "say": "ساختمان سوخت و دوباره ساخته شد.",
    "fx": "fire",
@@ -1813,5 +1825,6 @@
   46,
   44
  ],
- "card": "/assets/atlas/baharestan-card.webp"
+ "card": "/assets/atlas/baharestan-card.webp",
+ "about": "Place"
 }
