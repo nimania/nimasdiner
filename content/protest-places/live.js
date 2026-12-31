@@ -33,7 +33,7 @@ function livePlace(root,d,onOpen){
   else{const out=s.k==='move'?cl(u/.6):0,uu=s.k==='move'?9:u;if(e.crowd)crowd(e.crowd[0],e.crowd[1],uu,out);else if(e.kind==='street')unknown(uu,out);
    if(s.k==='hold'){if(e.fx==='flash'&&!calm){x.fillStyle='rgba(255,244,220,'+.6*Math.max(0,1-u/1.1)+')';x.fillRect(0,0,W,H)}
     if(e.fx==='fire'){const b=P.buildings[0].at,r=(90+8*Math.sin(u*5))*S,gr=x.createRadialGradient(px(b[0]),py(b[1]),0,px(b[0]),py(b[1]),r);gr.addColorStop(0,'rgba(255,120,40,.75)');gr.addColorStop(1,'rgba(255,120,40,0)');x.fillStyle=gr;x.fillRect(0,0,W,H)}
-    if(e.kind==='armed'&&e.fx!=='flash'){x.strokeStyle='rgba(255,255,255,'+(1-f)+')';x.lineWidth=2;x.beginPath();x.arc(px(P.gate[0]+12),py(P.gate[1]),(12+f*70)*S,0,7);x.stroke()}
+    if(e.kind==='armed'&&!e.fx){x.strokeStyle='rgba(255,255,255,'+(1-f)+')';x.lineWidth=2;x.beginPath();x.arc(px(P.gate[0]+12),py(P.gate[1]),(12+f*70)*S,0,7);x.stroke()}
     if(e.fx==='mark'){x.fillStyle='#fff';x.beginPath();x.arc(px(P.center[0]),py(P.center[1]),6*S+1,0,7);x.fill()}}}
   words(s,e,f)}
  let last='';
@@ -42,17 +42,19 @@ function livePlace(root,d,onOpen){
   if(k!==last&&!(s.k==='move'&&s.i!==d.silence)){last=k;const t=s.k==='last'?d.closing:s.k==='move'?d.quiet:[e.title,e.say||''],c=s.k==='hold'?(e.crowd?e.crowd[2]:e.kind==='street'?'تعداد جمعیت معلوم نیست.':''):s.k==='last'?d.sum:'';
    q('[data-title]').textContent=t[0];q('[data-say]').textContent=t[1];q('[data-count]').textContent=c;const o=q('[data-open]');o.hidden=s.k!=='hold';o.dataset.open=s.i}
   if(document.activeElement!==rg||run)rg.value=T/end*1000;rg.setAttribute('aria-valuetext','سال '+fa(y))}
+ let F='';const ok=i=>!F||E[i].kind===F,skip=t=>{for(;;){const s=SEG.find(v=>t<v.b);if(!s||s.k==='last'||ok(s.i))return t;t=s.b+1e-6}};
  let T=calm?end:0,run=false,raf=0,t0=0,touched=false;
  const btn=()=>{pb.textContent=run?'توقف':T>=end-.01?'پخش دوباره':T>0?'ادامهٔ پخش':'پخش'};
- const tick=n=>{raf=0;if(!run)return;T=Math.min(end-.001,T+Math.min(.1,(n-t0)/1000));t0=n;draw(T);if(T>=end-.01){run=false;T=end;btn();return}raf=requestAnimationFrame(tick)};
- const play=()=>{if(T>=end-.01)T=0;run=true;btn();t0=performance.now();raf=raf||requestAnimationFrame(tick)},stop=()=>{run=false;btn()};
+ const tick=n=>{raf=0;if(!run)return;T=Math.min(end-.001,skip(T+Math.min(.1,(n-t0)/1000)));t0=n;draw(T);if(T>=end-.01){run=false;T=end;btn();return}raf=requestAnimationFrame(tick)};
+ const play=()=>{if(T>=end-.01)T=skip(0);run=true;btn();t0=performance.now();raf=raf||requestAnimationFrame(tick)},stop=()=>{run=false;btn()};
  const go=t=>{T=cl(t,0,end-.001);draw(T);btn()};
  pb.onclick=()=>{touched=true;run?stop():play()};
- rg.oninput=()=>{touched=true;stop();go(rg.value/1000*end)};
- root.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{touched=true;stop();const h=SEG.filter(v=>v.k!=='move'),i=h.findIndex(v=>T<v.b),c=i<0?h.length-1:(T<h[i].a&&+b.dataset.step>0?i-1:i),v=h[cl(c+ +b.dataset.step,0,h.length-1)];go(Math.min(v.b-.05,v.a+3))});
+ rg.oninput=()=>{touched=true;stop();go(skip(rg.value/1000*end))};
+ root.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{touched=true;stop();const h=SEG.filter(v=>v.k==='last'||v.k==='hold'&&ok(v.i)),i=h.findIndex(v=>T<v.b),c=i<0?h.length-1:(T<h[i].a&&+b.dataset.step>0?i-1:i),v=h[cl(c+ +b.dataset.step,0,h.length-1)];go(Math.min(v.b-.05,v.a+3))});
  q('[data-open]').onclick=ev=>onOpen(+ev.currentTarget.dataset.open);
  if('IntersectionObserver'in window)new IntersectionObserver(v=>{const s=v[0].isIntersecting;if(s&&!touched&&!calm&&!run&&T===0)play();else if(!s&&run)stop(),touched=true},{threshold:.35}).observe(cv);
  addEventListener('resize',()=>{fit();draw(Math.min(T,end-.001))});document.addEventListener('visibilitychange',()=>{if(document.hidden&&run)stop()});
  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>draw(Math.min(T,end-.001)));
- draw(Math.min(T,end-.001));btn();return{go,stop,end,SEG,cap:R.length}
+ draw(Math.min(T,end-.001));btn();const only=k=>{F=k;if(calm&&!k)return;const t=skip(k?0:T);T=Math.min(t,end-.001);draw(T);btn()};
+ return{go,stop,end,SEG,only,cap:R.length}
 }

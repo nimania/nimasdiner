@@ -6,8 +6,8 @@ const part=f=>fs.readFileSync(new URL(f,dir),'utf8');
 const fa=v=>String(v).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 const esc=v=>String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const host=u=>new URL(u).hostname.replace(/^www\./,'');
-const KIND={street:'مردم در میدان',armed:'ترور و حملهٔ مسلحانه',place:'خود ساختمان و میدان'};
-const TOP={street:4,armed:35,place:66};
+const KIND={build:'ساخت و تغییر بنا',law:'قانون و سیاست',life:'فرهنگ و زندگی',street:'تجمع و اعتراض',armed:'جنگ و خشونت'};
+const TOP={build:4,law:24,life:44,street:64,armed:84};
 export function protestPlaces(atlas){
  const cases=Object.fromEntries([...atlas.matchAll(/<details id="event-(\d+)"[^>]*><summary><time>([^<]+)<\/time><strong>([^<]+)/g)].map(m=>[m[1],{date:m[2],title:m[3]}]));
  return fs.readdirSync(dir).filter(f=>f.endsWith('.json')).sort().map(f=>render(JSON.parse(fs.readFileSync(new URL(f,dir),'utf8')),cases));
@@ -18,16 +18,17 @@ function render(p,cases){
   if(!KIND[e.kind]||!e.sources.length||e.sources.some(u=>!u.startsWith('https://')))throw Error('Check event '+e.title);
   for(const [k] of e.roles)if(!N[k])throw Error('Unknown entity '+k);
  }
- const last=1407,X=y=>(last-y)/124*100,count=k=>E.filter(e=>e.kind===k).length;
+ if(new Set(E.map(e=>e.id)).size!==E.length||E.some(e=>!e.id))throw Error('Event ids');
+ const last=1407,first=E[0].year-2,X=y=>(last-y)/(last-first)*100,count=k=>E.filter(e=>e.kind===k).length;
  const lastOf={},at=E.map(e=>lastOf[e.kind]=Math.max(e.year,(lastOf[e.kind]||0)+.9));
  const btn=(k,small)=>`<button type="button" class="pn" data-pe="${k}" aria-pressed="false"><b>${esc(N[k].name)}</b>${small?` <small>${esc(small)}</small>`:''}</button>`;
  const strip=`<div class="pls" aria-hidden="true"><div class="aw" style="right:${100-X(p.away[0])}%;width:${X(p.away[0])-X(p.away[1])}%">${p.away[2]}</div>`+
-  E.map((e,i)=>`<i class="k-${e.kind}" data-i="${i}" style="right:${(100-X(at[i])).toFixed(2)}%;top:${TOP[e.kind]}px"></i>`).join('')+
-  [1290,1310,1330,1350,1370,1390].map(y=>`<span class="yr" style="right:${(100-X(y)).toFixed(2)}%">${fa(y)}</span>`).join('')+'</div>';
+  E.map((e,i)=>`<i class="k-${e.kind}" data-k="${e.kind}" data-i="${i}" style="right:${(100-X(at[i])).toFixed(2)}%;top:${TOP[e.kind]}px"></i>`).join('')+
+  [1270,1290,1310,1330,1350,1370,1390].filter(y=>y>first+4).map(y=>`<span class="yr" style="right:${(100-X(y)).toFixed(2)}%">${fa(y)}</span>`).join('')+'</div>';
  let gap=false;
  const list=E.map((e,i)=>{
-  const g=!gap&&e.year>=p.gap.before?(gap=true,`<p class="gapy">${esc(p.gap.text)}</p>`):'';
-  return g+`<details class="pv k-${e.kind}" id="e${i+1}" data-i="${i}" data-who="${e.roles.map(r=>r[0]).join(' ')}"${i===2?' open':''}><summary><time>${esc(e.date)}</time><strong>${esc(e.title)}</strong></summary><div class="pb"><p>${esc(e.text)}</p>`+
+  const g=!gap&&e.year>=p.gap.before?(gap=true,`<p class="gapy" data-k="street">${esc(p.gap.text)}</p>`):'';
+  return g+`<details class="pv k-${e.kind}" id="e${e.id}" data-i="${i}" data-k="${e.kind}" data-who="${e.roles.map(r=>r[0]).join(' ')}"${e.id===p.open?' open':''}><summary><time>${esc(e.date)}</time><strong>${esc(e.title)}</strong></summary><div class="pb"><p>${esc(e.text)}</p>`+
    e.figures.map(v=>`<p><b>${esc(v[0])}</b> <span class="mute">${esc(v[1])}</span></p>`).join('')+
    (e.roles.length?`<div class="rl">${e.roles.map(r=>btn(r[0],r[1])).join('')}</div>`:'')+
    (e.case?`<p><a href="${caseLink(e.case)}">پروندهٔ این رویداد در اطلس ←</a></p>`:'')+
@@ -36,12 +37,13 @@ function render(p,cases){
  const times=k=>E.filter(e=>e.roles.some(r=>r[0]===k)).length;
  const names=t=>Object.keys(N).filter(k=>N[k].type===t).map(k=>[k,times(k)]).sort((a,b)=>b[1]-a[1]).map(([k,c])=>btn(k,c>1?fa(c)+' بار':'')).join('');
  const cards=Object.keys(N).map(k=>`<div class="pec" data-card="${k}" hidden><h2>${esc(N[k].name)}</h2><p class="mute">${esc(N[k].note)}</p>`+
-  E.map((e,i)=>[e,i,e.roles.find(r=>r[0]===k)]).filter(x=>x[2]).map(([e,i,r])=>`<a class="rel" href="#e${i+1}"><strong>${esc(r[1])}</strong><small>${esc(e.title)}، ${esc(e.date)}</small></a>`).join('')+
+  E.map((e,i)=>[e,i,e.roles.find(r=>r[0]===k)]).filter(x=>x[2]).map(([e,i,r])=>`<a class="rel" href="#e${e.id}"><strong>${esc(r[1])}</strong><small>${esc(e.title)}، ${esc(e.date)}</small></a>`).join('')+
   (N[k].elsewhere.length?`<p class="mute" style="margin-top:10px">در پرونده‌های دیگر اطلس</p>`+N[k].elsewhere.map(x=>`<a class="rel" href="${caseLink(x.case)}"><strong>${esc(x.role)}</strong><small>${esc(cases[x.case].title)}، ${esc(cases[x.case].date)}</small></a>`).join(''):'')+
   `<button type="button" class="pn" data-clear>پاک‌کردن</button></div>`).join('');
- const body=`<div class="place"><a class="more" href="/atlas/protests/">اطلس اعتراضات ایران ←</a><p class="kick">${esc(p.kicker)}</p><h1>${esc(p.title).replace(/؛ (.+)$/,'؛ <span style="display:inline-block">$1</span>')}</h1>
-<p class="intro">${fa(E.length)} رویداد با منبع در یک میدان: ${fa(count('street'))} بار مردم آنجا جمع شدند، ${fa(count('armed'))} بار ترور یا حملهٔ مسلحانه رخ داد و ${fa(count('place'))} بار خود مکان عوض شد.</p>
-${p.live?part('live.html'):''}${strip}<div class="lg">${Object.keys(KIND).map(k=>`<span class="k-${k}">${KIND[k]}</span>`).join('')}</div>
+ const body=`<div class="place"><a class="more" href="/atlas/">اطلس‌ها ←</a><p class="kick">${esc(p.kicker)}</p><h1>${esc(p.title).replace(/؛ (.+)$/,'؛ <span style="display:inline-block">$1</span>')}</h1>
+<p class="intro">${fa(E.length)} ${esc(p.intro)}</p>
+<div class="pf" role="group" aria-label="چه رویدادهایی دیده شود"><button type="button" class="pn" data-f="" aria-pressed="true"><b>همه</b> <small>${fa(E.length)}</small></button>${Object.keys(KIND).map(k=>`<button type="button" class="pn k-${k}" data-f="${k}" aria-pressed="false"><b>${KIND[k]}</b> <small>${fa(count(k))}</small></button>`).join('')}</div>
+${p.live?part('live.html'):''}${strip}
 <div class="pw"><div>${list}</div><aside class="pside" aria-label="آدم‌ها و گروه‌ها"><div aria-live="polite">${cards}</div><p class="mute">روی هر نام بزنید تا رد او در میدان و در پرونده‌های دیگر بیاید.</p><h2>آدم‌ها</h2><div class="rl">${names('person')}</div><h2>گروه‌ها و نیروها</h2><div class="rl">${names('group')}</div></aside></div>
 <p class="mute note">آمدن نام هر کس فقط یعنی منبع، نقش نوشته‌شده را برایش ثبت کرده است؛ نه داوری دربارهٔ او. فهرست کامل نیست و رویدادی که منبع نداشته نیامده است. روش و محدودیت‌ها در <a href="/atlas/protests/#method">اطلس اعتراضات</a> آمده است.</p></div>`;
  return {route:`/protest/${p.slug}/`,title:p.title,description:p.description,lastmod:p.lastmod,body,style:p.live?STYLE.replace('</style>',()=>part('live.css')+part('dark.css')+'</style>'):STYLE.replace('</style>',()=>part('dark.css')+'</style>'),script:p.live?SCRIPT+liveScript(p):SCRIPT};
@@ -50,7 +52,7 @@ ${p.live?part('live.html'):''}${strip}<div class="lg">${Object.keys(KIND).map(k=
 function liveScript(p){
  const data={...p.live,events:p.events.map(({year,title,kind,say,crowd,fx,long})=>({year,title,kind,say,crowd,fx,long}))};
  for(const e of p.events)if(e.crowd&&(e.crowd.length!==3||e.crowd[0]>e.crowd[1]))throw Error('Check crowd '+e.title);
- return '<script>\n'+part('live.js')+"livePlace(document.querySelector('[data-live]'),"+JSON.stringify(data).replace(/</g,'\\u003c')+",i=>{const e=document.getElementById('e'+(i+1));e.open=true;e.scrollIntoView({block:'start'})});\n</script>";
+ return '<script>\n'+part('live.js')+"window.LIVE=livePlace(document.querySelector('[data-live]'),"+JSON.stringify(data).replace(/</g,'\\u003c')+",i=>{const e=document.querySelectorAll('.pv')[i];e.open=true;e.scrollIntoView({block:'start'})});LIVE.only(document.querySelector('.place').dataset.f||'');\n</script>";
 }
 const STYLE=`<style>
 .place{--ink:#191a1b;--mute:#5c5f63;--line:#d5d5cf;--soft:#edebe4;--gold:#e3bd4d;--red:#8f2430;--bg:#f8f7f2;font-size:16px;line-height:1.75}.place *{box-sizing:border-box;min-width:0}.place p{margin:0}.place .intro{max-width:62ch}.place .mute{color:var(--mute);font-size:14px}.place .note{max-width:76ch;margin-top:20px}.place a{color:var(--red)}
@@ -69,7 +71,8 @@ const STYLE=`<style>
 const SCRIPT=`<script>
 (()=>{const R=document.querySelector('.place');if(!R)return;let on=null;const all=s=>R.querySelectorAll(s);
 function trace(k){on=k;const hit=new Set;all('.pv').forEach(d=>{const h=!k||d.dataset.who.split(' ').includes(k);d.classList.toggle('off',!h);if(h)hit.add(d.dataset.i)});all('.pls i').forEach(i=>i.classList.toggle('off',!hit.has(i.dataset.i)));all('[data-pe]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pe===k));all('[data-card]').forEach(c=>c.hidden=c.dataset.card!==k)}
-function open(){const d=/^#e\\d+$/.test(location.hash)&&document.getElementById(location.hash.slice(1));if(d)d.open=true}
-R.addEventListener('click',ev=>{const b=ev.target.closest('button,a[href^="#e"]');if(!b)return;if(b.dataset.pe){trace(on===b.dataset.pe?null:b.dataset.pe);if(on&&innerWidth<=900)R.querySelector('[data-card="'+on+'"]').scrollIntoView({block:'nearest'})}else if('clear'in b.dataset)trace(null);else if(b.hash)R.querySelector(b.hash).open=true});
+function filter(k){R.dataset.f=k;all('[data-k]').forEach(x=>x.hidden=!!k&&x.dataset.k!==k);all('[data-f]').forEach(b=>{if(b!==R)b.setAttribute('aria-pressed',b.dataset.f===k)});if(window.LIVE)LIVE.only(k)}
+function open(){const f=location.hash.slice(1);if(R.querySelector('button[data-f="'+f+'"]')&&f)filter(f);const d=/^#e\\d+$/.test(location.hash)&&document.getElementById(location.hash.slice(1));if(d){if(d.hidden)filter('');d.open=true}}
+R.addEventListener('click',ev=>{const b=ev.target.closest('button,a[href^="#e"]');if(!b)return;if('f'in b.dataset)filter(b.dataset.f);else if(b.dataset.pe){trace(on===b.dataset.pe?null:b.dataset.pe);if(on&&innerWidth<=900)R.querySelector('[data-card="'+on+'"]').scrollIntoView({block:'nearest'})}else if('clear'in b.dataset)trace(null);else if(b.hash){const d=R.querySelector(b.hash);if(d.hidden)filter('');d.open=true}});
 addEventListener('hashchange',open);open()})();
 </script>`;
