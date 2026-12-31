@@ -36,7 +36,19 @@ def convert(html, home, robots="index,follow"):
 
 out = root / "content/personal-home"; out.mkdir(exist_ok=True)
 (out / "home.html").write_text(convert((src / "index.html").read_text("utf-8"), True), "utf-8")
-(out / "nima.html").write_text(convert((src / "about/index.html").read_text("utf-8"), False), "utf-8")
+# Preserve the owner-approved Forough entry when importing a new personal-site snapshot.
+nima = convert((src / "about/index.html").read_text("utf-8"), False)
+forough = (out / "forough-cv.fragment").read_text("utf-8").strip()
+if 'id="forough-editorial"' not in nima:
+    if "ماهنامهٔ فروغ" in nima or "ماهنامه فروغ" in nima:
+        raise ValueError("Review the existing Forough entry before importing")
+    heading = nima.find("<h2>پیش از این</h2>")
+    insert = nima.find("<ul>", heading) if heading >= 0 else -1
+    if insert < 0:
+        raise ValueError("Cannot place the approved Forough CV entry")
+    insert += len("<ul>")
+    nima = nima[:insert] + "\n" + forough + "\n" + nima[insert:]
+(out / "nima.html").write_text(nima, "utf-8")
 # Keep site-maintained reference panel while updating the live upstream video grid.
 video_path = out / "videos.html"
 panel_re = r'<aside class="program-reference"[\s\S]*?</aside>'

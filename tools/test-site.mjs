@@ -72,6 +72,13 @@ assert.ok(!JSON.parse(read("search-index.json")).some(x=>x.url.startsWith("/phot
 assert.ok(read("nima/index.html").includes('id="photography"'));
 assert.match(read("nima/index.html"),/عکاسی و تصویرسازی/);
 assert.match(read("nima/index.html"),/Shutterstock/);
+{
+ const bio=read("nima/index.html");
+ assert.equal((bio.match(/id="forough-editorial"/g)||[]).length,1,"Forough CV entry must appear once");
+ assert.ok(bio.includes("دبیر تحریریهٔ فروغ")&&bio.includes("https://rasekhoon.net/article/show/146667"),"Forough role and reference must survive imports");
+ assert.ok(bio.includes("/assets/brand-references/le-monde-diplomatique.svg"),"Forough reference logo missing");
+ assert.match(read("assets/brand-references/le-monde-diplomatique.svg"),/<svg\b/);
+}
 assert.ok(!fs.existsSync(path.join(dist,"assets","photography","DSC_0517.JPG")),"Never expose original photograph");
 const photoCatalog=JSON.parse(fs.readFileSync(path.join(process.cwd(),"content/photography.json"),"utf8"));
 assert.ok(Array.isArray(photoCatalog.entries),"Photography catalog must be retained for reactivation");
