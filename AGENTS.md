@@ -76,6 +76,7 @@ Read `docs/URL-STABILITY.md` before any routing, SEO, navigation or deployment c
 
 ## Protest atlas daily additions (owner instruction, 31 Dec 2026)
 - `/atlas/protests/` is `content/iran-atlas.html`. A daily scheduled run adds cases with `node tools/atlas-add-cases.mjs approved.json`. Owner instruction (31 Dec 2026, evening): add every relevant protest event found that has a real, opened or quoted source, without waiting for his approval; the private page has no decision buttons. Items with no source are never added. A thin or one-sided case is still added, with figures attributed to their speakers. Existing case texts may be corrected or completed from sources under the neutrality rules. Never renumber `#event-N` anchors.
+- Outlets the owner asked to be searched for every event: Iran International, Manoto, NUFDI and BBC Persian (bbc.com is blocked for the agent; use only officially syndicated copies or links the owner sends). Label each by type in `KH`, attribute every figure to its speaker, and place it beside the official figure.
 - Owner instruction (31 Dec 2026): wherever «شورای ملی مقاومت» is named or its site is linked in this atlas, follow it with «(وابسته به رجوی‌ها)».
 - Neutrality rules (owner approved, 31 Dec 2026). The atlas supports no political current, for or against the government. These apply to every new case, title, tag, relation and statistic:
   1. Name the organisation itself, never «کُردها» or «گروه‌های کُرد» as a whole. Do not equate Kurdish protesters with members of armed groups.
