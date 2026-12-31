@@ -16,6 +16,6 @@ const html=renderGuest(evil);assert.doesNotMatch(html,/<script>alert|<img src=x/
 const dir=new URL("../site-dist/diner/menusaz/",import.meta.url),read=p=>fs.readFileSync(new URL(p,dir),"utf8");
 const open=JSON.parse(fs.readFileSync(new URL("../content/menusaz-config.json",import.meta.url))).open;
 assert.match(read("index.html"),open?/content="index,follow"/:/content="noindex,follow"/);assert.doesNotMatch(read("index.html"),/\{\{/);
-assert.match(read("m/demo/index.html"),/برگر کلاسیک/);assert.match(read("m/demo/index.html"),/class="diner"/);assert.match(read("m/demo/index.html"),/m\/demo\/[0-9a-f]{12}\.webp/);assert.match(read("m/demo/index.html"),/guest\.css\?v=/);assert.match(read("m/demo/index.html"),/منوی فعلی شعبهٔ نوشهر نیست/);assert.match(read("m/demo/index.html"),/noindex,follow/);assert.doesNotMatch(read("m/demo/index.html"),/diner-global-nav/);
+assert.match(read("m/demo/index.html"),/برگر کلاسیک/);assert.match(read("m/demo/index.html"),/class="diner"/);assert.match(read("m/demo/index.html"),/m\/demo\/[0-9a-f]{12}\.webp/);assert.match(read("m/demo/index.html"),/guest\.css\?v=/);for(const s of ["demo","retro"]){assert.match(read(`m/${s}/index.html`),/قیمت‌ها: مرداد ۱۴۰۵/);assert.doesNotMatch(read(`m/${s}/index.html`),/نمایشی/);}assert.match(read("m/demo/index.html"),/noindex,follow/);assert.doesNotMatch(read("m/demo/index.html"),/diner-global-nav/);
 assert.doesNotMatch(fs.readFileSync(new URL("../site-dist/sitemap.xml",import.meta.url),"utf8"),/menusaz\/m\//);
 console.log("Menusaz builder, published menus and profit rules verified");

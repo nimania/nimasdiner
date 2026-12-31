@@ -6,7 +6,10 @@ import {publicMenu,renderGuest,slugOK,fa} from "../diner/menusaz/core.mjs";
 const at=p=>new URL("../"+p,import.meta.url);
 function menus(){
   return fs.readdirSync(at("content/menusaz/")).filter(f=>f.endsWith(".json")).sort().map(f=>{
-    const m=publicMenu(JSON.parse(fs.readFileSync(at("content/menusaz/"+f),"utf8")));
+    let raw=JSON.parse(fs.readFileSync(at("content/menusaz/"+f),"utf8"));
+    // A second address for the same menu: {"slug":"demo","sameAs":"retro"}
+    if(slugOK(raw.sameAs))raw={...JSON.parse(fs.readFileSync(at("content/menusaz/"+raw.sameAs+".json"),"utf8")),slug:raw.slug};
+    const m=publicMenu(raw);
     if(!slugOK(m.slug)||f!==m.slug+".json")throw new Error("Menusaz: file name must equal slug: "+f);
     if(!m.name||(m.active&&!m.items.length))throw new Error("Menusaz: empty menu: "+f);
     return m;
