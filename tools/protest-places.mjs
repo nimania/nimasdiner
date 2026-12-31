@@ -39,12 +39,12 @@ function render(p,cases){
   E.map((e,i)=>[e,i,e.roles.find(r=>r[0]===k)]).filter(x=>x[2]).map(([e,i,r])=>`<a class="rel" href="#e${i+1}"><strong>${esc(r[1])}</strong><small>${esc(e.title)}، ${esc(e.date)}</small></a>`).join('')+
   (N[k].elsewhere.length?`<p class="mute" style="margin-top:10px">در پرونده‌های دیگر اطلس</p>`+N[k].elsewhere.map(x=>`<a class="rel" href="${caseLink(x.case)}"><strong>${esc(x.role)}</strong><small>${esc(cases[x.case].title)}، ${esc(cases[x.case].date)}</small></a>`).join(''):'')+
   `<button type="button" class="pn" data-clear>پاک‌کردن</button></div>`).join('');
- const body=`<div class="place"><a class="more" href="/atlas/protests/">اطلس اعتراضات ایران ←</a><h1>${esc(p.title)}</h1>
+ const body=`<div class="place"><a class="more" href="/atlas/protests/">اطلس اعتراضات ایران ←</a><p class="kick">${esc(p.kicker)}</p><h1>${esc(p.title).replace(/؛ (.+)$/,'؛ <span style="display:inline-block">$1</span>')}</h1>
 <p class="intro">${fa(E.length)} رویداد با منبع در یک میدان: ${fa(count('street'))} بار مردم آنجا جمع شدند، ${fa(count('armed'))} بار ترور یا حملهٔ مسلحانه رخ داد و ${fa(count('place'))} بار خود مکان عوض شد.</p>
 ${p.live?part('live.html'):''}${strip}<div class="lg">${Object.keys(KIND).map(k=>`<span class="k-${k}">${KIND[k]}</span>`).join('')}</div>
 <div class="pw"><div>${list}</div><aside class="pside" aria-label="آدم‌ها و گروه‌ها"><div aria-live="polite">${cards}</div><p class="mute">روی هر نام بزنید تا رد او در میدان و در پرونده‌های دیگر بیاید.</p><h2>آدم‌ها</h2><div class="rl">${names('person')}</div><h2>گروه‌ها و نیروها</h2><div class="rl">${names('group')}</div></aside></div>
 <p class="mute note">آمدن نام هر کس فقط یعنی منبع، نقش نوشته‌شده را برایش ثبت کرده است؛ نه داوری دربارهٔ او. فهرست کامل نیست و رویدادی که منبع نداشته نیامده است. روش و محدودیت‌ها در <a href="/atlas/protests/#method">اطلس اعتراضات</a> آمده است.</p></div>`;
- return {route:`/protest/${p.slug}/`,title:p.title,description:p.description,lastmod:p.lastmod,body,style:p.live?STYLE.replace('</style>',()=>part('live.css')+'</style>'):STYLE,script:p.live?SCRIPT+liveScript(p):SCRIPT};
+ return {route:`/protest/${p.slug}/`,title:p.title,description:p.description,lastmod:p.lastmod,body,style:p.live?STYLE.replace('</style>',()=>part('live.css')+part('dark.css')+'</style>'):STYLE.replace('</style>',()=>part('dark.css')+'</style>'),script:p.live?SCRIPT+liveScript(p):SCRIPT};
 }
 // The living square: same events, crowd sizes as dots. See content/protest-places/live.js.
 function liveScript(p){
