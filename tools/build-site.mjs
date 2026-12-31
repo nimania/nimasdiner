@@ -440,7 +440,7 @@ fs.rmSync(out,{recursive:true,force:true});
 fs.mkdirSync(out,{recursive:true});
 for(const file of ["site-global.css","download.html","privacy.html","style.css","app.js","site-v2.css","site-v2.js","article-calculators.js","persian-digits.js","journal.mjs","journal-model.mjs",".nojekyll"]){fs.copyFileSync(path.join(root,file),path.join(out,file));}
 copyMenusaz(root,out);
-for(const dir of ["assets","consulting","advisor","app","investment","sarvino","mermaid","menu-lab","kerman-csr","kerman"]){fs.cpSync(path.join(root,dir),path.join(out,dir),{recursive:true});}
+for(const dir of ["assets","consulting","advisor","app","investment","sarvino","mermaid","menu-lab","kerman-csr","kerman","payamavaran"]){fs.cpSync(path.join(root,dir),path.join(out,dir),{recursive:true});}
 // Publicly reachable, unlisted client project brief; kept outside navigation and sitemap.
 fs.cpSync(path.join(root,"diner","roge"),path.join(out,"diner","roge"),{recursive:true});
 fs.cpSync(path.join(root,"diner","casa-de-tapas"),path.join(out,"diner","casa-de-tapas"),{recursive:true});
@@ -509,7 +509,7 @@ function finishHTML(dir){
   if(path.relative(out,full).startsWith("sarvino"+path.sep))continue;
   // Client project desks keep their own shell and stay out of site navigation,
   // but still receive the shared Persian numeral localization below.
-  const clientDesk=["mermaid","casa-de-tapas","kerman-csr","kerman"].some(d=>path.relative(out,full).startsWith(d+path.sep))
+  const clientDesk=["mermaid","casa-de-tapas","kerman-csr","kerman","payamavaran"].some(d=>path.relative(out,full).startsWith(d+path.sep))
     || path.relative(out,full).startsWith(path.join("diner","menu","mermaid")+path.sep)
     || path.relative(out,full).startsWith(path.join("diner","menusaz","m")+path.sep)
     || path.relative(out,full).startsWith(path.join("diner","menusaz","t")+path.sep)

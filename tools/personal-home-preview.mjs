@@ -38,7 +38,7 @@ export function stagePersonalHome(pages, catalog, collections, date){
  // New root preserves the established root URL and legacy anchors; old Diner pages remain intact.
  // Repoint only navigation anchors, never the canonical, sitemap or deep-link targets.
  for (const page of pages) {
-   if (page === root || page.path.startsWith('mermaid/') || page.path.startsWith('kerman/') || page.path.startsWith('kerman-csr/')) continue;
+   if (page === root || page.path.startsWith('mermaid/') || page.path.startsWith('kerman/') || page.path.startsWith('kerman-csr/') || page.path.startsWith('payamavaran/')) continue;
    if (page.content.includes('class="person-body"')) {
      page.content=page.content.replaceAll('href="/media/">نیما افشارنادری','href="/">نیما افشارنادری')
        .replaceAll('href="/">داینر','href="/diner/">داینر')
