@@ -2,6 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import {createHash} from "node:crypto";
+import {pricingPage} from "./menusaz-pricing.mjs";
 import {SAMPLES} from "./menusaz-samples.mjs";
 import {publicMenu,renderGuest,slugOK,fa,TEMPLATES} from "../diner/menusaz/core.mjs";
 const at=p=>new URL("../"+p,import.meta.url);
@@ -25,11 +26,12 @@ function split(m){
 }
 export function menusazPages(){
   const c=JSON.parse(fs.readFileSync(at("content/menusaz-config.json"),"utf8"));
-  if(c.open&&!(c.monthlyPriceToman>0))throw new Error("Menusaz: set monthlyPriceToman before opening");
-  const plan=c.monthlyPriceToman>0?`ساخت و پیش‌نمایش رایگان است. انتشار منو و QR میزها ماهی ${fa(c.monthlyPriceToman)} تومان است و در تلگرام هماهنگ می‌شود.`:"ساخت و پیش‌نمایش رایگان است. انتشار منو اشتراک ماهانه دارد و هزینه‌اش هنگام هماهنگی در تلگرام اعلام می‌شود.";
+  if(!Array.isArray(c.plans)||c.plans.some(x=>!(x.yearToman>0)))throw new Error("Menusaz: every plan needs yearToman");
+  const plan=`ساخت، پیش‌نمایش و گزارش سود رایگان است. انتشار منو از سالی ${fa(Math.min(...c.plans.map(x=>x.yearToman)))} تومان شروع می‌شود.`;
   const v=hash(Buffer.concat(["guest.css","guest.js"].map(f=>fs.readFileSync(at("diner/menusaz/"+f)))));
   const content=fs.readFileSync(at("diner/menusaz/index.html"),"utf8").replace("{{ROBOTS}}",c.open?"index,follow":"noindex,follow").replace("{{PLAN}}",plan);
   return [{path:"diner/menusaz/index.html",content,index:!!c.open,title:"منوساز نیما داینر",description:"ساخت منوی دیجیتال رستوران، QR میز و گزارش هفتگی سود غذاها.",searchText:"منوساز منوی دیجیتال رستوران کافه QR مهندسی منو"},
+    {path:"diner/menusaz/pricing/index.html",content:pricingPage(c),index:!!c.open,title:"قیمت منوساز نیما داینر",description:"مقایسهٔ پلن‌های سالانهٔ منوی دیجیتال و گزارش سود منوساز.",searchText:"قیمت منوی دیجیتال رستوران کافه منوساز"},
     ...menus().map(m=>({path:`diner/menusaz/m/${m.slug}/index.html`,index:false,content:renderGuest(split(m).menu,{v:"?v="+v})})),
     ...Object.keys(TEMPLATES).map(k=>({path:`diner/menusaz/t/${k}/index.html`,index:false,content:renderGuest(publicMenu({...SAMPLES[k],tpl:k,slug:k}),{v:"?v="+v,url:`https://nimania.net/diner/menusaz/t/${k}/`})}))];
 }
