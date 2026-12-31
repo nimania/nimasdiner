@@ -135,6 +135,17 @@ dialog{max-height:calc(100% - 32px);overflow:auto}
 .card-foot .pick{font-weight:400}
 .card [data-saved]{align-self:end;border:0;background:none;padding:6px 8px;font-size:14px;font-weight:500}
 .card [data-saved][aria-pressed=true]{font-weight:700;color:#14577b}
-@media(max-width:1000px){.top{flex-wrap:wrap}.top .brand{margin-inline-end:auto}.top nav{order:3;flex:none;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.top nav button{flex:none}}
 @media(max-width:800px){.hero{padding:24px}}
-@media(max-width:520px){.top>.outline{padding:7px 10px;font-size:14px}.brand small{display:none}.brand-mark{width:40px;height:40px}.brand{font-size:19px}}
+/* one-row header */
+.top{flex-wrap:nowrap;gap:12px}
+.top nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.top button{white-space:nowrap;flex:none}
+.brand{font-size:20px;flex:none}
+.brand-mark{width:40px;height:40px;border-radius:10px}
+.brand-mark img{width:33px;height:33px}
+.plain{background:none;font-weight:500;padding:8px 11px}
+#account-link{max-width:170px;overflow:hidden;text-overflow:ellipsis;padding:7px 14px}
+footer{display:flex;justify-content:space-between;align-items:center}
+@media(max-width:860px){.top{flex-wrap:wrap;gap:8px}.top .brand{margin-inline-end:auto}.top nav{order:3;flex:none;width:100%}}
+@media(max-width:520px){.top>button{padding:7px 9px;font-size:14px}#account-link{max-width:120px}}
+@media(min-width:861px) and (max-width:1080px){.top{gap:6px}.top nav{gap:0}.top nav button,.top>.plain{padding-inline:8px;font-size:15px}.top>.outline{padding-inline:10px;font-size:15px}#account-link{max-width:130px}}
