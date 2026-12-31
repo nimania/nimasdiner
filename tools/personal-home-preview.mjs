@@ -95,6 +95,7 @@ export function addAtlases(pages){
    '<section id="shahestan"><h2>'+shahLink+'</h2><div class="prose"><p>'+shahIntro+'</p><p><a href="'+shahRoute+'">کاوش در اطلس ←</a></p></div></section>','',legacy);
  page(child,name,intro,pick(source,/<main>([\s\S]*?)<\/main>/),
    pick(source,/(<style>[\s\S]*?<\/style>)/),pick(source,/(<script>[\s\S]*?<\/script>)/));
+ pages.find(p=>p.path==='atlas/protests/index.html').lastmod='2026-12-31';
  page(shahRoute,shahTitle,shahIntro,pick(shahSource,/<main>([\s\S]*?)<\/main>/),pick(shahSource,/(<style>[\s\S]*?<\/style>)/),pick(shahSource,/(<script>[\s\S]*?<\/script>)/));
  const shahPage=pages.find(p=>p.path==='atlas/shahestan/index.html');
  shahPage.lastmod='2026-12-30';

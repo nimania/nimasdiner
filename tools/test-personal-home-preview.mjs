@@ -116,6 +116,11 @@ assert.equal((referenceIndex.match(/class="ref-cover"/g)||[]).length,3,'Three re
 for(const coverUrl of ['https://images.booksense.com/images/604/276/9780674276604.jpg','https://images.booksense.com/images/514/537/9780674537514.jpg','https://denabooks.com/wp-content/uploads/2023/07/2-13.jpg']) assert.ok(referenceIndex.includes('src="'+coverUrl+'"'),coverUrl+' missing');
 assert.equal((referenceIndex.match(/منبع جلد:/g)||[]).length,3,'Cover source attribution');
 
+// Protest atlas: every case stays readable without scripts, at its established fragment.
+const protests=read('atlas/protests/index.html');
+assert.match(protests,/rel="canonical" href="https:\/\/nimania\.net\/atlas\/protests\/"/);
+for(let i=1;i<=45;i++)assert.ok(protests.includes('<details id="event-'+i+'"'),'Missing case '+i);
+for(const id of ['compare','cases','method','map','pair'])assert.ok(protests.includes('id="'+id+'"'),id);
 // Shahestan atlas: a separate evidence-based route, with the older atlas preserved.
 const shah=read('atlas/shahestan/index.html');
 assert.ok(read('atlas/index.html').includes('href="/atlas/shahestan/"'));
