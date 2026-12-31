@@ -79,9 +79,19 @@ const passwordNote = '<p class="meta">نسخهٔ آزمایشی است. رمزی
 const newPassword = `<fieldset><legend>رمز ورود</legend>${field('رمز، دست‌کم ۶ نویسه','password','','type="password" autocomplete="new-password" required minlength="6" dir="ltr"')}${field('تکرار رمز','again','','type="password" autocomplete="new-password" required dir="ltr"')}${passwordNote}</fieldset>`;
 const readPassword = data => { if (data.get('password') !== data.get('again')) throw new Error('رمز و تکرار آن یکی نیست.'); return data.get('password'); };
 const later = action => { if (action) setTimeout(action, 0); };
+/* One-click sample accounts, offered wherever a password is asked for. */
+let afterDemo = null;
+const demoLabels = {buyer:'سفارش‌دهنده', owner:'صاحب پیج', admin:'مالک پلتفرم'};
+const demoButtons = roles => `<div class="actions">${roles.map(role => `<button type="button" class="primary" data-action="demo-${role}">${demoLabels[role]}</button>`).join('')}</div>`;
+function demoLogin(role) {
+  const next = role === 'buyer' && modal.open ? afterDemo : null;
+  demoSeed(); signIn(userOf(DEMO[role])); if (modal.open) modal.close();
+  if (next) { render(); next(); } else go(role === 'admin' ? 'owner' : 'orders');
+}
 function openLogin(role = 'buyer', next) {
-  const admin = role === 'admin';
+  const admin = role === 'admin'; afterDemo = next;
   openForm(admin ? 'ورود مالک پلتفرم' : 'ورود به حساب',
+    `<div class="demo-login"><p>امتحان بدون رمز، با حساب نمونه:</p>${demoButtons(admin ? ['admin'] : ['buyer','owner'])}</div>` +
     (admin ? '' : `<label>نوع حساب<select name="role">${Object.entries(accountRoles).map(([value,label]) => `<option value="${value}" ${value === role ? 'selected' : ''}>${label}</option>`).join('')}</select></label>`) +
     field('موبایل','mobile','','type="tel" autocomplete="username" required dir="ltr" maxlength="16"') + field('رمز عبور','password','','type="password" autocomplete="current-password" required dir="ltr"') +
     (admin ? '' : '<p class="meta">اگر رمز را فراموش کرده‌اید، از مدیر بخواهید رمز تازه بسازد.</p>'),
@@ -482,14 +492,13 @@ function profileDetails(user) {
     <div class="actions">${user.instagram ? `<a href="${safe(user.instagram)}" target="_blank" rel="noopener noreferrer">اینستاگرام</a>` : ''}${Object.entries(user.networks || {}).map(([name,url]) => `<a href="${safe(url)}" target="_blank" rel="noopener noreferrer">${name}</a>`).join('')}${user.portfolio ? `<a href="${safe(user.portfolio)}" target="_blank" rel="noopener noreferrer">نمونه‌کار مجری</a>` : ''}</div>
     ${user.tariffs?.length ? tariffTable(user.tariffs) : ''}${Object.entries(user.samples || {}).map(([name,id]) => `<p>${sampleStyles[name]}</p><audio class="voice-audio" controls data-voice-file="${safe(id)}" aria-label="${sampleStyles[name]}"></audio>`).join('')}`;
 }
-const demoLabels = {buyer:'سفارش‌دهنده', owner:'صاحب پیج', admin:'مالک پلتفرم'};
 function renderAccount() {
   const user = me();
   const mine = db.orders.filter(order => order.status === 'complete' && (!user || user.role === 'admin' || order.buyer === user.id || order.to === user.id));
   const fee = mine.reduce((sum,order) => sum + feeOf(order),0), income = mine.reduce((sum,order) => sum + orderValue(order),0) - fee;
   const top = user ? heading('حساب من','مشخصات، رمز و ورود و خروج.') + `<article class="box"><div class="row"><h3>${safe(user.display)} · ${user.role === 'admin' ? adminPerms[user.perm] : accountRoles[user.role]}</h3><strong class="owner-status">${userStates[user.status]}</strong></div>${user.role === 'admin' ? '' : profileDetails(user)}
       <div class="actions">${user.role === 'admin' ? button('باز کردن پیشخوان مالک','tab-owner',0,'primary') : button('سفارش‌ها','tab-orders',0,'primary') + button('ویرایش پروفایل','register-role',Object.keys(accountRoles).indexOf(user.role))}${user.hash ? button('تغییر رمز','password') : ''}${button('خروج','logout')}</div></article>`
-    : `<section class="box"><h2>ورود به حساب</h2><div class="actions">${button('ورود کاربران','login',0,'primary')}${button('ورود مالک پلتفرم','owner-login')}</div></section>` +
+    : `<section class="box"><h2>امتحان سایت بدون رمز</h2><p>یک نقش را انتخاب کنید تا با حساب نمونه وارد شوید.</p>${demoButtons(['admin','buyer','owner'])}</section><section class="box"><h2>ورود با حساب خودم</h2><div class="actions">${button('ورود کاربران','login')}${button('ورود مالک پلتفرم','owner-login')}</div></section>` +
       heading('ثبت‌نام','نوع همکاری خود را انتخاب کنید. اطلاعات در همین مرورگر ذخیره می‌شوند.') + `<div class="grid account-grid">${Object.entries(accountRoles).map(([role,label]) => roleCard(role,label)).join('')}</div>`;
   return top + heading('پنل سفارش و تسویه','برای بررسی گردش سفارش، نقش آزمایشی را تغییر دهید.') + `<div class="grid">
     <article class="card"><h3>حساب آزمایشی</h3><p class="meta">${user && Object.values(DEMO).includes(user.id) ? demoLabels[user.role] : 'بدون ثبت‌نام، سایت را از نگاه هر نقش ببینید.'}</p><div class="row">${button('تنظیم حساب و نقش','profile')}</div></article>
@@ -505,7 +514,7 @@ function memberCard(user, actions) {
   return `<article class="box"><div class="row"><h3>${safe(user.display)} · ${accountRoles[user.role] || adminPerms[user.perm]}</h3><strong class="owner-status">${userStates[user.status]}</strong></div><p><bdi>${safe(user.mobile)}</bdi>${user.email ? ` · ${safe(user.email)}` : ''} · عضویت ${dateTime.format(new Date(user.at))}</p>${user.role === 'admin' ? '' : profileDetails(user)}${user.reason && user.status === 'no' ? `<p>دلیل رد · ${safe(user.reason)}</p>` : ''}<div class="actions">${actions}</div></article>`;
 }
 function ownerDashboard() {
-  if (!isAdmin()) return `<section class="box"><h1>پیشخوان مالک پیام‌آوران</h1><div class="actions">${button('ورود با موبایل و رمز','owner-login',0,'primary')}${button('ورود با مدیر نمونه','demo-admin')}</div></section>`;
+  if (!isAdmin()) return `<section class="box"><h1>پیشخوان مالک پیام‌آوران</h1><div class="actions">${button('ورود با مدیر نمونه، بدون رمز','demo-admin',0,'primary')}${button('ورود با موبایل و رمز','owner-login')}</div></section>`;
   const views = ownerViews();
   if (!views.some(view => view[0] === ownerView)) ownerView = views[0][0];
   const waiting = db.users.filter(user => user.status === 'wait');
@@ -581,7 +590,7 @@ const actions = {
   logout:() => { signIn(null); go('account'); },
   'buyer-signup':() => openRegistration('buyer',resume),
   'tab-account':() => go('account'), 'tab-orders':() => go('orders'), 'tab-owner':() => go('owner'),
-  'demo-admin':() => { demoSeed(); signIn(userOf(DEMO.admin)); go('owner'); },
+  'demo-admin':() => demoLogin('admin'), 'demo-buyer':() => demoLogin('buyer'), 'demo-owner':() => demoLogin('owner'),
   'register-role':index => { const role = Object.keys(accountRoles)[index]; if (me() && me().role !== role) openForm('ثبت‌نام ' + accountRoles[role],'<p>الان با حساب دیگری وارد شده‌اید. برای ساخت حساب تازه از آن خارج می‌شوید.</p>',() => { signIn(null); later(() => openRegistration(role)); },'خروج و ادامه'); else openRegistration(role); },
   password:() => openForm('تغییر رمز',field('رمز فعلی','current','','type="password" autocomplete="current-password" required dir="ltr"') + newPassword,async data => { const user = me(); if (user.hash !== await hashOf(data.get('current'),user.salt)) throw new Error('رمز فعلی درست نیست.'); Object.assign(user,await secretOf(readPassword(data))); saveDb(); }),
   profile:() => openForm('حساب آزمایشی',`<p class="meta">با این حساب‌ها و یک سفارش نمونه، گردش کار را از نگاه هر سه نقش امتحان کنید.</p><label>نقش<select name="role">${Object.entries(demoLabels).map(([value,label]) => `<option value="${value}" ${me()?.id === DEMO[value] ? 'selected' : ''}>${label}</option>`).join('')}</select></label>`,data => { demoSeed(); const role = data.get('role'); signIn(userOf(DEMO[role])); later(() => go(role === 'admin' ? 'owner' : 'orders')); },'ورود'),

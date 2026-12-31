@@ -149,3 +149,5 @@ footer{display:flex;justify-content:space-between;align-items:center}
 @media(max-width:860px){.top{flex-wrap:wrap;gap:8px}.top .brand{margin-inline-end:auto}.top nav{order:3;flex:none;width:100%}}
 @media(max-width:520px){.top>button{padding:7px 9px;font-size:14px}#account-link{max-width:120px}}
 @media(min-width:861px) and (max-width:1080px){.top{gap:6px}.top nav{gap:0}.top nav button,.top>.plain{padding-inline:8px;font-size:15px}.top>.outline{padding-inline:10px;font-size:15px}#account-link{max-width:130px}}
+.demo-login{background:#edf6f8;border-radius:10px;padding:12px 14px;margin-bottom:16px}
+.demo-login p{margin-bottom:8px}
