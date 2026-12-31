@@ -73,3 +73,6 @@ Read `docs/URL-STABILITY.md` before any routing, SEO, navigation or deployment c
 - «مرجع جامع راه‌اندازی و مدیریت رستوران در ایتالیا» (Milan focus, green/white/red cover) is published at `/library/11/` with `formats: ["digital"]`, at the single digital price from `content/book-pricing.json`; print shown as «به‌زودی». Bundles remain books 01–03 only.
 - Cover `assets/book-11.webp` and five sample page images `assets/samples/book-11-p1…p5.webp` are rendered from the final e-book PDF; the complete paid PDF is not in this repository.
 - Site copy counts: eleven published books, five country guides, eight e-book-only titles. The planned roadmap starts at 12 and has no public URLs.
+
+## Protest atlas daily additions (owner instruction, 31 Dec 2026)
+- `/atlas/protests/` is `content/iran-atlas.html`. A daily scheduled run adds only cases the owner has approved in his private review page, with `node tools/atlas-add-cases.mjs approved.json`. Never add unapproved cases, renumber `#event-N` anchors, or rewrite existing case texts.
