@@ -755,6 +755,10 @@ console.log("Unlisted Mermaid QR demo route and isolation passed.");
 
 
 // Sound Lab: isolated additive route, real outbound playlist URLs, safe licensing terms.
+const dinerLandingFooter=read("diner/index.html").match(/<footer\b[^>]*>[\s\S]*?<\/footer>/i)?.[0]||"";
+assert.ok(dinerLandingFooter.includes('href="/diner/music/"'),"Diner landing footer must link to Sound Lab");
+assert.ok(dinerLandingFooter.includes("آزمایشگاه صدا و پلی‌لیست‌های داینر"),"Sound Lab footer label missing");
+assert.equal((dinerLandingFooter.match(/href="\/diner\/music\/"/g)||[]).length,1,"Sound Lab footer link must appear once");
 const soundLab=read("diner/music/index.html");
 assert.match(soundLab,/<html lang="fa" dir="rtl">/);
 assert.match(soundLab,/<link rel="canonical" href="https:\/\/nimania\.net\/diner\/music\/">/);
