@@ -6,11 +6,12 @@ const part=f=>fs.readFileSync(new URL(f,dir),'utf8');
 const fa=v=>String(v).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 const esc=v=>String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const host=u=>new URL(u).hostname.replace(/^www\./,'');
-const KIND={build:'ساخت و تغییر بنا',law:'قانون و سیاست',life:'فرهنگ و زندگی',street:'تجمع و اعتراض',armed:'جنگ و خشونت'};
+const KINDS={build:'ساخت و تغییر بنا',law:'قانون و سیاست',life:'فرهنگ و زندگی',street:'تجمع و اعتراض',armed:'جنگ و خشونت'};
 const TOP={build:4,law:24,life:44,street:64,armed:84};
 export function protestPlaces(atlas){
  const cases=Object.fromEntries([...atlas.matchAll(/<details id="event-(\d+)"[^>]*><summary><time>([^<]+)<\/time><strong>([^<]+)/g)].map(m=>[m[1],{date:m[2],title:m[3]}]));
- return fs.readdirSync(dir).filter(f=>f.endsWith('.json')).sort().map(f=>render(JSON.parse(fs.readFileSync(new URL(f,dir),'utf8')),cases));
+ const prov=JSON.parse(atlas.match(/MAP=\{"prov":(\[\[.*?\]\]),"city"/s)[1]).map(v=>v[1]);
+ return fs.readdirSync(dir).filter(f=>f.endsWith('.json')).sort().map(f=>render(JSON.parse(fs.readFileSync(new URL(f,dir),'utf8')),cases,prov));
 }
 // Front pages: one calm list. Every subject is one row: picture, name, sentence, one link.
 const CARDS=`.place.hub{max-width:980px}.place.hub h1{font-size:clamp(34px,4.4vw,54px);margin:14px 0 6px}.place.hub .intro{font-size:18px;line-height:1.9;color:var(--mute)}.cards{margin-top:34px;border-bottom:1px solid var(--line)}.place .card{display:grid;grid-template-columns:320px minmax(0,1fr);gap:0 32px;align-items:center;padding:24px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}.card .pic{display:block;aspect-ratio:16/9;background:#1b1e22;border-radius:4px;overflow:hidden}.card .pic>*{display:block;width:100%;height:100%;object-fit:cover}.card .pic img{filter:grayscale(1);transition:filter .2s}.card:hover .pic img,.card:focus-visible .pic img{filter:none}.place .card h2{color:#fff;font-size:26px;line-height:1.5;margin:0 0 4px;transition:color .15s}.place .card p{color:#c9c8c2;font-size:16px;line-height:1.85;max-width:48ch}.place .card:hover h2,.place .card:focus-visible h2{color:var(--gold)}@media(max-width:700px){.place .card{grid-template-columns:minmax(0,1fr);gap:14px;padding:20px 0 22px}.place .card h2{font-size:24px}}</style>`;
@@ -43,49 +44,57 @@ function figure(f){
 const thumb=e=>e.photo&&!e.photo.notThatDay;
 // Private message to the owner instead of open comments (owner, 1 Jan 2027). Nothing is published by itself.
 const tip=(p,e)=>'https://t.me/nimaafsharnaderi?text='+encodeURIComponent(`دربارهٔ «${e.title}» (${e.date})، ${p.name}\nhttps://nimania.net/iran/${p.slug}/#e${e.id}\n\nسند، عکس یا اصلاح من: `);
-function render(p,cases){
+function render(p,cases,prov){
+ const KIND=p.kinds||KINDS;
  const E=p.events,N=p.entities,caseLink=n=>{if(!cases[n])throw Error('No case '+n);return '/atlas/protests/#event-'+n};
  for(const e of E){
   if(!KIND[e.kind]||!e.sources.length||e.sources.some(u=>!u.startsWith('https://')))throw Error('Check event '+e.title);
   for(const [k] of e.roles)if(!N[k])throw Error('Unknown entity '+k);
  }
  if(new Set(E.map(e=>e.id)).size!==E.length||E.some(e=>!e.id))throw Error('Event ids');
- const last=1407,first=E[0].year-2,X=y=>(last-y)/(last-first)*100,count=k=>E.filter(e=>e.kind===k).length;
+ const last=p.until||1407,first=E[0].year-2,X=y=>(last-y)/(last-first)*100,count=k=>E.filter(e=>e.kind===k).length;
  const lastOf={},at=E.map(e=>lastOf[e.kind]=Math.max(e.year,(lastOf[e.kind]||0)+.9));
  const btn=(k,small)=>`<button type="button" class="pn" data-pe="${k}" aria-pressed="false"><b>${esc(N[k].name)}</b>${small?` <small>${esc(small)}</small>`:''}</button>`;
- const strip=`<div class="pls" aria-hidden="true"><div class="aw" style="right:${100-X(p.away[0])}%;width:${X(p.away[0])-X(p.away[1])}%">${p.away[2]}</div>`+
+ const strip=`<div class="pls" aria-hidden="true">${p.away?`<div class="aw" style="right:${100-X(p.away[0])}%;width:${X(p.away[0])-X(p.away[1])}%">${p.away[2]}</div>`:''}`+
   E.map((e,i)=>`<i class="k-${e.kind}" data-k="${e.kind}" data-i="${i}" style="right:${(100-X(at[i])).toFixed(2)}%;top:${TOP[e.kind]}px"></i>`).join('')+
-  [1270,1290,1310,1330,1350,1370,1390].filter(y=>y>first+4).map(y=>`<span class="yr" style="right:${(100-X(y)).toFixed(2)}%">${fa(y)}</span>`).join('')+'</div>';
+  (p.ticks||[1270,1290,1310,1330,1350,1370,1390]).filter(y=>y>first+4).map(y=>`<span class="yr" style="right:${(100-X(y)).toFixed(2)}%">${fa(y)}</span>`).join('')+'</div>';
  let gap=false;
  const list=E.map((e,i)=>{
-  const g=!gap&&e.year>=p.gap.before?(gap=true,`<p class="gapy" data-k="street">${esc(p.gap.text)}</p>`):'';
+  const g=p.gap&&!gap&&e.year>=p.gap.before?(gap=true,`<p class="gapy" data-k="street">${esc(p.gap.text)}</p>`):'';
   return g+`<details class="pv k-${e.kind}${thumb(e)?' ph':''}" id="e${e.id}" data-i="${i}" data-k="${e.kind}" data-who="${e.roles.map(r=>r[0]).join(' ')}"${e.id===p.open?' open':''}><summary><time>${esc(e.date)}</time><strong>${esc(e.title)}</strong>${thumb(e)?`<img class="th" src="${e.photo.src}" alt="" width="96" height="60" loading="lazy">`:''}</summary><div class="pb"><p>${esc(e.text)}</p>`+(e.photo?figure(e.photo):'')+
    e.figures.map(v=>`<p><b>${esc(v[0])}</b> <span class="mute">${esc(v[1])}</span></p>`).join('')+
    (e.roles.length?`<div class="rl">${e.roles.map(r=>btn(r[0],r[1])).join('')}</div>`:'')+
+   (e.see?`<p><a href="${esc(e.see[0])}">${esc(e.see[1])} ←</a></p>`:'')+
    (e.case?`<p><a href="${caseLink(e.case)}">پروندهٔ این رویداد در اطلس ←</a></p>`:'')+
    `<p class="mute">منابع: ${[...new Set(e.sources)].map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(host(u))}</a>`).join('، ')}</p><p><a class="tip" href="${tip(p,e)}" target="_blank" rel="noopener noreferrer">سند، عکس یا اصلاحی دارید؟</a></p></div></details>`;
  }).join('\n');
  const times=k=>E.filter(e=>e.roles.some(r=>r[0]===k)).length;
  const names=t=>Object.keys(N).filter(k=>N[k].type===t).map(k=>[k,times(k)]).sort((a,b)=>b[1]-a[1]).map(([k,c])=>btn(k,c>1?fa(c)+' بار':'')).join('');
- const cards=Object.keys(N).map(k=>`<div class="pec" data-card="${k}" hidden><h2>${esc(N[k].name)}</h2><p class="mute">${esc(N[k].note)}</p>`+
+ const cards=Object.keys(N).map(k=>`<div class="pec" data-card="${k}" hidden><h2>${esc(N[k].name)}</h2><p class="mute">${esc(N[k].note)}</p>${N[k].page?`<p><a href="${N[k].page}">صفحهٔ او در اطلس ایران ←</a></p>`:''}`+
   E.map((e,i)=>[e,i,e.roles.find(r=>r[0]===k)]).filter(x=>x[2]).map(([e,i,r])=>`<a class="rel" href="#e${e.id}"><strong>${esc(r[1])}</strong><small>${esc(e.title)}، ${esc(e.date)}</small></a>`).join('')+
   (N[k].elsewhere.length?`<p class="mute" style="margin-top:10px">در پرونده‌های دیگر اطلس</p>`+N[k].elsewhere.map(x=>`<a class="rel" href="${caseLink(x.case)}"><strong>${esc(x.role)}</strong><small>${esc(cases[x.case].title)}، ${esc(cases[x.case].date)}</small></a>`).join(''):'')+
   `<button type="button" class="pn" data-clear>پاک‌کردن</button></div>`).join('');
  const gallery=p.photoOrder?`<div class="galw"><button type="button" class="ga" data-g="-1" aria-label="عکس‌های قبلی">›</button><div class="gal" role="group" aria-label="عکس‌ها به ترتیب سال">${p.photoOrder.map(id=>E.find(e=>e.id===id)).map(e=>`<a href="#e${e.id}"><img src="${e.photo.src}" alt="${esc(e.photo.alt)}" width="${e.photo.w}" height="${e.photo.h}" loading="lazy"><span>${esc(e.photo.when)}</span></a>`).join('')}</div><button type="button" class="ga" data-g="1" aria-label="عکس‌های بعدی">‹</button></div>`:'';
  const body=`<div class="place"><a class="more" href="/iran/">اطلس ایران ←</a><p class="kick">${esc(p.kicker)}</p><h1>${esc(p.title).replace(/؛ (.+)$/,'؛ <span style="display:inline-block">$1</span>')}</h1>
 <p class="intro">${fa(E.length)} ${esc(p.intro)}</p>
-<div class="pf" role="group" aria-label="چه رویدادهایی دیده شود"><button type="button" class="pn" data-f="" aria-pressed="true"><b>همه</b> <small>${fa(E.length)}</small></button>${Object.keys(KIND).map(k=>`<button type="button" class="pn k-${k}" data-f="${k}" aria-pressed="false"><b>${KIND[k]}</b> <small>${fa(count(k))}</small></button>`).join('')}</div>
-${p.live?part('live.html'):''}${gallery}${strip}
+<div class="pf" role="group" aria-label="چه رویدادهایی دیده شود"><button type="button" class="pn" data-f="" aria-pressed="true"><b>همه</b> <small>${fa(E.length)}</small></button>${Object.keys(KIND).filter(count).map(k=>`<button type="button" class="pn k-${k}" data-f="${k}" aria-pressed="false"><b>${KIND[k]}</b> <small>${fa(count(k))}</small></button>`).join('')}</div>
+${p.live?part('live.html'):p.life?part('life.html'):''}${gallery}${strip}
 <div class="pw"><div>${list}</div><aside class="pside" aria-label="آدم‌ها و گروه‌ها"><div aria-live="polite">${cards}</div><p class="mute">روی هر نام بزنید تا رویدادهای او روشن شود و صفحه به اولین آن‌ها برود.</p><h2>آدم‌ها</h2><div class="rl">${names('person')}</div><h2>گروه‌ها و نیروها</h2><div class="rl">${names('group')}</div></aside></div>
 <p class="mute note">سند، عکس یا اصلاحی دارید؟ دکمهٔ زیر هر رویداد، تلگرام نیما افشارنادری را باز می‌کند. پیام خصوصی است و خودکار در این صفحه منتشر نمی‌شود. لطفاً منبع را هم بنویسید.</p>
 <p class="mute note">آمدن نام هر کس فقط یعنی منبع، نقش نوشته‌شده را برایش ثبت کرده است؛ نه داوری دربارهٔ او. فهرست کامل نیست و رویدادی که منبع نداشته نیامده است. روش و محدودیت‌ها در <a href="/atlas/protests/#method">اطلس اعتراضات</a> آمده است.</p></div>`;
- return {route:`/iran/${p.slug}/`,title:p.title,description:p.description,lastmod:p.lastmod,body,style:p.live?STYLE.replace('</style>',()=>part('live.css')+part('dark.css')+'</style>'):STYLE.replace('</style>',()=>part('dark.css')+'</style>'),script:p.live?SCRIPT+liveScript(p):SCRIPT};
+ return {route:`/iran/${p.slug}/`,title:p.title,description:p.description,lastmod:p.lastmod,body,style:p.live||p.life?STYLE.replace('</style>',()=>part('live.css')+part('dark.css')+'</style>'):STYLE.replace('</style>',()=>part('dark.css')+'</style>'),script:p.live||p.life?SCRIPT+liveScript(p,prov):SCRIPT};
 }
 // The living square: same events, crowd sizes as dots. See content/protest-places/live.js.
-function liveScript(p){
- const data={...p.live,events:p.events.map(({year,title,kind,say,crowd,fx,long})=>({year,title,kind,say,crowd,fx,long}))};
+function liveScript(p,prov){
  for(const e of p.events)if(e.crowd&&(e.crowd.length!==3||e.crowd[0]>e.crowd[1]))throw Error('Check crowd '+e.title);
- return '<script>\n'+part('live.js')+"window.LIVE=livePlace(document.querySelector('[data-live]'),"+JSON.stringify(data).replace(/</g,'\\u003c')+",i=>{const e=document.querySelectorAll('.pv')[i];e.open=true;e.scrollIntoView({block:'start'})});LIVE.only(document.querySelector('.place').dataset.f||'');\n</script>";
+ const src=part('live.js');let code=src,data;
+ if(p.life){ // a person: own drawing, the same clock and buttons
+  for(const e of p.events)if(!p.life.places[e.at]||!p.life.cams[e.cam])throw Error('No place '+e.title);
+  const cut=src.indexOf(" let last='';");if(cut<0)throw Error('live.js tail');
+  code=part('life.js')+src.slice(cut);
+  data={...p.life,prov,deathAt:p.events.findIndex(e=>e.id===p.life.death),events:p.events.map(({year,title,kind,say,at,cam})=>({year,title,kind,say,at,cam}))};
+ }else data={...p.live,events:p.events.map(({year,title,kind,say,crowd,fx,long})=>({year,title,kind,say,crowd,fx,long}))};
+ return '<script>\n'+code+"window.LIVE=livePlace(document.querySelector('[data-live]'),"+JSON.stringify(data).replace(/</g,'\\u003c')+",i=>{const e=document.querySelectorAll('.pv')[i];e.open=true;e.scrollIntoView({block:'start'})});LIVE.only(document.querySelector('.place').dataset.f||'');\n</script>";
 }
 const STYLE=`<style>
 .place{--ink:#191a1b;--mute:#5c5f63;--line:#d5d5cf;--soft:#edebe4;--gold:#e3bd4d;--red:#8f2430;--bg:#f8f7f2;font-size:16px;line-height:1.75}.place *{box-sizing:border-box;min-width:0}.place p{margin:0}.place .intro{max-width:62ch}.place .mute{color:var(--mute);font-size:14px}.place .note{max-width:76ch;margin-top:20px}.place a{color:var(--red)}

@@ -38,7 +38,7 @@ function livePlace(root,d,onOpen){
   words(s,e,f)}
  let last='';
  function words(s,e,f){const n=E[s.i+1],y=s.k==='move'?Math.round(e.year+(n.year-e.year)*f):e.year,k=s.k+s.i;
-  q('[data-year]').textContent=s.k==='last'?fa(E[0].year)+' تا امروز':fa(y);q('[data-year]').classList.toggle('sm',s.k==='last');
+  q('[data-year]').textContent=s.k==='last'?fa(E[0].year)+(d.places?' تا '+fa(E[d.deathAt].year):' تا امروز'):fa(y);q('[data-year]').classList.toggle('sm',s.k==='last');
   if(k!==last&&!(s.k==='move'&&s.i!==d.silence)){last=k;const t=s.k==='last'?d.closing:s.k==='move'?d.quiet:[e.title,e.say||''],c=s.k==='hold'?(e.crowd?e.crowd[2]:e.kind==='street'?'تعداد جمعیت معلوم نیست.':''):s.k==='last'?d.sum:'';
    q('[data-title]').textContent=t[0];q('[data-say]').textContent=t[1];q('[data-count]').textContent=c;const o=q('[data-open]');o.hidden=s.k!=='hold';o.dataset.open=s.i}
   if(document.activeElement!==rg||run)rg.value=T/end*1000;rg.setAttribute('aria-valuetext','سال '+fa(y))}
