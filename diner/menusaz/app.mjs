@@ -45,12 +45,14 @@ function edit(id){
   d.showModal();
 }
 async function shrink(file){const b=await createImageBitmap(file),q=Math.min(b.width,b.height),c=document.createElement("canvas");c.width=c.height=320;c.getContext("2d").drawImage(b,(b.width-q)/2,(b.height-q)/2,q,q,0,0,320,320);const u=c.toDataURL("image/webp",.78);return u.startsWith("data:image/webp")?u:c.toDataURL("image/jpeg",.8);}
-const SAMPLE=[["برگر کلاسیک","برگر",440000,172000,96],["برگر قارچ و پنیر","برگر",560000,185000,28],["ساندویچ مرغ","برگر",390000,121000,61],["سیب‌زمینی","پیش‌غذا",180000,48000,110],["سالاد سزار","پیش‌غذا",340000,146000,17],["لیموناد","نوشیدنی",140000,31000,74]];
+const SAMPLE=[["برگر کلاسیک","غذای اصلی",440000,172000,96],["مرغ سوخاری","غذای اصلی",420000,130000,61],["پیتزا مارگاریتا","غذای اصلی",490000,150000,28],["سیب‌زمینی سرخ‌کرده","پیش‌غذا",180000,48000,110],["سالاد مرغ و چیپس ترد","پیش‌غذا",340000,146000,17],["لاته","کافه",160000,42000,74],["قهوه و کروسان","کافه",210000,68000,38]];
+// Sample photos are the published demo menu's own files, in the same order.
+const demoPhoto=async k=>{try{const r=await fetch(`/diner/menusaz/m/demo/${k}.webp`);return r.ok?await shrink(await r.blob()):"";}catch{return "";}};
 const curActs=()=>actions(analyze(s.items,last()?.sold||{},s.target,rise),s.target);
 const mark=x=>{s.log.push({id:x.id,title:x.title,w:s.weeks.length-1});};
 const does={
   add:()=>edit(),edit:b=>edit(b.dataset.id),
-  sample(){s.items=SAMPLE.map(([name,cat,price,cost,n])=>{const id=uid();s.draft[id]=String(n);return {id,name,cat,price,cost,desc:"",img:"",off:false,star:false};});if(!s.name)s.name="کافهٔ نمونه";save();draw();say("منوی فرضی آماده شد. فروش فرضی هم در تب فروش و سود است.");},
+  async sample(b){b.disabled=true;const pics=await Promise.all(SAMPLE.map((_,k)=>demoPhoto(k)));if(s.items.length)return;s.items=SAMPLE.map(([name,cat,price,cost,n],k)=>{const id=uid();s.draft[id]=String(n);return {id,name,cat,price,cost,desc:"",img:pics[k],off:false,star:false};});if(!s.name)s.name="کافهٔ نمونه";save();draw();say("منوی فرضی آماده شد. فروش فرضی هم در تب فروش و سود است.");},
   week(){if(!s.items.some(i=>num(s.draft[i.id]))){say("فروش دست‌کم یک غذا را وارد کنید.");return;}s.weeks.push({d:new Date().toISOString().slice(0,10),sold:s.draft,items:s.items.map(({id,price,cost})=>({id,price,cost}))});s.draft={};save();draw();panel.scrollIntoView();say("هفته بسته شد.");},
   star(b){const x=curActs()[b.dataset.n];s.items.find(i=>i.id===x.id).star=true;mark(x);save();draw();say("بالای دسته رفت. برای دیدن مشتری، فایل تازه را منتشر کنید.");},
   off(b){const x=curActs()[b.dataset.n];s.items.find(i=>i.id===x.id).off=true;mark(x);save();draw();say("ناموجود شد. برای دیدن مشتری، فایل تازه را منتشر کنید.");},
