@@ -2,7 +2,8 @@
 
 میز کار پروژهٔ مشتری.
 
-- نشانی کاری: https://nimania.net/payamavaran/advertise/
+- صفحهٔ مادر: https://nimania.net/payamavaran/ (تبلیغات فعال؛ کنسرت و VOD در دست راه‌اندازی).
+- نشانی کاری بخش تبلیغات: https://nimania.net/payamavaran/advertise/
 - عمداً `noindex,nofollow` است و در sitemap و منوی سایت نیست.
 - به خواست مالک (۱۰ دی ۱۴۰۵) ظاهر، متن و فرم‌ها مطابق نسخهٔ اولیهٔ مشتری (payamavaran-kerman) است و قابلیت‌های تازه روی همان اضافه می‌شود.
 - فایل‌ها: `index.html`، `app.css` و `app.js`. ورود با ChatGPT و سرور نسخهٔ اولیه جای خود را به بخش accounts در `app.js` داده است.
