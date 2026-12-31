@@ -46,8 +46,8 @@ function edit(id){
 }
 async function shrink(file){const b=await createImageBitmap(file),q=Math.min(b.width,b.height),c=document.createElement("canvas");c.width=c.height=320;c.getContext("2d").drawImage(b,(b.width-q)/2,(b.height-q)/2,q,q,0,0,320,320);const u=c.toDataURL("image/webp",.78);return u.startsWith("data:image/webp")?u:c.toDataURL("image/jpeg",.8);}
 const SAMPLE=[["برگر کلاسیک","غذای اصلی",440000,172000,96],["مرغ سوخاری","غذای اصلی",420000,130000,61],["پیتزا مارگاریتا","غذای اصلی",490000,150000,28],["سیب‌زمینی سرخ‌کرده","پیش‌غذا",180000,48000,110],["سالاد مرغ و چیپس ترد","پیش‌غذا",340000,146000,17],["لاته","کافه",160000,42000,74],["قهوه و کروسان","کافه",210000,68000,38]];
-// Sample photos are the published demo menu's own files, in the same order.
-const demoPhoto=async k=>{try{const r=await fetch(`/diner/menusaz/m/demo/${k}.webp`);return r.ok?await shrink(await r.blob()):"";}catch{return "";}};
+// Sample photos live in diner/menusaz/sample/, in the same order.
+const demoPhoto=async k=>{try{const r=await fetch(`/diner/menusaz/sample/${k}.webp`);return r.ok?await shrink(await r.blob()):"";}catch{return "";}};
 const curActs=()=>actions(analyze(s.items,last()?.sold||{},s.target,rise),s.target);
 const mark=x=>{s.log.push({id:x.id,title:x.title,w:s.weeks.length-1});};
 const does={
