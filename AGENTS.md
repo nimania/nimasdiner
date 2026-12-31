@@ -75,7 +75,7 @@ Read `docs/URL-STABILITY.md` before any routing, SEO, navigation or deployment c
 - Site copy counts: eleven published books, five country guides, eight e-book-only titles. The planned roadmap starts at 12 and has no public URLs.
 
 ## Protest atlas daily additions (owner instruction, 31 Dec 2026)
-- `/atlas/protests/` is `content/iran-atlas.html`. A daily scheduled run adds only cases accepted in the owner's private review page (since 31 Dec 2026 he lets Claude accept clear, well-sourced ones), with `node tools/atlas-add-cases.mjs approved.json`. Never add unapproved cases, renumber `#event-N` anchors, or rewrite existing case texts.
+- `/atlas/protests/` is `content/iran-atlas.html`. A daily scheduled run adds cases with `node tools/atlas-add-cases.mjs approved.json`. Owner instruction (31 Dec 2026, evening): add every relevant protest event found that has a real, opened or quoted source, without waiting for his approval; the private page has no decision buttons. Items with no source are never added. A thin or one-sided case is still added, with figures attributed to their speakers. Existing case texts may be corrected or completed from sources under the neutrality rules. Never renumber `#event-N` anchors.
 - Owner instruction (31 Dec 2026): wherever «شورای ملی مقاومت» is named or its site is linked in this atlas, follow it with «(وابسته به رجوی‌ها)».
 - Neutrality rules (owner approved, 31 Dec 2026). The atlas supports no political current, for or against the government. These apply to every new case, title, tag, relation and statistic:
   1. Name the organisation itself, never «کُردها» or «گروه‌های کُرد» as a whole. Do not equate Kurdish protesters with members of armed groups.
