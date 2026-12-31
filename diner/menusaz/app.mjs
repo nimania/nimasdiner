@@ -1,17 +1,17 @@
-import {esc,num,fa,latin,slugOK,phone,publicMenu,analyze,actions,renderGuest} from "./core.mjs";
+import {esc,num,fa,latin,slugOK,phone,publicMenu,analyze,actions,renderGuest,TEMPLATES,webURL,tel,insta} from "./core.mjs";
 const $=s=>document.querySelector(s),KEY="menusaz.v1",panel=$("#panel");
-const blank=()=>({name:"",slug:"",tagline:"",address:"",note:"",sms:"",whatsapp:"",theme:"yellow",tables:10,target:35,items:[],draft:{},weeks:[],log:[]});
+const blank=()=>({name:"",slug:"",tagline:"",address:"",note:"",sms:"",whatsapp:"",welcome:"",call:"",instagram:"",map:"",logo:"",hero:"",tpl:"simple",theme:"auto",tables:10,target:35,items:[],draft:{},weeks:[],log:[]});
 const uid=()=>Math.random().toString(36).slice(2,10);
 // Normalise anything loaded from storage or a backup file before it is used.
 function clean(x){
   const b=blank();if(!x||typeof x!=="object")return b;
-  for(const k of ["name","slug","tagline","address","note","sms","whatsapp","theme"])if(typeof x[k]==="string")b[k]=x[k];
+  for(const k of ["name","slug","tagline","address","note","sms","whatsapp","welcome","call","instagram","map","logo","hero","tpl","theme"])if(typeof x[k]==="string")b[k]=x[k];
   b.tables=num(x.tables)||0;b.target=Math.min(90,num(x.target)||35);const O=v=>v&&typeof v==="object"&&!Array.isArray(v)?v:{};
   b.items=(Array.isArray(x.items)?x.items:[]).slice(0,300).map(i=>({id:/^[a-z0-9]{1,16}$/.test(i?.id)?i.id:uid(),name:String(i?.name||""),cat:String(i?.cat||""),price:num(i?.price),cost:num(i?.cost),desc:String(i?.desc||""),img:String(i?.img||""),off:!!i?.off,star:!!i?.star}));
   b.draft=O(x.draft);b.weeks=(Array.isArray(x.weeks)?x.weeks:[]).map(w=>({d:String(w?.d||""),sold:O(w?.sold),items:Array.isArray(w?.items)?w.items:[]}));
   b.log=(Array.isArray(x.log)?x.log:[]).map(l=>({id:String(l?.id||""),title:String(l?.title||""),w:Number(l?.w)||0}));return b;
 }
-let s=blank(),tab="shop",rise=0,timer;
+let s=blank(),tab="look",rise=0,timer;
 try{s=clean(JSON.parse(localStorage.getItem(KEY)));}catch{}
 function say(t){$("#msg").textContent=t;$("#msg").hidden=false;clearTimeout(say.t);say.t=setTimeout(()=>$("#msg").hidden=true,5000);}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(s));}catch{say("ذخیره نشد؛ حافظهٔ مرورگر پر یا بسته است. از تب انتشار نسخهٔ پشتیبان بگیرید.");}clearTimeout(timer);timer=setTimeout(preview,300);}
@@ -19,8 +19,10 @@ function preview(){const m=publicMenu(s);if(!m.name)m.name="نام رستورا�
 const field=(k,l,a="")=>`<label>${l}<input data-k="${k}" value="${esc(s[k])}" ${a}></label>`;
 const last=()=>s.weeks.at(-1);
 const profitOf=(w,id)=>{const i=w.items.find(i=>i?.id===id);return i&&num(i.cost)?num(w.sold[id])*(num(i.price)-num(i.cost)):null;};
+const photo=(k,l,h)=>`<div><b>${l}</b><p class="mut">${h}</p><div class="btns">${s[k]?`<img class="thumb" src="${esc(s[k])}" alt="">`:""}<label class="btn sm">${s[k]?"عوض کردن":"انتخاب عکس"}<input type="file" data-photo="${k}" accept="image/*" hidden></label>${s[k]?`<button class="btn sm" data-do="unphoto" data-k2="${k}">حذف</button>`:""}</div></div>`;
 const views={
-shop:()=>`<h2>مشخصات رستوران</h2><div class="grid">${field("name","نام رستوران یا کافه",'maxlength="60"')}${field("tagline","توضیح کوتاه",'maxlength="120"')}${field("sms","موبایل دریافت سفارش با پیامک",'inputmode="tel" placeholder="09…"')}${field("whatsapp","موبایل واتساپ (اختیاری)",'inputmode="tel" placeholder="09…"')}${field("tables","تعداد میز",'inputmode="numeric"')}<label>رنگ منو<select data-k="theme">${[["yellow","زرد"],["red","قرمز"],["green","سبز"],["ink","مشکی"]].map(([v,t])=>`<option value="${v}"${s.theme===v?" selected":""}>${t}</option>`).join("")}</select></label><div class="full">${field("address","نشانی",'maxlength="160"')}</div><div class="full">${field("note","یادداشت پایین منو، مثل مالیات یا حق سرویس",'maxlength="200"')}</div></div><p class="mut">این شماره‌ها در منوی عمومی قابل دیدن‌اند. شمارهٔ کاری رستوران را وارد کنید. بدون شماره، مشتری سفارش را به گارسون نشان می‌دهد.</p>`,
+look:()=>`<h2>قالب منو</h2><p class="mut">قالب را هر وقت بخواهید عوض کنید؛ غذاها و قیمت‌ها سر جایشان می‌مانند.</p><div class="tpls">${Object.entries(TEMPLATES).map(([k,x])=>`<div class="tpl${s.tpl===k?" on":""}"><button data-do="tpl" data-t="${k}" aria-pressed="${s.tpl===k}"><img src="/diner/menusaz/sample/t-${k}.webp" alt="" width="270" height="480" loading="lazy"><b>${x.name}</b><span class="mut">${x.fit}</span></button><a href="/diner/menusaz/t/${k}/" target="_blank" rel="noopener">دیدن کامل<span class="sr"> قالب ${x.name}</span></a></div>`).join("")}</div><h3>هویت شما</h3><div class="grid">${photo("logo","لوگو","PNG با زمینهٔ شفاف بهتر است.")}${photo("hero","عکس اصلی","عکس فضا یا غذای شاخص. در قالب کاشی و تخته‌سیاه دیده نمی‌شود.")}<label>رنگ دکمه‌ها<select data-k="theme">${[["auto","رنگ خود قالب"],["yellow","زرد"],["red","قرمز"],["green","سبز"],["ink","مشکی"]].map(([v,t])=>`<option value="${v}"${s.theme===v?" selected":""}>${t}</option>`).join("")}</select></label></div>`,
+shop:()=>`<h2>مشخصات رستوران</h2><div class="grid">${field("name","نام رستوران یا کافه",'maxlength="60"')}${field("tagline","توضیح کوتاه",'maxlength="120"')}${field("sms","موبایل دریافت سفارش با پیامک",'inputmode="tel" placeholder="09…"')}${field("whatsapp","موبایل واتساپ (اختیاری)",'inputmode="tel" placeholder="09…"')}${field("call","تلفن رستوران",'inputmode="tel"')}${field("instagram","اینستاگرام",'dir="ltr" placeholder="cafename"')}${field("map","لینک نقشه (نشان، بلد یا گوگل)",'dir="ltr" placeholder="https://"')}${field("tables","تعداد میز",'inputmode="numeric"')}<div class="full">${field("welcome","متن خوش‌آمد صفحهٔ اول",'maxlength="240"')}</div><div class="full">${field("address","نشانی",'maxlength="160"')}</div><div class="full">${field("note","یادداشت پایین منو، مثل مالیات یا حق سرویس",'maxlength="200"')}</div></div><p class="mut">این شماره‌ها در منوی عمومی قابل دیدن‌اند. شمارهٔ کاری رستوران را وارد کنید. بدون شماره، مشتری سفارش را به گارسون نشان می‌دهد.</p>`,
 menu:()=>`<h2>منو</h2><div class="btns"><button class="btn dark" data-do="add">افزودن غذا</button>${s.items.length?"":'<button class="btn" data-do="sample">شروع با منوی فرضی</button>'}</div>${s.items.map(i=>`<div class="item"><div><b>${esc(i.name)}</b><span class="mut">${esc(i.cat||"منو")}، ${fa(i.price)} تومان${i.cost?"":"، بهای مواد وارد نشده"}${i.off?"، ناموجود":""}${i.star?"، پیشنهاد ویژه":""}</span></div><button class="btn sm" data-do="edit" data-id="${i.id}" aria-label="ویرایش ${esc(i.name)}">ویرایش</button></div>`).join("")||'<p class="mut">هنوز غذایی اضافه نکرده‌اید.</p>'}`,
 report(){
   if(!s.items.length)return `<h2>فروش و سود</h2><p>اول چند غذا با قیمت و بهای مواد به منو اضافه کنید.</p>`;
@@ -44,20 +46,24 @@ function edit(id){
     k<0?s.items.push(n):s.items[k]=n;save();draw();d.close();};
   d.showModal();
 }
-async function shrink(file){const b=await createImageBitmap(file),q=Math.min(b.width,b.height),c=document.createElement("canvas");c.width=c.height=320;c.getContext("2d").drawImage(b,(b.width-q)/2,(b.height-q)/2,q,q,0,0,320,320);const u=c.toDataURL("image/webp",.78);return u.startsWith("data:image/webp")?u:c.toDataURL("image/jpeg",.8);}
+async function shrink(file,kind="dish"){const b=await createImageBitmap(file),c=document.createElement("canvas"),g=c.getContext("2d");
+  if(kind==="logo"){const k=Math.min(1,480/Math.max(b.width,b.height));c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);g.drawImage(b,0,0,c.width,c.height);const u=c.toDataURL("image/webp",.9);return u.startsWith("data:image/webp")?u:c.toDataURL("image/png");}
+  const [w,h]=kind==="hero"?[900,1200]:[560,560],k=Math.max(w/b.width,h/b.height),W=b.width*k,H=b.height*k;c.width=w;c.height=h;g.drawImage(b,(w-W)/2,(h-H)/2,W,H);const u=c.toDataURL("image/webp",.72);return u.startsWith("data:image/webp")?u:c.toDataURL("image/jpeg",.76);}
 const SAMPLE=[["برگر کلاسیک","غذای اصلی",440000,172000,96],["مرغ سوخاری","غذای اصلی",420000,130000,61],["پیتزا مارگاریتا","غذای اصلی",490000,150000,28],["سیب‌زمینی سرخ‌کرده","پیش‌غذا",180000,48000,110],["سالاد مرغ و چیپس ترد","پیش‌غذا",340000,146000,17],["لاته","کافه",160000,42000,74],["قهوه و کروسان","کافه",210000,68000,38]];
 // Sample photos live in diner/menusaz/sample/, in the same order.
 const demoPhoto=async k=>{try{const r=await fetch(`/diner/menusaz/sample/${k}.webp`);return r.ok?await shrink(await r.blob()):"";}catch{return "";}};
 const curActs=()=>actions(analyze(s.items,last()?.sold||{},s.target,rise),s.target);
 const mark=x=>{s.log.push({id:x.id,title:x.title,w:s.weeks.length-1});};
 const does={
+  tpl(b){s.tpl=b.dataset.t;save();document.querySelectorAll(".tpl").forEach(x=>{const on=x.contains(b);x.classList.toggle("on",on);x.firstChild.setAttribute("aria-pressed",on);});if(innerWidth<900)document.querySelector(".phone").scrollIntoView({block:"start"});},
+  unphoto(b){s[b.dataset.k2]="";save();draw();},
   add:()=>edit(),edit:b=>edit(b.dataset.id),
   async sample(b){b.disabled=true;const pics=await Promise.all(SAMPLE.map((_,k)=>demoPhoto(k)));if(s.items.length)return;s.items=SAMPLE.map(([name,cat,price,cost,n],k)=>{const id=uid();s.draft[id]=String(n);return {id,name,cat,price,cost,desc:"",img:pics[k],off:false,star:false};});if(!s.name)s.name="کافهٔ نمونه";save();draw();say("منوی فرضی آماده شد. فروش فرضی هم در تب فروش و سود است.");},
   week(){if(!s.items.some(i=>num(s.draft[i.id]))){say("فروش دست‌کم یک غذا را وارد کنید.");return;}s.weeks.push({d:new Date().toISOString().slice(0,10),sold:s.draft,items:s.items.map(({id,price,cost})=>({id,price,cost}))});s.draft={};save();draw();panel.scrollIntoView();say("هفته بسته شد.");},
   star(b){const x=curActs()[b.dataset.n];s.items.find(i=>i.id===x.id).star=true;mark(x);save();draw();say("بالای دسته رفت. برای دیدن مشتری، فایل تازه را منتشر کنید.");},
   off(b){const x=curActs()[b.dataset.n];s.items.find(i=>i.id===x.id).off=true;mark(x);save();draw();say("ناموجود شد. برای دیدن مشتری، فایل تازه را منتشر کنید.");},
   done(b){mark(curActs()[b.dataset.n]);save();say("ثبت شد. بعد از بستن هفتهٔ بعد، نتیجه را می‌بینید.");},
-  export(){const m=publicMenu(s);if(!m.name)return say("نام رستوران را در تب رستوران بنویسید.");if(!slugOK(m.slug))return say("نشانی منو باید ۳ تا ۴۰ حرف انگلیسی کوچک، عدد یا خط تیره باشد.");if(!m.items.length)return say("منو هنوز غذایی ندارد.");if((s.sms&&!m.sms)||(s.whatsapp&&!m.whatsapp))return say("شمارهٔ موبایل رستوران درست نیست؛ با ۰۹ شروع می‌شود و ۱۱ رقم دارد.");download("menu-"+m.slug+".json",m);say("فایل ذخیره شد. آن را در تلگرام بفرستید.");},
+  export(){const m=publicMenu(s);if(!m.name)return say("نام رستوران را در تب رستوران بنویسید.");if(!slugOK(m.slug))return say("نشانی منو باید ۳ تا ۴۰ حرف انگلیسی کوچک، عدد یا خط تیره باشد.");if(!m.items.length)return say("منو هنوز غذایی ندارد.");if((s.sms&&!m.sms)||(s.whatsapp&&!m.whatsapp))return say("شمارهٔ موبایل رستوران درست نیست؛ با ۰۹ شروع می‌شود و ۱۱ رقم دارد.");if(s.call&&!tel(s.call))return say("تلفن رستوران را فقط با عدد وارد کنید.");if(s.map&&!webURL(s.map))return say("لینک نقشه باید با https شروع شود.");if(s.instagram&&!insta(s.instagram))return say("نام صفحهٔ اینستاگرام درست نیست.");download("menu-"+m.slug+".json",m);say("فایل ذخیره شد. آن را در تلگرام بفرستید.");},
   backup(){download("menusaz-backup.json",s);},
   reset(b){if(!b.dataset.sure){b.dataset.sure=1;b.textContent="برای پاک کردن دوباره بزنید";return;}s=blank();save();draw();},
   qr(){if(!slugOK(s.slug))return say("اول نشانی منو را وارد کنید.");const n=Math.min(200,num(s.tables));if(!n)return say("تعداد میز را در تب رستوران وارد کنید.");
@@ -65,6 +71,6 @@ const does={
 };
 document.addEventListener("click",e=>{const t=e.target.closest("[data-tab]"),b=e.target.closest("[data-do]");if(t){tab=t.dataset.tab;draw();}else if(b)does[b.dataset.do](b);});
 panel.addEventListener("input",e=>{const t=e.target;if(t.dataset.k){let v=t.value;if(t.dataset.k==="slug"){v=latin(v).toLowerCase().replace(/[\s_]+/g,"-").replace(/[^a-z0-9-]/g,"");t.value=v;$("#url").textContent=`nimania.net/diner/menusaz/m/${v||"cafe-name"}/`;}s[t.dataset.k]=t.dataset.k==="tables"?num(v):v;save();}else if(t.dataset.sold){s.draft[t.dataset.sold]=latin(t.value);save();}});
-panel.addEventListener("change",async e=>{const t=e.target;if(t.id==="rise"){rise=Math.min(500,num(t.value));draw();}if(t.id==="target"){s.target=Math.min(90,num(t.value)||35);save();draw();}
+panel.addEventListener("change",async e=>{const t=e.target;if(t.dataset.photo&&t.files[0]){try{s[t.dataset.photo]=await shrink(t.files[0],t.dataset.photo);save();draw();}catch{say("این عکس باز نشد. یک فایل JPG یا PNG انتخاب کنید.");}return;}if(t.id==="rise"){rise=Math.min(500,num(t.value));draw();}if(t.id==="target"){s.target=Math.min(90,num(t.value)||35);save();draw();}
   if(t.id==="restore"&&t.files[0]){try{const x=JSON.parse(await t.files[0].text());if(!Array.isArray(x?.items))throw 0;s=clean(x);save();draw();say("پشتیبان باز شد.");}catch{say("این فایل پشتیبان منوساز نیست.");}}});
 draw();preview();

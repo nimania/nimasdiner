@@ -19,6 +19,10 @@
     qty(box);(box.querySelector(`[data-d="${d}"]`)||box.querySelector("button")).focus();
     $("bar").hidden=!cart.size;$("bar").textContent="دیدن سفارش، "+fa(sum())+" تومان";
   });
+  // In-page links scroll by script so they also work inside the builder preview.
+  document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();$(a.getAttribute("href").slice(1))?.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});});
+  const nav=document.querySelector(".cats"),tabs=[...document.querySelectorAll(".cats a")];
+  if("IntersectionObserver" in window){const o=new IntersectionObserver(es=>{for(const x of es)if(x.isIntersecting)for(const a of tabs){const on=a.getAttribute("href")==="#"+x.target.id;on?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current");if(on){const r=a.getBoundingClientRect(),n=nav.getBoundingClientRect();if(r.left<n.left)nav.scrollLeft+=r.left-n.left-12;else if(r.right>n.right)nav.scrollLeft+=r.right-n.right+12;if(r.bottom>n.bottom)nav.scrollTop+=r.bottom-n.bottom;else if(r.top<n.top)nav.scrollTop+=r.top-n.top;}}},{rootMargin:"-25% 0px -70% 0px"});document.querySelectorAll("main section").forEach(s=>o.observe(s));}
   const text=()=>{const t=lat($("table").value),n=$("note").value.trim();
     return ["سفارش "+(t?"میز "+fa(t):"")+" - "+b.name,...[...cart.values()].map(x=>fa(x.n)+" × "+x.name),"جمع: "+fa(sum())+" تومان",...(n?["توضیح: "+n]:[])].join("\n");};
   function send(){
