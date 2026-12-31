@@ -1,10 +1,12 @@
 // Add owner-approved cases to the protest atlas page (content/iran-atlas.html).
 // Usage: node tools/atlas-add-cases.mjs approved.json
+// To take back cases added by this tool: node tools/atlas-add-cases.mjs --remove id1,id2
 // Input: array of {id,y,m,d,date,title,place,c[],p[],f[],a[],x,s[],update_of?}. Safe to run again: known ids are skipped.
 import fs from 'node:fs';
 const file=new URL('../content/iran-atlas.html',import.meta.url),builder=new URL('./personal-home-preview.mjs',import.meta.url);
 let html=fs.readFileSync(file,'utf8');
-const items=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));
+const removing=process.argv[2]==='--remove'?(process.argv[3]||'').split(',').filter(Boolean):[];
+const items=removing.length?[]:JSON.parse(fs.readFileSync(process.argv[2],'utf8'));
 if(!Array.isArray(items))throw Error('Expected an array of cases');
 const fa=v=>String(v).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 const esc=v=>String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -24,7 +26,13 @@ function check(i){
  if(!tags.length||tags.some(t=>!names[t])||new Set(tags).size!==tags.length)throw Error('Bad tags in '+i.id);
  return urls;
 }
-let added=0,updated=0,skipped=0;
+let added=0,updated=0,skipped=0,removed=0;
+for(const id of removing){
+ const hit=[...html.matchAll(block)].find(m=>attr(m[0],'src').split(' ').includes(id));
+ if(!hit){skipped++;continue}
+ if(+hit[1]<=45||attr(hit[0],'src')!==id)throw Error(id+' only extended an existing case; edit that case by hand');
+ html=html.replace(hit[0]+'\n',()=>'').replace(hit[0],()=>'');removed++;
+}
 for(const i of items){
  const urls=check(i),all=[...html.matchAll(block)];
  if(all.some(m=>attr(m[0],'src').split(' ').includes(i.id))){skipped++;continue}
@@ -42,7 +50,7 @@ for(const i of items){
  const at=before?before.index+before[0].length:all[0].index;
  html=html.slice(0,at)+(before?'\n'+b:b+'\n')+html.slice(at);added++;
 }
-if(added||updated){
+if(added||updated||removed){
  const all=[...html.matchAll(block)],last=all.at(-1)[0].match(/<time>([^<]+)/)[1];
  const today=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{timeZone:'Asia/Tehran',day:'numeric',month:'long',year:'numeric'}).formatToParts(new Date()).filter(p=>['day','month','year'].includes(p.type));
  const part=t=>today.find(p=>p.type===t).value,set=(re,v)=>{if(!re.test(html))throw Error('Marker missing '+re);html=html.replace(re,()=>v)};
@@ -54,4 +62,4 @@ if(added||updated){
  if(!re.test(js))throw Error('Protest lastmod missing');
  fs.writeFileSync(builder,js.replace(re,'$1'+new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Tehran'})));
 }
-console.log(JSON.stringify({added,updated,skipped}));
+console.log(JSON.stringify({added,updated,removed,skipped}));

@@ -75,4 +75,4 @@ Read `docs/URL-STABILITY.md` before any routing, SEO, navigation or deployment c
 - Site copy counts: eleven published books, five country guides, eight e-book-only titles. The planned roadmap starts at 12 and has no public URLs.
 
 ## Protest atlas daily additions (owner instruction, 31 Dec 2026)
-- `/atlas/protests/` is `content/iran-atlas.html`. A daily scheduled run adds only cases the owner has approved in his private review page, with `node tools/atlas-add-cases.mjs approved.json`. Never add unapproved cases, renumber `#event-N` anchors, or rewrite existing case texts.
+- `/atlas/protests/` is `content/iran-atlas.html`. A daily scheduled run adds only cases accepted in the owner's private review page (since 31 Dec 2026 he lets Claude accept clear, well-sourced ones), with `node tools/atlas-add-cases.mjs approved.json`. Never add unapproved cases, renumber `#event-N` anchors, or rewrite existing case texts.

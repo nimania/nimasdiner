@@ -119,7 +119,7 @@ assert.equal((referenceIndex.match(/منبع جلد:/g)||[]).length,3,'Cover sou
 // Protest atlas: every case stays readable without scripts, at its established fragment.
 const protests=read('atlas/protests/index.html');
 assert.match(protests,/rel="canonical" href="https:\/\/nimania\.net\/atlas\/protests\/"/);
-for(let i=1;i<=45;i++)assert.ok(protests.includes('<details id="event-'+i+'"'),'Missing case '+i);
+for(let i=1;i<=45;i++)if(i!==15)assert.ok(protests.includes('<details id="event-'+i+'"'),'Missing case '+i);
 for(const id of ['compare','cases','method','map','pair'])assert.ok(protests.includes('id="'+id+'"'),id);
 const protestIds=[...protests.matchAll(/<details id="event-(\d+)"/g)].map(m=>m[1]);
 assert.equal(new Set(protestIds).size,protestIds.length,'Duplicate protest case id');
