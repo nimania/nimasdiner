@@ -506,6 +506,7 @@ function finishHTML(dir){
   const clientDesk=["mermaid","casa-de-tapas","kerman-csr","kerman"].some(d=>path.relative(out,full).startsWith(d+path.sep))
     || path.relative(out,full).startsWith(path.join("diner","menu","mermaid")+path.sep)
     || path.relative(out,full).startsWith(path.join("diner","menusaz","m")+path.sep)
+    || path.relative(out,full).startsWith(path.join("diner","menusaz","t")+path.sep)
     || path.relative(out,full).startsWith(path.join("diner","roge")+path.sep)
     || path.relative(out,full).startsWith(path.join("diner","casa-de-tapas")+path.sep);
   const selfContainedAtlas=path.relative(out,full)===path.join("atlas","shahestan","shahestan-atlas-offline.html");
