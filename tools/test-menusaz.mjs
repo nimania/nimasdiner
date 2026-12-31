@@ -25,4 +25,5 @@ assert.match(read("m/demo/index.html"),/برگر کلاسیک/);assert.match(rea
 assert.doesNotMatch(fs.readFileSync(new URL("../site-dist/sitemap.xml",import.meta.url),"utf8"),/menusaz\/m\//);
 assert.match(read("pricing/index.html"),/منوی سودده/);assert.match(read("pricing/index.html"),/۱۲٬۰۰۰٬۰۰۰/);assert.match(read("pricing/index.html"),open?/content="index,follow"/:/content="noindex,follow"/);
 for(const k of Object.keys(TEMPLATES)){assert.match(read(`t/${k}/index.html`),new RegExp(`class="t-${k} `));assert.match(read(`t/${k}/index.html`),/noindex,follow/);assert.ok(fs.existsSync(new URL(`sample/t-${k}.webp`,dir)),"Missing template thumbnail: "+k);}
+for(const p of ["index.html","pricing/index.html","m/retro/index.html"]){assert.match(read(p),/منوبین/);assert.doesNotMatch(read(p),/منوساز/);}
 console.log("Menusaz builder, published menus and profit rules verified");

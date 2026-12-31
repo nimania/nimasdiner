@@ -1,4 +1,4 @@
-// منوساز: static builder page plus one published page per content/menusaz/<slug>.json.
+// منوبین: static builder page plus one published page per content/menusaz/<slug>.json.
 import fs from "node:fs";
 import path from "node:path";
 import {createHash} from "node:crypto";
@@ -30,8 +30,8 @@ export function menusazPages(){
   const plan=`ساخت، پیش‌نمایش و گزارش سود رایگان است. انتشار منو از سالی ${fa(Math.min(...c.plans.map(x=>x.yearToman)))} تومان شروع می‌شود.`;
   const v=hash(Buffer.concat(["guest.css","guest.js"].map(f=>fs.readFileSync(at("diner/menusaz/"+f)))));
   const content=fs.readFileSync(at("diner/menusaz/index.html"),"utf8").replace("{{ROBOTS}}",c.open?"index,follow":"noindex,follow").replace("{{PLAN}}",plan);
-  return [{path:"diner/menusaz/index.html",content,index:!!c.open,title:"منوساز نیما داینر",description:"ساخت منوی دیجیتال رستوران، QR میز و گزارش هفتگی سود غذاها.",searchText:"منوساز منوی دیجیتال رستوران کافه QR مهندسی منو"},
-    {path:"diner/menusaz/pricing/index.html",content:pricingPage(c),index:!!c.open,title:"قیمت منوساز نیما داینر",description:"مقایسهٔ پلن‌های سالانهٔ منوی دیجیتال و گزارش سود منوساز.",searchText:"قیمت منوی دیجیتال رستوران کافه منوساز"},
+  return [{path:"diner/menusaz/index.html",content,index:!!c.open,title:"منوبین نیما داینر",description:"ساخت منوی دیجیتال رستوران، QR میز و گزارش هفتگی سود غذاها.",searchText:"منوبین منوساز منوی دیجیتال رستوران کافه QR مهندسی منو"},
+    {path:"diner/menusaz/pricing/index.html",content:pricingPage(c),index:!!c.open,title:"قیمت منوبین نیما داینر",description:"مقایسهٔ پلن‌های سالانهٔ منوی دیجیتال و گزارش سود منوبین.",searchText:"قیمت منوی دیجیتال رستوران کافه منوبین منوساز"},
     ...menus().map(m=>({path:`diner/menusaz/m/${m.slug}/index.html`,index:false,content:renderGuest(split(m).menu,{v:"?v="+v})})),
     ...Object.keys(TEMPLATES).map(k=>({path:`diner/menusaz/t/${k}/index.html`,index:false,content:renderGuest(publicMenu({...SAMPLES[k],tpl:k,slug:k}),{v:"?v="+v,url:`https://nimania.net/diner/menusaz/t/${k}/`})}))];
 }
