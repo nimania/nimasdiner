@@ -44,6 +44,11 @@ function figure(f){
 const thumb=e=>e.photo&&!e.photo.notThatDay;
 // Private message to the owner instead of open comments (owner, 1 Jan 2027). Nothing is published by itself.
 const tip=(p,e)=>'https://t.me/nimaafsharnaderi?text='+encodeURIComponent(`دربارهٔ «${e.title}» (${e.date})، ${p.name}\nhttps://nimania.net/iran/${p.slug}/#e${e.id}\n\nسند، عکس یا اصلاح من: `);
+// The portrait beside a person's name. The owner supplies the file; never fetch one.
+function face(f){
+ if(!fs.existsSync(new URL('..'+f.src,import.meta.url)))throw Error('No portrait '+f.src);
+ return `<figure><img src="${f.src}" alt="${esc(f.alt)}" width="${f.w}" height="${f.h}"><figcaption>${esc(f.caption)} عکس: ${esc(f.credit)}، ${esc(f.license)}، <a href="${f.page}" target="_blank" rel="noopener noreferrer">ویکی‌مدیا</a></figcaption></figure>`;
+}
 function render(p,cases,prov){
  const KIND=p.kinds||KINDS;
  const E=p.events,N=p.entities,caseLink=n=>{if(!cases[n])throw Error('No case '+n);return '/atlas/protests/#event-'+n};
@@ -75,8 +80,8 @@ function render(p,cases,prov){
   (N[k].elsewhere.length?`<p class="mute" style="margin-top:10px">در پرونده‌های دیگر اطلس</p>`+N[k].elsewhere.map(x=>`<a class="rel" href="${caseLink(x.case)}"><strong>${esc(x.role)}</strong><small>${esc(cases[x.case].title)}، ${esc(cases[x.case].date)}</small></a>`).join(''):'')+
   `<button type="button" class="pn" data-clear>پاک‌کردن</button></div>`).join('');
  const gallery=p.photoOrder?`<div class="galw"><button type="button" class="ga" data-g="-1" aria-label="عکس‌های قبلی">›</button><div class="gal" role="group" aria-label="عکس‌ها به ترتیب سال">${p.photoOrder.map(id=>E.find(e=>e.id===id)).map(e=>`<a href="#e${e.id}"><img src="${e.photo.src}" alt="${esc(e.photo.alt)}" width="${e.photo.w}" height="${e.photo.h}" loading="lazy"><span>${esc(e.photo.when)}</span></a>`).join('')}</div><button type="button" class="ga" data-g="1" aria-label="عکس‌های بعدی">‹</button></div>`:'';
- const body=`<div class="place"><a class="more" href="/iran/">اطلس ایران ←</a><p class="kick">${esc(p.kicker)}</p><h1>${esc(p.title).replace(/؛ (.+)$/,'؛ <span style="display:inline-block">$1</span>')}</h1>
-<p class="intro">${fa(E.length)} ${esc(p.intro)}</p>
+ const body=`<div class="place"><a class="more" href="/iran/">اطلس ایران ←</a>${p.portrait?'<div class="who"><div>':''}<p class="kick">${esc(p.kicker)}</p><h1>${esc(p.title).replace(/؛ (.+)$/,'؛ <span style="display:inline-block">$1</span>')}</h1>
+<p class="intro">${fa(E.length)} ${esc(p.intro)}</p>${p.portrait?`</div>${face(p.portrait)}</div>`:''}
 <div class="pf" role="group" aria-label="چه رویدادهایی دیده شود"><button type="button" class="pn" data-f="" aria-pressed="true"><b>همه</b> <small>${fa(E.length)}</small></button>${Object.keys(KIND).filter(count).map(k=>`<button type="button" class="pn k-${k}" data-f="${k}" aria-pressed="false"><b>${KIND[k]}</b> <small>${fa(count(k))}</small></button>`).join('')}</div>
 ${p.live?part('live.html'):p.life?part('life.html'):''}${gallery}${strip}
 <div class="pw"><div>${list}</div><aside class="pside" aria-label="آدم‌ها و گروه‌ها"><div aria-live="polite">${cards}</div><p class="mute">روی هر نام بزنید تا رویدادهای او روشن شود و صفحه به اولین آن‌ها برود.</p><h2>آدم‌ها</h2><div class="rl">${names('person')}</div><h2>گروه‌ها و نیروها</h2><div class="rl">${names('group')}</div></aside></div>
