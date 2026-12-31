@@ -1,0 +1,1258 @@
+{
+ "slug": "reza-shah",
+ "name": "رضاشاه پهلوی",
+ "about": "Person",
+ "sameAs": [
+  "https://en.wikipedia.org/wiki/Reza_Shah"
+ ],
+ "title": "رضاشاه؛ از آلاشت تا ژوهانسبورگ",
+ "hub": "سربازی که شاه شد: راه‌آهن، دانشگاه و دادگستری، در کنار زندان، سرکوب و تبعید.",
+ "kicker": "این که بود؟ / پروندهٔ ۰۲",
+ "description": "زندگی رضاشاه پهلوی از ۱۲۵۶ تا ۱۳۲۳ و سرنوشت آرامگاهش، در ۳۴ رویداد با منبع: کودتا، راه‌آهن، دادگستری، نفت، کشف حجاب، گوهرشاد، زندانیان، زمین‌ها، اشغال ایران و تبعید.",
+ "lastmod": "2027-01-01",
+ "intro": "رویداد با منبع از زندگی رضاشاه. آنچه ساخت و آنچه سرکوب کرد در یک فهرست آمده و هر داوری با نام گوینده‌اش است. با دکمه‌های زیر انتخاب کنید چه ببینید.",
+ "until": 1400,
+ "ticks": [
+  1260,
+  1280,
+  1300,
+  1320,
+  1340,
+  1360,
+  1380
+ ],
+ "kinds": {
+  "build": "ساختن و ویران‌کردن",
+  "law": "قانون و سیاست",
+  "life": "زندگی",
+  "street": "تجمع و اعتراض",
+  "armed": "زندان، جنگ و خشونت"
+ },
+ "open": 3,
+ "card": "/assets/atlas/reza-shah-card.webp",
+ "photoOrder": [
+  28,
+  32,
+  25,
+  1
+ ],
+ "life": {
+  "silence": -1,
+  "quiet": [
+   "",
+   ""
+  ],
+  "closing": [
+   "یک زندگی، دو نوع داوری",
+   "راه‌آهن، دانشگاه و دادگستری در این فهرست‌اند. زندانیان، کشته‌ها و زمین‌های گرفته‌شده هم در همین فهرست‌اند."
+  ],
+  "sum": "",
+  "endCam": "iran",
+  "went": [
+   "alasht",
+   "tehran",
+   "mohammareh",
+   "ankara",
+   "mauritius",
+   "johannesburg"
+  ],
+  "death": 31,
+  "cams": {
+   "iran": [
+    372,
+    306,
+    800
+   ],
+   "north": [
+    262,
+    180,
+    300
+   ],
+   "tehran0": [
+    258,
+    172,
+    230
+   ],
+   "tehran": [
+    258,
+    172,
+    74
+   ],
+   "khuz": [
+    190,
+    350,
+    360
+   ],
+   "khorasan": [
+    500,
+    170,
+    330
+   ],
+   "ankara": [
+    -60,
+    130,
+    1050
+   ],
+   "exile": [
+    -20,
+    1330,
+    3900
+   ]
+  },
+  "places": {
+   "tehran": [
+    "تهران",
+    252.7,
+    168.4,
+    1,
+    1
+   ],
+   "alasht": [
+    "آلاشت",
+    301.6,
+    153,
+    1
+   ],
+   "mohammareh": [
+    "محمره",
+    144,
+    378.3,
+    1
+   ],
+   "isfahan": [
+    "اصفهان",
+    262.1,
+    290,
+    1,
+    1
+   ],
+   "zagros": [
+    "زاگرس",
+    200,
+    300,
+    1
+   ],
+   "abadan": [
+    "آبادان",
+    148.4,
+    382.4,
+    1
+   ],
+   "mashhad": [
+    "مشهد",
+    529.6,
+    144,
+    1,
+    1
+   ],
+   "kashmar": [
+    "کاشمر",
+    491.1,
+    186.5,
+    1
+   ],
+   "veresk": [
+    "ورسک",
+    306.5,
+    160,
+    1
+   ],
+   "kermanshah": [
+    "کرمانشاه",
+    106.9,
+    223.6,
+    1
+   ],
+   "ankara": [
+    "آنکارا",
+    -372,
+    -1,
+    1
+   ],
+   "mauritius": [
+    "موریس",
+    456,
+    2150,
+    1
+   ],
+   "johannesburg": [
+    "ژوهانسبورگ",
+    -534,
+    2644,
+    1
+   ],
+   "majles": [
+    "مجلس",
+    266,
+    166,
+    2
+   ],
+   "justice": [
+    "دادگستری",
+    250,
+    178,
+    2
+   ],
+   "qasr": [
+    "زندان قصر",
+    272,
+    155,
+    2
+   ],
+   "univ": [
+    "دانشگاه تهران",
+    240,
+    166,
+    2
+   ],
+   "teachers": [
+    "دانش‌سرا",
+    255,
+    156,
+    2
+   ],
+   "rey": [
+    "ری",
+    262,
+    190,
+    2
+   ]
+  }
+ },
+ "events": [
+  {
+   "id": 1,
+   "year": 1256,
+   "date": "۲۴ اسفند ۱۲۵۶",
+   "kind": "life",
+   "title": "تولد در آلاشت",
+   "text": "در آلاشت سوادکوه مازندران به دنیا آمد. سال تولدش در منابع با تردید آمده است؛ برخی حدود ۱۸۷۷ نوشته‌اند.",
+   "figures": [],
+   "case": null,
+   "roles": [],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Reza_Shah"
+   ],
+   "say": "روستایی کوهستانی در سوادکوه مازندران.",
+   "at": "alasht",
+   "cam": "north",
+   "photo": {
+    "src": "/assets/atlas/reza-shah/alasht-2010.webp",
+    "w": 1023,
+    "h": 681,
+    "when": "۱۳۸۹",
+    "alt": "خانه‌های آلاشت با بام فلزی در دامنهٔ سبز کوه",
+    "caption": "آلاشت در سوادکوه، ۱۳۸۹.",
+    "credit": "Ninara",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/deed.fa",
+    "page": "https://commons.wikimedia.org/wiki/File:Alasht.jpg"
+   }
+  },
+  {
+   "id": 2,
+   "year": 1273,
+   "date": "حدود ۱۲۷۳",
+   "kind": "life",
+   "title": "سرباز بریگاد قزاق",
+   "text": "در نوجوانی به بریگاد قزاق پیوست؛ نیرویی ایرانی با فرماندهان روس. منابع سن او را از ۱۴ تا ۱۶ سال نوشته‌اند. تا ۱۲۹۴ به سرهنگی رسید.",
+   "figures": [],
+   "case": null,
+   "roles": [
+    [
+     "cossack",
+     "محل خدمتش"
+    ]
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Reza_Shah"
+   ],
+   "say": "نوجوانی که در نیرویی با فرماندهان روس بزرگ شد.",
+   "at": "tehran",
+   "cam": "north"
+  },
+  {
+   "id": 3,
+   "year": 1299,
+   "date": "۳ اسفند ۱۲۹۹",
+   "kind": "armed",
+   "title": "کودتا",
+   "text": "با نیروی قزاق از قزوین به تهران آمد و شهر را تقریباً بی‌خون‌ریزی گرفت. سید ضیاءالدین طباطبایی نخست‌وزیر شد و او فرمانده نیروها، با لقب سردار سپه. گروهی از فعالان سیاسی و اعیان بازداشت، روزنامه‌ها تعطیل و حکومت نظامی برقرار شد. دربارهٔ نقش بریتانیا اختلاف هست: ایرانیکا دست‌داشتن نظامیان بریتانیایی را محتمل می‌داند، ولی می‌نویسد ظاهراً وزارت خارجهٔ بریتانیا آن را هدایت نکرده بود.",
+   "figures": [
+    [
+     "حدود ۲۲۰۰ قزاق و ۱۰۰ ژاندارم",
+     "ایرانیکا"
+    ],
+    [
+     "۳۰۰۰ نفر و ۱۸ مسلسل",
+     "آبراهامیان"
+    ]
+   ],
+   "case": null,
+   "roles": [
+    [
+     "zia",
+     "نخست‌وزیر پس از کودتا"
+    ],
+    [
+     "cossack",
+     "نیروی کودتا"
+    ],
+    [
+     "britain",
+     "نقش آن محل اختلاف است"
+    ]
+   ],
+   "sources": [
+    "https://mail.iranicaonline.org/articles/coup-detat-of-1299-1921",
+    "https://www.cambridge.org/core/books/history-of-modern-iran/iron-fist-of-reza-shah/01D37B2F20A49F420FB92F1CC63BF86C"
+   ],
+   "say": "از قزوین راه افتادند و تهران را گرفتند.",
+   "at": "tehran",
+   "cam": "north"
+  },
+  {
+   "id": 4,
+   "year": 1300,
+   "date": "۱۳۰۰ تا ۱۳۰۲",
+   "kind": "law",
+   "title": "از وزارت جنگ تا نخست‌وزیری",
+   "text": "چند هفته پس از کودتا وزیر جنگ شد. دولت سید ضیا حدود سه ماه بیشتر نماند. در آبان ۱۳۰۲ احمدشاه او را نخست‌وزیر کرد و خودش به اروپا رفت.",
+   "figures": [],
+   "case": null,
+   "roles": [
+    [
+     "ahmad",
+     "او را نخست‌وزیر کرد"
+    ],
+    [
+     "zia",
+     "پس از حدود سه ماه کنار رفت"
+    ]
+   ],
+   "sources": [
+    "https://mail.iranicaonline.org/articles/coup-detat-of-1299-1921",
+    "https://en.wikipedia.org/wiki/Reza_Shah",
+    "https://www.globalsecurity.org/military/world/iran/history-pahlavi-1.htm"
+   ],
+   "say": "سید ضیا رفت، او ماند.",
+   "at": "tehran",
+   "cam": "tehran0"
+  },
+  {
+   "id": 5,
+   "year": 1303,
+   "date": "۲ فروردین ۱۳۰۳",
+   "kind": "street",
+   "title": "طرح جمهوری و مخالفانش",
+   "text": "هوادارانش می‌خواستند سلطنت قاجار را به جمهوری تبدیل کنند. مدرس در مجلس و گروهی از روحانیان و بازاریان در خیابان مخالف بودند. سربازان جمعیت را از محوطهٔ مجلس بیرون راندند. او بازداشت‌شدگان را آزاد کرد و ده روز بعد از طرح گذشت.",
+   "figures": [],
+   "case": 78,
+   "roles": [
+    [
+     "modarres",
+     "رهبر مخالفان در مجلس"
+    ]
+   ],
+   "sources": [
+    "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/0427AC32500BD8D3D9DCC2AF99941B92/S002085900500194Xa.pdf/popular-protest-disorder-and-riot-in-iran-the-tehran-crowd-and-the-rise-of-riza-khan-1921-1925.pdf",
+    "https://mideast-africa.tau.ac.il/sites/humanities.tau.ac.il/files/media_server/mideast_africa/untitled%20folder/4.3%20The%20Ulama-State%20Relations%201921-1941.pdf",
+    "https://afsa.org/lethal-encounter-tehran-attack-us-vice-consul-robert-w-imbrie-and-its-aftermath"
+   ],
+   "say": "جمهوری پیش از آنکه بیاید کنار گذاشته شد.",
+   "at": "majles",
+   "cam": "tehran",
+   "see": [
+    "/iran/baharestan/#e6"
+   ]
+  },
+  {
+   "id": 6,
+   "year": 1303,
+   "date": "تیر ۱۳۰۳",
+   "kind": "armed",
+   "title": "کشته‌شدن میرزاده عشقی",
+   "text": "عشقی، شاعر و روزنامه‌نگار منتقد او، در خانه‌اش با گلوله کشته شد. مخالفان خاکسپاری او را به اعتراض علیه قدرت‌گرفتن رضاخان تبدیل کردند.",
+   "figures": [
+    [
+     "حدود ۳۰ هزار نفر",
+     "شرکت‌کنندگان در خاکسپاری؛ کرونین"
+    ]
+   ],
+   "case": 79,
+   "roles": [
+    [
+     "eshghi",
+     "کشته شد"
+    ]
+   ],
+   "sources": [
+    "https://www.iranicaonline.org/?p=9074",
+    "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/0427AC32500BD8D3D9DCC2AF99941B92/S002085900500194Xa.pdf/popular-protest-disorder-and-riot-in-iran-the-tehran-crowd-and-the-rise-of-riza-khan-1921-1925.pdf"
+   ],
+   "say": "خاکسپاری یک شاعر، اعتراضی بزرگ شد.",
+   "at": "tehran",
+   "cam": "tehran0"
+  },
+  {
+   "id": 7,
+   "year": 1303,
+   "date": "پاییز ۱۳۰۳ تا بهار ۱۳۰۴",
+   "kind": "armed",
+   "title": "پایان قدرت شیخ خزعل",
+   "text": "با ارتش به خوزستان رفت. شیخ خزعل، حاکم محمره که بریتانیا از او پشتیبانی می‌کرد، تسلیم شد. در بهار ۱۳۰۴ او را بازداشت کردند و به تهران آوردند. یازده سال زیر نظر ماند و در خرداد ۱۳۱۵ مرد. سند بایگانی بریتانیا رفتار حکومت با او در بازداشت را هم ثبت کرده است.",
+   "figures": [],
+   "case": null,
+   "roles": [
+    [
+     "khazal",
+     "حاکم محمره؛ بازداشت شد"
+    ],
+    [
+     "britain",
+     "پیش‌تر پشتیبان خزعل بود"
+    ]
+   ],
+   "sources": [
+    "https://www.qdl.qa/en/shaikh-who-lost-his-shaikhdom-khaz%E2%80%99al-al-ka%E2%80%98b%C4%AB-mohammerah",
+    "https://qdl.qa/archive/81055/vdc_100030262304.0x0000bd",
+    "https://iranicaonline.org/articles/kazal-khan"
+   ],
+   "say": "خوزستان زیر فرمان دولت مرکزی رفت.",
+   "at": "mohammareh",
+   "cam": "khuz"
+  },
+  {
+   "id": 8,
+   "year": 1304,
+   "date": "۹ آبان ۱۳۰۴",
+   "kind": "law",
+   "title": "پایان قاجار",
+   "text": "مجلس پنجم سلطنت قاجار را پایان داد و حکومت موقت را به او سپرد. در ۲۴ آذر، پس از رأی مجلس مؤسسان، شاه شد.",
+   "figures": [],
+   "case": null,
+   "roles": [
+    [
+     "ahmad",
+     "سلطنتش پایان یافت"
+    ],
+    [
+     "mosaddegh",
+     "مخالف طرح بود"
+    ]
+   ],
+   "sources": [
+    "https://www.asriran.com/fa/amp/news/864296",
+    "https://fa.wikisource.org/wiki/%D9%82%D8%A7%D9%86%D9%88%D9%86_%D8%A7%D8%B9%D9%84%D8%A7%D9%85_%D8%A7%D9%86%D9%82%D8%B1%D8%A7%D8%B6_%D8%B3%D9%84%D8%B7%D9%86%D8%AA_%D9%82%D8%A7%D8%AC%D8%A7%D8%B1%DB%8C%D9%87_%D9%88_%D8%AA%D9%81%D9%88%DB%8C%D8%B6_%D8%AD%DA%A9%D9%88%D9%85%D8%AA_%D9%85%D9%88%D9%82%D8%AA%DB%8C_%D8%A8%D8%B4%D8%AE%D8%B5_%D8%A2%D9%82%D8%A7%DB%8C_%D8%B1%D8%B6%D8%A7%D8%AE%D8%A7%D9%86_%D9%BE%D9%87%D9%84%D9%88%DB%8C",
+    "https://en.wikipedia.org/wiki/Reza_Shah"
+   ],
+   "say": "یک رأی، و سلسله‌ای کنار رفت.",
+   "at": "majles",
+   "cam": "tehran",
+   "see": [
+    "/iran/baharestan/#e34"
+   ]
+  },
+  {
+   "id": 9,
+   "year": 1305,
+   "date": "۴ اردیبهشت ۱۳۰۵",
+   "kind": "life",
+   "title": "تاج‌گذاری",
+   "text": "در تهران تاج‌گذاری کرد.",
+   "figures": [],
+   "case": null,
+   "roles": [],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Reza_Shah"
+   ],
+   "say": "سرباز آلاشتی، شاه ایران شد.",
+   "at": "tehran",
+   "cam": "tehran0"
+  },
+  {
+   "id": 10,
+   "year": 1305,
+   "date": "۱۳۰۵ تا ۱۳۰۷",
+   "kind": "law",
+   "title": "دادگستری نو و پایان کاپیتولاسیون",
+   "text": "علی‌اکبر داور دادگستری را از نو ساخت و قانون مدنی به تصویب رسید. رضاشاه در اردیبهشت ۱۳۰۶ پایان کاپیتولاسیون را اعلام کرد؛ حقی که اتباع خارجی را از دادگاه‌های ایران بیرون نگه می‌داشت. این حق تا ۱۳۰۷ لغو شد. داور در بهمن ۱۳۱۵ خودکشی کرد.",
+   "figures": [],
+   "case": null,
+   "roles": [
+    [
+     "davar",
+     "وزیر دادگستری"
+    ]
+   ],
+   "sources": [
+    "https://www.iranicaonline.org/?p=8152",
+    "https://www.iranicaonline.org/articles/civil-code",
+    "https://www.iranicaonline.org/?p=9570",
+    "https://en.wikipedia.org/wiki/Reza_Shah"
+   ],
+   "say": "بیگانه‌ها هم باید در دادگاه ایران محاکمه می‌شدند.",
+   "at": "justice",
+   "cam": "tehran"
+  },
+  {
+   "id": 11,
+   "year": 1306,
+   "date": "مهر تا دی ۱۳۰۶",
+   "kind": "street",
+   "title": "اعتراض به سربازی اجباری",
+   "text": "با آغاز سربازگیری، بازار اصفهان و شیراز بسته شد و گروهی از روحانیان به قم رفتند. دولت وعدهٔ بازنگری داد و اعتصاب تمام شد. سربازی اجباری ادامه یافت.",
+   "figures": [
+    [
+     "حدود سه ماه",
+     "بسته‌بودن بازار؛ کرونین"
+    ],
+    [
+     "۲۰ کشته در رشت",
+     "در اعتراضی جدا، آذر و دی ۱۳۰۶؛ کرونین"
+    ]
+   ],
+   "case": 54,
+   "roles": [],
+   "sources": [
+    "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/75F219B341B0E40C7F6E2591E2F28FAF/S002085909800025Xa.pdf/conscription-and-popular-resistance-in-iran-1925-1941.pdf",
+    "https://www.iranicaonline.org/articles/isfahan-ix-the-pahlavi-period-and-the-post-revolution-era/?generate_pdf=1"
+   ],
+   "say": "بازار حدود سه ماه بسته ماند.",
+   "at": "isfahan",
+   "cam": "iran"
+  },
+  {
+   "id": 12,
+   "year": 1307,
+   "date": "زمستان ۱۳۰۷",
+   "kind": "law",
+   "title": "قانون لباس یک‌شکل",
+   "text": "مجلس پوشیدن لباس و کلاه یکسان را برای مردان الزامی کرد. ایل‌ها و قوم‌ها هم باید لباس محلی را کنار می‌گذاشتند.",
+   "figures": [],
+   "case": null,
+   "roles": [],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Reza_Shah",
+    "https://www.globalsecurity.org/military/world/iran/history-pahlavi-1.htm"
+   ],
+   "say": "حکومت برای کلاه مردان هم قانون گذاشت.",
+   "at": "tehran",
+   "cam": "tehran0"
+  },
+  {
+   "id": 13,
+   "year": 1308,
+   "date": "از ۱۳۰۰ تا ۱۳۲۰",
+   "kind": "armed",
+   "title": "جنگ با ایل‌ها و یکجانشینی اجباری",
+   "text": "تا رسیدن به سلطنت، ارتش ایل‌ها را خلع سلاح کرد. در دههٔ پایانی، عشایر را به زور یکجانشین کرد. کوچ‌نشینان در چند منطقه شورش کردند. به نوشتهٔ کرونین، نخبگان ملی‌گرای آن دوره این لشکرکشی‌ها را نجات کشور می‌دانستند و پژوهش غربی بیشتر آن را خشن ولی ناگزیر می‌خواند؛ خود او این داوری را بازنگری می‌کند.",
+   "figures": [],
+   "case": null,
+   "roles": [
+    [
+     "tribes",
+     "خلع سلاح و یکجانشین شدند"
+    ]
+   ],
+   "sources": [
+    "https://www.cambridge.org/core/books/frontier-nomads-of-iran/settlement-and-detribalization/A4FD5BFF4F537CEDAD3AB527AF922315",
+    "https://resolve.cambridge.org/core/product/190B7F46BC440BB93612BE1DC38FEBC1/core-reader",
+    "https://www.cambridge.org/core/journals/iranian-studies/article/riza-shah-and-the-disintegration-of-bakhtiyari-power-in-iran-19211934/170F01346CF0464B53114A745E675B9B"
+   ],
+   "say": "برای بعضی امنیت بود، برای بعضی ویرانی.",
+   "at": "zagros",
+   "cam": "iran"
+  },
+  {
+   "id": 14,
+   "year": 1310,
+   "date": "اردیبهشت ۱۳۱۰",
+   "kind": "street",
+   "title": "اعتصاب کارخانهٔ وطن",
+   "text": "کارگران نساجی وطن در اصفهان اعتصاب کردند و ساعت کار از دوازده به نه رسید. گروهی زندانی شدند و به رضاشاه نامه نوشتند. پس از آن فعالیت کمونیستی با قانون ممنوع شد.",
+   "figures": [],
+   "case": 73,
+   "roles": [],
+   "sources": [
+    "https://www.cambridge.org/core/journals/international-labor-and-working-class-history/article/abs/revisiting-labor-activism-in-iran-some-notes-on-the-vatan-factory-strike-in-1931/CC00C764760F0CBAD9EF0933EA152EF7",
+    "https://scholarlypublications.universiteitleiden.nl/access/item:2860571/view",
+    "https://azadivaedalat.com/wp-content/uploads/2018/03/Labour-and-Social-Democracy.pdf"
+   ],
+   "say": "ساعت کار کم شد، ولی کارگران به زندان رفتند.",
+   "at": "isfahan",
+   "cam": "iran"
+  },
+  {
+   "id": 15,
+   "year": 1311,
+   "date": "آذر ۱۳۱۱ تا اردیبهشت ۱۳۱۲",
+   "kind": "law",
+   "title": "لغو امتیاز نفت و قرارداد تازه",
+   "text": "امتیاز دارسی را یک‌طرفه لغو کرد. پس از کشمکش در جامعهٔ ملل، قرارداد تازه‌ای امضا شد که مدت امتیاز را ۳۲ سال بیشتر کرد. ایرانیکا آن را شکستی برای شاه می‌داند. پژوهشی در «ایرانین استادیز» هم قرارداد را نابرابر می‌خواند.",
+   "figures": [
+    [
+     "۶۰ سال",
+     "مدت قرارداد تازه؛ ایرانیکا"
+    ]
+   ],
+   "case": null,
+   "roles": [
+    [
+     "taqizadeh",
+     "وزیر دارایی و از مذاکره‌کنندگان"
+    ],
+    [
+     "britain",
+     "طرف قرارداد، از راه شرکت نفت"
+    ]
+   ],
+   "sources": [
+    "https://iranicaonline.org/articles/great-britain-vi",
+    "https://www.iranicaonline.org/?p=9570",
+    "https://resolve.cambridge.org/core/journals/iranian-studies/article/in-search-of-equitability-sir-john-cadman-reza-shah-and-the-cancellation-of-the-darcy-concession-192833/38138A4569B957787B7077EE0CCE58E4"
+   ],
+   "say": "امتیاز را لغو کرد، ولی مدت آن بیشتر شد.",
+   "at": "abadan",
+   "cam": "khuz"
+  },
+  {
+   "id": 16,
+   "year": 1312,
+   "date": "مهر ۱۳۱۲",
+   "kind": "armed",
+   "title": "مرگ تیمورتاش در زندان",
+   "text": "عبدالحسین تیمورتاش، وزیر دربار و نزدیک‌ترین همکارش، برکنار، محاکمه و زندانی شد و هشت ماه بعد در زندان مرد. علت رسمی سکتهٔ قلبی بود. شائول بخاش، تاریخ‌نگار، می‌نویسد به احتمال زیاد شاه دستور مرگ او را داده بود.",
+   "figures": [],
+   "case": null,
+   "roles": [
+    [
+     "teymourtash",
+     "وزیر دربار؛ در زندان مرد"
+    ]
+   ],
+   "sources": [
+    "https://www.cambridge.org/core/product/382BBE003167B165863CC8DC8C6017E9/core-reader",
+    "https://en.wikipedia.org/wiki/Reza_Shah"
+   ],
+   "say": "نزدیک‌ترین وزیرش در زندان مرد.",
+   "at": "qasr",
+   "cam": "tehran"
+  },
+  {
+   "id": 17,
+   "year": 1313,
+   "date": "تابستان ۱۳۱۳",
+   "kind": "life",
+   "title": "سفر به ترکیه",
+   "text": "مهمان آتاتورک شد. گزارش سفارت بریتانیا این را تنها سفر خارجی او در دورهٔ سلطنت می‌داند.",
+   "figures": [],
+   "case": null,
+   "roles": [
+    [
+     "ataturk",
+     "میزبان"
+    ]
+   ],
+   "sources": [
+    "https://qdl.qa/en/archive/81055/vdc_100060743949.0x000033",
+    "https://en.wikipedia.org/wiki/Reza_Shah"
+   ],
+   "say": "تنها سفر خارجی دورهٔ سلطنتش.",
+   "at": "ankara",
+   "cam": "ankara"
+  },
+  {
+   "id": 18,
+   "year": 1313,
+   "date": "۱۳۱۳",
+   "kind": "build",
+   "title": "دانشگاه تهران",
+   "text": "قانون دانشگاه تهران در ۱۳۱۳ تصویب شد و در بهمن همان سال او سنگ بنای پردیس را گذاشت. زنان نخستین بار حدود ۱۳۱۶ به‌عنوان دانشجو پذیرفته شدند.",
+   "figures": [],
+   "case": null,
+   "roles": [],
+   "sources": [
+    "https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/university-tehran",
+    "https://iranicaonline.org/articles/faculties-index",
+    "https://en.wikipedia.org/wiki/History_of_the_University_of_Tehran"
+   ],
+   "say": "مدرسه‌های پراکنده یک دانشگاه شدند.",
+   "at": "univ",
+   "cam": "tehran"
+  },
+  {
+   "id": 19,
+   "year": 1314,
+   "date": "۱۳۱۴",
+   "kind": "law",
+   "title": "پذیرش آرامستان زرتشتیان",
+   "text": "پیشنهاد ارباب کیخسرو را پذیرفت تا زرتشتیان تهران به جای دخمه آرامستان داشته باشند.",
+   "figures": [],
+   "case": null,
+   "roles": [
+    [
+     "keykhosrow",
+     "پیشنهاددهنده"
+    ]
+   ],
+   "sources": [
+    "https://www.irannamag.com/wp-content/uploads/2016/03/363-633-1-PB-1.pdf",
+    "https://ensani.ir/fa/article/download/218839"
+   ],
+   "say": "موافقت با پیشنهاد نمایندهٔ زرتشتیان.",
+   "at": "tehran",
+   "cam": "tehran0",
+   "see": [
+    "/iran/keikhosrow-shahrokh/#e29"
+   ]
+  },
+  {
+   "id": 20,
+   "year": 1314,
+   "date": "نوروز ۱۳۱۴",
+   "kind": "law",
+   "title": "«ایران» به جای «پرشیا»",
+   "text": "حکومت از کشورهای دیگر خواست در نامه‌نگاری رسمی به جای پرشیا بگویند ایران؛ نامی که مردم خودشان به کار می‌بردند.",
+   "figures": [],
+   "case": null,
+   "roles": [],
+   "sources": [
+    "https://www.qdl.qa/en/persia-iran-politics-change-name-and-its-impact-oil-concession",
+    "https://en.wikipedia.org/wiki/Reza_Shah"
+   ],
+   "say": "نامی که مردم خودشان به کار می‌بردند.",
+   "at": "tehran",
+   "cam": "iran"
+  },
+  {
+   "id": 21,
+   "year": 1314,
+   "date": "۲۰ تا ۲۲ تیر ۱۳۱۴",
+   "kind": "armed",
+   "title": "واقعهٔ مسجد گوهرشاد",
+   "text": "جمعیتی در اعتراض به سیاست‌های حکومت، از جمله کلاه اجباری، در مسجد گوهرشاد مشهد جمع شد. سربازان درها را شکستند و تیر زدند. شمار کشته‌ها محل اختلاف است.",
+   "figures": [
+    [
+     "۲۸ نفر",
+     "نظمیهٔ مشهد، به کنسول بریتانیا"
+    ],
+    [
+     "۱۲۸ غیرنظامی و ۲۰ نظامی",
+     "گزارش مفصل کنسول بریتانیا"
+    ],
+    [
+     "۱۶۷۰ نفر",
+     "خاطرات محمدعلی شوشتری، نمایندهٔ شاه در آستان قدس"
+    ]
+   ],
+   "case": 53,
+   "roles": [],
+   "sources": [
+    "https://www.cambridge.org/core/books/history-of-modern-iran/96733B4BF86FFB9B9C867798EEE839F8",
+    "https://books.google.com/books/about/Great_Britain_and_Reza_Shah.html?id=rabPD_Arfy8C",
+    "https://api.drum.lib.umd.edu/server/api/core/bitstreams/dcacbdbc-9df0-401f-a3ae-81684805609a/content",
+    "https://factnameh.com/fact-checks/2022-01-27-goharshad-victims.html"
+   ],
+   "say": "سربازان درهای مسجد را شکستند.",
+   "at": "mashhad",
+   "cam": "khorasan"
+  },
+  {
+   "id": 22,
+   "year": 1314,
+   "date": "۱۷ دی ۱۳۱۴",
+   "kind": "law",
+   "title": "کشف حجاب",
+   "text": "در جشن دانش‌سرای تهران با همسر و دخترانش که حجاب نداشتند حاضر شد و پس از آن حجاب در مکان‌های عمومی ممنوع شد. گروهی از زنان تحصیل‌کرده و فعال از آن استقبال کردند. پلیس چادر زنان را به زور برمی‌داشت و بسیاری سال‌ها کمتر از خانه بیرون آمدند. هوشنگ شهابی می‌نویسد این ممنوعیت هرگز قانون مجلس نشد و بیش از هر سیاست دیگر از محبوبیت شاه میان مردم عادی کاست.",
+   "figures": [],
+   "case": null,
+   "roles": [
+    [
+     "women",
+     "گروهی موافق و گروهی زیر فشار پلیس"
+    ]
+   ],
+   "sources": [
+    "https://www.taylorfrancis.com/books/9780203423141/chapters/10.4324/9780203423141-23",
+    "https://www.ssoar.info/ssoar/bitstream/document/63264/1/ssoar-hsr-2019-3-chavoshian-Secular_Atmospheres_Unveiling_and_Urban.pdf",
+    "https://en.wikipedia.org/wiki/Kashf-e_hijab"
+   ],
+   "say": "برای گروهی آزادی بود، برای گروهی اجبار پلیس.",
+   "at": "teachers",
+   "cam": "tehran"
+  },
+  {
+   "id": 23,
+   "year": 1316,
+   "date": "۱۰ آذر ۱۳۱۶",
+   "kind": "armed",
+   "title": "کشته‌شدن مدرس",
+   "text": "سید حسن مدرس، نمایندهٔ مخالف او، پس از سال‌ها تبعید در خواف در کاشمر کشته شد. پژوهشی در مجلهٔ دانشگاه کوفه و منابع رسمی جمهوری اسلامی قتل را به مأموران حکومت و دستور شاه نسبت می‌دهند.",
+   "figures": [],
+   "case": null,
+   "roles": [
+    [
+     "modarres",
+     "کشته شد"
+    ]
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Hassan_Modarres",
+    "https://doaj.org/article/a363367b1bd5417087b0512d5a6644c6",
+    "https://en.icro.ir/Celebrities/Ayatollah-Seyyed-Hassan-Modarres:-The-Symbol-of-Struggle-against-Tyranny"
+   ],
+   "say": "نماینده‌ای که به تبعید رفت و برنگشت.",
+   "at": "kashmar",
+   "cam": "khorasan"
+  },
+  {
+   "id": 24,
+   "year": 1316,
+   "date": "۱۳۱۶ تا ۱۳۱۸",
+   "kind": "armed",
+   "title": "گروه پنجاه‌وسه نفر",
+   "text": "۵۳ نفر به اتهام فعالیت کمونیستی بازداشت و در آبان ۱۳۱۷ محاکمه شدند. رهبرشان تقی ارانی ده سال زندان گرفت و در بهمن ۱۳۱۸ در زندان مرد. پلیس علت را تیفوس گفت؛ هم‌بندانش گفتند کشته شد.",
+   "figures": [],
+   "case": null,
+   "roles": [
+    [
+     "arani",
+     "در زندان مرد"
+    ]
+   ],
+   "sources": [
+    "https://www.iranicaonline.org/?p=5740",
+    "https://en.wikipedia.org/wiki/The_Fifty-Three"
+   ],
+   "say": "رهبر گروه زنده از زندان بیرون نیامد.",
+   "at": "qasr",
+   "cam": "tehran"
+  },
+  {
+   "id": 25,
+   "year": 1317,
+   "date": "۱۳۰۶ تا ۱۳۱۷",
+   "kind": "build",
+   "title": "راه‌آهن سراسری",
+   "text": "خطی از دریای خزر تا خلیج فارس ساخته شد. یونسکو می‌نویسد هزینه‌اش از مالیات داخلی آمد تا سرمایه و کنترل خارجی در کار نباشد؛ این خط از ۱۴۰۰ میراث جهانی است. حسین مکی مسیر شمال به جنوب را غیراقتصادی دانسته است.",
+   "figures": [
+    [
+     "۱۳۹۴ کیلومتر",
+     "طول خط؛ یونسکو"
+    ],
+    [
+     "۲۲۴ تونل و ۱۷۴ پل بزرگ",
+     "یونسکو"
+    ],
+    [
+     "بیش از ۷۰ هزار کارگر",
+     "نشنال جئوگرافیک"
+    ]
+   ],
+   "case": null,
+   "roles": [
+    [
+     "keykhosrow",
+     "مأمور رسیدگی به سندیکای راه‌آهن"
+    ]
+   ],
+   "sources": [
+    "https://whc.unesco.org/en/list/1585",
+    "https://whc.unesco.org/document/189218",
+    "https://en.wikipedia.org/wiki/Reza_Shah",
+    "https://www.nationalgeographic.com/travel/article/one-of-the-most-scenic-railways-in-the-world-spans-iran"
+   ],
+   "say": "از خزر تا خلیج فارس، با پول مالیات مردم.",
+   "at": "veresk",
+   "cam": "iran",
+   "see": [
+    "/iran/keikhosrow-shahrokh/#e24"
+   ],
+   "photo": {
+    "src": "/assets/atlas/reza-shah/veresk-2009.webp",
+    "w": 861,
+    "h": 681,
+    "when": "۱۳۸۸",
+    "alt": "پل قوسی سنگی ورسک میان دو صخره بالای دره",
+    "caption": "پل ورسک در مسیر شمال راه‌آهن، ۱۳۸۸.",
+    "credit": "Ninara",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/deed.fa",
+    "page": "https://commons.wikimedia.org/wiki/File:Veresk_bridge%2C_Tehran_-_Sari_Railway.jpg"
+   }
+  },
+  {
+   "id": 26,
+   "year": 1318,
+   "date": "۱۳۰۴ تا ۱۳۲۰",
+   "kind": "law",
+   "title": "زمین‌هایی که به نام شاه شد",
+   "text": "ادارهٔ املاک اختصاصی زمین‌های بزرگی در مازندران، کرمانشاه و جاهای دیگر به نام او گرفت. به نوشتهٔ پژوهشی در آرشیو ملی، این کار با خرید، معاوضه و تصرف اجباری انجام شد، هرچند ظاهر معامله‌ها قانونی بود. پس از برکناری‌اش سیلی از شکایت مالکان راه افتاد.",
+   "figures": [
+    [
+     "بیش از ۳ میلیون ایکر",
+     "املاک هنگام برکناری؛ نقل در ویکی‌پدیا"
+    ]
+   ],
+   "case": null,
+   "roles": [
+    [
+     "owners",
+     "زمینشان را واگذار کردند"
+    ]
+   ],
+   "sources": [
+    "https://ganjineh.nlai.ir/article_3275.html?lang=en",
+    "https://socialhistory.ihcs.ac.ir/article_10953_en.html",
+    "https://en.wikipedia.org/wiki/Reza_Shah"
+   ],
+   "say": "خرید، معاوضه و تصرف.",
+   "at": "kermanshah",
+   "cam": "iran"
+  },
+  {
+   "id": 27,
+   "year": 1319,
+   "date": "تیر ۱۳۱۹",
+   "kind": "armed",
+   "title": "مرگ ارباب کیخسرو",
+   "text": "پیکر نمایندهٔ زرتشتیان در خیابانی در تهران پیدا شد. گزارش سفارت بریتانیا می‌گوید بسیاری آن را قتل دانستند و به حمله‌های رادیو برلین به شاه ربط دادند. دربارهٔ علت، روایت‌ها یکی نیست.",
+   "figures": [],
+   "case": null,
+   "roles": [
+    [
+     "keykhosrow",
+     "پیکرش در خیابان پیدا شد"
+    ]
+   ],
+   "sources": [
+    "https://www.qdl.qa/archive/81055/vdc_100060743950.0x00005c",
+    "https://www.qdl.qa/en/archive/81055/vdc_100060743950.0x00000c",
+    "https://ensani.ir/fa/article/download/218839"
+   ],
+   "say": "نماینده‌ای که مرگش روشن نشد.",
+   "at": "tehran",
+   "cam": "tehran0",
+   "see": [
+    "/iran/keikhosrow-shahrokh/#e31"
+   ]
+  },
+  {
+   "id": 28,
+   "year": 1320,
+   "date": "۳ شهریور ۱۳۲۰",
+   "kind": "armed",
+   "title": "حملهٔ شوروی و بریتانیا",
+   "text": "دو کشور با وجود اعلام بی‌طرفی، ایران را اشغال کردند. دلیل اعلام‌شده حضور آلمانی‌ها بود. ایرانیکا رساندن کمک به شوروی از راه ایران را انگیزهٔ اصلی بعدی می‌داند و پژوهش‌های بعدی می‌گویند نفوذ آلمان شاید بزرگ‌نمایی شده باشد. راه‌آهن سراسری به کار متفقین آمد.",
+   "figures": [],
+   "case": null,
+   "roles": [
+    [
+     "britain",
+     "ایران را اشغال کرد"
+    ],
+    [
+     "soviet",
+     "ایران را اشغال کرد"
+    ]
+   ],
+   "sources": [
+    "https://www.iranicaonline.org/?p=9570",
+    "https://www.rferl.org/a/1058759.html",
+    "https://encyclopedia.ushmm.org/content/en/article/iran-during-world-war-ii"
+   ],
+   "say": "همان راه‌آهن، راه رساندن سلاح به شوروی شد.",
+   "at": "veresk",
+   "cam": "iran",
+   "photo": {
+    "src": "/assets/atlas/reza-shah/ghatar-1943.webp",
+    "w": 1023,
+    "h": 696,
+    "when": "۱۳۲۱",
+    "alt": "لوکوموتیو بخار روی ریل در ایستگاهی میان کوه‌ها",
+    "caption": "قطار کمک‌رسانی متفقین به شوروی در ایستگاهی کوهستانی در ایران، اسفند ۱۳۲۱.",
+    "credit": "نیک پارینو، ادارهٔ اطلاعات جنگ آمریکا",
+    "license": "مالکیت عمومی",
+    "licenseUrl": "",
+    "page": "https://commons.wikimedia.org/wiki/File:Somewhere_in_Iran._An_American_engine_transporting_allied_aid_for_Russia%2C_stopping_at_a_station_rimmed_by_mountains.jpeg"
+   }
+  },
+  {
+   "id": 29,
+   "year": 1320,
+   "date": "۲۵ شهریور ۱۳۲۰",
+   "kind": "law",
+   "title": "کناره‌گیری",
+   "text": "با نزدیک‌شدن نیروهای شوروی و بریتانیا به تهران به سود پسرش کناره گرفت. شائول بخاش می‌نویسد دو کشور این کناره‌گیری را ترتیب دادند. ایرانیکا علت را محل بحث می‌داند و آن را نقشهٔ ازپیش‌آمادهٔ بریتانیا نمی‌شمارد. فردای آن روز پسرش در مجلس سوگند خورد.",
+   "figures": [],
+   "case": null,
+   "roles": [
+    [
+     "mrshah",
+     "جانشینش شد"
+    ],
+    [
+     "britain",
+     "نقش آن محل بحث است"
+    ]
+   ],
+   "sources": [
+    "https://www.iranicaonline.org/?p=9570",
+    "https://iranian-studies.stanford.edu/events/lecture-series/britain-and-abdication-reza-shah",
+    "https://fa.wikisource.org/wiki/%D9%82%D8%B1%D8%A7%D8%A6%D8%AA_%D9%88_%D8%A7%D9%85%D8%B6%D8%A7%DB%8C_%D9%82%D8%B3%D9%85%E2%80%8C%D9%86%D8%A7%D9%85%D9%87_%D8%A7%D8%B2_%D8%B7%D8%B1%D9%81_%D9%85%D8%AD%D9%85%D8%AF%D8%B1%D8%B6%D8%A7_%D9%BE%D9%87%D9%84%D9%88%DB%8C_%D9%88_%D9%81%D8%B1%D9%85%D8%A7%DB%8C%D8%B4%D8%A7%D8%AA_%D8%AF%D8%A7%DB%8C%D8%B1_%D8%A8%D9%87_%D9%85%D8%B5%D8%A7%D9%84%D8%AD_%DA%A9%D8%B4%D9%88%D8%B1",
+    "https://fa.wikisource.org/wiki/%D9%82%D9%88%D8%A7%D9%86%DB%8C%D9%86_%D9%86%D8%A7%D9%85%DA%AF%D8%B0%D8%A7%D8%B1%DB%8C_%D9%88_%D8%B1%D9%88%D8%B2%D9%87%D8%A7%DB%8C_%D9%88%DB%8C%DA%98%D9%87_%D9%85%D8%B5%D9%88%D8%A8_%D9%85%D8%AC%D9%84%D8%B3_%D8%B4%D9%88%D8%B1%D8%A7%DB%8C_%D9%85%D9%84%DB%8C"
+   ],
+   "say": "پادشاهی با ورود ارتش‌های بیگانه تمام شد.",
+   "at": "majles",
+   "cam": "tehran",
+   "see": [
+    "/iran/baharestan/#e36"
+   ]
+  },
+  {
+   "id": 30,
+   "year": 1320,
+   "date": "۱۳۲۰ تا ۱۳۲۳",
+   "kind": "life",
+   "title": "تبعید",
+   "text": "بریتانیا او را به جزیرهٔ موریس و سپس به آفریقای جنوبی برد. پژوهشی دربارهٔ دارایی او در تبعید نشان می‌دهد پسرش برایش پول می‌فرستاد و مدتی بریتانیا بیشتر هزینه‌اش را می‌داد.",
+   "figures": [],
+   "case": null,
+   "roles": [
+    [
+     "britain",
+     "او را به تبعید برد"
+    ]
+   ],
+   "sources": [
+    "https://iranian-studies.stanford.edu/events/lecture-series/britain-and-abdication-reza-shah",
+    "https://resolve.cambridge.org/core/journals/iranian-studies/article/where-do-i-go-without-money-reza-shahs-finances-in-exile/87E0835BFAF323441B97CB8363C36617",
+    "https://en.wikipedia.org/wiki/Reza_Shah"
+   ],
+   "say": "اول یک جزیره، بعد ژوهانسبورگ.",
+   "at": "mauritius",
+   "cam": "exile"
+  },
+  {
+   "id": 31,
+   "year": 1323,
+   "date": "۴ مرداد ۱۳۲۳",
+   "kind": "life",
+   "title": "مرگ در ژوهانسبورگ",
+   "text": "در ژوهانسبورگ درگذشت. پیکرش را به قاهره بردند.",
+   "figures": [
+    [
+     "۱۱۰ هزار پوند",
+     "موجودی حسابش در بانک بارکلیز؛ پژوهش «ایرانین استادیز»"
+    ]
+   ],
+   "case": null,
+   "roles": [],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Reza_Shah",
+    "https://resolve.cambridge.org/core/journals/iranian-studies/article/where-do-i-go-without-money-reza-shahs-finances-in-exile/87E0835BFAF323441B97CB8363C36617",
+    "https://www.voanews.com/a/mummified-body-found-iran-could-be-father-last-shah/4362563.html"
+   ],
+   "say": "هزاران کیلومتر دورتر از آلاشت.",
+   "at": "johannesburg",
+   "cam": "exile"
+  },
+  {
+   "id": 32,
+   "year": 1329,
+   "date": "۱۳۲۹",
+   "kind": "build",
+   "title": "آرامگاه در ری",
+   "text": "پیکرش را به ایران آوردند و در آرامگاهی تازه نزدیک حرم شاه عبدالعظیم به خاک سپردند.",
+   "figures": [],
+   "case": null,
+   "roles": [],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Mausoleum_of_Reza_Shah",
+    "https://www.rferl.org/a/iran-reza-shah-body-mummy-mystery-nostalgia/29190149.html"
+   ],
+   "say": "پس از شش سال به ایران برگشت.",
+   "at": "rey",
+   "cam": "tehran",
+   "photo": {
+    "src": "/assets/atlas/reza-shah/rey-1951.webp",
+    "w": 963,
+    "h": 680,
+    "when": "۱۳۳۰",
+    "alt": "بنای سفید و بلند آرامگاه با طاق شیشه‌ای و حوض جلوی آن",
+    "caption": "آرامگاه رضاشاه در ری، حدود ۱۳۳۰. گنبد سمت چپ بخشی از بناهای حرم است.",
+    "credit": "عکاس ناشناس",
+    "license": "مالکیت عمومی",
+    "licenseUrl": "",
+    "page": "https://commons.wikimedia.org/wiki/File:RezaShahBozorgTombRay.jpg"
+   }
+  },
+  {
+   "id": 33,
+   "year": 1359,
+   "date": "اردیبهشت ۱۳۵۹",
+   "kind": "build",
+   "title": "ویران‌کردن آرامگاه",
+   "text": "پس از انقلاب، گروهی به رهبری صادق خلخالی آرامگاه را در حدود بیست روز خراب کردند. خلخالی کشتار گوهرشاد را از دلیل‌های خود برشمرد. به گفتهٔ او پیکری در گور نبود؛ خاندان پهلوی گفت پیکر در ایران مانده است.",
+   "figures": [],
+   "case": null,
+   "roles": [
+    [
+     "khalkhali",
+     "رهبری تخریب"
+    ]
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Mausoleum_of_Reza_Shah",
+    "https://www.rferl.org/a/iran-reza-shah-body-mummy-mystery-nostalgia/29190149.html",
+    "https://foxnews.com/science/mysterious-mummy-found-in-iran-could-be-father-of-last-shah.amp"
+   ],
+   "say": "بنایی که در حدود بیست روز خراب شد.",
+   "at": "rey",
+   "cam": "tehran"
+  },
+  {
+   "id": 34,
+   "year": 1397,
+   "date": "۳ اردیبهشت ۱۳۹۷",
+   "kind": "life",
+   "title": "پیدا شدن یک پیکر مومیایی",
+   "text": "هنگام خاک‌برداری در محل آرامگاه پیشین، پیکری مومیایی پیدا شد. رسانه‌ها احتمال دادند پیکر رضاشاه باشد. در منابعی که دیدیم نتیجهٔ آزمایش مستقلی منتشر نشده است.",
+   "figures": [],
+   "case": null,
+   "roles": [],
+   "sources": [
+    "https://www.rferl.org/a/iran-reza-shah-body-mummy-mystery-nostalgia/29190149.html",
+    "https://www.voanews.com/a/mummified-body-found-iran-could-be-father-last-shah/4362563.html",
+    "https://en.wikipedia.org/wiki/Mausoleum_of_Reza_Shah"
+   ],
+   "say": "معمایی که ۳۸ سال بعد دوباره باز شد.",
+   "at": "rey",
+   "cam": "tehran"
+  }
+ ],
+ "entities": {
+  "zia": {
+   "type": "person",
+   "name": "سید ضیاءالدین طباطبایی",
+   "note": "روزنامه‌نگار و نخست‌وزیر کودتا",
+   "elsewhere": []
+  },
+  "ahmad": {
+   "type": "person",
+   "name": "احمدشاه",
+   "note": "آخرین شاه قاجار",
+   "elsewhere": []
+  },
+  "modarres": {
+   "type": "person",
+   "name": "سید حسن مدرس",
+   "note": "روحانی و نمایندهٔ مجلس",
+   "elsewhere": []
+  },
+  "eshghi": {
+   "type": "person",
+   "name": "میرزاده عشقی",
+   "note": "شاعر و روزنامه‌نگار",
+   "elsewhere": []
+  },
+  "khazal": {
+   "type": "person",
+   "name": "شیخ خزعل",
+   "note": "حاکم محمره",
+   "elsewhere": []
+  },
+  "mosaddegh": {
+   "type": "person",
+   "name": "محمد مصدق",
+   "note": "نمایندهٔ مجلس پنجم",
+   "elsewhere": []
+  },
+  "davar": {
+   "type": "person",
+   "name": "علی‌اکبر داور",
+   "note": "وزیر دادگستری",
+   "elsewhere": []
+  },
+  "taqizadeh": {
+   "type": "person",
+   "name": "حسن تقی‌زاده",
+   "note": "وزیر دارایی",
+   "elsewhere": []
+  },
+  "teymourtash": {
+   "type": "person",
+   "name": "عبدالحسین تیمورتاش",
+   "note": "وزیر دربار",
+   "elsewhere": []
+  },
+  "ataturk": {
+   "type": "person",
+   "name": "مصطفی کمال آتاتورک",
+   "note": "رئیس‌جمهور ترکیه",
+   "elsewhere": []
+  },
+  "keykhosrow": {
+   "type": "person",
+   "name": "ارباب کیخسرو شاهرخ",
+   "note": "نمایندهٔ زرتشتیان",
+   "elsewhere": [],
+   "page": "/iran/keikhosrow-shahrokh/"
+  },
+  "arani": {
+   "type": "person",
+   "name": "تقی ارانی",
+   "note": "نویسنده و نظریه‌پرداز چپ",
+   "elsewhere": []
+  },
+  "mrshah": {
+   "type": "person",
+   "name": "محمدرضاشاه پهلوی",
+   "note": "پسر و جانشینش",
+   "elsewhere": []
+  },
+  "khalkhali": {
+   "type": "person",
+   "name": "صادق خلخالی",
+   "note": "روحانی و قاضی دادگاه انقلاب",
+   "elsewhere": []
+  },
+  "cossack": {
+   "type": "group",
+   "name": "بریگاد قزاق",
+   "note": "نیروی نظامی",
+   "elsewhere": []
+  },
+  "britain": {
+   "type": "group",
+   "name": "بریتانیا",
+   "note": "دولت خارجی",
+   "elsewhere": []
+  },
+  "soviet": {
+   "type": "group",
+   "name": "شوروی",
+   "note": "دولت خارجی",
+   "elsewhere": []
+  },
+  "tribes": {
+   "type": "group",
+   "name": "ایل‌ها و عشایر",
+   "note": "کوچ‌نشینان",
+   "elsewhere": []
+  },
+  "women": {
+   "type": "group",
+   "name": "زنان",
+   "note": "گروه اجتماعی",
+   "elsewhere": []
+  },
+  "owners": {
+   "type": "group",
+   "name": "مالکان و خرده‌مالکان",
+   "note": "گروه اجتماعی",
+   "elsewhere": []
+  }
+ }
+}

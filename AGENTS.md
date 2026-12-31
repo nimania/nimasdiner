@@ -89,3 +89,8 @@ Read `docs/URL-STABILITY.md` before any routing, SEO, navigation or deployment c
   6. Contested figures and accounts carry the speaker's name and date, and the official account stands beside the critics' account. Prefer «کشته‌شدگان», «اعتراض» and «موج» to loaded words.
   7. 28 Mordad 1332 is «واقعهٔ ۲۸ مرداد» in titles; the case text states both namings, «کودتا» and «قیام ملی».
   8. The «(وابسته به رجوی‌ها)» label above is the owner's deliberate exception; keep it.
+
+### Person pages in «اطلس ایران»: map options
+- `life.went`: the places the person really travelled to. Only these are joined by lines; other lit places are just where an event happened.
+- `life.places[...][4]=1` keeps an unlit city's name on the map; `life.endCam` picks the last view.
+- For a contested figure, what was built and what was suppressed stand in one list, and each judgement carries the name of whoever made it.
