@@ -80,7 +80,7 @@ for(const file of ["station-in-the-rain-480.webp","station-in-the-rain-1600.webp
  assert.ok(fs.existsSync(path.join(process.cwd(),"assets","photography",file)),"Source photography asset must remain available");
 }
 console.log("Photography gallery temporarily withdrawn; legacy routes, résumé, private reactivation source and noindex verified");
-for(const filename of ["library/index.html","books/index.html","consultation/index.html"]){
+for(const filename of ["books/index.html","consultation/index.html"]){
  const html=read(filename);
  assert.ok(html.includes('class="coaching-promo wrap"'));
  assert.ok(html.includes('href="/diner/coaching/"'));
@@ -762,6 +762,7 @@ assert.equal((dinerLandingFooter.match(/href="\/diner\/music\/"/g)||[]).length,1
 // Reciprocal links are visible near the top of the three service/library pages.
 const libraryServices=read("library/index.html").match(/<section\b[^>]*id="library-services"[\s\S]*?<\/section>/i)?.[0]||"";
 assert.ok(libraryServices.includes('href="/consultation/"')&&libraryServices.includes('href="/diner/coaching/"'),"Library service links missing");
+assert.ok(libraryServices.includes("library-pathway-consult")&&libraryServices.includes("library-pathway-coach"),"Both library service cards must render");
 for(const page of ["consultation/index.html","diner/coaching/index.html"]){
   const html=read(page);
   assert.ok(html.includes('class="button button-outline library-return-link" href="/library/"'),page+" must link to the library from its hero");
