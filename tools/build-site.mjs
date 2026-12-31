@@ -425,7 +425,7 @@ function renderSite(data, editorial = {articles: []}, keywordMap = {targets: {}}
   stagePersonalHome(pages,mediaCatalog,personalCollections,BUILD_DATE);
   applyPhotographyVisibility(pages);
   const indexed=pages.filter(x=>x.index);
-  const searchIndex=indexed.map(x=>({title:x.title,description:x.description,url:BASE+x.path.replace(/index\.html$/,""),body:x.searchText||""}));
+  const searchIndex=indexed.filter(x=>!x.unlisted).map(x=>({title:x.title,description:x.description,url:BASE+x.path.replace(/index\.html$/,""),body:x.searchText||""}));
   const sitemap=`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexed.map(x=>`  <url><loc>${esc(ORIGIN+"/"+x.path.replace(/index\.html$/,""))}</loc><lastmod>${esc(x.lastmod||BUILD_DATE)}</lastmod></url>`).join("\n")}\n</urlset>\n`;
   const robots=`User-agent: *\nAllow: /\nSitemap: ${ORIGIN}/sitemap.xml\n`;
   const feedItems=(editorial.articles||[]).filter(a=>a.status==="published").slice().sort((a,b)=>b.publishedAt.localeCompare(a.publishedAt));

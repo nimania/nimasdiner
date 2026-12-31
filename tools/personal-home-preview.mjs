@@ -60,6 +60,8 @@ export function addAtlases(pages){
  const source=fs.readFileSync(new URL('../content/iran-atlas.html',import.meta.url),'utf8');
  const name='اطلس اعتراضات ایران از مشروطه تا امروز';
  const child='/atlas/protests/';
+ // Owner request (31 Dec 2026): no other page links to the protest atlas for now. Set to true to list it again.
+ const listProtests=false;
  const intro='جریان‌های سیاسی، گروه‌های اجتماعی و مطالبات را در اعتراض‌های ایران از سال ۱۲۸۴ تا ۱۴۰۵ مقایسه کنید و منابع هر رویداد را بخوانید.';
  const link='<a href="'+child+'">'+name+'</a>';
  const shahRoute='/atlas/shahestan/';
@@ -67,13 +69,13 @@ export function addAtlases(pages){
  const shahIntro='اطلس تعاملی شهستان پهلوی در عباس‌آباد تهران؛ تاریخ طراحی، نقشهٔ موقعیت، آمار زیربنا، حمل‌ونقل و مدل سه‌بعدی مفهومی بر پایهٔ سند ۱۳۵۵.';
  const shahLink='<a href="'+shahRoute+'">'+shahTitle+'</a>';
  const shahSource=fs.readFileSync(new URL('../content/shahestan-atlas.html',import.meta.url),'utf8');
- const entry='<section id="iran-atlas"><h2><a href="/atlas/">اطلس‌ها</a></h2><div class="prose"><p>'+link+'</p><p>'+intro+'</p></div></section>';
+ const entry='<section id="iran-atlas"><h2><a href="/atlas/">اطلس‌ها</a></h2>'+(listProtests?'<div class="prose"><p>'+link+'</p><p>'+intro+'</p></div>':'')+'</section>';
  projects.content=template.replace('<section id="retro">',entry+'<section id="retro">')
    .replace('<li><a href="#retro">','<li><a href="/atlas/">اطلس‌ها</a></li><li><a href="#retro">');
- if(!projects.content.includes(link)) throw Error('Atlas project entry missing');
+ if(projects.content.includes(link)!==listProtests) throw Error('Atlas project entry missing');
  projects.content=projects.content.replace('</section><section id="retro">','<div class="prose"><p>'+shahLink+'</p><p>'+shahIntro+'</p></div></section><section id="retro">');
  if(!projects.content.includes(shahLink)) throw Error('Shahestan project entry missing');
- projects.searchText+=' اطلس‌ها '+name+' '+shahTitle;
+ projects.searchText+=' اطلس‌ها '+(listProtests?name+' ':'')+shahTitle;
  function page(route,label,description,body,style='',script=''){
    const path=route.slice(1)+'index.html', title=label+' | نیما افشارنادری';
    if(pages.some(p=>p.path===path))throw Error('Duplicate '+path);
@@ -98,11 +100,12 @@ export function addAtlases(pages){
  </script>`;
  page('/atlas/','اطلس‌ها','مجموعهٔ اطلس‌های تعاملی نیما افشارنادری برای بررسی رویدادها، مقایسهٔ روندها و دسترسی به منابع.',
    '<a class="more" href="/projects/">پروژه‌ها ←</a><h1>اطلس‌ها</h1><p class="intro">در هر اطلس می‌توانید رویدادها را روی خط زمان دنبال کنید و به منابع هر روایت برسید.</p>'+
-   '<section id="protests"><h2>'+link+'</h2><div class="prose"><p>'+intro+'</p><p><a href="'+child+'">مشاهدهٔ نمودار و پرونده‌ها ←</a></p></div></section>'+
+   (listProtests?'<section id="protests"><h2>'+link+'</h2><div class="prose"><p>'+intro+'</p><p><a href="'+child+'">مشاهدهٔ نمودار و پرونده‌ها ←</a></p></div></section>':'')+
    '<section id="shahestan"><h2>'+shahLink+'</h2><div class="prose"><p>'+shahIntro+'</p><p><a href="'+shahRoute+'">کاوش در اطلس ←</a></p></div></section>','',legacy);
  page(child,name,intro,pick(source,/<main>([\s\S]*?)<\/main>/),
    pick(source,/(<style>[\s\S]*?<\/style>)/),pick(source,/(<script>[\s\S]*?<\/script>)/));
  pages.find(p=>p.path==='atlas/protests/index.html').lastmod='2026-12-31';
+ pages.find(p=>p.path==='atlas/protests/index.html').unlisted=!listProtests;
  page(shahRoute,shahTitle,shahIntro,pick(shahSource,/<main>([\s\S]*?)<\/main>/),pick(shahSource,/(<style>[\s\S]*?<\/style>)/),pick(shahSource,/(<script>[\s\S]*?<\/script>)/));
  const shahPage=pages.find(p=>p.path==='atlas/shahestan/index.html');
  shahPage.lastmod='2026-12-30';
