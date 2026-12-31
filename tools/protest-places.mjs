@@ -12,22 +12,16 @@ export function protestPlaces(atlas){
  const cases=Object.fromEntries([...atlas.matchAll(/<details id="event-(\d+)"[^>]*><summary><time>([^<]+)<\/time><strong>([^<]+)/g)].map(m=>[m[1],{date:m[2],title:m[3]}]));
  return fs.readdirSync(dir).filter(f=>f.endsWith('.json')).sort().map(f=>render(JSON.parse(fs.readFileSync(new URL(f,dir),'utf8')),cases));
 }
-// Front pages: every subject is one card with one picture and one link.
-const CARDS=`.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 32px;margin-top:40px}.place .card{display:block;color:var(--ink);text-decoration:none}.card .pic{display:block;aspect-ratio:16/9;background:#1b1e22;border-radius:6px;overflow:hidden}.card .pic>*{display:block;width:100%;height:100%;object-fit:cover}.place .card h2{color:#fff;font-size:clamp(26px,3vw,36px);line-height:1.4;margin:16px 0 4px;transition:color .15s}.place .card p{color:#c9c8c2;font-size:17px;line-height:1.8;max-width:52ch}.place .card:hover h2,.place .card:focus-visible h2{color:var(--gold)}@media(max-width:700px){.cards{grid-template-columns:minmax(0,1fr);gap:36px;margin-top:28px}}</style>`;
-const card=(href,name,text,pic,id='')=>`<a class="card" href="${href}"${id?` id="${id}"`:''}><span class="pic">${pic}</span><h2>${esc(name)}</h2><p>${esc(text)}</p></a>`;
+// Front pages: one calm list. Every subject is one row: picture, name, sentence, one link.
+const CARDS=`.place.hub{max-width:980px}.place.hub h1{font-size:clamp(34px,4.4vw,54px);margin:14px 0 6px}.place.hub .intro{font-size:18px;line-height:1.9;color:var(--mute)}.cards{margin-top:34px;border-bottom:1px solid var(--line)}.place .card{display:grid;grid-template-columns:320px minmax(0,1fr);gap:0 32px;align-items:center;padding:24px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}.card .pic{display:block;aspect-ratio:16/9;background:#1b1e22;border-radius:4px;overflow:hidden}.card .pic>*{display:block;width:100%;height:100%;object-fit:cover}.card .pic img{filter:grayscale(1);transition:filter .2s}.card:hover .pic img,.card:focus-visible .pic img{filter:none}.place .card h2{color:#fff;font-size:26px;line-height:1.5;margin:0 0 4px;transition:color .15s}.place .card p{color:#c9c8c2;font-size:16px;line-height:1.85;max-width:48ch}.place .card:hover h2,.place .card:focus-visible h2{color:var(--gold)}@media(max-width:700px){.place .card{grid-template-columns:minmax(0,1fr);gap:14px;padding:20px 0 22px}.place .card h2{font-size:24px}}</style>`;
+const card=(href,name,text,pic,id='')=>`<a class="card" href="${href}"${id?` id="${id}"`:''}><span class="pic">${pic}</span><span><h2>${esc(name)}</h2><p>${esc(text)}</p></span></a>`;
 const frontStyle=()=>STYLE.replace('</style>',()=>part('dark.css')+CARDS);
-const shahestan=()=>card('/atlas/shahestan/','شهستان پهلوی','شهری که قرار بود روی تپه‌های عباس‌آباد ساخته شود و نشد. بازسازی مفهومی از روی سند ۱۳۵۵.','<img src="/assets/atlas/shahestan-card.webp" alt="" width="1200" height="675">','shahestan');
-// A still of the living square, drawn from the same plan.
-function squarePic(p){
- const g=p.live.plan,pts=a=>a.map(v=>v.join()).join(' '),b=g.buildings[0];let sd=11,dots='';const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
- const inside=(x,y,q)=>{let c=false;for(let i=0,j=q.length-1;i<q.length;j=i++)if((q[i][1]>y)!==(q[j][1]>y)&&x<(q[j][0]-q[i][0])*(y-q[i][1])/(q[j][1]-q[i][1])+q[i][0])c=!c;return c};
- for(let n=0;n<2600;n++){const x=230+rnd()*285,y=440+rnd()*200;if(inside(x,y,g.square)&&Math.hypot(x-g.gate[0],y-g.gate[1])<120+rnd()*150)dots+=`M${x.toFixed(1)} ${y.toFixed(1)}h3v3h-3z`}
- return `<svg viewBox="200 215 825 464" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="0" y="0" width="1300" height="1000" fill="#1b1e22"/>${g.streets.map(t=>`<polyline points="${pts(t.line)}" fill="none" stroke="#2c2f35" stroke-width="${t.width}" stroke-linejoin="round" stroke-linecap="round"/>`).join('')}<polygon points="${pts(g.square)}" fill="#2c2f35"/><path d="${dots}" fill="#ffc95c"/><polygon points="${pts(b.shape)}" fill="#d9b872" stroke="#ffe5ae" stroke-width="2" style="filter:drop-shadow(0 0 16px rgba(255,217,138,.75))"/></svg>`;
-}
+const shahestan=()=>card('/atlas/shahestan/','شهستان پهلوی','شهری که قرار بود روی تپه‌های عباس‌آباد ساخته شود و نشد.','<img src="/assets/atlas/shahestan-card.webp" alt="" width="1200" height="675">','shahestan');
+const img=src=>`<img src="${esc(src)}" alt="" width="1024" height="576">`;
 export function iranHub(){
  const P=fs.readdirSync(dir).filter(f=>f.endsWith('.json')).sort().map(f=>JSON.parse(fs.readFileSync(new URL(f,dir),'utf8')));
- const body=`<div class="place"><a class="more" href="/atlas/">اطلس‌ها ←</a><h1>اطلس ایران</h1><p class="intro">سرگذشت مکان‌ها، آدم‌ها و نام‌های ایران؛ هر رویداد با تاریخ و منبع. از تهران شروع شده و کم‌کم کامل می‌شود.</p>
-<div class="cards">${P.map(p=>card(`/iran/${p.slug}/`,p.name,p.hub,squarePic(p))).join('\n')}
+ const body=`<div class="place hub"><a class="more" href="/atlas/">اطلس‌ها ←</a><h1>اطلس ایران</h1><p class="intro">سرگذشت مکان‌ها، آدم‌ها و نام‌های ایران، با تاریخ و منبع.</p>
+<div class="cards">${P.map(p=>card(`/iran/${p.slug}/`,p.name,p.hub,img(p.card))).join('\n')}
 ${shahestan()}</div></div>`;
  return {route:'/iran/',title:'اطلس ایران',description:'اطلس ایران: سرگذشت مکان‌ها، آدم‌ها و نام‌ها با تاریخ و منبع. از بهارستان و شهستان پهلوی شروع کنید.',lastmod:'2026-12-31',body,style:frontStyle(),script:''};
 }
@@ -35,10 +29,18 @@ ${shahestan()}</div></div>`;
 export function atlasHub(atlas){
  const prov=JSON.parse(atlas.match(/MAP=\{"prov":(\[\[.*?\]\]),"city"/s)[1]),[x,y]=JSON.parse(atlas.match(/"تهران":(\[[\d.,]+\])/)[1]);
  const map=`<svg viewBox="-222 -22 1154 649" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${prov.map(v=>`<path d="${v[1]}" fill="#2c3036" stroke="#4a4f57" stroke-width="1"/>`).join('')}<circle cx="${x}" cy="${y}" r="26" fill="#ffc95c" opacity=".22"/><circle cx="${x}" cy="${y}" r="9" fill="#ffc95c"/></svg>`;
- return {style:frontStyle(),body:`<div class="place"><a class="more" href="/projects/">پروژه‌ها ←</a><h1>اطلس‌ها</h1><p class="intro">تاریخ ایران روی نقشه و خط زمان، با منبع هر روایت.</p>
+ return {style:frontStyle(),body:`<div class="place hub"><h1>اطلس‌ها</h1><p class="intro">تاریخ ایران روی نقشه و خط زمان، با منبع هر روایت.</p>
 <div class="cards">${card('/iran/','اطلس ایران','سرگذشت مکان‌ها، آدم‌ها و نام‌ها. از میدان بهارستان شروع شده است.',map)}
 ${shahestan()}</div></div>`};
 }
+// Photos: only public domain or free licences; author, licence and the source page stay under each one.
+function figure(f){
+ for(const k of ['src','w','h','when','alt','caption','credit','license','page'])if(!f[k])throw Error('Photo needs '+k);
+ if(!fs.existsSync(new URL('..'+f.src,import.meta.url)))throw Error('No photo '+f.src);
+ return `<figure><img src="${f.src}" alt="${esc(f.alt)}" width="${f.w}" height="${f.h}" loading="lazy"><figcaption>${esc(f.caption)} <span class="mute">عکس: ${esc(f.credit)}، ${f.licenseUrl?`<a href="${f.licenseUrl}" target="_blank" rel="noopener noreferrer">${esc(f.license)}</a>، بریده‌شده`:esc(f.license)}، <a href="${f.page}" target="_blank" rel="noopener noreferrer">ویکی‌مدیا</a></span></figcaption></figure>`;
+}
+// No thumbnail beside a title when the photo is not from that day; its caption says so.
+const thumb=e=>e.photo&&!e.photo.notThatDay;
 function render(p,cases){
  const E=p.events,N=p.entities,caseLink=n=>{if(!cases[n])throw Error('No case '+n);return '/atlas/protests/#event-'+n};
  for(const e of E){
@@ -55,7 +57,7 @@ function render(p,cases){
  let gap=false;
  const list=E.map((e,i)=>{
   const g=!gap&&e.year>=p.gap.before?(gap=true,`<p class="gapy" data-k="street">${esc(p.gap.text)}</p>`):'';
-  return g+`<details class="pv k-${e.kind}" id="e${e.id}" data-i="${i}" data-k="${e.kind}" data-who="${e.roles.map(r=>r[0]).join(' ')}"${e.id===p.open?' open':''}><summary><time>${esc(e.date)}</time><strong>${esc(e.title)}</strong></summary><div class="pb"><p>${esc(e.text)}</p>`+
+  return g+`<details class="pv k-${e.kind}${thumb(e)?' ph':''}" id="e${e.id}" data-i="${i}" data-k="${e.kind}" data-who="${e.roles.map(r=>r[0]).join(' ')}"${e.id===p.open?' open':''}><summary><time>${esc(e.date)}</time><strong>${esc(e.title)}</strong>${thumb(e)?`<img class="th" src="${e.photo.src}" alt="" width="96" height="60" loading="lazy">`:''}</summary><div class="pb"><p>${esc(e.text)}</p>`+(e.photo?figure(e.photo):'')+
    e.figures.map(v=>`<p><b>${esc(v[0])}</b> <span class="mute">${esc(v[1])}</span></p>`).join('')+
    (e.roles.length?`<div class="rl">${e.roles.map(r=>btn(r[0],r[1])).join('')}</div>`:'')+
    (e.case?`<p><a href="${caseLink(e.case)}">پروندهٔ این رویداد در اطلس ←</a></p>`:'')+
@@ -67,10 +69,11 @@ function render(p,cases){
   E.map((e,i)=>[e,i,e.roles.find(r=>r[0]===k)]).filter(x=>x[2]).map(([e,i,r])=>`<a class="rel" href="#e${e.id}"><strong>${esc(r[1])}</strong><small>${esc(e.title)}، ${esc(e.date)}</small></a>`).join('')+
   (N[k].elsewhere.length?`<p class="mute" style="margin-top:10px">در پرونده‌های دیگر اطلس</p>`+N[k].elsewhere.map(x=>`<a class="rel" href="${caseLink(x.case)}"><strong>${esc(x.role)}</strong><small>${esc(cases[x.case].title)}، ${esc(cases[x.case].date)}</small></a>`).join(''):'')+
   `<button type="button" class="pn" data-clear>پاک‌کردن</button></div>`).join('');
+ const gallery=p.photoOrder?`<div class="gal" role="group" aria-label="عکس‌ها به ترتیب سال">${p.photoOrder.map(id=>E.find(e=>e.id===id)).map(e=>`<a href="#e${e.id}"><img src="${e.photo.src}" alt="${esc(e.photo.alt)}" width="${e.photo.w}" height="${e.photo.h}" loading="lazy"><span>${esc(e.photo.when)}</span></a>`).join('')}</div>`:'';
  const body=`<div class="place"><a class="more" href="/iran/">اطلس ایران ←</a><p class="kick">${esc(p.kicker)}</p><h1>${esc(p.title).replace(/؛ (.+)$/,'؛ <span style="display:inline-block">$1</span>')}</h1>
 <p class="intro">${fa(E.length)} ${esc(p.intro)}</p>
 <div class="pf" role="group" aria-label="چه رویدادهایی دیده شود"><button type="button" class="pn" data-f="" aria-pressed="true"><b>همه</b> <small>${fa(E.length)}</small></button>${Object.keys(KIND).map(k=>`<button type="button" class="pn k-${k}" data-f="${k}" aria-pressed="false"><b>${KIND[k]}</b> <small>${fa(count(k))}</small></button>`).join('')}</div>
-${p.live?part('live.html'):''}${strip}
+${p.live?part('live.html'):''}${gallery}${strip}
 <div class="pw"><div>${list}</div><aside class="pside" aria-label="آدم‌ها و گروه‌ها"><div aria-live="polite">${cards}</div><p class="mute">روی هر نام بزنید تا رد او در میدان و در پرونده‌های دیگر بیاید.</p><h2>آدم‌ها</h2><div class="rl">${names('person')}</div><h2>گروه‌ها و نیروها</h2><div class="rl">${names('group')}</div></aside></div>
 <p class="mute note">آمدن نام هر کس فقط یعنی منبع، نقش نوشته‌شده را برایش ثبت کرده است؛ نه داوری دربارهٔ او. فهرست کامل نیست و رویدادی که منبع نداشته نیامده است. روش و محدودیت‌ها در <a href="/atlas/protests/#method">اطلس اعتراضات</a> آمده است.</p></div>`;
  return {route:`/iran/${p.slug}/`,title:p.title,description:p.description,lastmod:p.lastmod,body,style:p.live?STYLE.replace('</style>',()=>part('live.css')+part('dark.css')+'</style>'):STYLE.replace('</style>',()=>part('dark.css')+'</style>'),script:p.live?SCRIPT+liveScript(p):SCRIPT};

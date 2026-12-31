@@ -35,7 +35,19 @@
     "https://fa.wikishia.net/view/%D9%85%D8%AF%D8%B1%D8%B3%D9%87_%D8%B3%D9%BE%D9%87%D8%B3%D8%A7%D9%84%D8%A7%D8%B1",
     "https://www.hamshahrionline.ir/news/1001064/%D9%88%D8%B1%D9%82-%D8%B2%D8%AF%D9%86-%D8%AA%D8%A7%D8%B1%DB%8C%D8%AE-%D8%AF%D8%B1-%D9%85%DB%8C%D8%AF%D8%A7%D9%86-%D8%A8%D9%87%D8%A7%D8%B1%D8%B3%D8%AA%D8%A7%D9%86"
    ],
-   "say": "خانهٔ یک صدراعظم، پیش از آنکه مجلس شود."
+   "say": "خانهٔ یک صدراعظم، پیش از آنکه مجلس شود.",
+   "photo": {
+    "src": "/assets/atlas/baharestan/sepahsalar-2015.webp",
+    "w": 1023,
+    "h": 448,
+    "when": "۱۳۹۴",
+    "alt": "گلدسته‌ها و گنبد مسجد سپهسالار پشت درختان میدان",
+    "caption": "باغ و مسجد سپهسالار از بالای میدان، ۱۳۹۴.",
+    "credit": "Azadi68",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fa",
+    "page": "https://commons.wikimedia.org/wiki/File:%D9%85%D8%AF%D8%B1%D8%B3%D9%87_%D8%B3%D9%BE%D9%87%D8%B3%D8%A7%D9%84%D8%A7%D8%B1_1.jpg"
+   }
   },
   {
    "year": 1285,
@@ -56,7 +68,19 @@
     "https://iranicaonline.org/articles/baharestan-central-tehran"
    ],
    "say": "عمارت بهارستان چراغش را برای نمایندگان روشن کرد.",
-   "id": 1
+   "id": 1,
+   "photo": {
+    "src": "/assets/atlas/baharestan/majles-1906.webp",
+    "w": 1023,
+    "h": 676,
+    "when": "۱۲۸۵",
+    "alt": "نمایندگان نشسته در تالار مجلس زیر چلچراغ‌ها و تماشاگران در بالکن",
+    "caption": "نشست مجلس اول در عمارت بهارستان، ۱۲۸۵.",
+    "credit": "عکاس ناشناس",
+    "license": "مالکیت عمومی",
+    "licenseUrl": "",
+    "page": "https://commons.wikimedia.org/wiki/File:Parliamenttehran1906.jpg"
+   }
   },
   {
    "year": 1286,
@@ -99,7 +123,19 @@
     "https://iranicaonline.org/articles/constitutional-revolution-iii",
     "https://fis-iran.org/document/iran-1906-constitution/"
    ],
-   "say": "حدود قدرت شاه روی کاغذ آمد."
+   "say": "حدود قدرت شاه روی کاغذ آمد.",
+   "photo": {
+    "src": "/assets/atlas/baharestan/jashn-1907.webp",
+    "w": 564,
+    "h": 730,
+    "when": "۱۲۸۶",
+    "alt": "مردم در دو سوی ورودی آذین‌بستهٔ مجلس ایستاده‌اند",
+    "caption": "جلوی درِ مجلس در جشن فرمان مشروطه، ۱۲۸۶؛ چند ماه پیش از متمم قانون اساسی.",
+    "credit": "عکاس ناشناس، از کتاب تاریخ مشروطهٔ کسروی",
+    "license": "مالکیت عمومی",
+    "licenseUrl": "",
+    "page": "https://commons.wikimedia.org/wiki/File:BaharestanFestival.jpg"
+   }
   },
   {
    "year": 1287,
@@ -163,7 +199,19 @@
    "say": "بریگاد قزاق مجلس را به توپ بست. مجلس تعطیل شد.",
    "fx": "flash",
    "long": true,
-   "id": 3
+   "id": 3,
+   "photo": {
+    "src": "/assets/atlas/baharestan/bombaran-1908.webp",
+    "w": 1014,
+    "h": 744,
+    "when": "۱۲۸۷",
+    "alt": "ساختمان آسیب‌دیدهٔ مجلس با پنجره‌های خالی و آوار جلوی آن",
+    "caption": "عمارت مجلس پس از گلوله‌باران، ۱۲۸۷.",
+    "credit": "عکاس ناشناس",
+    "license": "مالکیت عمومی",
+    "licenseUrl": "",
+    "page": "https://commons.wikimedia.org/wiki/File:Bombed_Majles_Shoraye_Melli_Iran_1908.jpg"
+   }
   },
   {
    "year": 1288,
@@ -235,7 +283,19 @@
     "https://jamejamonline.ir/fa/news/535771/یک-قرن-تاریخ-در-کتابخانه-مجلس",
     "https://fa.wikishia.net/view/%DA%A9%D8%AA%D8%A7%D8%A8%D8%AE%D8%A7%D9%86%D9%87_%D9%85%D8%AC%D9%84%D8%B3"
    ],
-   "say": "دو اتاق تودرتو و نزدیک ۱۴۰۰ کتاب."
+   "say": "دو اتاق تودرتو و نزدیک ۱۴۰۰ کتاب.",
+   "photo": {
+    "src": "/assets/atlas/baharestan/zemestan-1914.webp",
+    "w": 1023,
+    "h": 711,
+    "when": "۱۲۹۲",
+    "alt": "سردر سنگی مجلس، دیوار باغ، درختان بی‌برگ و گلدسته‌های مسجد در خیابان برفی",
+    "caption": "سردر مجلس و گلدسته‌های مسجد سپهسالار، زمستان ۱۲۹۲؛ حدود دو سال پس از راه‌افتادن کتابخانه.",
+    "credit": "عکاس ناشناس",
+    "license": "مالکیت عمومی",
+    "licenseUrl": "",
+    "page": "https://commons.wikimedia.org/wiki/File:Majlis_Melli_and_SepahSalar_Mosque_Cyrus_Street_Winter_1914.jpg"
+   }
   },
   {
    "year": 1303,
@@ -388,7 +448,20 @@
     "https://fa.wikisource.org/wiki/%D9%82%D8%B1%D8%A7%D8%A6%D8%AA_%D9%88_%D8%A7%D9%85%D8%B6%D8%A7%DB%8C_%D9%82%D8%B3%D9%85%E2%80%8C%D9%86%D8%A7%D9%85%D9%87_%D8%A7%D8%B2_%D8%B7%D8%B1%D9%81_%D9%85%D8%AD%D9%85%D8%AF%D8%B1%D8%B6%D8%A7_%D9%BE%D9%87%D9%84%D9%88%DB%8C_%D9%88_%D9%81%D8%B1%D9%85%D8%A7%DB%8C%D8%B4%D8%A7%D8%AA_%D8%AF%D8%A7%DB%8C%D8%B1_%D8%A8%D9%87_%D9%85%D8%B5%D8%A7%D9%84%D8%AD_%DA%A9%D8%B4%D9%88%D8%B1",
     "https://fa.wikisource.org/wiki/%D9%82%D9%88%D8%A7%D9%86%DB%8C%D9%86_%D9%86%D8%A7%D9%85%DA%AF%D8%B0%D8%A7%D8%B1%DB%8C_%D9%88_%D8%B1%D9%88%D8%B2%D9%87%D8%A7%DB%8C_%D9%88%DB%8C%DA%98%D9%87_%D9%85%D8%B5%D9%88%D8%A8_%D9%85%D8%AC%D9%84%D8%B3_%D8%B4%D9%88%D8%B1%D8%A7%DB%8C_%D9%85%D9%84%DB%8C"
    ],
-   "say": "شاه تازه در مجلس سوگند خورد."
+   "say": "شاه تازه در مجلس سوگند خورد.",
+   "photo": {
+    "src": "/assets/atlas/baharestan/majles-1940s.webp",
+    "w": 609,
+    "h": 442,
+    "when": "دههٔ ۱۳۲۰",
+    "alt": "ستون‌های بلند ساختمان مجلس از میان درختان باغ",
+    "caption": "ساختمان مجلس، حدود دههٔ ۱۳۲۰. عکس از روز سوگند نیست.",
+    "credit": "عکاس ناشناس",
+    "license": "مالکیت عمومی",
+    "licenseUrl": "",
+    "page": "https://commons.wikimedia.org/wiki/File:Old_Building_of_Iranian_Parliament.jpg",
+    "notThatDay": true
+   }
   },
   {
    "year": 1321,
@@ -572,7 +645,20 @@
    ],
    "say": "به جمعیت تیراندازی شد. مصدق به نخست‌وزیری برگشت.",
    "long": true,
-   "id": 13
+   "id": 13,
+   "photo": {
+    "src": "/assets/atlas/baharestan/sarbazan-1953.webp",
+    "w": 559,
+    "h": 788,
+    "when": "حدود ۱۳۳۲",
+    "alt": "سربازان کلاه‌خودبه‌سر روبه‌روی مردمی که از دروازهٔ مجلس بالا رفته‌اند",
+    "caption": "سربازان و مردم جلوی دروازهٔ مجلس. این عکس از ۳۰ تیر نیست: ویکی‌مدیا سال آن را ۱۹۵۳ (۱۳۳۱ یا ۱۳۳۲) نوشته است. نام فایل به ۲۸ مرداد اشاره دارد، ولی پالتوی سربازان با تابستان جور نیست و روز آن معلوم نیست.",
+    "credit": "یونایتدپرس",
+    "license": "مالکیت عمومی",
+    "licenseUrl": "",
+    "page": "https://commons.wikimedia.org/wiki/File:28mordad1332.jpg",
+    "notThatDay": true
+   }
   },
   {
    "year": 1340,
@@ -704,7 +790,19 @@
     "https://www.bartarinha.ir/بخش-%D8%A7%D8%AE%D8%A8%D8%A7%D8%B1-%D8%B1%D9%88%D8%B2-20/57421-%D8%AF%DB%8C%D8%AF%D8%A7%D8%B1-%D8%AD%D8%B3%D9%86-%D8%B1%D9%88%D8%AD%D8%A7%D9%86%DB%8C-%D8%A8%D8%A7-%D8%B5%D9%86%D8%AF%D9%84%DB%8C-%D8%B3%D8%A7%D8%A8%D9%82"
    ],
    "say": "انقلاب شد و قانون‌گذاری به ساختمان دیگری رفت.",
-   "id": 16
+   "id": 16,
+   "photo": {
+    "src": "/assets/atlas/baharestan/meydan-1973.webp",
+    "w": 475,
+    "h": 348,
+    "when": "۱۳۵۲",
+    "alt": "میدان بهارستان از بالا با اتوبوس دوطبقه، باغچه و پرچم‌ها",
+    "caption": "میدان چند سال پیش از انقلاب، حدود ۱۳۵۲.",
+    "credit": "از کتاب وزارت آموزش و پرورش",
+    "license": "مالکیت عمومی",
+    "licenseUrl": "",
+    "page": "https://commons.wikimedia.org/wiki/File:Baharestan_sq%2C_Tehran_-_1973.png"
+   }
   },
   {
    "id": 41,
@@ -736,7 +834,19 @@
    "sources": [
     "https://donya-e-eqtesad.com/%D8%A8%D8%AE%D8%B4-%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF-36/1055565-%D9%85%DB%8C%D8%AF%D8%A7%D9%86-%D8%A8%D9%87%D8%A7%D8%B1%D8%B3%D8%AA%D8%A7%D9%86-%D8%AF%D8%B1-%DA%AF%D8%B0%D8%B1-%D8%B2%D9%85%D8%A7%D9%86"
    ],
-   "say": "عمارت نیمه‌متروک دوباره جان گرفت."
+   "say": "عمارت نیمه‌متروک دوباره جان گرفت.",
+   "photo": {
+    "src": "/assets/atlas/baharestan/emarat-2015.webp",
+    "w": 1023,
+    "h": 574,
+    "when": "۱۳۹۴",
+    "alt": "ایوان ستون‌دار سفید عمارت در باغ",
+    "caption": "عمارت قدیم پس از مرمت، ۱۳۹۴.",
+    "credit": "Azadi68",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fa",
+    "page": "https://commons.wikimedia.org/wiki/File:%D8%A8%D9%86%D8%A7%DB%8C_%D9%85%D8%AC%D9%84%D8%B3_%D8%B4%D9%88%D8%B1%D8%A7%DB%8C_%D9%85%D9%84%DB%8C_%D9%88_%D8%B3%D8%A7%D8%AE%D8%AA%D9%85%D8%A7%D9%86%E2%80%8C%D9%87%D8%A7%DB%8C_%D9%85%D9%84%D8%AD%D9%82_22.jpg"
+   }
   },
   {
    "id": 43,
@@ -773,7 +883,19 @@
    "sources": [
     "https://www.hamshahrionline.ir/news/1001064/%D9%88%D8%B1%D9%82-%D8%B2%D8%AF%D9%86-%D8%AA%D8%A7%D8%B1%DB%8C%D8%AE-%D8%AF%D8%B1-%D9%85%DB%8C%D8%AF%D8%A7%D9%86-%D8%A8%D9%87%D8%A7%D8%B1%D8%B3%D8%AA%D8%A7%D9%86"
    ],
-   "say": "خط ۲ مترو به میدان رسید."
+   "say": "خط ۲ مترو به میدان رسید.",
+   "photo": {
+    "src": "/assets/atlas/baharestan/metro-2023.webp",
+    "w": 593,
+    "h": 580,
+    "when": "۱۴۰۲",
+    "alt": "ورودی ایستگاه متروی بهارستان",
+    "caption": "ورودی ایستگاه بهارستان، ۱۴۰۲.",
+    "credit": "Kasir",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fa",
+    "page": "https://commons.wikimedia.org/wiki/File:Baharestan_Metro_Station_1.jpg"
+   }
   },
   {
    "year": 1383,
@@ -910,7 +1032,19 @@
    "sources": [
     "https://www.hamshahrionline.ir/news/1001064/%D9%88%D8%B1%D9%82-%D8%B2%D8%AF%D9%86-%D8%AA%D8%A7%D8%B1%DB%8C%D8%AE-%D8%AF%D8%B1-%D9%85%DB%8C%D8%AF%D8%A7%D9%86-%D8%A8%D9%87%D8%A7%D8%B1%D8%B3%D8%AA%D8%A7%D9%86"
    ],
-   "say": "میدان، خودش اثر تاریخی شد."
+   "say": "میدان، خودش اثر تاریخی شد.",
+   "photo": {
+    "src": "/assets/atlas/baharestan/meydan-2016.webp",
+    "w": 851,
+    "h": 476,
+    "when": "۱۳۹۵",
+    "alt": "خیابان جلوی مجلس با ساختمان آجری قدیم و سقف هرمی مجلس تازه",
+    "caption": "گوشهٔ میدان در سال ثبت ملی، ۱۳۹۵. سقف هرمی پشت درختان، ساختمان تازهٔ مجلس است.",
+    "credit": "Kasir",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fa",
+    "page": "https://commons.wikimedia.org/wiki/File:Baharestan_1.jpg"
+   }
   },
   {
    "year": 1396,
@@ -1664,5 +1798,19 @@
  },
  "kicker": "اینجا چه گذشت؟ / پروندهٔ ۰۱",
  "open": 3,
- "intro": "رویداد با منبع: از خانهٔ یک صدراعظم تا مجلس، کتابخانه، راستهٔ سازفروش‌ها، تجمع‌ها و جنگ. با دکمه‌های زیر انتخاب کنید چه ببینید."
+ "intro": "رویداد با منبع: از خانهٔ یک صدراعظم تا مجلس، کتابخانه، راستهٔ سازفروش‌ها، تجمع‌ها و جنگ. با دکمه‌های زیر انتخاب کنید چه ببینید.",
+ "photoOrder": [
+  1,
+  32,
+  3,
+  33,
+  36,
+  13,
+  16,
+  31,
+  42,
+  46,
+  44
+ ],
+ "card": "/assets/atlas/baharestan-card.webp"
 }

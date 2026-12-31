@@ -525,6 +525,12 @@ function finishHTML(dir){
     html=html.replace(/<body([^>]*)>/i,(match,attrs)=>'<body'+attrs+'>'+sharedNav);
    }
   }
+  // «اطلس‌ها» sits beside «پروژه‌ها» in the main menu of every personal page (owner, 31 Dec 2026).
+  // It goes to the list of atlases only, never straight to the protest atlas.
+  const rel=path.relative(out,full).split(path.sep).join("/"),inAtlas=/^(atlas|iran)\//.test(rel);
+  const cur=rel==="atlas/index.html"?' aria-current="page"':inAtlas?' aria-current="location"':"";
+  html=html.replace(/<li><a href="\/projects\/"([^>]*)>پروژه‌ها<\/a><\/li>/,(m,a)=>`<li><a href="/projects/"${inAtlas?"":a}>پروژه‌ها</a></li>\n<li><a href="/atlas/"${cur}>اطلس‌ها</a></li>`)
+   .replace(/(<nav aria-label="ناوبری اصلی" class="person-nav">.*?)(<a href="https:\/\/www\.youtube)/,'$1<a href="/atlas/">اطلس‌ها</a>$2');
   // Browser-side localization catches results generated after page load.
   if(!selfContainedAtlas&&!html.includes('src="/nimasdiner/persian-digits.js"')){
     html=html.replace(new RegExp("</body>","i"),'<script defer src="/nimasdiner/persian-digits.js"></script></body>');
