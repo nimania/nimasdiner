@@ -79,7 +79,8 @@
       ],
       "clips": [],
       "script": "JK-20270101-005",
-      "nis": "v001"
+      "nis": "v001",
+      "live": true
     },
     {
       "slug": "merchandise",
@@ -1295,7 +1296,9 @@
       "clips": [],
       "script": "JK-20270101-001",
       "image": "/assets/atlas/ahmari-card.webp",
-      "nis": "v002"
+      "nis": "v002",
+      "live": true,
+      "stage2": "927375d79011b2cd"
     },
     {
       "slug": "tahlilgar-va-pool",
@@ -1356,7 +1359,9 @@
       "clips": [],
       "script": "JK-20261216-002",
       "nis": "v003",
-      "shelf": "رسانه، مردم و پول"
+      "shelf": "رسانه، مردم و پول",
+      "live": true,
+      "stage2": "a82a43cb8013b518"
     },
     {
       "slug": "shahriar-machiavelli",
@@ -1444,7 +1449,9 @@
       "clips": [],
       "script": "JK-DRV-20261123-01",
       "nis": "v002",
-      "shelf": "قدرت و حکومت"
+      "shelf": "قدرت و حکومت",
+      "live": true,
+      "stage2": "780562f33a0ec3c9"
     },
     {
       "slug": "marashi-witkoff",
@@ -1540,7 +1547,9 @@
       ],
       "clips": [],
       "image": "/assets/atlas/marashi-witkoff-card.webp",
-      "nis": "v002"
+      "nis": "v002",
+      "live": true,
+      "stage2": "9e4e613eb27c475e"
     },
     {
       "slug": "ehtemal-dobare-dey",
@@ -1671,7 +1680,9 @@
       "clips": [],
       "script": "JK-20270101-003",
       "nis": "v001",
-      "shelf": "ایران در کتاب‌های کهن"
+      "shelf": "ایران در کتاب‌های کهن",
+      "live": true,
+      "stage2": "c5d8c264b6284b4b"
     },
     {
       "slug": "epictetus-dastine",
@@ -1738,7 +1749,9 @@
       "clips": [],
       "script": "JK-20270101-004",
       "nis": "v001",
-      "shelf": "زندگی و رفتار"
+      "shelf": "زندگی و رفتار",
+      "live": true,
+      "stage2": "a9835502ccf26470"
     }
   ]
 }
