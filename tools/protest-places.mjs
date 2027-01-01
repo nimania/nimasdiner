@@ -6,7 +6,7 @@ const part=f=>fs.readFileSync(new URL(f,dir),'utf8');
 const fa=v=>String(v).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 const esc=v=>String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 // Videos are named, because «youtube.com» says nothing about who is speaking.
-const VIDEO={'https://www.youtube.com/watch?v=EUJPZhIGR0w':'مستند منوتو'};
+const VIDEO={'https://www.youtube.com/watch?v=EUJPZhIGR0w':'مستند منوتو','https://www.youtube.com/watch?v=i8-BoWnuCgY':'مستند «سردار سپه»'};
 const host=u=>VIDEO[u]||new URL(u).hostname.replace(/^www\./,'');
 const KINDS={build:'ساخت و تغییر بنا',law:'قانون و سیاست',life:'فرهنگ و زندگی',street:'تجمع و اعتراض',armed:'جنگ و خشونت'};
 const TOP={build:4,law:24,life:44,street:64,armed:84};
