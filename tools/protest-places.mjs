@@ -5,7 +5,9 @@ const dir=new URL('../content/protest-places/',import.meta.url);
 const part=f=>fs.readFileSync(new URL(f,dir),'utf8');
 const fa=v=>String(v).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 const esc=v=>String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-const host=u=>new URL(u).hostname.replace(/^www\./,'');
+// Videos are named, because «youtube.com» says nothing about who is speaking.
+const VIDEO={'https://www.youtube.com/watch?v=EUJPZhIGR0w':'مستند منوتو'};
+const host=u=>VIDEO[u]||new URL(u).hostname.replace(/^www\./,'');
 const KINDS={build:'ساخت و تغییر بنا',law:'قانون و سیاست',life:'فرهنگ و زندگی',street:'تجمع و اعتراض',armed:'جنگ و خشونت'};
 const TOP={build:4,law:24,life:44,street:64,armed:84};
 export function protestPlaces(atlas){
@@ -103,6 +105,7 @@ function render(p,cases,prov,kin){
 ${p.live?part('live.html'):p.life?part('life.html'):''}${gallery}${strip}
 <div class="pw"><div>${list}</div><aside class="pside" aria-label="آدم‌ها و گروه‌ها">${kin.box}<div aria-live="polite">${cards}</div><p class="mute">روی هر نام بزنید تا رویدادهای او روشن شود و صفحه به اولین آن‌ها برود.</p><h2>آدم‌ها</h2><div class="rl">${names('person')}</div><h2>گروه‌ها و نیروها</h2><div class="rl">${names('group')}</div></aside></div>
 <p class="mute note">سند، عکس یا اصلاحی دارید؟ دکمهٔ زیر هر رویداد، تلگرام نیما افشارنادری را باز می‌کند. پیام خصوصی است و خودکار در این صفحه منتشر نمی‌شود. لطفاً منبع را هم بنویسید.</p>
+${p.sourceNote?`<p class="mute note">${esc(p.sourceNote)}</p>`:''}
 <p class="mute note">آمدن نام هر کس فقط یعنی منبع، نقش نوشته‌شده را برایش ثبت کرده است؛ نه داوری دربارهٔ او. فهرست کامل نیست و رویدادی که منبع نداشته نیامده است. روش و محدودیت‌ها در <a href="/atlas/protests/#method">اطلس اعتراضات</a> آمده است.</p></div>`;
  return {route:`/iran/${p.slug}/`,title:p.title,description:p.description,lastmod:p.lastmod,body,style:schema(p,kin.others)+(p.live||p.life?STYLE.replace('</style>',()=>part('live.css')+part('dark.css')+'</style>'):STYLE.replace('</style>',()=>part('dark.css')+'</style>')),script:p.live||p.life?SCRIPT+liveScript(p,prov):SCRIPT};
 }

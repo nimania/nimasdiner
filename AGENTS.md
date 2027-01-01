@@ -94,3 +94,5 @@ Read `docs/URL-STABILITY.md` before any routing, SEO, navigation or deployment c
 - `life.went`: the places the person really travelled to. Only these are joined by lines; other lit places are just where an event happened.
 - `life.places[...][4]=1` keeps an unlit city's name on the map; `life.endCam` picks the last view.
 - For a contested figure, what was built and what was suppressed stand in one list, and each judgement carries the name of whoever made it.
+- `sourceNote` names a source that leans one way (for example a documentary that is sympathetic to its subject); its claims are written with its name beside the other sources. Give videos a readable name in `VIDEO` in `tools/protest-places.mjs`.
+- New events get the next free `id` and are placed by year; published ids never change.
