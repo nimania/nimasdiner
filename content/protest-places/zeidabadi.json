@@ -1,6 +1,13 @@
 {
  "slug": "zeidabadi",
  "name": "احمد زیدآبادی",
+ "portrait": {
+  "src": "/assets/atlas/zeidabadi/portrait.webp",
+  "w": 560,
+  "h": 560,
+  "alt": "تصویر احمد زیدآبادی",
+  "caption": "احمد زیدآبادی. تصویر گرافیکی بازسازی‌شده با هوش مصنوعی از روی عکس او؛ عکس خبری نیست."
+ },
  "sameAs": [
   "https://en.wikipedia.org/wiki/Ahmad_Zeidabadi"
  ],

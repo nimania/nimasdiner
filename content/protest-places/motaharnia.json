@@ -1,6 +1,13 @@
 {
  "slug": "motaharnia",
  "name": "مهدی مطهرنیا",
+ "portrait": {
+  "src": "/assets/atlas/motaharnia/portrait.webp",
+  "w": 560,
+  "h": 560,
+  "alt": "تصویر مهدی مطهرنیا",
+  "caption": "مهدی مطهرنیا. تصویر گرافیکی بازسازی‌شده با هوش مصنوعی از روی عکس او؛ عکس خبری نیست."
+ },
  "sameAs": [
   "https://www.youtube.com/channel/UCzhpRgSzuNpV0IXZkO4JHyw"
  ],

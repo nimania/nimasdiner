@@ -68,13 +68,13 @@ const theories=()=>{const d=new URL('../content/iran-theories/',import.meta.url)
 export function theoryPages(){
  const P=places();
  return theories().map(t=>{
-  const view=v=>{const p=P.find(x=>x.slug===v.who),e=p&&p.events.find(x=>x.id===v.event);if(!e||!e.claim)throw Error('Theory view '+v.who);return `<section class="tv"><h2><a href="/iran/${p.slug}/#e${e.id}">${esc(p.name)}</a></h2><p class="big">${esc(v.short)}</p><p>${esc(v.why)}</p><p class="mute">${esc(e.date)}؛ وضعیت: ${esc(e.claim.status)}</p>${clip({yt:e.own.yt,t:0,name:e.own.name}).replace('class="clip im"','class="clip im out"')}</section>`};
+  const view=v=>{const p=P.find(x=>x.slug===v.who),e=p&&p.events.find(x=>x.id===v.event);if(!e||!e.claim)throw Error('Theory view '+v.who);return `<section class="tv">${p.portrait?`<img class="tvp" src="${p.portrait.src}" alt="" width="96" height="96">`:''}<h2><a href="/iran/${p.slug}/#e${e.id}">${esc(p.name)}</a></h2><p class="big">${esc(v.short)}</p><p>${esc(v.why)}</p><p class="mute">${esc(e.date)}؛ وضعیت: ${esc(e.claim.status)}</p>${clip({yt:e.own.yt,t:0,name:e.own.name}).replace('class="clip im"','class="clip im out"')}</section>`};
   const ev=x=>{if(!/^https:/.test(x.src))throw Error('Evidence source');return `<li>${esc(x.text)} <span class="mute">${esc(x.date)}، <a href="${esc(x.src)}" target="_blank" rel="noopener noreferrer">${esc(host(x.src))}</a></span></li>`};
   const body=`<div class="place theory"><a class="more" href="/iran/">اطلس ایران ←</a><p class="kick">رصد نظریه‌ها</p><h1>${esc(t.name)}</h1><p class="intro">${esc(t.intro)}</p><div class="tvs">${t.views.map(view).join('')}</div>
 <section class="srcs"><h2>کجا هم‌نظرند؟</h2><p>${esc(t.agree)}</p><h2>کجا اختلاف دارند؟</h2><p>${esc(t.differ)}</p></section>
 <div class="tvs"><section class="tv"><h2>شواهدی که احتمال را بالا می‌برد</h2><ul>${t.pro.map(ev).join('')}</ul></section><section class="tv"><h2>شواهدی که احتمال را پایین می‌آورد</h2><ul>${t.con.map(ev).join('')}</ul></section></div>
 <section class="srcs"><h2>نشانه‌هایی که باید دید</h2><ul>${t.signals.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h2>چگونه می‌سنجیم؟</h2><p>${esc(t.test)} موعد مقایسه: ${esc(t.due)}.</p><p class="mute">خلاصهٔ نظرها از ماست. نقل آن‌ها به معنی تأیید نیست و این صفحه به کسی توصیه‌ای نمی‌کند.</p></section></div>`;
-  return {route:`/iran/theories/${t.slug}/`,title:t.name,description:t.description,lastmod:t.lastmod,body,style:STYLE.replace('</style>',()=>part('dark.css')+CLIP+SRC+'.theory h1{max-width:900px}.tvs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px;margin:28px 0}.place .tv{display:block;border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin:0}.place .tv h2{margin:0 0 8px;font-size:21px}.place .tv .big{font-size:20px;font-weight:650;line-height:1.8}.place.theory ul{padding-inline-start:20px;margin:0}.place.theory li{margin:0 0 12px}.place.theory .srcs h2{font-size:23px;margin:26px 0 8px}</style>'),script:PLAYER};
+  return {route:`/iran/theories/${t.slug}/`,title:t.name,description:t.description,lastmod:t.lastmod,body,style:STYLE.replace('</style>',()=>part('dark.css')+CLIP+SRC+'.theory h1{max-width:900px}.tvs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px;margin:28px 0}.place .tv{display:block;border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin:0}.place .tvp{float:left;width:96px;height:96px;margin:0 16px 8px 0}.place .tv .clip,.place .tv .cl{clear:both}.place .tv h2{margin:0 0 8px;font-size:21px}.place .tv .big{font-size:20px;font-weight:650;line-height:1.8}.place.theory ul{padding-inline-start:20px;margin:0}.place.theory li{margin:0 0 12px}.place.theory .srcs h2{font-size:23px;margin:26px 0 8px}</style>'),script:PLAYER};
  });
 }
 const frontStyle=()=>STYLE.replace('</style>',()=>part('dark.css')+CARDS);
@@ -151,7 +151,7 @@ const tip=(p,e)=>'https://t.me/nimaafsharnaderi?text='+encodeURIComponent(`در�
 // The portrait beside a person's name. The owner supplies the file; never fetch one.
 function face(f){
  if(!fs.existsSync(new URL('..'+f.src,import.meta.url)))throw Error('No portrait '+f.src);
- return `<figure><img src="${f.src}" alt="${esc(f.alt)}" width="${f.w}" height="${f.h}"><figcaption>${esc(f.caption)} عکس: ${esc(f.credit)}، ${esc(f.license)}، <a href="${f.page}" target="_blank" rel="noopener noreferrer">ویکی‌مدیا</a></figcaption></figure>`;
+ return `<figure><img src="${f.src}" alt="${esc(f.alt)}" width="${f.w}" height="${f.h}"><figcaption>${esc(f.caption)}${f.credit?` ${esc(f.label||'عکس')}: ${esc(f.credit)}، ${f.licenseUrl?`<a href="${f.licenseUrl}" target="_blank" rel="noopener noreferrer">${esc(f.license)}</a>`:esc(f.license)}، <a href="${f.page}" target="_blank" rel="noopener noreferrer">ویکی‌مدیا</a>`:''}</figcaption></figure>`;
 }
 function render(p,cases,prov,kin){
  const KIND=p.kinds||KINDS;
