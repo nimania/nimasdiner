@@ -105,3 +105,5 @@ Read `docs/URL-STABILITY.md` before any routing, SEO, navigation or deployment c
 - When a page has enough sourced events, a real dispute and usable pictures, say so to the owner: see the readiness gate in nimania/ai-memory `shared/projects/content-os/documentaries/READINESS.fa.md`.
 - After every atlas change, log it in nimania/ai-memory (project `iran-atlas`).
 - A video must look like a video: a 16:9 frame with the big yellow play button (`frame()`), never a plain text link. Closed rows that hold a video carry the «ویدئو» badge (owner feedback, 1 Jan 2027).
+- Books live in `content/books.json`; an event cites one as `"book":[["<id>","<pages>"]]`. `/iran/sources/` and the «منابع این صفحه» list on every page are built from the events; do not hand-edit them.
+- Never host a book file unless the licence or the owner's written permission covers redistribution of that exact file. Otherwise link to the official page. «در جستجوی رضاشاه»: the PDF's own page forbids redistribution while the official site says BY-NC-ND for its free edition and serves it only inside Iran, so it is linked, not hosted, until the author writes back.

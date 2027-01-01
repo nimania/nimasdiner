@@ -1,7 +1,7 @@
 // Personal home at / and /nima/; legacy Diner landing at /diner/.
 // HTML is imported from nimania/nimaafsharnaderi with tools/import-personal-home.py.
 import fs from 'node:fs';
-import {protestPlaces,iranHub,atlasHub,filmBank} from './protest-places.mjs';
+import {protestPlaces,iranHub,atlasHub,filmBank,sourcesPage} from './protest-places.mjs';
 const read=name=>fs.readFileSync(new URL('../content/personal-home/'+name,import.meta.url),'utf8');
 const pick=(html,re)=>{const m=html.match(re);if(!m)throw Error('Personal page metadata missing');return m[1];};
 function personalPages(date){
@@ -106,7 +106,7 @@ export function addAtlases(pages){
  pages.find(p=>p.path==='atlas/protests/index.html').lastmod='2026-12-31';
  pages.find(p=>p.path==='atlas/protests/index.html').unlisted=!listProtests;
  // Owner address (31 Dec 2026): /protest/ is the short address of the atlas and the base of its place pages.
- for(const x of [iranHub(),filmBank(),...protestPlaces(source)]){
+ for(const x of [iranHub(),filmBank(),sourcesPage(),...protestPlaces(source)]){
    page(x.route,x.title,x.description,x.body,x.style,x.script);
    Object.assign(pages.find(p=>p.path===x.route.slice(1)+'index.html'),{lastmod:x.lastmod,unlisted:!listProtests});
  }
