@@ -45,6 +45,7 @@ jobs:
           python tools/build-world-book-pdfs.py
           python tools/build-world-book-epubs.py
           node tools/test-site.mjs
+          node tools/test-kermanconcert.mjs
           node tools/test-manager.mjs
           node --check menu-lab/app.mjs
           node --check menu-lab/georgian/app.mjs
