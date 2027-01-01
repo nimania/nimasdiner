@@ -27,7 +27,7 @@
   col.replaceChildren(...cur.paragraphs.map(t=>{const p=document.createElement('p');p.textContent=t;return p}));$('#name').textContent=cur.title;document.body.classList.add('reading');tp.hidden=false;apply();
   stop();stage.focus();document.fonts.ready.then(()=>{if(cur?.slug===slug&&!run){stage.scrollTop=pos=at>.99?0:at*range();status();save('at:'+slug,at)}})}
  function close(){if(cur)stop();cur=null;tp.hidden=true;document.body.classList.remove('reading');if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
- const route=()=>{const s=decodeURIComponent(location.hash.slice(1));s?open(s):close()};
+ const route=()=>{const s=decodeURIComponent(location.hash.slice(1));s&&s!=='sujeh'?open(s):close()};
  const full=()=>document.fullscreenElement?document.exitFullscreen().catch(()=>{}):document.documentElement.requestFullscreen?.().catch(()=>{});
  const step=(k,d)=>{const i=$('#'+k);set[k]=Math.min(+i.max,Math.max(+i.min,set[k]+d));apply();controls(true)};
  const restart=()=>{stop();stage.scrollTop=pos=0;status();save('at:'+cur.slug,0)};
@@ -38,6 +38,10 @@
  addEventListener('keydown',e=>{if(!cur||e.ctrlKey||e.metaKey||e.altKey)return;const onControl=e.target.closest?.('button,input');if(onControl&&[' ','Enter','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))return;
   const f={' ':start,ArrowUp:()=>step('wpm',5),ArrowDown:()=>step('wpm',-5),'+':()=>step('size',2),'=':()=>step('size',2),'-':()=>step('size',-2),ArrowLeft:()=>jump(1),PageDown:()=>jump(1),ArrowRight:()=>jump(-1),PageUp:()=>jump(-1),Home:restart,f:full,F:full,m:()=>$('#mirror').click(),M:()=>$('#mirror').click(),Escape:()=>{if(!document.fullscreenElement)location.hash=''}}[e.key];
   if(f){e.preventDefault();f()}});
- document.querySelectorAll('[data-ask]').forEach(a=>a.addEventListener('click',()=>{navigator.clipboard?.writeText(a.dataset.ask).then(()=>{$('#asked').textContent='Claude در صفحهٔ تازه باز شد. اگر پیام خودش در کادر نیامده بود، همان‌جا بچسبانید؛ متنش کپی شده است.'},()=>{})}));
+ document.querySelectorAll('[data-ask]').forEach(a=>a.addEventListener('click',()=>{navigator.clipboard?.writeText(a.dataset.ask).then(()=>{(a.closest('[data-topic]')?.querySelector('.why')||$('#asked')).textContent='Claude در صفحهٔ تازه باز شد. اگر پیام خودش در کادر نیامده بود، همان‌جا بچسبانید؛ متنش کپی شده است.'},()=>{})}));
+ // Topics: «فعلاً نه» hides one in this browser only; outdated ones disappear by date.
+ const T=[...document.querySelectorAll('[data-topic]')],un=$('#unskip'),today=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Tehran'});
+ const topics=()=>{const no=load('skip',[]);let n=0,k=0;T.forEach(t=>{const old=t.dataset.until<today,out=no.includes(t.dataset.topic);t.hidden=old||out;n+=!t.hidden;k+=out&&!old});$('#notopic').hidden=n>0;un.hidden=!k};
+ T.forEach(t=>t.querySelector('.skip').onclick=()=>{save('skip',[...new Set([...load('skip',[]),t.dataset.topic])]);topics()});un.onclick=()=>{save('skip',[]);topics()};topics();
  route();
 })();
