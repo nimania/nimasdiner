@@ -38,5 +38,6 @@
  addEventListener('keydown',e=>{if(!cur||e.ctrlKey||e.metaKey||e.altKey)return;const onControl=e.target.closest?.('button,input');if(onControl&&[' ','Enter','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))return;
   const f={' ':start,ArrowUp:()=>step('wpm',5),ArrowDown:()=>step('wpm',-5),'+':()=>step('size',2),'=':()=>step('size',2),'-':()=>step('size',-2),ArrowLeft:()=>jump(1),PageDown:()=>jump(1),ArrowRight:()=>jump(-1),PageUp:()=>jump(-1),Home:restart,f:full,F:full,m:()=>$('#mirror').click(),M:()=>$('#mirror').click(),Escape:()=>{if(!document.fullscreenElement)location.hash=''}}[e.key];
   if(f){e.preventDefault();f()}});
+ document.querySelectorAll('[data-ask]').forEach(a=>a.addEventListener('click',()=>{navigator.clipboard?.writeText(a.dataset.ask).then(()=>{$('#asked').textContent='Claude در صفحهٔ تازه باز شد. اگر پیام خودش در کادر نیامده بود، همان‌جا بچسبانید؛ متنش کپی شده است.'},()=>{})}));
  route();
 })();
