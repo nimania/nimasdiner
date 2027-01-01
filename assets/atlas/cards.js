@@ -1,4 +1,4 @@
-// Small cards for people and for «امتیاز نیمانیا». Data: /iran/people.json, fetched the first time a card is asked for.
+// Small cards for people and for «امتیاز کارنامه». Data: /iran/people.json, fetched the first time a card is asked for.
 // A name ([data-p]) still opens its page on a tap; the card comes with the mouse, or by pressing and holding.
 // A score ([data-r]) opens its card on a tap or click and shows how the number was reached.
 (()=>{
@@ -16,7 +16,7 @@ async function show(a,score,pin){const d=(await load())[a.dataset[score?'r':'p']
 if(pin){const x=el('button','','×',box);x.type='button';x.setAttribute('aria-label','بستن');x.onclick=()=>{const f=from;hide();f&&f.focus()}}
 const r=d.r;
 if(score&&r){el('b','','امتیاز '+d.n+' چطور شد '+fa(r.v)+'؟',box);const u=el('ul','','',box);const li=(t,v,c)=>{const l=el('li',c==='t'?'t':'','',u);el('span','',t,l);el('span',c==='t'?'':c,v,l)};li('شروع، برای همه یکسان',fa(100),'');for(const s of r.s)li(s.t+' ('+s.m+(s.h?'، با قید احتمال':'')+')',s.d?(s.d>0?'+':'−')+fa(Math.abs(s.d)):'۰',s.d>0?'up':s.d<0?'dn':'');li('امتیاز امروز',fa(r.v),'t');el('p','',r.w,box);el('p','m','قاعده برای همه یکی است: پیش‌بینی قطعی ۱۰ واحد، با قید احتمال ۵ واحد. این عدد دربارهٔ '+fa(r.j)+' پیش‌بینی سنجیده‌شده است، نه دانش یا ارزش گوینده.'+(r.j<10?' تا ده پیش‌بینی، مقدماتی است.':''),box);link('سند هر نتیجه','/iran/karname/rating/#log',box);link('اعتراض یا اصلاح','https://t.me/nimaafsharnaderi?text='+encodeURIComponent('دربارهٔ امتیاز '+d.n+' در کارنامه: '),box)}
-else{const h=el('div','nh','',box);if(d.i){const im=el('img','','',h);im.src=d.i;im.alt='';im.width=im.height=60}else el('i','',d.n[0],h);const t=el('div','','',h);el('b','',d.n,t);el('span','m',[d.v?fa(d.v)+' ویدئو':'',d.c?fa(d.c)+' ادعا در کارنامه':''].filter(Boolean).join('، '),t);el('p','',d.h,box);if(r)el('p','','امتیاز نیمانیا: '+fa(r.v),box);link('صفحهٔ '+d.n,'/iran/'+a.dataset.p+'/',box)}
+else{const h=el('div','nh','',box);if(d.i){const im=el('img','','',h);im.src=d.i;im.alt='';im.width=im.height=60}else el('i','',d.n[0],h);const t=el('div','','',h);el('b','',d.n,t);el('span','m',[d.v?fa(d.v)+' ویدئو':'',d.c?fa(d.c)+' ادعا در کارنامه':''].filter(Boolean).join('، '),t);el('p','',d.h,box);if(r)el('p','','امتیاز کارنامه: '+fa(r.v),box);link('صفحهٔ '+d.n,'/iran/'+a.dataset.p+'/',box)}
 a.setAttribute('aria-expanded','true');box.hidden=false;box.scrollTop=0;place(a);if(pin&&score)box.querySelector('button').focus({preventScroll:true})}
 const near=e=>e.target.closest&&e.target.closest('[data-p],[data-r]');
 document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse'||pinned)return;const a=near(e);if(a){if(a===from)return clearTimeout(timer);later(()=>show(a,'r'in a.dataset),300)}else if(!box||!box.contains(e.target))later(hide,250)});
