@@ -1,0 +1,66 @@
+[
+ {
+  "id": "ali-abdi",
+  "name": "علی عبدی",
+  "find": [
+   "علی عبدی",
+   "عبدی"
+  ]
+ },
+ {
+  "id": "donald-trump",
+  "name": "دونالد ترامپ",
+  "find": [
+   "ترامپ"
+  ]
+ },
+ {
+  "id": "steve-witkoff",
+  "name": "استیو ویتکاف",
+  "find": [
+   "ویتکاف"
+  ]
+ },
+ {
+  "id": "masoud-pezeshkian",
+  "name": "مسعود پزشکیان",
+  "find": [
+   "پزشکیان"
+  ]
+ },
+ {
+  "id": "abbas-araghchi",
+  "name": "عباس عراقچی",
+  "find": [
+   "عراقچی"
+  ]
+ },
+ {
+  "id": "mohammad-bagher-ghalibaf",
+  "name": "محمدباقر قالیباف",
+  "find": [
+   "قالیباف"
+  ]
+ },
+ {
+  "id": "benjamin-netanyahu",
+  "name": "بنیامین نتانیاهو",
+  "find": [
+   "نتانیاهو"
+  ]
+ },
+ {
+  "id": "ali-larijani",
+  "name": "علی لاریجانی",
+  "find": [
+   "علی لاریجانی"
+  ]
+ },
+ {
+  "id": "reza-pahlavi",
+  "name": "رضا پهلوی",
+  "find": [
+   "رضا پهلوی"
+  ]
+ }
+]
