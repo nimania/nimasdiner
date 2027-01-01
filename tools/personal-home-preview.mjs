@@ -1,8 +1,8 @@
 // Personal home at / and /nima/; legacy Diner landing at /diner/.
 // HTML is imported from nimania/nimaafsharnaderi with tools/import-personal-home.py.
 import fs from 'node:fs';
-import {channelPage,hubPages,janKalamBlock,jananPage} from './my-videos.mjs';
-import {protestPlaces,iranHub,atlasHub,filmBank,sourcesPage,bookPages,theoryPages,karnamePage,ratingPage,eventsPage,peoplePage,theoriesHub} from './protest-places.mjs';
+import {channelPage,hubPages,janKalamBlock,jananPage,programmeList} from './my-videos.mjs';
+import {protestPlaces,iranHub,atlasHub,filmBank,sourcesPage,bookPages,theoryPages,karnamePage,ratingPage,peopleJSON,eventsPage,peoplePage,theoriesHub} from './protest-places.mjs';
 const read=name=>fs.readFileSync(new URL('../content/personal-home/'+name,import.meta.url),'utf8');
 const pick=(html,re)=>{const m=html.match(re);if(!m)throw Error('Personal page metadata missing');return m[1];};
 function personalPages(date){
@@ -165,6 +165,7 @@ keep(btoa(String.fromCharCode(...raw)));await show(raw)});
  const csvHeader=['شناسه','بخش','شاخص','مقدار','واحد','نوع شاهد','منبع','ملاحظه'];
  const csvEscape=v=>'"'+String(v??'').replaceAll('"','""')+'"';
  const factCSV='\uFEFF'+[csvHeader,...facts].map(row=>row.map(csvEscape).join(',')).join('\r\n');
+ pages.push({path:'iran/people.json',content:peopleJSON(),index:false});
  pages.push({path:'atlas/shahestan/shahestan-fact-ledger-1976.csv',content:factCSV,index:false});
  // Create all remaining direct CSVs from the same authoritative runtime literals.
  const atlasLiteral=name=>{
@@ -306,9 +307,10 @@ function addSeries(pages,date){
  pages.push(...hubPages(template,date),jananPage(template,date,links.replace('href="/janan-kalam/"','aria-current="page" href="/janan-kalam/"'),style));
  for(const [slug,name,q,id,intro,how,method,example,diff,audio] of series){
    const path=slug+'/index.html',url='https://nimania.net/'+slug+'/';
-   const dest=id?'playlist?list='+id:slug==='barayand'?'watch?v=BOwhn-8Mgeo':'playlist?list=PLYZ7IaemQvX4';
-   const label=id?'پلی‌لیست '+name+' در یوتیوب':slug==='barayand'?'تماشای برآیند در یوتیوب':'پلی‌لیست مرتبط «سناریوهای ایران» در یوتیوب';
-   const story='<div class="wrap"><article class="showStory">'+links.replace('href="/'+slug+'/"','aria-current="page" href="/'+slug+'/"')+'<h1>'+name+'</h1><p class="question">'+q+'</p><p>'+intro+'</p><a class="watch" href="https://www.youtube.com/'+dest+'">▶ '+label+'</a>'+(audio?'<a class="listen" href="https://shows.acast.com/audio-novel/episodes/'+audio+'">شنیدن یک قسمت</a>':'')+(slug==='jan-kalam'?'</article></div>'+janKalamBlock()+'<div class="wrap"><article class="showStory">':'')+'<h2>'+how+'</h2><p>'+method+'</p><p>'+example+'</p><aside><h2>تفاوت با برنامه‌های دیگر</h2><p>'+diff+'</p><a href="/videos/">همهٔ ویدئوها ←</a></aside></article></div>';
+   const list=slug==='jan-kalam'?null:programmeList(name);
+   const dest=list?list.url.split('youtube.com/')[1]:id?'playlist?list='+id:'playlist?list=PLYZ7IaemQvX4';
+   const label=list||id?'پلی‌لیست '+name+' در یوتیوب':'پلی‌لیست مرتبط «سناریوهای ایران» در یوتیوب';
+   const story='<div class="wrap"><article class="showStory">'+links.replace('href="/'+slug+'/"','aria-current="page" href="/'+slug+'/"')+'<h1>'+name+'</h1><p class="question">'+q+'</p><p>'+intro+'</p><a class="watch" href="https://www.youtube.com/'+dest+'">▶ '+label+'</a>'+(audio?'<a class="listen" href="https://shows.acast.com/audio-novel/episodes/'+audio+'">شنیدن یک قسمت</a>':'')+(list||slug==='jan-kalam'?'</article></div>'+(list?list.html:janKalamBlock())+'<div class="wrap"><article class="showStory">':'')+'<h2>'+how+'</h2><p>'+method+'</p><p>'+example+'</p><aside><h2>تفاوت با برنامه‌های دیگر</h2><p>'+diff+'</p><a href="/videos/">همهٔ ویدئوها ←</a></aside></article></div>';
    const old=slug==='jan-kalam'?jan:null;
    const title=old?.title||name+' | '+q, description=old?.description||intro;
    let content=template.replace(/<main[^>]*>[\s\S]*?<\/main>/,'<main id="main">'+story+(slug==='jan-kalam'?'<div class="wrap"><p class="intro"><a class="more" href="/references/">ارجاعات و منابع جان کلام ←</a>؛ کتاب‌ها و آثار مورد اشاره در برنامه‌ها.</p></div>':'')+(old?'<div class="person-body">'+archive+'</div>':'')+'</main>')

@@ -1,0 +1,29 @@
+// Small cards for people and for «امتیاز نیمانیا». Data: /iran/people.json, fetched the first time a card is asked for.
+// A name ([data-p]) still opens its page on a tap; the card comes with the mouse, or by pressing and holding.
+// A score ([data-r]) opens its card on a tap or click and shows how the number was reached.
+(()=>{
+const fa=v=>String(v).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+let data,box,from=null,timer=0,pressed=false,pinned=false;
+const load=()=>data=data||fetch('/iran/people.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>{data=null;return {}});
+const el=(t,c,x,p)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;if(p)p.append(e);return e};
+function link(t,h,p){const a=el('a','',t,p);a.href=h;return a}
+function make(){box=el('div','nc','',document.body);box.hidden=true;box.setAttribute('role','dialog');box.addEventListener('pointerenter',()=>clearTimeout(timer));box.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!pinned)later(hide,250)});
+const s=el('style','',`.nc{position:fixed;z-index:60;width:min(360px,calc(100vw - 24px));max-height:min(70vh,520px);overflow:auto;box-sizing:border-box;padding:18px 20px;border:1px solid #f0b64a;border-radius:10px;background:#1b1e22;color:#f1eee6;box-shadow:0 12px 40px #000a;font-size:15px;line-height:1.9;direction:rtl;text-align:right}.nc[hidden]{display:none}.nc .nh{display:flex;gap:14px;align-items:center}.nc .nh img,.nc .nh i{flex:none;width:60px;height:60px;border-radius:50%;object-fit:cover}.nc .nh i{display:grid;place-items:center;background:#2c3036;color:#f0b64a;font-style:normal;font-size:24px;font-weight:700}.nc b{display:block;font-size:18px;line-height:1.6;color:#fff}.nc p{margin:8px 0 0}.nc .m{color:#b9bec6;font-size:14px}.nc ul{list-style:none;margin:10px 0 0;padding:0}.nc li{display:flex;gap:12px;justify-content:space-between;border-top:1px solid #3a3e45;padding:7px 0}.nc li span:last-child{white-space:nowrap;font-weight:700}.nc .up{color:#7fd1a5}.nc .dn{color:#ff8f7a}.nc .t{border-top:2px solid #f0b64a;color:#fff;font-weight:700}.nc a{color:#f0b64a;display:inline-block;margin:10px 0 0;margin-inline-end:16px}.nc button{float:left;width:36px;height:36px;margin:-6px 0 0 -8px;border:0;background:none;color:#b9bec6;font-size:22px;cursor:pointer}.nc :focus-visible{outline:3px solid #f0b64a;outline-offset:2px}`,document.head)}
+const later=(f,ms)=>{clearTimeout(timer);timer=setTimeout(f,ms)};
+function hide(){clearTimeout(timer);if(box)box.hidden=true;if(from){from.removeAttribute('aria-expanded');from=null}pinned=false}
+function place(a){const r=a.getBoundingClientRect(),w=box.offsetWidth,h=box.offsetHeight,W=document.documentElement.clientWidth;box.style.left=Math.max(12,Math.min(W-w-12,r.left+r.width/2-w/2))+'px';const below=r.bottom+8;box.style.top=(below+h<innerHeight-8?below:r.top-h-8>8?r.top-h-8:Math.max(8,innerHeight-h-8))+'px'}
+async function show(a,score,pin){const d=(await load())[a.dataset[score?'r':'p']];if(!d||!a.isConnected)return;if(!box)make();hide();from=a;pinned=!!pin;box.textContent='';box.setAttribute('aria-label',d.n);
+if(pin){const x=el('button','','×',box);x.type='button';x.setAttribute('aria-label','بستن');x.onclick=()=>{const f=from;hide();f&&f.focus()}}
+const r=d.r;
+if(score&&r){el('b','','امتیاز '+d.n+' چطور شد '+fa(r.v)+'؟',box);const u=el('ul','','',box);const li=(t,v,c)=>{const l=el('li',c==='t'?'t':'','',u);el('span','',t,l);el('span',c==='t'?'':c,v,l)};li('شروع، برای همه یکسان',fa(100),'');for(const s of r.s)li(s.t+' ('+s.m+(s.h?'، با قید احتمال':'')+')',s.d?(s.d>0?'+':'−')+fa(Math.abs(s.d)):'۰',s.d>0?'up':s.d<0?'dn':'');li('امتیاز امروز',fa(r.v),'t');el('p','',r.w,box);el('p','m','قاعده برای همه یکی است: پیش‌بینی قطعی ۱۰ واحد، با قید احتمال ۵ واحد. این عدد دربارهٔ '+fa(r.j)+' پیش‌بینی سنجیده‌شده است، نه دانش یا ارزش گوینده.'+(r.j<10?' تا ده پیش‌بینی، مقدماتی است.':''),box);link('سند هر نتیجه','/iran/karname/rating/#log',box);link('اعتراض یا اصلاح','https://t.me/nimaafsharnaderi?text='+encodeURIComponent('دربارهٔ امتیاز '+d.n+' در کارنامه: '),box)}
+else{const h=el('div','nh','',box);if(d.i){const im=el('img','','',h);im.src=d.i;im.alt='';im.width=im.height=60}else el('i','',d.n[0],h);const t=el('div','','',h);el('b','',d.n,t);el('span','m',[d.v?fa(d.v)+' ویدئو':'',d.c?fa(d.c)+' ادعا در کارنامه':''].filter(Boolean).join('، '),t);el('p','',d.h,box);if(r)el('p','','امتیاز نیمانیا: '+fa(r.v),box);link('صفحهٔ '+d.n,'/iran/'+a.dataset.p+'/',box)}
+a.setAttribute('aria-expanded','true');box.hidden=false;box.scrollTop=0;place(a);if(pin&&score)box.querySelector('button').focus({preventScroll:true})}
+const near=e=>e.target.closest&&e.target.closest('[data-p],[data-r]');
+document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse'||pinned)return;const a=near(e);if(a){if(a===from)return clearTimeout(timer);later(()=>show(a,'r'in a.dataset),300)}else if(!box||!box.contains(e.target))later(hide,250)});
+document.addEventListener('pointerdown',e=>{pressed=false;if(box&&!box.hidden&&!box.contains(e.target)&&!near(e))hide();const a=near(e);if(e.pointerType==='mouse'||!a)return;later(()=>{pressed=true;show(a,'r'in a.dataset,true)},450)});
+for(const t of ['pointerup','pointercancel'])document.addEventListener(t,e=>{if(e.pointerType!=='mouse'&&!pressed)clearTimeout(timer)});
+document.addEventListener('contextmenu',e=>{if(pressed&&near(e))e.preventDefault()});
+document.addEventListener('click',e=>{const a=near(e);if(!a)return;if(pressed){pressed=false;e.preventDefault();e.stopPropagation();return}if('r'in a.dataset){e.preventDefault();clearTimeout(timer);if(from===a&&pinned)hide();else show(a,true,true)}},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&box&&!box.hidden){const f=from;hide();f&&f.focus()}});
+addEventListener('scroll',()=>{if(from&&!pinned)hide()},{passive:true});
+})();

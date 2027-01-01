@@ -123,3 +123,5 @@ Read `docs/URL-STABILITY.md` before any routing, SEO, navigation or deployment c
 - `/iran/` groups historical pages by `about` (Place, Person, everything else). `/iran/events/` is built from their events. Neither may link to the protest atlas.
 - `/jan-kalam/` and `/janan-kalam/` list videos by title («جان کلام», «جانان کلام»); nothing to maintain by hand.
 - Emblems (portrait `label` «طرح») are shown whole in small boxes, never cropped.
+- Names of living people are written with `nameLink(slug,name)` (face + name, card on hover or long press) and scores with `scoreTag` (tap shows the sum behind the number). Data: `/iran/people.json`; script: `assets/atlas/cards.js` (raise `?v=` in `CARDJS` when it changes). Faces come from `assets/atlas/<slug>/portrait.webp`. Bank photos of kind `editorial_photo` belong to news sites and may not be published here; without a cleared portrait the first letter is shown.
+- A programme page (`/barayand/`, `/damasanj/`, `/karname/`) shows the videos of the channel playlist with the same name.
