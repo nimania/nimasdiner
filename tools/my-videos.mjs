@@ -94,3 +94,22 @@ export function hubPages(template,date){
 }
 // Images the page shelves need locally: first videos of each subject and the newest Shorts.
 export const shelfIds=()=>[...HUBS.flatMap(h=>h.videos.slice(0,12).map(v=>v.id)),...index.videos.filter(v=>v.kind==='short').slice(0,14).map(v=>v.id)];
+
+// «جان کلام» and «جانان کلام», read from the titles. New uploads appear by themselves.
+const JAN=/جانِ?[ ‌]?کلام/,JANAN=/جانان[ ‌]?کلام/;
+const janan=()=>index.videos.filter(v=>JANAN.test(v.title)),jan=()=>index.videos.filter(v=>JAN.test(v.title)&&!JANAN.test(v.title));
+const vcard=(v,extra='')=>`<li><a href="${watch(v.id)}" target="_blank" rel="noopener">${pic(v.id)}<h2>${esc(v.title)}</h2></a>${v.seconds?`<p class="meta">${clock(v.seconds)}</p>`:''}${extra}</li>`;
+const PEOPLE=HUBS.filter(h=>h.person);
+const chip=(h,n)=>`<a href="/iran/${h.slug}/">${esc(h.name)}${n?` <small>${fa(n)}</small>`:''}</a>`;
+const PCSS='<style>.pc{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}.pc a{display:inline-block;padding:7px 14px;border:1px solid #8b877c;border-radius:4px;text-decoration:none;font-size:16px;font-weight:650;color:var(--ink)}.pc a:hover,.pc a:focus-visible{background:#212226;color:#fff}.pc small{font-weight:400}.vgrid .pc{gap:6px;margin-top:8px}.vgrid .pc a{font-size:14px;padding:3px 9px;font-weight:400}.jk{padding-block:8px 40px}.jk>h2{font-size:clamp(24px,3vw,34px);margin:44px 0 12px}</style>';
+export function janKalamBlock(){
+ const V=jan(),J=janan(),who=PEOPLE.map(h=>[h,V.filter(v=>new RegExp(h.match||h.name).test(v.title)).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);
+ return PCSS+`<section class="wrap jk"><h2 id="latest">تازه‌ترین جان کلام‌ها</h2><ul class="vgrid">${V.slice(0,9).map(v=>vcard(v)).join('')}</ul><p><a class="more" href="/videos/?q=${encodeURIComponent('جان کلام')}#archive">جست‌وجو در همهٔ جان کلام‌ها ←</a></p><h2 id="people">جان کلامِ چه کسی؟</h2><p class="meta">عدد، شمار ویدئوهایی است که نام او در عنوانشان آمده است. در صفحهٔ هر نفر، ویدئوها، پیش‌بینی‌ها و امتیازش را می‌بینید.</p><p class="pc">${who.map(([h,n])=>chip(h,n)).join('')}</p><h2 id="janan">جانان کلام</h2><p>وقتی چند نفر در همان روزها حرف مهمی زده‌اند، جان کلامشان را در یک ویدئو کنار هم می‌گذارم.</p><ul class="vgrid">${J.slice(0,3).map(v=>vcard(v)).join('')}</ul><p><a class="more" href="/janan-kalam/">هر ${fa(J.length)} جانان کلام ←</a></p></section>`;
+}
+export function jananPage(template,date,nav,style){
+ const J=janan(),url='https://nimania.net/janan-kalam/',title='جانان کلام؛ چند گوینده در یک ویدئو',text='چند گفت‌وگوی تازه، یک ویدئو. در جانان کلام حرف اصلی چند تحلیلگر را کنار هم می‌گذارم تا اشتراک و اختلافشان دیده شود.';
+ const chips=v=>{const L=PEOPLE.filter(h=>new RegExp(h.match||h.name).test(v.title)||v.title.includes(h.name));return L.length?`<p class="pc">${L.map(h=>chip(h)).join('')}</p>`:''};
+ const body=`<main id="main"><div class="wrap"><article class="showStory" style="padding-bottom:8px">${nav}<h1>جانان کلام</h1><p class="question">چند نفر دربارهٔ امروز چه می‌گویند؟</p><p>${text} نقل حرف هر کس به معنی تأیید آن نیست.</p><p>برای شنیدن کامل‌تر یک گفت‌وگو سراغ <a href="/jan-kalam/">جان کلام</a> بروید. اگر می‌خواهید بدانید پیش‌بینی‌ها به کجا رسید، <a href="/iran/karname/rating/">تابلوی امتیاز</a> را ببینید.</p></article></div><section class="wrap jk"><h2>${fa(J.length)} ویدئو، از تازه به قدیمی</h2><ul class="vgrid">${J.map(v=>vcard(v,chips(v))).join('')}</ul></section></main>`;
+ const content=template.replace(/<main[^>]*>[\s\S]*?<\/main>/,()=>body).replaceAll('https://nimania.net/videos/"',url+'"').replaceAll('ویدئوها | نیما افشارنادری',title+' | نیما افشارنادری').replace(/(<meta (?:name="description"|property="og:description") content=")[^"]*/g,(_,a)=>a+text).replace('</head>',()=>PCSS+style+'</head>');
+ return {path:'janan-kalam/index.html',title,description:text,index:true,content,lastmod:date,searchText:title+' '+text+' '+J.map(v=>v.title).join(' ')};
+}

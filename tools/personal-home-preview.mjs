@@ -1,8 +1,8 @@
 // Personal home at / and /nima/; legacy Diner landing at /diner/.
 // HTML is imported from nimania/nimaafsharnaderi with tools/import-personal-home.py.
 import fs from 'node:fs';
-import {channelPage,hubPages} from './my-videos.mjs';
-import {protestPlaces,iranHub,atlasHub,filmBank,sourcesPage,bookPages,theoryPages,karnamePage,peoplePage,theoriesHub} from './protest-places.mjs';
+import {channelPage,hubPages,janKalamBlock,jananPage} from './my-videos.mjs';
+import {protestPlaces,iranHub,atlasHub,filmBank,sourcesPage,bookPages,theoryPages,karnamePage,ratingPage,eventsPage,peoplePage,theoriesHub} from './protest-places.mjs';
 const read=name=>fs.readFileSync(new URL('../content/personal-home/'+name,import.meta.url),'utf8');
 const pick=(html,re)=>{const m=html.match(re);if(!m)throw Error('Personal page metadata missing');return m[1];};
 function personalPages(date){
@@ -107,7 +107,7 @@ export function addAtlases(pages){
  pages.find(p=>p.path==='atlas/protests/index.html').lastmod='2026-12-31';
  pages.find(p=>p.path==='atlas/protests/index.html').unlisted=!listProtests;
  // Owner address (31 Dec 2026): /protest/ is the short address of the atlas and the base of its place pages.
- for(const x of [iranHub(),filmBank(),sourcesPage(),...bookPages(),theoriesHub(),...theoryPages(),karnamePage(),peoplePage(),...protestPlaces(source)]){
+ for(const x of [iranHub(),filmBank(),sourcesPage(),...bookPages(),theoriesHub(),...theoryPages(),karnamePage(),ratingPage(),eventsPage(),peoplePage(),...protestPlaces(source)]){
    page(x.route,x.title,x.description,x.body,x.style,x.script);
    Object.assign(pages.find(p=>p.path===x.route.slice(1)+'index.html'),{lastmod:x.lastmod,unlisted:!listProtests,...(x.noindex?{index:false}:{})});
    if(x.noindex){const p=pages.find(p=>p.path===x.route.slice(1)+'index.html');p.content=p.content.replace('<meta name="robots" content="index,follow">','<meta name="robots" content="noindex,follow">')}
@@ -291,7 +291,7 @@ function addSeries(pages,date){
     "در دماسنج می‌پرسیم سطح تنش چقدر تغییر کرده است. در رادار می‌پرسیم کدام تصمیم بعدی کمک می‌کند مسیر پیش رو را بهتر تشخیص بدهیم."
   ]
 ];
- const links='<nav class="shows" aria-label="معرفی برنامه‌ها">'+series.map(([slug,name])=>'<a href="/'+slug+'/">'+name+'</a>').join('')+'</nav>';
+ const links='<nav class="shows" aria-label="معرفی برنامه‌ها">'+[['jan-kalam','جان کلام'],['janan-kalam','جانان کلام'],...series.slice(1)].map(([slug,name])=>'<a href="/'+slug+'/">'+name+'</a>').join('')+'</nav>';
  const style='<style>.shows{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 28px}.shows a{display:inline-block;font-size:16px;font-weight:650;padding:7px 15px;border:1px solid currentColor;border-radius:24px;text-decoration:none}.shows a:hover,.shows a:focus-visible,.shows a[aria-current]{background:#212226;color:white}.showStory{max-width:760px;margin:0 auto;padding:36px 0 72px;font-size:18px;line-height:2.1}.showStory h1{font-size:clamp(42px,8vw,76px);line-height:1.55;margin:12px 0}.showStory h2{font-size:1.32em;line-height:1.7;margin:30px 0 10px}.showStory p{margin:0 0 16px}.showStory .question{font-weight:750;font-size:1.28em;line-height:1.65}.showStory .watch{background:#ac1721;color:white;text-decoration:none;display:inline-block;padding:10px 20px;border-radius:6px;font-weight:700}.showStory .listen{display:inline-block;margin:8px 14px;text-decoration:underline}.showStory aside{border-top:1px solid #9997;margin-top:32px}.showStory a:focus-visible{outline:3px solid #137cb2;outline-offset:4px}</style>';
  const video=pages.find(p=>p.path==='videos/index.html');
  const template=video.content;
@@ -303,12 +303,12 @@ function addSeries(pages,date){
  }
  // After the template is taken, so programme pages do not inherit the archive.
  video.content=channelPage(video.content);
- pages.push(...hubPages(template,date));
+ pages.push(...hubPages(template,date),jananPage(template,date,links.replace('href="/janan-kalam/"','aria-current="page" href="/janan-kalam/"'),style));
  for(const [slug,name,q,id,intro,how,method,example,diff,audio] of series){
    const path=slug+'/index.html',url='https://nimania.net/'+slug+'/';
    const dest=id?'playlist?list='+id:slug==='barayand'?'watch?v=BOwhn-8Mgeo':'playlist?list=PLYZ7IaemQvX4';
    const label=id?'پلی‌لیست '+name+' در یوتیوب':slug==='barayand'?'تماشای برآیند در یوتیوب':'پلی‌لیست مرتبط «سناریوهای ایران» در یوتیوب';
-   const story='<div class="wrap"><article class="showStory">'+links.replace('href="/'+slug+'/"','aria-current="page" href="/'+slug+'/"')+'<h1>'+name+'</h1><p class="question">'+q+'</p><p>'+intro+'</p><a class="watch" href="https://www.youtube.com/'+dest+'">▶ '+label+'</a>'+(audio?'<a class="listen" href="https://shows.acast.com/audio-novel/episodes/'+audio+'">شنیدن یک قسمت</a>':'')+'<h2>'+how+'</h2><p>'+method+'</p><p>'+example+'</p><aside><h2>تفاوت با برنامه‌های دیگر</h2><p>'+diff+'</p><a href="/videos/">همهٔ ویدئوها ←</a></aside></article></div>';
+   const story='<div class="wrap"><article class="showStory">'+links.replace('href="/'+slug+'/"','aria-current="page" href="/'+slug+'/"')+'<h1>'+name+'</h1><p class="question">'+q+'</p><p>'+intro+'</p><a class="watch" href="https://www.youtube.com/'+dest+'">▶ '+label+'</a>'+(audio?'<a class="listen" href="https://shows.acast.com/audio-novel/episodes/'+audio+'">شنیدن یک قسمت</a>':'')+(slug==='jan-kalam'?'</article></div>'+janKalamBlock()+'<div class="wrap"><article class="showStory">':'')+'<h2>'+how+'</h2><p>'+method+'</p><p>'+example+'</p><aside><h2>تفاوت با برنامه‌های دیگر</h2><p>'+diff+'</p><a href="/videos/">همهٔ ویدئوها ←</a></aside></article></div>';
    const old=slug==='jan-kalam'?jan:null;
    const title=old?.title||name+' | '+q, description=old?.description||intro;
    let content=template.replace(/<main[^>]*>[\s\S]*?<\/main>/,'<main id="main">'+story+(slug==='jan-kalam'?'<div class="wrap"><p class="intro"><a class="more" href="/references/">ارجاعات و منابع جان کلام ←</a>؛ کتاب‌ها و آثار مورد اشاره در برنامه‌ها.</p></div>':'')+(old?'<div class="person-body">'+archive+'</div>':'')+'</main>')
