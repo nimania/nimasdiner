@@ -34,3 +34,4 @@
 |---|---|---|---|
 | ۱۰ دی ۱۴۰۵ / 2026-12-31 | `/protest/baharestan/` | `/iran/baharestan/` | صفحه همان روز ساخته شده بود. نشانی قدیم می‌ماند و با حفظ بخش بعد از `#` به جدید می‌رود. GitHub Pages ریدایرکت 301 ندارد؛ `meta refresh` و canonical به نشانی جدید است. |
 | ۱۱ دی ۱۴۰۵ / 2027-01-01 | `/videos/motaharnia/` و `/videos/zeidabadi/` | `/iran/motaharnia/` و `/iran/zeidabadi/` | صفحه‌ها همان روز ساخته شده بودند. نشانی قدیم می‌ماند و به جدید می‌رود. |
+| ۱۱ دی ۱۴۰۵ / 2027-01-01 | `/videos/nasiri/`، `/videos/mesdaghi/` و `/videos/sabouri/` | `/iran/nasiri/`، `/iran/mesdaghi/` و `/iran/sabouri/` | همان الگوی مطهرنیا به درخواست مالک برای همهٔ چهره‌ها. نشانی قدیم می‌ماند و به جدید می‌رود. |
