@@ -83,3 +83,5 @@ if (problems.length) {
   process.exit(1);
 }
 console.log("URL stability check passed: " + oldPaths.length + " existing HTML paths and " + oldLocs.size + " sitemap URLs preserved.");
+// Pull requests of the data assistant (branch dot/…) also pass the data gate.
+if ((process.env.GITHUB_HEAD_REF || "").startsWith("dot/")) (await import("./check-dot-data.mjs")).runDot(path.dirname(beforeRoot), path.dirname(afterRoot));
