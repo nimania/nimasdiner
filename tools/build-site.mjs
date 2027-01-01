@@ -522,7 +522,7 @@ function finishHTML(dir){
    const stylesheet='<link rel="stylesheet" href="/nimasdiner/site-global.css">';
    if(!html.includes('site-global.css'))html=html.replace(/<\/head>/i,stylesheet+'</head>');
    // The generated page shell already has complete top-level navigation.
-   if(!html.includes('aria-label="ناوبری اصلی"')&&!html.includes('class="diner-global-nav"')){
+   if(!html.includes('aria-label="ناوبری اصلی"')&&!html.includes('class="diner-global-nav"')&&!html.includes('/assets/pending/pending.js')){
     html=html.replace(/<body([^>]*)>/i,(match,attrs)=>'<body'+attrs+'>'+sharedNav);
    }
   }
