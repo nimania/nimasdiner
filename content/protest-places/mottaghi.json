@@ -20,6 +20,18 @@
  "entities": {},
  "events": [
   {
+   "id": 6,
+   "year": 1405,
+   "date": "دی ۱۴۰۵",
+   "kind": "law",
+   "title": "آزمون گیت",
+   "text": "این گفته فقط برای آزمودن گیت است و منبع ندارد.",
+   "figures": [],
+   "case": null,
+   "roles": [],
+   "sources": []
+  },
+  {
    "id": 5,
    "year": 1405,
    "date": "دی ۱۴۰۵",
