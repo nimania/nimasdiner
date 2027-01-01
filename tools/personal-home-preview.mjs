@@ -125,8 +125,8 @@ const keep=k=>{try{sessionStorage.setItem(S,k)}catch(e){}};
 let k=m&&m[1];try{k=k||sessionStorage.getItem(S)}catch(e){}
 if(k)show(u(k)).then(()=>{keep(k);if(m)history.replaceState(null,'',location.pathname)}).catch(()=>say('این لینک کامل نیست. رمز را بنویسید.'));
 form.querySelector('#sealed-show').addEventListener('change',ev=>inp.type=ev.target.checked?'text':'password');
-form.addEventListener('submit',async ev=>{ev.preventDefault();say('در حال باز کردن…');const w=inp.value.replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[\\u200c\\u200e\\u200f]/g,'').trim().replace(/\\s+/g,' ');let raw;
-try{const pk=await C.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:u(D.pass.salt),iterations:D.pass.n},await C.importKey('raw',new TextEncoder().encode(w),'PBKDF2',false,['deriveKey']),{name:'AES-GCM',length:256},false,['decrypt']);raw=new Uint8Array(await dec(pk,D.pass.iv,D.pass.key))}catch(e){say('رمز درست نیست. فاصلهٔ بین کلمه‌ها را هم بررسی کنید.');return}
+form.addEventListener('submit',async ev=>{ev.preventDefault();say('در حال باز کردن…');const w=inp.value.replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/ۀ/g,'ه').replace(/[\\s\\u200c\\u200e\\u200f\\u0654]/g,'');let raw;
+try{const pk=await C.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:u(D.pass.salt),iterations:D.pass.n},await C.importKey('raw',new TextEncoder().encode(w),'PBKDF2',false,['deriveKey']),{name:'AES-GCM',length:256},false,['decrypt']);raw=new Uint8Array(await dec(pk,D.pass.iv,D.pass.key))}catch(e){say('رمز درست نیست.');return}
 keep(btoa(String.fromCharCode(...raw)));await show(raw)});
 })()</script>`);
    const p=pages.find(p=>p.path===route.slice(1)+'index.html');
