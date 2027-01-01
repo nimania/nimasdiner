@@ -55,6 +55,12 @@ if 'id="persian-blogging"' not in nima:
     nima, count = re.subn(pattern, lambda _: blogging, nima, count=1)
     if count != 1:
         raise ValueError("Review the Persian-blogging CV entry before importing")
+# Preserve the exhibitions in both the current and legacy photography entries.
+photography = (out / "photography-cv.fragment").read_text("utf-8").strip()
+pattern = r'<li(?:\s[^>]*)?>\s*<h3>عکاسی و تصویرسازی</h3>[\s\S]*?</li>'
+nima, count = re.subn(pattern, lambda _: photography, nima)
+if count != 1:
+    raise ValueError("Expected one photography CV entry")
 (out / "nima.html").write_text(nima, "utf-8")
 # Keep site-maintained reference panel while updating the live upstream video grid.
 video_path = out / "videos.html"
