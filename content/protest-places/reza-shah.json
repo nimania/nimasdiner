@@ -289,7 +289,14 @@
    ],
    "say": "از پادویی در قزاق‌خانه شروع کرد.",
    "at": "tehran",
-   "cam": "north"
+   "cam": "north",
+   "clips": [
+    {
+     "yt": "EUJPZhIGR0w",
+     "t": 336,
+     "name": "مستند منوتو"
+    }
+   ]
   },
   {
    "id": 3,
@@ -330,7 +337,14 @@
    ],
    "say": "عصر همان روز نام ناشناسی روی دیوارهای تهران بود.",
    "at": "tehran",
-   "cam": "north"
+   "cam": "north",
+   "clips": [
+    {
+     "yt": "EUJPZhIGR0w",
+     "t": 178,
+     "name": "مستند منوتو"
+    }
+   ]
   },
   {
    "id": 35,
@@ -354,6 +368,13 @@
     "https://www.qdl.qa/archive/81055/vdc_100059348672.0x00008c",
     "https://www.iranicaonline.org/?p=2936",
     "https://www.youtube.com/watch?v=EUJPZhIGR0w"
+   ],
+   "clips": [
+    {
+     "yt": "EUJPZhIGR0w",
+     "t": 484,
+     "name": "مستند منوتو"
+    }
    ]
   },
   {
@@ -383,7 +404,14 @@
    ],
    "say": "دولت‌ها رفتند، وزیر جنگ ماند.",
    "at": "tehran",
-   "cam": "tehran0"
+   "cam": "tehran0",
+   "clips": [
+    {
+     "yt": "EUJPZhIGR0w",
+     "t": 390,
+     "name": "مستند منوتو"
+    }
+   ]
   },
   {
    "id": 5,
@@ -411,6 +439,13 @@
    "cam": "tehran",
    "see": [
     "/iran/baharestan/#e6"
+   ],
+   "clips": [
+    {
+     "yt": "EUJPZhIGR0w",
+     "t": 826,
+     "name": "مستند منوتو"
+    }
    ]
   },
   {
@@ -465,6 +500,13 @@
    "cam": "tehran",
    "sources": [
     "https://www.youtube.com/watch?v=EUJPZhIGR0w"
+   ],
+   "clips": [
+    {
+     "yt": "EUJPZhIGR0w",
+     "t": 916,
+     "name": "مستند منوتو"
+    }
    ]
   },
   {
@@ -494,7 +536,15 @@
    ],
    "say": "از جنوب تلگراف زد و او را دیکتاتور خواند.",
    "at": "mohammareh",
-   "cam": "khuz"
+   "cam": "khuz",
+   "clips": [
+    {
+     "yt": "i8-BoWnuCgY",
+     "t": 742,
+     "name": "مستند «سردار سپه»",
+     "about": true
+    }
+   ]
   },
   {
    "id": 7,
@@ -533,7 +583,15 @@
    ],
    "say": "در اهواز آشتی کردند؛ چند ماه بعد بازداشتش کرد.",
    "at": "ahvaz",
-   "cam": "khuz"
+   "cam": "khuz",
+   "clips": [
+    {
+     "yt": "i8-BoWnuCgY",
+     "t": 1491,
+     "name": "مستند «سردار سپه»",
+     "about": true
+    }
+   ]
   },
   {
    "id": 8,
@@ -573,6 +631,13 @@
    "cam": "tehran",
    "see": [
     "/iran/baharestan/#e34"
+   ],
+   "clips": [
+    {
+     "yt": "EUJPZhIGR0w",
+     "t": 1104,
+     "name": "مستند منوتو"
+    }
    ]
   },
   {
@@ -591,7 +656,14 @@
    ],
    "say": "تاج را خودش بر سر گذاشت.",
    "at": "tehran",
-   "cam": "tehran0"
+   "cam": "tehran0",
+   "clips": [
+    {
+     "yt": "EUJPZhIGR0w",
+     "t": 1418,
+     "name": "مستند منوتو"
+    }
+   ]
   },
   {
    "id": 10,
@@ -616,7 +688,14 @@
    ],
    "say": "بیگانه‌ها هم باید در دادگاه ایران محاکمه می‌شدند.",
    "at": "justice",
-   "cam": "tehran"
+   "cam": "tehran",
+   "clips": [
+    {
+     "yt": "EUJPZhIGR0w",
+     "t": 2208,
+     "name": "مستند منوتو"
+    }
+   ]
   },
   {
    "id": 11,
@@ -662,7 +741,14 @@
    ],
    "say": "حکومت برای کلاه مردان هم قانون گذاشت.",
    "at": "tehran",
-   "cam": "tehran0"
+   "cam": "tehran0",
+   "clips": [
+    {
+     "yt": "EUJPZhIGR0w",
+     "t": 2140,
+     "name": "مستند منوتو"
+    }
+   ]
   },
   {
    "id": 37,
@@ -684,6 +770,13 @@
    "cam": "tehran0",
    "sources": [
     "https://www.youtube.com/watch?v=EUJPZhIGR0w"
+   ],
+   "clips": [
+    {
+     "yt": "EUJPZhIGR0w",
+     "t": 2368,
+     "name": "مستند منوتو"
+    }
    ]
   },
   {
@@ -750,6 +843,13 @@
    "sources": [
     "https://www.metmuseum.org/essays/ernst-emil-herzfeld-1879-1948-in-persepolis",
     "https://www.youtube.com/watch?v=EUJPZhIGR0w"
+   ],
+   "clips": [
+    {
+     "yt": "EUJPZhIGR0w",
+     "t": 4306,
+     "name": "مستند منوتو"
+    }
    ]
   },
   {
@@ -788,7 +888,14 @@
    ],
    "say": "پرونده را در آتش انداخت؛ قرارداد بعدی درازتر شد.",
    "at": "abadan",
-   "cam": "khuz"
+   "cam": "khuz",
+   "clips": [
+    {
+     "yt": "EUJPZhIGR0w",
+     "t": 2690,
+     "name": "مستند منوتو"
+    }
+   ]
   },
   {
    "id": 16,
@@ -812,7 +919,14 @@
    ],
    "say": "نزدیک‌ترین وزیرش در زندان مرد.",
    "at": "qasr",
-   "cam": "tehran"
+   "cam": "tehran",
+   "clips": [
+    {
+     "yt": "EUJPZhIGR0w",
+     "t": 4605,
+     "name": "مستند منوتو"
+    }
+   ]
   },
   {
    "id": 17,
@@ -836,7 +950,14 @@
    ],
    "say": "مهمان آتاتورک بود و ایران را با ترکیه می‌سنجید.",
    "at": "ankara",
-   "cam": "ankara"
+   "cam": "ankara",
+   "clips": [
+    {
+     "yt": "EUJPZhIGR0w",
+     "t": 3143,
+     "name": "مستند منوتو"
+    }
+   ]
   },
   {
    "id": 18,
@@ -856,7 +977,14 @@
    ],
    "say": "مدرسه‌های پراکنده یک دانشگاه شدند.",
    "at": "univ",
-   "cam": "tehran"
+   "cam": "tehran",
+   "clips": [
+    {
+     "yt": "EUJPZhIGR0w",
+     "t": 3363,
+     "name": "مستند منوتو"
+    }
+   ]
   },
   {
    "id": 39,
@@ -904,6 +1032,13 @@
     "https://www.iranicaonline.org/articles/ferdowsi-iv",
     "https://en.wikipedia.org/wiki/Ferdowsi_millennial_celebration",
     "https://www.youtube.com/watch?v=EUJPZhIGR0w"
+   ],
+   "clips": [
+    {
+     "yt": "EUJPZhIGR0w",
+     "t": 4461,
+     "name": "مستند منوتو"
+    }
    ]
   },
   {
@@ -948,7 +1083,14 @@
    ],
    "say": "نامی که مردم خودشان به کار می‌بردند.",
    "at": "tehran",
-   "cam": "iran"
+   "cam": "iran",
+   "clips": [
+    {
+     "yt": "EUJPZhIGR0w",
+     "t": 4543,
+     "name": "مستند منوتو"
+    }
+   ]
   },
   {
    "id": 40,
@@ -972,6 +1114,13 @@
     "https://iranicaonline.org/articles/farhangestan",
     "https://pmc.ncbi.nlm.nih.gov/articles/PMC4017697",
     "https://www.youtube.com/watch?v=EUJPZhIGR0w"
+   ],
+   "clips": [
+    {
+     "yt": "EUJPZhIGR0w",
+     "t": 4395,
+     "name": "مستند منوتو"
+    }
    ]
   },
   {
@@ -1006,7 +1155,14 @@
    ],
    "say": "سربازان درهای مسجد را شکستند.",
    "at": "mashhad",
-   "cam": "khorasan"
+   "cam": "khorasan",
+   "clips": [
+    {
+     "yt": "EUJPZhIGR0w",
+     "t": 3425,
+     "name": "مستند منوتو"
+    }
+   ]
   },
   {
    "id": 22,
@@ -1031,7 +1187,14 @@
    ],
    "say": "برای گروهی آزادی بود، برای گروهی اجبار پلیس.",
    "at": "teachers",
-   "cam": "tehran"
+   "cam": "tehran",
+   "clips": [
+    {
+     "yt": "EUJPZhIGR0w",
+     "t": 3582,
+     "name": "مستند منوتو"
+    }
+   ]
   },
   {
    "id": 43,
@@ -1056,7 +1219,15 @@
    ],
    "say": "یازده سال زیر نظر ماند و به جنوب برنگشت.",
    "at": "tehran",
-   "cam": "tehran0"
+   "cam": "tehran0",
+   "clips": [
+    {
+     "yt": "i8-BoWnuCgY",
+     "t": 2881,
+     "name": "مستند «سردار سپه»",
+     "about": true
+    }
+   ]
   },
   {
    "id": 23,
@@ -1157,7 +1328,15 @@
     "license": "CC BY-SA 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/deed.fa",
     "page": "https://commons.wikimedia.org/wiki/File:Veresk_bridge%2C_Tehran_-_Sari_Railway.jpg"
-   }
+   },
+   "clips": [
+    {
+     "yt": "EUJPZhIGR0w",
+     "t": 1586,
+     "name": "مستند منوتو"
+    }
+   ],
+   "film": "rah-ahan-1317"
   },
   {
    "id": 26,
@@ -1187,7 +1366,14 @@
    ],
    "say": "خرید، معاوضه و تصرف.",
    "at": "kermanshah",
-   "cam": "iran"
+   "cam": "iran",
+   "clips": [
+    {
+     "yt": "EUJPZhIGR0w",
+     "t": 5346,
+     "name": "مستند منوتو"
+    }
+   ]
   },
   {
    "id": 41,
@@ -1214,6 +1400,13 @@
    "sources": [
     "https://encyclopedia.ushmm.org/content/en/article/iran-during-world-war-ii",
     "https://www.youtube.com/watch?v=EUJPZhIGR0w"
+   ],
+   "clips": [
+    {
+     "yt": "EUJPZhIGR0w",
+     "t": 4710,
+     "name": "مستند منوتو"
+    }
    ]
   },
   {
@@ -1282,7 +1475,14 @@
     "license": "مالکیت عمومی",
     "licenseUrl": "",
     "page": "https://commons.wikimedia.org/wiki/File:Somewhere_in_Iran._An_American_engine_transporting_allied_aid_for_Russia%2C_stopping_at_a_station_rimmed_by_mountains.jpeg"
-   }
+   },
+   "clips": [
+    {
+     "yt": "EUJPZhIGR0w",
+     "t": 4860,
+     "name": "مستند منوتو"
+    }
+   ]
   },
   {
    "id": 29,
@@ -1319,6 +1519,13 @@
    "cam": "tehran",
    "see": [
     "/iran/baharestan/#e36"
+   ],
+   "clips": [
+    {
+     "yt": "EUJPZhIGR0w",
+     "t": 4991,
+     "name": "مستند منوتو"
+    }
    ]
   },
   {
@@ -1344,7 +1551,14 @@
    ],
    "say": "تا ساحل ایران پیدا بود، چشم از آن برنداشت.",
    "at": "mauritius",
-   "cam": "exile"
+   "cam": "exile",
+   "clips": [
+    {
+     "yt": "EUJPZhIGR0w",
+     "t": 5404,
+     "name": "مستند منوتو"
+    }
+   ]
   },
   {
    "id": 31,
@@ -1369,7 +1583,14 @@
    ],
    "say": "صبح از خواب بیدار نشد.",
    "at": "johannesburg",
-   "cam": "exile"
+   "cam": "exile",
+   "clips": [
+    {
+     "yt": "EUJPZhIGR0w",
+     "t": 5732,
+     "name": "مستند منوتو"
+    }
+   ]
   },
   {
    "id": 32,
@@ -1405,7 +1626,14 @@
     "license": "مالکیت عمومی",
     "licenseUrl": "",
     "page": "https://commons.wikimedia.org/wiki/File:RezaShahBozorgTombRay.jpg"
-   }
+   },
+   "clips": [
+    {
+     "yt": "EUJPZhIGR0w",
+     "t": 5871,
+     "name": "مستند منوتو"
+    }
+   ]
   },
   {
    "id": 33,
@@ -1608,5 +1836,12 @@
   "credit": "عکاس ناشناس",
   "license": "مالکیت عمومی",
   "page": "https://commons.wikimedia.org/wiki/File:Reza_shah_uniform.jpg"
- }
+ },
+ "videos": [
+  {
+   "yt": "oIEpz4j8Hp8",
+   "t": 0,
+   "name": "جان کلام عباس میلانی: رضاشاه ایران را چگونه تغییر داد؟"
+  }
+ ]
 }

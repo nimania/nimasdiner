@@ -96,3 +96,11 @@ Read `docs/URL-STABILITY.md` before any routing, SEO, navigation or deployment c
 - For a contested figure, what was built and what was suppressed stand in one list, and each judgement carries the name of whoever made it.
 - `sourceNote` names a source that leans one way (for example a documentary that is sympathetic to its subject); its claims are written with its name beside the other sources. Give videos a readable name in `VIDEO` in `tools/protest-places.mjs`.
 - New events get the next free `id` and are placed by year; published ids never change.
+
+### Films and clips in «اطلس ایران» (owner rules, 1 Jan 2027)
+- `content/films.json` is the film bank shown at `/iran/films/`. Only films whose source page states a public-domain basis (`us`, `iran`, `old`); each keeps maker, year, source page. Films stream from Wikimedia; no copy is stored here.
+- Link a film to an event with `film:"<id>"`. Films with `basis:"iran"` are public domain in Iran only: check rights again before using them in a YouTube video.
+- Videos that are not free are never copied. Put `clips:[{yt,t,name}]` on the event: the official video opens in place at that second. Check embedding first (YouTube oEmbed answers). `about:true` when the minute is approximate. `videos` on a page is for the whole person or place.
+- Nothing is requested from YouTube or Wikimedia before the reader presses play.
+- When a page has enough sourced events, a real dispute and usable pictures, say so to the owner: see the readiness gate in nimania/ai-memory `shared/projects/content-os/documentaries/READINESS.fa.md`.
+- After every atlas change, log it in nimania/ai-memory (project `iran-atlas`).

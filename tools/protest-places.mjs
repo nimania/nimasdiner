@@ -22,11 +22,30 @@ const card=(href,name,text,pic,id='')=>`<a class="card" href="${href}"${id?` id=
 const frontStyle=()=>STYLE.replace('</style>',()=>part('dark.css')+CARDS);
 const shahestan=()=>card('/atlas/shahestan/','شهستان پهلوی','شهری که قرار بود روی تپه‌های عباس‌آباد ساخته شود و نشد.','<img src="/assets/atlas/shahestan-card.webp" alt="" width="1200" height="675">','shahestan');
 const img=src=>`<img src="${esc(src)}" alt="" width="1024" height="576">`;
+// Films and clips. Nothing is asked from another site until the reader presses play.
+const FILMS=()=>JSON.parse(fs.readFileSync(new URL('../content/films.json',import.meta.url),'utf8'));
+const clock=t=>fa([Math.floor(t/3600),Math.floor(t/60)%60,t%60].slice(t<3600?1:0).map((x,i)=>i?String(x).padStart(2,'0'):x).join(':'));
+const clip=c=>`<p class="cl"><a class="clip" data-yt="${esc(c.yt)}" data-t="${c.t}" href="https://www.youtube.com/watch?v=${esc(c.yt)}${c.t?`&amp;t=${c.t}s`:''}" target="_blank" rel="noopener noreferrer">${esc(c.name)}${c.t?`، ${c.about?'حدود ':'از '}دقیقهٔ ${clock(c.t)}`:''}</a></p>`;
+const BASIS={us:'ساختهٔ دولت آمریکا؛ مالکیت عمومی',iran:'مالکیت عمومی در ایران؛ در کشورهای دیگر جداگانه بررسی شود',old:'مالکیت عمومی در کشور سازنده'};
+const filmLink=(f,text)=>`<p class="cl"><a class="clip" data-src="${esc(JSON.stringify(f.src))}" data-page="${esc(f.page)}" href="${esc(f.page)}" target="_blank" rel="noopener noreferrer">${esc(text)}</a></p>`;
+const film=id=>{const f=FILMS().find(x=>x.id===id);if(!f)throw Error('No film '+id);return filmLink(f,`فیلم «${f.title}»، ${f.year}`)+`<p class="mute">${esc(f.by)}. ${BASIS[f.basis]}. <a href="/iran/films/#${f.id}">بانک فیلم</a></p>`};
+// The film bank at /iran/films/, from content/films.json.
+export function filmBank(){
+ const F=FILMS(),play=F.filter(f=>f.src.length);
+ const row=f=>`<details class="pv k-build" id="${f.id}" data-q="${esc([f.title,f.year,...f.topics,f.by].join(' '))}"><summary><time>${f.year||'بی‌تاریخ'}</time><strong>${esc(f.title)}${f.topics.length&&/^اخبار ایران/.test(f.title)?`<small>${esc(f.topics.join('، '))}</small>`:''}</strong></summary><div class="pb">${f.topics.length?`<p>${esc(f.topics.join('، '))}</p>`:'<p>موضوع این شماره در آرشیو نوشته نشده است.</p>'}${f.note?`<p>${esc(f.note)}</p>`:''}${f.src.length?filmLink(f,`پخش فیلم، ${clock(f.seconds)}`):''}<p class="mute">سازنده: ${esc(f.by)}. ${BASIS[f.basis]}. <a href="${esc(f.page)}" target="_blank" rel="noopener noreferrer">صفحهٔ منبع</a></p></div></details>`;
+ const body=`<div class="place"><a class="more" href="/iran/">اطلس ایران ←</a><h1>فیلم‌های تاریخی ایران</h1><p class="intro">${fa(F.length)} فیلم با مالکیت عمومی، از ${F[0].year} تا ۱۳۵۰. ${fa(play.length)} فیلم همین‌جا پخش می‌شود.</p>
+<p class="mute">«اخبار ایران» را آژانس اطلاعات آمریکا برای سینماهای ایران می‌ساخت و فیلم‌های رسمی را حکومت وقت. هر دو روایت سازنده‌اند، نه گزارش بی‌طرف.</p>
+<input class="fq" type="search" placeholder="جست‌وجو: سد، آبادان، راه‌آهن…" aria-label="جست‌وجوی فیلم"><p class="mute" aria-live="polite" data-n></p>
+<div class="films">${F.map(row).join('\n')}</div>
+<p class="mute note">فیلم‌ها از ویکی‌مدیا پخش می‌شوند و نسخه‌ای روی این سایت نیست. سال بعضی شماره‌ها تقریبی است.</p></div>`;
+ return {route:'/iran/films/',title:'فیلم‌های تاریخی ایران',description:`بانک ${fa(F.length)} فیلم تاریخی ایران با مالکیت عمومی: افتتاح راه‌آهن ۱۳۱۷، فیلم‌های خبری «اخبار ایران» و موسیقی ایرانی، با سال، سازنده و منبع.`,lastmod:'2027-01-01',body,style:STYLE.replace('</style>',()=>part('dark.css')+CLIP+'.place .fq{width:100%;max-width:460px;margin:18px 0 6px;padding:12px 14px;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--ink);font:inherit}.place .films strong small{display:block;font-weight:400;font-size:14px;color:var(--mute);margin-top:4px}</style>'),script:PLAYER+`<script>(()=>{const q=document.querySelector('.fq'),L=[...document.querySelectorAll('.films .pv')],n=document.querySelector('[data-n]'),c=s=>s.replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[\u200c\u0654]/g,'').toLowerCase();q.addEventListener('input',()=>{const w=c(q.value).split(/\s+/).filter(Boolean);let k=0;L.forEach(d=>{const h=!w.every(x=>c(d.dataset.q).includes(x));d.hidden=h;k+=!h});n.textContent=w.length?k.toLocaleString('fa-IR')+' فیلم':''});const o=()=>{const d=location.hash&&document.getElementById(location.hash.slice(1));if(d&&d.tagName==='DETAILS'){d.open=true;d.scrollIntoView()}};addEventListener('hashchange',o);o()})()</script>`};
+}
 export function iranHub(){
  const P=fs.readdirSync(dir).filter(f=>f.endsWith('.json')).sort().map(f=>JSON.parse(fs.readFileSync(new URL(f,dir),'utf8')));
  const body=`<div class="place hub"><a class="more" href="/atlas/">اطلس‌ها ←</a><h1>اطلس ایران</h1><p class="intro">سرگذشت مکان‌ها، آدم‌ها و نام‌های ایران، با تاریخ و منبع.</p>
 <div class="cards">${P.map(p=>card(`/iran/${p.slug}/`,p.name,p.hub,img(p.card))).join('\n')}
-${shahestan()}</div></div>`;
+${shahestan()}
+${card('/iran/films/','فیلم‌های تاریخی','فیلم‌های خبری و مستند قدیمی با مالکیت عمومی، آمادهٔ پخش.',img('/assets/atlas/reza-shah/ghatar-1943.webp'),'films')}</div></div>`;
  return {route:'/iran/',title:'اطلس ایران',description:'اطلس ایران: سرگذشت مکان‌ها، آدم‌ها و نام‌ها با تاریخ و منبع. از بهارستان و شهستان پهلوی شروع کنید.',lastmod:'2026-12-31',body,style:frontStyle(),script:''};
 }
 // The list of atlases at /atlas/.
@@ -85,7 +104,7 @@ function render(p,cases,prov,kin){
  let gap=false;
  const list=E.map((e,i)=>{
   const g=p.gap&&!gap&&e.year>=p.gap.before?(gap=true,`<p class="gapy" data-k="street">${esc(p.gap.text)}</p>`):'';
-  return g+`<details class="pv k-${e.kind}${thumb(e)?' ph':''}" id="e${e.id}" data-i="${i}" data-k="${e.kind}" data-who="${e.roles.map(r=>r[0]).join(' ')}"${e.id===p.open?' open':''}><summary><time>${esc(e.date)}</time><strong>${esc(e.title)}</strong>${thumb(e)?`<img class="th" src="${e.photo.src}" alt="" width="96" height="60" loading="lazy">`:''}</summary><div class="pb"><p>${esc(e.text)}</p>`+(e.photo?figure(e.photo):'')+
+  return g+`<details class="pv k-${e.kind}${thumb(e)?' ph':''}" id="e${e.id}" data-i="${i}" data-k="${e.kind}" data-who="${e.roles.map(r=>r[0]).join(' ')}"${e.id===p.open?' open':''}><summary><time>${esc(e.date)}</time><strong>${esc(e.title)}</strong>${thumb(e)?`<img class="th" src="${e.photo.src}" alt="" width="96" height="60" loading="lazy">`:''}</summary><div class="pb"><p>${esc(e.text)}</p>`+(e.photo?figure(e.photo):'')+(e.film?film(e.film):'')+(e.clips||[]).map(clip).join('')+
    e.figures.map(v=>`<p><b>${esc(v[0])}</b> <span class="mute">${esc(v[1])}</span></p>`).join('')+
    (e.roles.length?`<div class="rl">${e.roles.map(r=>btn(r[0],r[1])).join('')}</div>`:'')+
    (kin.ev[e.id]||[]).map(v=>`<p><a href="${esc(v[0])}">${esc(v[1])} ←</a></p>`).join('')+
@@ -103,11 +122,11 @@ function render(p,cases,prov,kin){
 <p class="intro">${fa(E.length)} ${esc(p.intro)}</p>${p.portrait?`</div>${face(p.portrait)}</div>`:''}
 <div class="pf" role="group" aria-label="چه رویدادهایی دیده شود"><button type="button" class="pn" data-f="" aria-pressed="true"><b>همه</b> <small>${fa(E.length)}</small></button>${Object.keys(KIND).filter(count).map(k=>`<button type="button" class="pn k-${k}" data-f="${k}" aria-pressed="false"><b>${KIND[k]}</b> <small>${fa(count(k))}</small></button>`).join('')}</div>
 ${p.live?part('live.html'):p.life?part('life.html'):''}${gallery}${strip}
-<div class="pw"><div>${list}</div><aside class="pside" aria-label="آدم‌ها و گروه‌ها">${kin.box}<div aria-live="polite">${cards}</div><p class="mute">روی هر نام بزنید تا رویدادهای او روشن شود و صفحه به اولین آن‌ها برود.</p><h2>آدم‌ها</h2><div class="rl">${names('person')}</div><h2>گروه‌ها و نیروها</h2><div class="rl">${names('group')}</div></aside></div>
+<div class="pw"><div>${list}</div><aside class="pside" aria-label="آدم‌ها و گروه‌ها">${kin.box}${p.videos?`<h2>ویدئو</h2>${p.videos.map(clip).join('')}`:''}<div aria-live="polite">${cards}</div><p class="mute">روی هر نام بزنید تا رویدادهای او روشن شود و صفحه به اولین آن‌ها برود.</p><h2>آدم‌ها</h2><div class="rl">${names('person')}</div><h2>گروه‌ها و نیروها</h2><div class="rl">${names('group')}</div></aside></div>
 <p class="mute note">سند، عکس یا اصلاحی دارید؟ دکمهٔ زیر هر رویداد، تلگرام نیما افشارنادری را باز می‌کند. پیام خصوصی است و خودکار در این صفحه منتشر نمی‌شود. لطفاً منبع را هم بنویسید.</p>
 ${p.sourceNote?`<p class="mute note">${esc(p.sourceNote)}</p>`:''}
 <p class="mute note">آمدن نام هر کس فقط یعنی منبع، نقش نوشته‌شده را برایش ثبت کرده است؛ نه داوری دربارهٔ او. فهرست کامل نیست و رویدادی که منبع نداشته نیامده است. روش و محدودیت‌ها در <a href="/atlas/protests/#method">اطلس اعتراضات</a> آمده است.</p></div>`;
- return {route:`/iran/${p.slug}/`,title:p.title,description:p.description,lastmod:p.lastmod,body,style:schema(p,kin.others)+(p.live||p.life?STYLE.replace('</style>',()=>part('live.css')+part('dark.css')+'</style>'):STYLE.replace('</style>',()=>part('dark.css')+'</style>')),script:p.live||p.life?SCRIPT+liveScript(p,prov):SCRIPT};
+ return {route:`/iran/${p.slug}/`,title:p.title,description:p.description,lastmod:p.lastmod,body,style:schema(p,kin.others)+(p.live||p.life?STYLE.replace('</style>',()=>part('live.css')+part('dark.css')+CLIP+'</style>'):STYLE.replace('</style>',()=>part('dark.css')+'</style>')),script:PLAYER+(p.live||p.life?SCRIPT+liveScript(p,prov):SCRIPT)};
 }
 // The living square: same events, crowd sizes as dots. See content/protest-places/live.js.
 function liveScript(p,prov){
@@ -135,6 +154,11 @@ const STYLE=`<style>
 @media(max-width:900px){.pw{grid-template-columns:minmax(0,1fr)}.pside{position:static;max-height:none;order:-1}.pside .rl{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}.pside .pn{flex:none}}
 @media(max-width:600px){.pv summary{grid-template-columns:4px minmax(0,1fr)}.pv summary::before{grid-row:1/3}.pv strong{grid-column:2}.pb,.place .gapy{padding-inline-start:18px}}
 </style>`;
+const CLIP='.place .cl{margin:10px 0}.place .clip{display:inline-flex;align-items:center;gap:9px;color:var(--gold,#f0b64a)}.place .clip::before{content:"";border:solid transparent;border-width:6px 0 6px 10px;border-left-color:currentColor;flex:none}.place .vid video,.place .vid iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:6px;background:#000}.place .vid p{font-size:14px;margin:8px 0 0}.place .pside .clip{display:flex;align-items:flex-start;line-height:1.7}.place .pside .clip::before{margin-top:7px}';
+const PLAYER=`<script>document.addEventListener('click',ev=>{const a=ev.target.closest('.place a.clip');if(!a||ev.ctrlKey||ev.metaKey||ev.shiftKey)return;ev.preventDefault();const b=document.createElement('div'),yt=a.dataset.yt;b.className='vid';let m;
+if(yt){m=document.createElement('iframe');m.src='https://www.youtube-nocookie.com/embed/'+yt+'?autoplay=1&rel=0&start='+a.dataset.t;m.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';m.allowFullscreen=true;m.referrerPolicy='strict-origin-when-cross-origin';m.title=a.textContent}
+else{m=document.createElement('video');m.controls=true;m.autoplay=true;m.playsInline=true;for(const [u,t] of JSON.parse(a.dataset.src)){const s=document.createElement('source');s.src=u;s.type=t;m.append(s)}}
+const p=document.createElement('p'),l=document.createElement('a');l.href=a.href;l.target='_blank';l.rel='noopener noreferrer';l.textContent=yt?'اگر پخش نشد، در یوتیوب ببینید':'اگر پخش نشد، در ویکی‌مدیا ببینید';p.append(l);b.append(m,p);a.closest('.cl').replaceWith(b);m.focus()})</script>`;
 const SCRIPT=`<script>
 (()=>{const R=document.querySelector('.place');if(!R)return;let on=null;const all=s=>R.querySelectorAll(s);
 const G=R.querySelector('.gal'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,how=calm?'auto':'smooth';
