@@ -1,6 +1,7 @@
 // Personal home at / and /nima/; legacy Diner landing at /diner/.
 // HTML is imported from nimania/nimaafsharnaderi with tools/import-personal-home.py.
 import fs from 'node:fs';
+import {archiveBlock} from './my-videos.mjs';
 import {protestPlaces,iranHub,atlasHub,filmBank,sourcesPage,bookPages} from './protest-places.mjs';
 const read=name=>fs.readFileSync(new URL('../content/personal-home/'+name,import.meta.url),'utf8');
 const pick=(html,re)=>{const m=html.match(re);if(!m)throw Error('Personal page metadata missing');return m[1];};
@@ -300,6 +301,8 @@ function addSeries(pages,date){
    const guideLinks=p.path==='videos/index.html'?'<details class="programme-guide" style="margin:12px 0 16px;border:1px solid var(--line);border-radius:4px;padding:8px 14px"><summary style="cursor:pointer;font-size:15px;font-weight:650;min-height:44px;display:list-item;padding-block:6px">آشنایی با برنامه‌ها</summary>'+links+'</details>':links;
    p.content=p.content.replace('</head>',style+'</head>').replace(/(<h2 id="inside">ویدئوها<\/h2>[\s\S]*?<\/div>|<h1>ویدئوها<\/h1>)/,'$1'+guideLinks);
  }
+ // After the template is taken, so programme pages do not inherit the archive.
+ video.content=video.content.replace('</main>',()=>archiveBlock()+'</main>');
  for(const [slug,name,q,id,intro,how,method,example,diff,audio] of series){
    const path=slug+'/index.html',url='https://nimania.net/'+slug+'/';
    const dest=id?'playlist?list='+id:slug==='barayand'?'watch?v=BOwhn-8Mgeo':'playlist?list=PLYZ7IaemQvX4';
