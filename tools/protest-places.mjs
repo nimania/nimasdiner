@@ -1,7 +1,7 @@
 // Pages of «اطلس ایران»: /iran/<slug>/ from content/protest-places/<slug>.json.
 // Events are plain HTML (readable without scripts); the script only traces one person or group.
 import fs from 'node:fs';
-import {pick} from './my-videos.mjs';
+import {pick,persons} from './my-videos.mjs';
 const dir=new URL('../content/protest-places/',import.meta.url);
 const part=f=>fs.readFileSync(new URL(f,dir),'utf8');
 const fa=v=>String(v).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
@@ -93,6 +93,7 @@ export function iranHub(){
  const P=fs.readdirSync(dir).filter(f=>f.endsWith('.json')).sort().map(f=>JSON.parse(fs.readFileSync(new URL(f,dir),'utf8')));
  const body=`<div class="place hub"><a class="more" href="/atlas/">اطلس‌ها ←</a><h1>اطلس ایران</h1><p class="intro">سرگذشت مکان‌ها، آدم‌ها و نام‌های ایران، با تاریخ و منبع.</p>
 <div class="cards">${P.map(p=>card(`/iran/${p.slug}/`,p.name,p.hub,img(p.card))).join('\n')}
+${persons().map(h=>card(`/videos/${h.slug}/`,h.name,h.person.card,img(h.cover))).join('\n')}
 ${shahestan()}
 ${card('/iran/films/','فیلم‌های تاریخی','فیلم‌های خبری و مستند قدیمی با مالکیت عمومی، آمادهٔ پخش.',img('/assets/atlas/reza-shah/ghatar-1943.webp'),'films')}
 ${card('/iran/sources/','منابع و کتاب‌ها','کتاب‌ها، سندها و مقاله‌هایی که این اطلس بر آن‌ها تکیه دارد، با لینک.','<svg viewBox="0 0 320 180" aria-hidden="true"><rect width="320" height="180" fill="#1b1e22"/>'+[[70,60,22],[96,76,18],[118,50,26],[148,68,16],[168,56,24],[196,80,18],[218,62,28]].map(([x,y,w],i)=>`<rect x="${x}" y="${y}" width="${w}" height="${150-y}" fill="${i===2?'#f0b64a':i%2?'#4a4f57':'#6b717a'}"/>`).join('')+'<path d="M56 151H262" stroke="#8a8f97" stroke-width="2"/></svg>','sources')}</div></div>`;
@@ -177,7 +178,7 @@ ${p.live?part('live.html'):p.life?part('life.html'):''}${gallery}${strip}
 ${p.sourceNote?`<p class="mute note">${esc(p.sourceNote)}</p>`:''}
 ${pageSources(p)}
 <p class="mute note">آمدن نام هر کس فقط یعنی منبع، نقش نوشته‌شده را برایش ثبت کرده است؛ نه داوری دربارهٔ او. فهرست کامل نیست و رویدادی که منبع نداشته نیامده است. روش و محدودیت‌ها در <a href="/atlas/protests/#method">اطلس اعتراضات</a> آمده است.</p></div>`;
- return {route:`/iran/${p.slug}/`,title:p.title,description:p.description,lastmod:p.lastmod,body,style:schema(p,kin.others)+(p.live||p.life?STYLE.replace('</style>',()=>part('live.css')+part('dark.css')+CLIP+SRC+'</style>'):STYLE.replace('</style>',()=>part('dark.css')+SRC+'</style>')),script:PLAYER+(p.live||p.life?SCRIPT+liveScript(p,prov):SCRIPT)};
+ return {route:`/iran/${p.slug}/`,title:p.title,description:p.description,lastmod:p.lastmod,body,style:schema(p,kin.others)+(p.live||p.life?STYLE.replace('</style>',()=>part('live.css')+part('dark.css')+CLIP+SRC+'</style>'):STYLE.replace('</style>',()=>part('dark.css')+CLIP+SRC+'</style>')),script:PLAYER+(p.live||p.life?SCRIPT+liveScript(p,prov):SCRIPT)};
 }
 // The living square: same events, crowd sizes as dots. See content/protest-places/live.js.
 function liveScript(p,prov){

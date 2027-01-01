@@ -8,6 +8,7 @@ on:
     paths: [tools/index-my-videos.py, tools/fetch-video-thumbs.py, content/video-topics.json, content/video-playlists.json, 'content/protest-places/*.json', .github/workflows/my-videos.yml]
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: my-videos
 jobs:
@@ -22,8 +23,10 @@ jobs:
       - run: python tools/index-my-videos.py || true
       - run: python tools/fetch-video-thumbs.py
       - name: Save the index
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add content/my-videos.json assets/my-videos
-          git diff --cached --quiet || { git commit -qm "Update video index"; git pull -q --rebase; git push -q; }
+          git diff --cached --quiet || { git commit -qm "Update video index"; git pull -q --rebase; git push -q; gh workflow run pages.yml; }

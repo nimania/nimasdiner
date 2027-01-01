@@ -1,0 +1,764 @@
+{
+ "slug": "pahlavi",
+ "name": "دودمان پهلوی",
+ "about": "Thing",
+ "sameAs": [
+  "https://en.wikipedia.org/wiki/Pahlavi_dynasty"
+ ],
+ "title": "دودمان پهلوی؛ از ۱۳۰۴ تا امروز",
+ "hub": "دو پادشاه، ۵۳ سال سلطنت و خانواده‌ای که از ۱۳۵۷ بیرون از ایران است.",
+ "kicker": "این نام از کجا آمد؟ / پروندهٔ ۰۱",
+ "description": "تاریخ دودمان پهلوی در ۲۶ رویداد با منبع: رضاشاه، محمدرضاشاه، فرح، انقلاب سفید، تاج‌گذاری، حزب رستاخیز، ۱۳۵۷ و رضا پهلوی.",
+ "lastmod": "2027-01-01",
+ "intro": "رویداد با منبع، از تولد محمدرضاشاه و پایان سلطنت قاجار تا امروز. هر نظر موافق یا منتقد با نام گوینده‌اش آمده است. زندگی رضاشاه صفحهٔ جدا دارد.",
+ "until": 1408,
+ "ticks": [
+  1300,
+  1320,
+  1340,
+  1360,
+  1380,
+  1400
+ ],
+ "kinds": {
+  "law": "قانون و سیاست",
+  "life": "خانواده و آیین",
+  "street": "اعتراض",
+  "armed": "خشونت",
+  "build": "ساختن و ویران‌کردن"
+ },
+ "open": 2,
+ "card": "/assets/atlas/pahlavi-card.webp",
+ "sourceNote": "این صفحه دربارهٔ تاریخ یک خانوادهٔ سلطنتی است، نه دفاع از بازگشت سلطنت یا مخالفت با آن. دربارهٔ آدم‌های زنده فقط کار و گفتهٔ عمومی آمده است.",
+ "events": [
+  {
+   "id": 1,
+   "year": 1298,
+   "date": "۴ آبان ۱۲۹۸",
+   "kind": "life",
+   "title": "تولد محمدرضا و اشرف",
+   "text": "دوقلوهای رضاخان، که آن زمان افسر قزاق بود، در تهران به دنیا آمدند.",
+   "figures": [],
+   "case": null,
+   "roles": [
+    [
+     "mrs",
+     "به دنیا آمد"
+    ],
+    [
+     "ashraf",
+     "خواهر دوقلو"
+    ]
+   ],
+   "sources": [
+    "https://www.globalsecurity.org/military/world/iran/history-pahlavi-2.htm",
+    "https://www.voanews.com/a/iranian-princess-ashraf-shah-twin-sister-dies-at-96/3136617.html"
+   ]
+  },
+  {
+   "id": 2,
+   "year": 1304,
+   "date": "آبان و آذر ۱۳۰۴",
+   "kind": "law",
+   "title": "سلطنت از قاجار به پهلوی رسید",
+   "text": "مجلس در ۹ آبان سلطنت قاجار را پایان داد. مجلس مؤسسان سپس پادشاهی را به رضاخان و فرزندان پسر او سپرد. جزئیات رأی‌گیری و نظر مخالفان در صفحهٔ رضاشاه و بهارستان آمده است.",
+   "figures": [],
+   "case": null,
+   "roles": [
+    [
+     "reza",
+     "به پادشاهی رسید"
+    ]
+   ],
+   "sources": [
+    "https://www.asriran.com/fa/amp/news/864296",
+    "https://fa.wikisource.org/wiki/%D9%82%D8%A7%D9%86%D9%88%D9%86_%D8%A7%D8%B9%D9%84%D8%A7%D9%85_%D8%A7%D9%86%D9%82%D8%B1%D8%A7%D8%B6_%D8%B3%D9%84%D8%B7%D9%86%D8%AA_%D9%82%D8%A7%D8%AC%D8%A7%D8%B1%DB%8C%D9%87_%D9%88_%D8%AA%D9%81%D9%88%DB%8C%D8%B6_%D8%AD%DA%A9%D9%88%D9%85%D8%AA_%D9%85%D9%88%D9%82%D8%AA%DB%8C_%D8%A8%D8%B4%D8%AE%D8%B5_%D8%A2%D9%82%D8%A7%DB%8C_%D8%B1%D8%B6%D8%A7%D8%AE%D8%A7%D9%86_%D9%BE%D9%87%D9%84%D9%88%DB%8C"
+   ],
+   "see": [
+    "/iran/baharestan/#e34"
+   ]
+  },
+  {
+   "id": 3,
+   "year": 1305,
+   "date": "۴ اردیبهشت ۱۳۰۵",
+   "kind": "law",
+   "title": "تاج‌گذاری رضاشاه",
+   "text": "رضاشاه در کاخ گلستان تاج بر سر گذاشت و محمدرضا ولیعهد شد.",
+   "figures": [],
+   "case": null,
+   "roles": [
+    [
+     "reza",
+     "تاج‌گذاری کرد"
+    ],
+    [
+     "mrs",
+     "ولیعهد شد"
+    ]
+   ],
+   "sources": [
+    "https://www.youtube.com/watch?v=EUJPZhIGR0w",
+    "https://encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/pahlavi-mohammad-reza"
+   ],
+   "see": [
+    "/iran/reza-shah/#e9"
+   ]
+  },
+  {
+   "id": 4,
+   "year": 1318,
+   "date": "۱۳۱۸ تا ۱۳۳۹",
+   "kind": "life",
+   "title": "سه ازدواج و مسئلهٔ ولیعهد",
+   "text": "محمدرضا پهلوی با فوزیه از مصر، ثریا اسفندیاری و فرح دیبا ازدواج کرد. دو ازدواج نخست پسری نداشت. رضا پهلوی ۹ آبان ۱۳۳۹ به دنیا آمد و ولیعهد شد.",
+   "figures": [],
+   "case": null,
+   "roles": [
+    [
+     "mrs",
+     "پادشاه"
+    ],
+    [
+     "fawzia",
+     "همسر اول"
+    ],
+    [
+     "soraya",
+     "همسر دوم"
+    ],
+    [
+     "farah",
+     "همسر سوم"
+    ],
+    [
+     "rp",
+     "ولیعهد"
+    ]
+   ],
+   "sources": [
+    "https://history.state.gov/historicaldocuments/frus1964-68v22/d239",
+    "https://www.iranchamber.com/history/mohammad_rezashah/mohammad_rezashah.php",
+    "https://euronews.com/2026/01/11/who-is-reza-pahlavi-the-heir-to-the-persian-throne-and-what-is-his-vision-for-irans-polity"
+   ]
+  },
+  {
+   "id": 5,
+   "year": 1320,
+   "date": "۲۵ و ۲۶ شهریور ۱۳۲۰",
+   "kind": "law",
+   "title": "پادشاهی در ایران اشغال‌شده",
+   "text": "پس از ورود نیروهای بریتانیا و شوروی، رضاشاه کناره گرفت. محمدرضا پهلوی نزدیک به ۲۲ سال داشت که در مجلس سوگند خورد.",
+   "figures": [],
+   "case": null,
+   "roles": [
+    [
+     "reza",
+     "کناره گرفت"
+    ],
+    [
+     "mrs",
+     "سوگند پادشاهی خورد"
+    ]
+   ],
+   "sources": [
+    "https://fa.wikisource.org/wiki/%D9%82%D8%B1%D8%A7%D8%A6%D8%AA_%D9%88_%D8%A7%D9%85%D8%B6%D8%A7%DB%8C_%D9%82%D8%B3%D9%85%E2%80%8C%D9%86%D8%A7%D9%85%D9%87_%D8%A7%D8%B2_%D8%B7%D8%B1%D9%81_%D9%85%D8%AD%D9%85%D8%AF%D8%B1%D8%B6%D8%A7_%D9%BE%D9%87%D9%84%D9%88%DB%8C_%D9%88_%D9%81%D8%B1%D9%85%D8%A7%DB%8C%D8%B4%D8%A7%D8%AA_%D8%AF%D8%A7%DB%8C%D8%B1_%D8%A8%D9%87_%D9%85%D8%B5%D8%A7%D9%84%D8%AD_%DA%A9%D8%B4%D9%88%D8%B1",
+    "https://fa.wikisource.org/wiki/%D9%82%D9%88%D8%A7%D9%86%DB%8C%D9%86_%D9%86%D8%A7%D9%85%DA%AF%D8%B0%D8%A7%D8%B1%DB%8C_%D9%88_%D8%B1%D9%88%D8%B2%D9%87%D8%A7%DB%8C_%D9%88%DB%8C%DA%98%D9%87_%D9%85%D8%B5%D9%88%D8%A8_%D9%85%D8%AC%D9%84%D8%B3_%D8%B4%D9%88%D8%B1%D8%A7%DB%8C_%D9%85%D9%84%DB%8C",
+    "https://www.globalsecurity.org/military/world/iran/history-pahlavi-2.htm"
+   ],
+   "see": [
+    "/iran/baharestan/#e36"
+   ]
+  },
+  {
+   "id": 6,
+   "year": 1327,
+   "date": "۱۵ بهمن ۱۳۲۷",
+   "kind": "armed",
+   "title": "تیراندازی به شاه در دانشگاه تهران",
+   "text": "شاه در جشن سالگرد دانشگاه تهران از ناحیهٔ صورت و پهلو زخمی شد. سفارت آمریکا همان روز ضارب را عضو گروهی به نام «پرچم اسلام» گزارش کرد. دولت همان شب حکومت نظامی اعلام و حزب توده را غیرقانونی کرد. دربارهٔ نقش حزب توده در تیراندازی روایت‌ها یکی نیست.",
+   "figures": [],
+   "case": null,
+   "roles": [
+    [
+     "mrs",
+     "زخمی شد"
+    ],
+    [
+     "tudeh",
+     "غیرقانونی اعلام شد"
+    ]
+   ],
+   "sources": [
+    "https://history.state.gov/historicaldocuments/frus1949v06/d268",
+    "https://qdl.qa/archive/81055/vdc_100055166854.0x000038",
+    "https://www.cia.gov/readingroom/node/436417"
+   ]
+  },
+  {
+   "id": 7,
+   "year": 1328,
+   "date": "بهار ۱۳۲۸",
+   "kind": "law",
+   "title": "اختیار انحلال مجلس",
+   "text": "مجلس مؤسسان قانون اساسی را تغییر داد و به شاه اختیار انحلال مجلس داد. سفیران آمریکا و بریتانیا پیش از آن گفته بودند زمان این تغییر مناسب نیست. شاه بر آن اصرار داشت.",
+   "figures": [],
+   "case": null,
+   "roles": [
+    [
+     "mrs",
+     "خواستار تغییر بود"
+    ]
+   ],
+   "sources": [
+    "https://history.state.gov/historicaldocuments/frus1949v06/d269",
+    "https://en.wikipedia.org/wiki/1949_Iranian_Constituent_Assembly_election"
+   ]
+  },
+  {
+   "id": 8,
+   "year": 1332,
+   "date": "۲۵ تا ۳۱ مرداد ۱۳۳۲",
+   "kind": "law",
+   "title": "رفتن به بغداد و رم، و بازگشت",
+   "text": "شاه فرمان برکناری مصدق و نخست‌وزیری زاهدی را امضا کرد. پس از ناکامی ابلاغ فرمان، با ثریا به بغداد و رم رفت. پس از واقعهٔ ۲۸ مرداد به تهران برگشت. اسناد سازمان سیا نقش آن سازمان را در برنامه‌ریزی برکناری مصدق ثبت کرده‌اند. گزارش دیگری از همان سازمان می‌گوید حرکت ۲۸ مرداد بخش خودجوش بزرگی هم داشت.",
+   "figures": [],
+   "case": 5,
+   "roles": [
+    [
+     "mrs",
+     "رفت و برگشت"
+    ],
+    [
+     "mosaddegh",
+     "از نخست‌وزیری کنار رفت"
+    ],
+    [
+     "zahedi",
+     "نخست‌وزیر شد"
+    ],
+    [
+     "soraya",
+     "همراه شاه"
+    ]
+   ],
+   "sources": [
+    "https://history.state.gov/historicaldocuments/frus1952-54v10/d345",
+    "https://history.state.gov/historicaldocuments/frus1951-54IranEd2/d291",
+    "https://cia.gov/readingroom/document/01267813",
+    "https://en.radiofarda.com/a/iran-1953-coup-mossadegh-shah-/30785712.html"
+   ]
+  },
+  {
+   "id": 9,
+   "year": 1341,
+   "date": "۶ بهمن ۱۳۴۱",
+   "kind": "law",
+   "title": "همه‌پرسی انقلاب سفید",
+   "text": "برنامهٔ شش‌ماده‌ای شاه، از جمله اصلاحات ارضی و سپاه دانش، به رأی گذاشته شد. دولت از رأی موافق ۹۹ درصدی خبر داد. گزارش سیا نوشت دولت رأی‌گیری را با دقت اداره کرد تا شرکت‌کننده زیاد و نتیجه موافق باشد. همان گزارش اصلاحات ارضی را مهم‌ترین بخش برنامه برای تغییر ساختار اجتماعی دانست.",
+   "figures": [
+    [
+     "۹۹٪ موافق",
+     "اعلام دولت"
+    ]
+   ],
+   "case": null,
+   "roles": [
+    [
+     "mrs",
+     "پیشنهاددهنده"
+    ]
+   ],
+   "sources": [
+    "https://history.state.gov/historicaldocuments/frus1964-68v22/d25",
+    "https://www.cia.gov/readingroom/node/853891",
+    "https://www.globalsecurity.org/military/world/iran/history-pahlavi-4.htm"
+   ]
+  },
+  {
+   "id": 10,
+   "year": 1342,
+   "date": "خرداد ۱۳۴۲",
+   "kind": "street",
+   "title": "اعتراض به برنامه‌های شاه",
+   "text": "مخالفت با اصلاحات ارضی و حق رأی زنان و بازداشت روح‌الله خمینی به ناآرامی در تهران و شهرهای دیگر رسید. شمار کشته‌ها و روایت‌های مختلف در پروندهٔ این رویداد آمده است.",
+   "figures": [],
+   "case": 7,
+   "roles": [
+    [
+     "khomeini",
+     "بازداشت شد"
+    ]
+   ],
+   "sources": [
+    "https://www.cia.gov/readingroom/print/640915"
+   ]
+  },
+  {
+   "id": 11,
+   "year": 1346,
+   "date": "۱۶ شهریور ۱۳۴۶",
+   "kind": "law",
+   "title": "فرح نایب‌السلطنه شد",
+   "text": "مجلس مؤسسان تصویب کرد اگر شاه پیش از بیست‌سالگی ولیعهد بمیرد، فرح پهلوی نایب‌السلطنه باشد.",
+   "figures": [],
+   "case": null,
+   "roles": [
+    [
+     "farah",
+     "نایب‌السلطنهٔ تعیین‌شده"
+    ],
+    [
+     "rp",
+     "ولیعهد"
+    ]
+   ],
+   "sources": [
+    "https://history.state.gov/historicaldocuments/frus1964-68v22/d239",
+    "https://www.globalsecurity.org/military/world/iran/history-pahlavi-5.htm"
+   ]
+  },
+  {
+   "id": 12,
+   "year": 1346,
+   "date": "۴ آبان ۱۳۴۶",
+   "kind": "life",
+   "title": "تاج‌گذاری دوم",
+   "text": "محمدرضاشاه در چهل‌وهشتمین زادروزش در کاخ گلستان تاج بر سر خود و فرح گذاشت. او ۲۶ سال پیش از آن به پادشاهی رسیده بود و تاج‌گذاری را عقب انداخته بود.",
+   "figures": [],
+   "case": null,
+   "roles": [
+    [
+     "mrs",
+     "تاج‌گذاری کرد"
+    ],
+    [
+     "farah",
+     "تاج بر سرش گذاشته شد"
+    ]
+   ],
+   "sources": [
+    "https://www.cambridge.org/core/product/3E4641F824491870B0267974E728D867/core-reader",
+    "https://history.state.gov/historicaldocuments/frus1964-68v22/d239",
+    "https://farahpahlavi.org/coronation/"
+   ]
+  },
+  {
+   "id": 13,
+   "year": 1350,
+   "date": "۲۰ تا ۲۴ مهر ۱۳۵۰",
+   "kind": "life",
+   "title": "جشن‌های ۲۵۰۰ ساله",
+   "text": "سران کشورها به پاسارگاد و تخت جمشید دعوت شدند و برج شهیاد در تهران افتتاح شد. مطبوعات آن زمان هزینه را بیش از صد میلیون دلار برآورد کردند؛ برآوردهای دیگر بسیار متفاوت‌اند. رابرت استیل، پژوهشگر، می‌گوید تاریخ‌نویسان و منتقدان بیشتر تصویری یک‌سویه و منفی از این جشن‌ها ساخته‌اند.",
+   "figures": [
+    [
+     "بیش از ۱۰۰ میلیون دلار",
+     "برآورد مطبوعات آن زمان"
+    ]
+   ],
+   "case": null,
+   "roles": [
+    [
+     "mrs",
+     "میزبان"
+    ],
+    [
+     "farah",
+     "میزبان"
+    ]
+   ],
+   "sources": [
+    "https://origins.osu.edu/read/party-persepolis",
+    "https://ore.exeter.ac.uk/repository/handle/10871/35230",
+    "https://www.cambridge.org/core/product/FA52FDC299D06DD0F35473F1F2B240A3/core-reader"
+   ]
+  },
+  {
+   "id": 14,
+   "year": 1353,
+   "date": "۱۱ اسفند ۱۳۵۳",
+   "kind": "law",
+   "title": "نظام تک‌حزبی رستاخیز",
+   "text": "شاه نظام چندحزبی را کنار گذاشت و حزب رستاخیز را اعلام کرد. به گزارش رویترز گفت خائنان و توده‌ای‌ها می‌توانند گذرنامه بگیرند و بروند. سفارت آمریکا این تصمیم را چرخشی کامل از حمایت پیشین او از نظام چندحزبی دانست.",
+   "figures": [],
+   "case": null,
+   "roles": [
+    [
+     "mrs",
+     "اعلام کرد"
+    ],
+    [
+     "rastakhiz",
+     "تنها حزب قانونی"
+    ]
+   ],
+   "sources": [
+    "https://paperspast.natlib.govt.nz/newspapers/CHP19750304.2.175",
+    "https://history.state.gov/historicaldocuments/frus1969-76v27/d111",
+    "https://www.iranicaonline.org/articles/chronology-of-iranian-history-part-4/"
+   ]
+  },
+  {
+   "id": 15,
+   "year": 1355,
+   "date": "۱۳۵۵ تا ۱۳۵۷",
+   "kind": "law",
+   "title": "تقویم شاهنشاهی",
+   "text": "مبدأ تقویم به آغاز پادشاهی کوروش تغییر کرد و سال ۱۳۵۵ شد ۲۵۳۵. پیش از انقلاب، در تابستان ۱۳۵۷، تقویم هجری خورشیدی برگشت.",
+   "figures": [],
+   "case": null,
+   "roles": [],
+   "sources": [
+    "https://www.iranicaonline.org/articles/chronology-of-iranian-history-part-4/",
+    "https://iichs.ir/en/gallery/3627/1/the-conversion-of-the-solar-hijri-calendar-to-imperial",
+    "https://www.globalsecurity.org/military/world/war/iran-revo.htm"
+   ]
+  },
+  {
+   "id": 16,
+   "year": 1357,
+   "date": "۲۶ دی ۱۳۵۷",
+   "kind": "life",
+   "title": "رفتن از ایران",
+   "text": "پس از ماه‌ها اعتراض و اعتصاب، شاه و فرح به مصر رفتند. سفر رسماً برای استراحت اعلام شد. شورای سلطنت سه روز پیش از آن تشکیل شده بود و شاپور بختیار نخست‌وزیر بود.",
+   "figures": [],
+   "case": 11,
+   "roles": [
+    [
+     "mrs",
+     "ایران را ترک کرد"
+    ],
+    [
+     "farah",
+     "همراه شاه"
+    ],
+    [
+     "sbakhtiar",
+     "نخست‌وزیر"
+    ]
+   ],
+   "sources": [
+    "https://www.iranicaonline.org/articles/chronology-of-iranian-history-part-4/"
+   ]
+  },
+  {
+   "id": 17,
+   "year": 1359,
+   "date": "اردیبهشت ۱۳۵۹",
+   "kind": "build",
+   "title": "ویران‌کردن آرامگاه رضاشاه",
+   "text": "گروهی به رهبری صادق خلخالی آرامگاه رضاشاه در ری را خراب کردند.",
+   "figures": [],
+   "case": null,
+   "roles": [
+    [
+     "khalkhali",
+     "رهبر گروه"
+    ]
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Mausoleum_of_Reza_Shah",
+    "https://www.rferl.org/a/iran-reza-shah-body-mummy-mystery-nostalgia/29190149.html",
+    "https://foxnews.com/science/mysterious-mummy-found-in-iran-could-be-father-of-last-shah.amp"
+   ],
+   "see": [
+    "/iran/reza-shah/#e33"
+   ]
+  },
+  {
+   "id": 18,
+   "year": 1359,
+   "date": "۵ مرداد ۱۳۵۹",
+   "kind": "life",
+   "title": "مرگ محمدرضاشاه در قاهره",
+   "text": "پس از اقامت در چند کشور و درمان در نیویورک، به دعوت انور سادات به مصر برگشت و در قاهره درگذشت. همان‌جا به خاک سپرده شد.",
+   "figures": [],
+   "case": null,
+   "roles": [
+    [
+     "mrs",
+     "درگذشت"
+    ],
+    [
+     "sadat",
+     "میزبان"
+    ]
+   ],
+   "sources": [
+    "https://www.iranicaonline.org/articles/chronology-of-iranian-history-part-4/"
+   ]
+  },
+  {
+   "id": 19,
+   "year": 1359,
+   "date": "۹ آبان ۱۳۵۹",
+   "kind": "law",
+   "title": "اعلام آمادگی رضا پهلوی",
+   "text": "رضا پهلوی در زادروزش خود را آمادهٔ پذیرفتن مسئولیت «پادشاه قانونی ایران» اعلام کرد و سوگند رسمی را به زمان دیگری گذاشت. یورونیوز آن را بیست‌ویکمین زادروز نوشته است؛ با تاریخ تولد ۱۳۳۹، زادروز ۱۳۵۹ بیستمین است. در سال‌های جنگ با عراق هم نوشت آماده است به‌عنوان خلبان خدمت کند. به گزارش همان منبع، پاسخی نگرفت.",
+   "figures": [],
+   "case": null,
+   "roles": [
+    [
+     "rp",
+     "اعلام آمادگی کرد"
+    ]
+   ],
+   "sources": [
+    "https://euronews.com/2026/01/11/who-is-reza-pahlavi-the-heir-to-the-persian-throne-and-what-is-his-vision-for-irans-polity",
+    "https://openthemagazine.com/world/who-is-reza-pahlavi-all-you-should-know-about-the-exiled-crown-prince-of-iran"
+   ]
+  },
+  {
+   "id": 20,
+   "year": 1380,
+   "date": "۲۰ خرداد ۱۳۸۰",
+   "kind": "life",
+   "title": "درگذشت لیلا پهلوی",
+   "text": "کوچک‌ترین فرزند محمدرضاشاه و فرح در ۳۱ سالگی در لندن درگذشت.",
+   "figures": [],
+   "case": null,
+   "roles": [
+    [
+     "leila",
+     "درگذشت"
+    ]
+   ],
+   "sources": [
+    "https://www.aol.com/news/full-list-surviving-iranian-royals-180821419.html",
+    "https://www.globalsecurity.org/military/world/iran/history-pahlavi-2.htm"
+   ]
+  },
+  {
+   "id": 21,
+   "year": 1389,
+   "date": "۱۴ دی ۱۳۸۹",
+   "kind": "life",
+   "title": "درگذشت علیرضا پهلوی",
+   "text": "پسر دوم محمدرضاشاه در ۴۴ سالگی در بوستون درگذشت.",
+   "figures": [],
+   "case": null,
+   "roles": [
+    [
+     "alireza",
+     "درگذشت"
+    ]
+   ],
+   "sources": [
+    "https://www.pbs.org/wgbh/pages/frontline/tehranbureau/2011/01/extra-ali-reza-pahlavi-shahs-younger-son-takes-his-own-life.html",
+    "https://carnegieendowment.org/europe/posts/2011/01/persias-little-prince"
+   ]
+  },
+  {
+   "id": 22,
+   "year": 1392,
+   "date": "۹ اردیبهشت ۱۳۹۲",
+   "kind": "law",
+   "title": "شورای ملی ایران",
+   "text": "گروهی از مخالفان جمهوری اسلامی در خارج از کشور تشکیل این شورا را با خواست انتخابات آزاد و نظام سکولار اعلام کردند. رضا پهلوی تا ۱۳۹۶ سخنگوی آن بود.",
+   "figures": [],
+   "case": null,
+   "roles": [
+    [
+     "rp",
+     "سخنگو"
+    ],
+    [
+     "council",
+     "اعلام تشکیل"
+    ]
+   ],
+   "sources": [
+    "https://www.globalsecurity.org/military/world/iran/reza-pahlavi.htm",
+    "https://www.yahoo.com/news/articles/rise-reza-pahlavi-iranian-opposition-113222589.html"
+   ]
+  },
+  {
+   "id": 23,
+   "year": 1394,
+   "date": "۱۷ دی ۱۳۹۴",
+   "kind": "life",
+   "title": "درگذشت اشرف پهلوی",
+   "text": "خواهر دوقلوی شاه در ۹۶ سالگی درگذشت. تلویزیون دولتی ایران او را به فساد مشهور دانست. رابرت آرمائو، مشاور خانواده، این توصیف را رد کرد و گفت برای کشورش کارهای بسیاری کرده بود.",
+   "figures": [],
+   "case": null,
+   "roles": [
+    [
+     "ashraf",
+     "درگذشت"
+    ]
+   ],
+   "sources": [
+    "https://www.pressreader.com/usa/los-angeles-times/20160109/281891592264201",
+    "https://www.voanews.com/a/iranian-princess-ashraf-shah-twin-sister-dies-at-96/3136617.html"
+   ]
+  },
+  {
+   "id": 24,
+   "year": 1401,
+   "date": "۱۴۰۱ و ۱۴۰۲",
+   "kind": "law",
+   "title": "ائتلافی که نماند",
+   "text": "رضا پهلوی پس از اعتراض‌های ۱۴۰۱ به ائتلافی از چهره‌های مخالف جمهوری اسلامی پیوست. ائتلاف بر سر اختلاف‌های درونی از هم پاشید.",
+   "figures": [],
+   "case": null,
+   "roles": [
+    [
+     "rp",
+     "عضو ائتلاف"
+    ]
+   ],
+   "sources": [
+    "https://euronews.com/2026/01/11/who-is-reza-pahlavi-the-heir-to-the-persian-throne-and-what-is-his-vision-for-irans-polity"
+   ]
+  },
+  {
+   "id": 25,
+   "year": 1404,
+   "date": "دی ۱۴۰۴",
+   "kind": "street",
+   "title": "فراخوان به خیابان",
+   "text": "رضا پهلوی از مردم خواست به خیابان بیایند. رسانه‌های فارسی‌زبان خارج از کشور فراخوان را بازپخش کردند و اعتراض‌ها در همان هفته گسترش یافت. یورونیوز نوشت او سلطنت مطلقه و موروثی نمی‌خواهد و همین موضع بخشی از سلطنت‌طلبان را از او دور کرده است.",
+   "figures": [],
+   "case": null,
+   "roles": [
+    [
+     "rp",
+     "فراخوان داد"
+    ]
+   ],
+   "sources": [
+    "https://euronews.com/2026/01/11/who-is-reza-pahlavi-the-heir-to-the-persian-throne-and-what-is-his-vision-for-irans-polity"
+   ]
+  },
+  {
+   "id": 26,
+   "year": 1405,
+   "date": "تیر ۱۴۰۵",
+   "kind": "law",
+   "title": "«پلی برای رسیدن به مقصد»",
+   "text": "رضا پهلوی گفت در دوران گذار میان طرفداران پادشاهی و جمهوری داور بی‌طرف خواهد بود. او همکاری با سه گروه را رد کرد: حامیان حکومت، سازمان مجاهدین خلق و جدایی‌طلبان.",
+   "figures": [],
+   "case": null,
+   "roles": [
+    [
+     "rp",
+     "موضع خود را گفت"
+    ]
+   ],
+   "sources": [
+    "https://www.iranintl.com/fa/202607205621"
+   ]
+  }
+ ],
+ "entities": {
+  "reza": {
+   "type": "person",
+   "name": "رضاشاه پهلوی",
+   "note": "بنیان‌گذار دودمان",
+   "elsewhere": [],
+   "page": "/iran/reza-shah/"
+  },
+  "mrs": {
+   "type": "person",
+   "name": "محمدرضاشاه پهلوی",
+   "note": "پادشاه از ۱۳۲۰ تا ۱۳۵۷",
+   "elsewhere": []
+  },
+  "farah": {
+   "type": "person",
+   "name": "فرح پهلوی",
+   "note": "همسر سوم محمدرضاشاه",
+   "elsewhere": []
+  },
+  "rp": {
+   "type": "person",
+   "name": "رضا پهلوی",
+   "note": "ولیعهد پیشین؛ فعال سیاسی",
+   "elsewhere": []
+  },
+  "ashraf": {
+   "type": "person",
+   "name": "اشرف پهلوی",
+   "note": "خواهر دوقلوی محمدرضاشاه",
+   "elsewhere": []
+  },
+  "fawzia": {
+   "type": "person",
+   "name": "فوزیه",
+   "note": "شاهدخت مصر",
+   "elsewhere": []
+  },
+  "soraya": {
+   "type": "person",
+   "name": "ثریا اسفندیاری",
+   "note": "همسر دوم محمدرضاشاه",
+   "elsewhere": []
+  },
+  "leila": {
+   "type": "person",
+   "name": "لیلا پهلوی",
+   "note": "دختر محمدرضاشاه و فرح",
+   "elsewhere": []
+  },
+  "alireza": {
+   "type": "person",
+   "name": "علیرضا پهلوی",
+   "note": "پسر محمدرضاشاه و فرح",
+   "elsewhere": []
+  },
+  "mosaddegh": {
+   "type": "person",
+   "name": "محمد مصدق",
+   "note": "نخست‌وزیر",
+   "elsewhere": []
+  },
+  "zahedi": {
+   "type": "person",
+   "name": "فضل‌الله زاهدی",
+   "note": "نخست‌وزیر",
+   "elsewhere": []
+  },
+  "khomeini": {
+   "type": "person",
+   "name": "روح‌الله خمینی",
+   "note": "روحانی؛ بعدها بنیان‌گذار جمهوری اسلامی",
+   "elsewhere": []
+  },
+  "sbakhtiar": {
+   "type": "person",
+   "name": "شاپور بختیار",
+   "note": "آخرین نخست‌وزیر شاه",
+   "elsewhere": []
+  },
+  "khalkhali": {
+   "type": "person",
+   "name": "صادق خلخالی",
+   "note": "روحانی و قاضی دادگاه انقلاب",
+   "elsewhere": []
+  },
+  "sadat": {
+   "type": "person",
+   "name": "انور سادات",
+   "note": "رئیس‌جمهور مصر",
+   "elsewhere": []
+  },
+  "tudeh": {
+   "type": "group",
+   "name": "حزب توده",
+   "note": "حزب کمونیست ایران",
+   "elsewhere": []
+  },
+  "rastakhiz": {
+   "type": "group",
+   "name": "حزب رستاخیز",
+   "note": "۱۳۵۳ تا ۱۳۵۷",
+   "elsewhere": []
+  },
+  "council": {
+   "type": "group",
+   "name": "شورای ملی ایران",
+   "note": "گروه مخالف جمهوری اسلامی، بنیان‌گذاری ۱۳۹۲",
+   "elsewhere": []
+  }
+ }
+}
