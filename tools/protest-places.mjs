@@ -8,7 +8,7 @@ const fa=v=>String(v).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 const esc=v=>String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 // Videos are named, because «youtube.com» says nothing about who is speaking.
 const VIDEO={'https://www.youtube.com/watch?v=EUJPZhIGR0w':'مستند منوتو','https://www.youtube.com/watch?v=i8-BoWnuCgY':'مستند «سردار سپه»'};
-const host=u=>VIDEO[u]||(/youtube\.com\/watch\?v=/.test(u)?(ownVideo(u.split('v=')[1])?'جان کلام نیما، یوتیوب':'گفت‌وگوی اصلی، یوتیوب'):'')||new URL(u).hostname.replace(/^www\./,'');
+const host=u=>VIDEO[u]||(/^https:\/\/nimania\.net\/(jan-kalam|barayand)\/./.test(u)?'متن برنامه در همین سایت':'')||(/youtube\.com\/watch\?v=/.test(u)?(ownVideo(u.split('v=')[1])?'جان کلام نیما، یوتیوب':'گفت‌وگوی اصلی، یوتیوب'):'')||new URL(u).hostname.replace(/^www\./,'');
 // Books and sources. An event names its book as "book":[["<id in content/books.json>","<pages>"]].
 const BOOKS=JSON.parse(fs.readFileSync(new URL('../content/books.json',import.meta.url),'utf8'));
 const book=id=>{const b=BOOKS.find(x=>x.id===id);if(!b)throw Error('No book '+id);return b};
@@ -346,7 +346,7 @@ function render(p,cases,prov,kin){
  const KIND=p.kinds||KINDS;
  const E=p.events,N=p.entities,caseLink=n=>{if(!cases[n])throw Error('No case '+n);return '/atlas/protests/#event-'+n};
  for(const e of E){
-  if(!KIND[e.kind]||!e.sources.length||e.sources.some(u=>!u.startsWith('https://')))throw Error('Check event '+e.title);
+  if(!KIND[e.kind]||!(e.sources.length||(p.living&&/آرشیو نیما افشارنادری$/.test(e.archive||'')))||e.sources.some(u=>!u.startsWith('https://')))throw Error('Check event '+e.title);
   for(const [k] of e.roles)if(!N[k])throw Error('Unknown entity '+k);
  }
  if(new Set(E.map(e=>e.id)).size!==E.length||E.some(e=>!e.id))throw Error('Event ids');
@@ -364,7 +364,7 @@ function render(p,cases,prov,kin){
    (e.roles.length?`<div class="rl">${e.roles.map(r=>btn(r[0],r[1])).join('')}</div>`:'')+
    (kin.ev[e.id]||[]).map(v=>`<p><a href="${esc(v[0])}">${esc(v[1])} ←</a></p>`).join('')+
    (e.case?`<p><a href="${caseLink(e.case)}">پروندهٔ این رویداد در اطلس ←</a></p>`:'')+
-   `<p class="mute">منابع: ${(e.book||[]).map(b=>cite(b)+'؛ ').join('')}${[...new Set(e.sources)].filter(u=>!(e.book&&u==='https://www.rezashahbook.com/')).map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(host(u))}</a>`).join('، ')}</p><p><a class="tip" href="${tip(p,e)}" target="_blank" rel="noopener noreferrer">سند، عکس یا اصلاحی دارید؟</a></p></div></details>`;
+   `<p class="mute">منابع: ${(e.book||[]).map(b=>cite(b)+'؛ ').join('')}${[...new Set(e.sources)].filter(u=>!(e.book&&u==='https://www.rezashahbook.com/')).map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(host(u))}</a>`).join('، ')}${e.archive?(e.sources.length?'؛ ':'')+esc(e.archive)+'. لینک اصل برنامه هنوز ثبت نشده است':''}</p><p><a class="tip" href="${tip(p,e)}" target="_blank" rel="noopener noreferrer">سند، عکس یا اصلاحی دارید؟</a></p></div></details>`;
  }).join('\n');
  const times=k=>E.filter(e=>e.roles.some(r=>r[0]===k)).length;
  const names=t=>Object.keys(N).filter(k=>N[k].type===t).map(k=>[k,times(k)]).sort((a,b)=>b[1]-a[1]).map(([k,c])=>btn(k,c>1?fa(c)+' بار':'')).join('');

@@ -567,5 +567,25 @@
   "person": {
    "topics": []
   }
+ },
+ {
+  "slug": "mottaghi",
+  "name": "ابراهیم متقی",
+  "lists": [],
+  "match": "ابراهیم متقی",
+  "quiet": true,
+  "person": {
+   "topics": []
+  }
+ },
+ {
+  "slug": "hamzeh-safavi",
+  "name": "حمزه صفوی",
+  "lists": [],
+  "match": "حمزه (?:رحیم )?صفوی",
+  "quiet": true,
+  "person": {
+   "topics": []
+  }
  }
 ]
