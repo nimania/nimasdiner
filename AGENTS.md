@@ -104,3 +104,4 @@ Read `docs/URL-STABILITY.md` before any routing, SEO, navigation or deployment c
 - Nothing is requested from YouTube or Wikimedia before the reader presses play.
 - When a page has enough sourced events, a real dispute and usable pictures, say so to the owner: see the readiness gate in nimania/ai-memory `shared/projects/content-os/documentaries/READINESS.fa.md`.
 - After every atlas change, log it in nimania/ai-memory (project `iran-atlas`).
+- A video must look like a video: a 16:9 frame with the big yellow play button (`frame()`), never a plain text link. Closed rows that hold a video carry the «ویدئو» badge (owner feedback, 1 Jan 2027).
