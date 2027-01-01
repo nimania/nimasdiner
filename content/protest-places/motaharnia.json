@@ -20,6 +20,42 @@
  "card": "/assets/atlas/motaharnia-card.webp",
  "events": [
   {
+   "id": 27,
+   "year": 1405,
+   "date": "۹ دی ۱۴۰۵",
+   "kind": "law",
+   "title": "حکومت بماند، گفتمان برود",
+   "text": "تغییر حکومت را ابزار می‌داند. می‌گوید اگر گفتمان تقابل کنار برود و تهران همراه شود، حفظ قالب جمهوری اسلامی برای واشنگتن ممکن است.",
+   "figures": [],
+   "case": null,
+   "roles": [],
+   "sources": [
+    "https://www.youtube.com/watch?v=WyxKhp2Wuq0"
+   ],
+   "own": {
+    "yt": "vfRitm1YW8Q",
+    "name": "جان کلام مناظرهٔ مطهرنیا و شهبازی"
+   }
+  },
+  {
+   "id": 26,
+   "year": 1405,
+   "date": "۹ دی ۱۴۰۵",
+   "kind": "law",
+   "title": "مذاکره، تیغ دو لبه",
+   "text": "مذاکره یا آمریکا را کم‌هزینه به مقصود می‌رساند یا پس از شکست، افکار عمومی را برای فشار بعدی آماده می‌کند.",
+   "figures": [],
+   "case": null,
+   "roles": [],
+   "sources": [
+    "https://www.youtube.com/watch?v=WyxKhp2Wuq0"
+   ],
+   "own": {
+    "yt": "vfRitm1YW8Q",
+    "name": "جان کلام مناظرهٔ مطهرنیا و شهبازی"
+   }
+  },
+  {
    "id": 22,
    "year": 1405,
    "date": "۴ دی ۱۴۰۵",
@@ -382,6 +418,48 @@
     "yt": "GKnXZTc-Gc8",
     "name": "جان کلام پرسش و پاسخ ۷ آذر"
    }
+  },
+  {
+   "id": 25,
+   "year": 1404,
+   "date": "اردیبهشت ۱۴۰۴",
+   "kind": "law",
+   "title": "بی توافق، خطر رویارویی نظامی",
+   "text": "گفت اگر مذاکره با آمریکا بی‌نتیجه بماند، فشار اقتصادی بیشتر می‌شود و ممکن است به رویارویی نظامی برسد. حملهٔ اسرائیل ۲۳ خرداد ۱۴۰۴ آغاز شد.",
+   "figures": [],
+   "case": null,
+   "roles": [],
+   "sources": [
+    "https://www.youtube.com/watch?v=YFrZhBR22Zk"
+   ]
+  },
+  {
+   "id": 24,
+   "year": 1403,
+   "date": "۴ اسفند ۱۴۰۳",
+   "kind": "law",
+   "title": "۱۴۰۴، سال گذار",
+   "text": "۱۴۰۴ را قطعاً سال گذار خواند. معیاری برای «گذار» نگفت، پس در کارنامه نمره نمی‌گیرد.",
+   "figures": [],
+   "case": null,
+   "roles": [],
+   "sources": [
+    "https://melliun.org/iran/462885"
+   ]
+  },
+  {
+   "id": 23,
+   "year": 1403,
+   "date": "۷ دی ۱۴۰۳",
+   "kind": "law",
+   "title": "چهار آیندهٔ ایران",
+   "text": "سقوط بزرگ، طوفان بزرگ، ادامهٔ وضع موجود و قدرت اسلام در ایران را پیش روی کشور گذاشت و اولی را نزدیک‌تر دانست. زمانی نگفت.",
+   "figures": [],
+   "case": null,
+   "roles": [],
+   "sources": [
+    "https://parsi.euronews.com/2024/12/27/the-future-of-iran-in-a-conversation-with-motaharnia"
+   ]
   },
   {
    "id": 1,

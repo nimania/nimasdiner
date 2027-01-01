@@ -27,6 +27,78 @@
  "entities": {},
  "events": [
   {
+   "id": 6,
+   "year": 1405,
+   "date": "۲۵ آذر ۱۴۰۵",
+   "kind": "law",
+   "title": "نه جنگ همه‌جانبه، نه توافق",
+   "text": "به نظر او ترامپ در پی جنگی مانند جنگ ۴۰روزه نیست و دنبال توافق هم نیست. انتظار دارد وضع کنونی مدت‌ها بماند؛ موعدی نگفت.",
+   "figures": [],
+   "case": null,
+   "roles": [],
+   "sources": [
+    "https://www.youtube.com/watch?v=L-HCoYp86iY"
+   ],
+   "own": {
+    "yt": "2bYZBOUOIAE",
+    "name": "حتی اگر با ترامپ توافق کنیم"
+   }
+  },
+  {
+   "id": 5,
+   "year": 1405,
+   "date": "۲۵ آذر ۱۴۰۵",
+   "kind": "law",
+   "title": "توافق هم سرمایه را زود برنمی‌گرداند",
+   "text": "انتظار بازگشت سریع شرکت‌های غربی پس از توافق را خام می‌داند، چون فضای سال‌های برجام از بین رفته است.",
+   "figures": [],
+   "case": null,
+   "roles": [],
+   "sources": [
+    "https://www.youtube.com/watch?v=L-HCoYp86iY"
+   ],
+   "own": {
+    "yt": "2bYZBOUOIAE",
+    "name": "حتی اگر با ترامپ توافق کنیم"
+   }
+  },
+  {
+   "id": 4,
+   "year": 1405,
+   "date": "۲۵ آذر ۱۴۰۵",
+   "kind": "law",
+   "title": "شکستن نظامی محاصره را بعید می‌داند",
+   "text": "می‌گوید کار آسانی نیست و پرسش اصلی این است که بعدش چه می‌شود.",
+   "figures": [],
+   "case": null,
+   "roles": [],
+   "sources": [
+    "https://www.youtube.com/watch?v=L-HCoYp86iY"
+   ],
+   "own": {
+    "yt": "2bYZBOUOIAE",
+    "name": "حتی اگر با ترامپ توافق کنیم"
+   }
+  },
+  {
+   "id": 3,
+   "year": 1405,
+   "date": "۲۵ آذر ۱۴۰۵",
+   "kind": "build",
+   "title": "آسیای میانه، راه فراموش‌شده",
+   "text": "ایران را از این منطقه غافل می‌داند و از گسترش راه زمینی، حتی از مسیر افغانستان به چین، دفاع می‌کند.",
+   "figures": [],
+   "case": null,
+   "roles": [],
+   "sources": [
+    "https://www.youtube.com/watch?v=L-HCoYp86iY"
+   ],
+   "own": {
+    "yt": "2bYZBOUOIAE",
+    "name": "حتی اگر با ترامپ توافق کنیم"
+   }
+  },
+  {
    "year": 1394,
    "date": "۲۰۱۵ میلادی",
    "kind": "life",

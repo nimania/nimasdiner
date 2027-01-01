@@ -27,6 +27,60 @@
  "entities": {},
  "events": [
   {
+   "id": 4,
+   "year": 1405,
+   "date": "۹ دی ۱۴۰۵",
+   "kind": "law",
+   "title": "فرسایش بی جنگ و بی قیام",
+   "text": "احتمال فرسودگی و حتی فروپاشی حکومت را بدون جنگ تازه یا قیام مطرح می‌کند؛ به‌عنوان امکان، نه پیش‌بینی زمان‌دار.",
+   "figures": [],
+   "case": null,
+   "roles": [],
+   "sources": [
+    "https://www.youtube.com/watch?v=lpr0IKgwGx4"
+   ],
+   "own": {
+    "yt": "lpr0IKgwGx4",
+    "name": "جانان کلام چهار صدا"
+   }
+  },
+  {
+   "id": 3,
+   "year": 1405,
+   "date": "۹ دی ۱۴۰۵",
+   "kind": "law",
+   "title": "فشار آمریکا و جناح‌های سازش‌طلب",
+   "text": "می‌گوید اگر فشار، جناح‌های سازش‌طلب را به قدرت برساند، حکومت ضعیف‌تر و راه مخالفان هموارتر می‌شود.",
+   "figures": [],
+   "case": null,
+   "roles": [],
+   "sources": [
+    "https://www.youtube.com/watch?v=lpr0IKgwGx4"
+   ],
+   "own": {
+    "yt": "lpr0IKgwGx4",
+    "name": "جانان کلام چهار صدا"
+   }
+  },
+  {
+   "id": 2,
+   "year": 1405,
+   "date": "۹ دی ۱۴۰۵",
+   "kind": "build",
+   "title": "هدف روشن، شبکهٔ سازمان‌یافته",
+   "text": "بر اعلام روشن هدف تغییر حکومت و رهبری رضا پهلوی تأکید دارد. نقد تشکیلات را می‌پذیرد و شبکه‌سازی را لازم می‌داند.",
+   "figures": [],
+   "case": null,
+   "roles": [],
+   "sources": [
+    "https://www.youtube.com/watch?v=lpr0IKgwGx4"
+   ],
+   "own": {
+    "yt": "lpr0IKgwGx4",
+    "name": "جانان کلام چهار صدا"
+   }
+  },
+  {
    "year": 1397,
    "date": "دههٔ ۱۳۹۰",
    "kind": "life",

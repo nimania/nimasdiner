@@ -30,6 +30,60 @@
  "entities": {},
  "events": [
   {
+   "id": 4,
+   "year": 1405,
+   "date": "۲۶ آذر ۱۴۰۵",
+   "kind": "law",
+   "title": "اختیار جنگی چگونه پس گرفته می‌شود؟",
+   "text": "می‌گوید جنگ وزن نهادهای نظامی و امنیتی را بیشتر کرده و روشن نیست پس از جنگ چه نیرویی این اختیارها را پس می‌گیرد.",
+   "figures": [],
+   "case": null,
+   "roles": [],
+   "sources": [
+    "https://www.youtube.com/watch?v=gypOkOzpRhY"
+   ],
+   "own": {
+    "yt": "O3VRsW9S0dQ",
+    "name": "جان کلام مناظرهٔ آزاد"
+   }
+  },
+  {
+   "id": 3,
+   "year": 1405,
+   "date": "۲۶ آذر ۱۴۰۵",
+   "kind": "law",
+   "title": "انتهای خط مقاومت کجاست؟",
+   "text": "هشدار می‌دهد ادامهٔ فشار شاید ایران را با منابع کمتر و قدرت چانه‌زنی پایین‌تر به میز مذاکره برگرداند.",
+   "figures": [],
+   "case": null,
+   "roles": [],
+   "sources": [
+    "https://www.youtube.com/watch?v=gypOkOzpRhY"
+   ],
+   "own": {
+    "yt": "O3VRsW9S0dQ",
+    "name": "جان کلام مناظرهٔ آزاد"
+   }
+  },
+  {
+   "id": 2,
+   "year": 1405,
+   "date": "۲۶ آذر ۱۴۰۵",
+   "kind": "law",
+   "title": "تغییر سیاست با تغییر قاعده فرق دارد",
+   "text": "می‌پرسد رئیس‌جمهور می‌تواند سازوکار تأیید صلاحیت یا رابطهٔ نهادهای انتخابی و انتصابی را عوض کند؟",
+   "figures": [],
+   "case": null,
+   "roles": [],
+   "sources": [
+    "https://www.youtube.com/watch?v=gypOkOzpRhY"
+   ],
+   "own": {
+    "yt": "O3VRsW9S0dQ",
+    "name": "جان کلام مناظرهٔ آزاد"
+   }
+  },
+  {
    "year": 1351,
    "date": "۱۳۵۱",
    "kind": "life",

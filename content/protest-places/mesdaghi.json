@@ -30,6 +30,83 @@
  "entities": {},
  "events": [
   {
+   "id": 7,
+   "year": 1405,
+   "date": "دی ۱۴۰۵",
+   "kind": "street",
+   "title": "واکنش رسمی آمریکا به سالگرد دی",
+   "text": "انتظار دارد آمریکا در حمایت از معترضان اطلاعیه بدهد؛ اول با احتمال گفت و بعد با اطمینان بیشتر.",
+   "figures": [],
+   "case": null,
+   "roles": [],
+   "sources": [
+    "https://www.youtube.com/watch?v=_b-U8SmeJDo"
+   ],
+   "own": {
+    "yt": "_b-U8SmeJDo",
+    "name": "جانان کلام چهار گفت‌وگو"
+   },
+   "claim": {
+    "status": "باز",
+    "due": "۲۰ دی ۱۴۰۵",
+    "test": "آیا کاخ سفید یا وزارت خارجهٔ آمریکا تا ۲۰ دی ۱۴۰۵ بیانیه‌ای دربارهٔ سالگرد اعتراض‌های دی منتشر می‌کند؟"
+   }
+  },
+  {
+   "id": 6,
+   "year": 1405,
+   "date": "دی ۱۴۰۵",
+   "kind": "law",
+   "title": "سه پیام با یک اثر",
+   "text": "توصیه به نیامدن، پیش‌بینی نیامدن و گزارش ترس مردم را سه پیام با اثر بازدارندهٔ مشابه می‌داند.",
+   "figures": [],
+   "case": null,
+   "roles": [],
+   "sources": [
+    "https://www.youtube.com/watch?v=_b-U8SmeJDo"
+   ],
+   "own": {
+    "yt": "_b-U8SmeJDo",
+    "name": "جانان کلام چهار گفت‌وگو"
+   }
+  },
+  {
+   "id": 5,
+   "year": 1405,
+   "date": "دی ۱۴۰۵",
+   "kind": "law",
+   "title": "بقا به معنی پیروزی نیست",
+   "text": "ماندن نظام پس از جنگ را معیار کافی پیروزی نمی‌داند.",
+   "figures": [],
+   "case": null,
+   "roles": [],
+   "sources": [
+    "https://www.youtube.com/watch?v=_b-U8SmeJDo"
+   ],
+   "own": {
+    "yt": "_b-U8SmeJDo",
+    "name": "جانان کلام چهار گفت‌وگو"
+   }
+  },
+  {
+   "id": 4,
+   "year": 1405,
+   "date": "دی ۱۴۰۵",
+   "kind": "law",
+   "title": "تفاوت ۱۳۵۷ با امروز",
+   "text": "تصمیم به سرکوب و هدف آمریکا را مهم‌تر از وفاداری ارتش می‌داند.",
+   "figures": [],
+   "case": null,
+   "roles": [],
+   "sources": [
+    "https://www.youtube.com/watch?v=_b-U8SmeJDo"
+   ],
+   "own": {
+    "yt": "_b-U8SmeJDo",
+    "name": "جانان کلام چهار گفت‌وگو"
+   }
+  },
+  {
    "year": 1339,
    "date": "۹ آبان ۱۳۳۹",
    "kind": "life",

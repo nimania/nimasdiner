@@ -23,6 +23,76 @@
  "entities": {},
  "events": [
   {
+   "id": 8,
+   "year": 1405,
+   "date": "۱۰ دی ۱۴۰۵",
+   "kind": "law",
+   "title": "ونس، بهترین طرف مذاکره برای تهران",
+   "text": "دلیلش انگیزهٔ انتخاباتی ونس و مخالفت او با جنگ است.",
+   "figures": [],
+   "case": null,
+   "roles": [],
+   "sources": [
+    "https://www.youtube.com/watch?v=QVg1PYZG1LA"
+   ]
+  },
+  {
+   "id": 7,
+   "year": 1405,
+   "date": "۱۰ دی ۱۴۰۵",
+   "kind": "law",
+   "title": "در تهران چه کسی حرف آخر را می‌زند؟",
+   "text": "این را مشکل قدیمی مذاکره می‌داند و می‌گوید میانجی‌ها پیام‌ها را نرم‌تر از اصل می‌رسانند؛ گفت‌وگوی مستقیم لازم است.",
+   "figures": [],
+   "case": null,
+   "roles": [],
+   "sources": [
+    "https://www.youtube.com/watch?v=QVg1PYZG1LA"
+   ]
+  },
+  {
+   "id": 6,
+   "year": 1405,
+   "date": "۱۰ دی ۱۴۰۵",
+   "kind": "law",
+   "title": "انتقاد از هر دو سو",
+   "text": "می‌گوید آمریکا دو بار از دیپلماسی تا حدی پوشش اقدام نظامی ساخت. ایران هم پس از اختلاف عمان به جای تماس، به شناورها حمله کرد.",
+   "figures": [],
+   "case": null,
+   "roles": [],
+   "sources": [
+    "https://www.youtube.com/watch?v=QVg1PYZG1LA"
+   ]
+  },
+  {
+   "id": 5,
+   "year": 1405,
+   "date": "۱۰ دی ۱۴۰۵",
+   "kind": "law",
+   "title": "جنگ، اشتباه آمریکا",
+   "text": "خودش مخالف هر دو جنگ بوده و اولویت آمریکا را شرق آسیا می‌داند؛ ولی کنارکشیدن ناگهانی از خاورمیانه را ناممکن می‌بیند.",
+   "figures": [],
+   "case": null,
+   "roles": [],
+   "sources": [
+    "https://www.youtube.com/watch?v=QVg1PYZG1LA"
+   ]
+  },
+  {
+   "id": 4,
+   "year": 1405,
+   "date": "۱۰ دی ۱۴۰۵",
+   "kind": "build",
+   "title": "یک گام کوچک از هر طرف",
+   "text": "آزادکردن بخشی از پول یا چند محمولهٔ نفت را امتیاز آغازین معقولی می‌داند و می‌گوید ایران بقیهٔ خواسته‌ها را پیش‌شرط نکند.",
+   "figures": [],
+   "case": null,
+   "roles": [],
+   "sources": [
+    "https://www.youtube.com/watch?v=QVg1PYZG1LA"
+   ]
+  },
+  {
    "year": 1363,
    "date": "۱۲ بهمن ۱۳۶۳",
    "kind": "life",

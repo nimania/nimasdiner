@@ -27,6 +27,60 @@
  "entities": {},
  "events": [
   {
+   "id": 4,
+   "year": 1405,
+   "date": "۲۶ آذر ۱۴۰۵",
+   "kind": "law",
+   "title": "قدرت در ایران سیال است",
+   "text": "می‌گوید نهادی که امروز دست بالا را دارد ممکن است با یک تحول نظامی یا بین‌المللی جایگاهش را از دست بدهد.",
+   "figures": [],
+   "case": null,
+   "roles": [],
+   "sources": [
+    "https://www.youtube.com/watch?v=gypOkOzpRhY"
+   ],
+   "own": {
+    "yt": "O3VRsW9S0dQ",
+    "name": "جان کلام مناظرهٔ آزاد"
+   }
+  },
+  {
+   "id": 3,
+   "year": 1405,
+   "date": "۲۶ آذر ۱۴۰۵",
+   "kind": "law",
+   "title": "راهبرد اصلاح‌طلبان چه بود؟",
+   "text": "می‌پرسد اگر از موانع ساختاری خبر داشتند، برای روبه‌روشدن با آن‌ها چه نقشه‌ای داشتند.",
+   "figures": [],
+   "case": null,
+   "roles": [],
+   "sources": [
+    "https://www.youtube.com/watch?v=gypOkOzpRhY"
+   ],
+   "own": {
+    "yt": "O3VRsW9S0dQ",
+    "name": "جان کلام مناظرهٔ آزاد"
+   }
+  },
+  {
+   "id": 2,
+   "year": 1405,
+   "date": "۲۶ آذر ۱۴۰۵",
+   "kind": "law",
+   "title": "جامعه در تعلیق",
+   "text": "از مردمی می‌گوید که درگیر زندگی روزمره‌اند و هزینهٔ راه‌های تغییر را می‌سنجند.",
+   "figures": [],
+   "case": null,
+   "roles": [],
+   "sources": [
+    "https://www.youtube.com/watch?v=gypOkOzpRhY"
+   ],
+   "own": {
+    "yt": "O3VRsW9S0dQ",
+    "name": "جان کلام مناظرهٔ آزاد"
+   }
+  },
+  {
    "year": 1395,
    "date": "کتاب‌ها",
    "kind": "life",
