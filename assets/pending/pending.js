@@ -10,8 +10,8 @@
  const range=()=>Math.max(1,col.offsetHeight),speed=()=>range()*set.wpm/Math.max(1,cur.words)/60;
  const clock=s=>{s=Math.max(0,Math.round(s));return fa(Math.floor(s/60))+':'+fa(s%60).padStart(2,'۰')};
  const limit=()=>stage.scrollHeight-stage.clientHeight;
- function status(){const done=Math.min(1,stage.scrollTop/range());$('#left').textContent=clock((1-done)*cur.words/set.wpm*60);$('#bar').style.width=done*100+'%'}
- function apply(){const keep=cur?stage.scrollTop/range():0;tp.style.setProperty('--size',set.size+'px');tp.style.setProperty('--width',set.width+'px');col.classList.toggle('mirror',set.mirror);$('#mirror').setAttribute('aria-pressed',set.mirror);
+ function status(){const done=Math.min(1,stage.scrollTop/range());const all=cur.words/set.wpm*60;$('#left').textContent=clock((1-done)*all);$('#hl').textContent=clock((1-done)*all);$('#hg').textContent=clock(done*all);$('#hp').textContent=fa(Math.round(done*100))+'٪';$('#bar').style.width=done*100+'%'}
+ function apply(){const keep=cur?stage.scrollTop/range():0;tp.style.setProperty('--size',set.size+'px');tp.style.setProperty('--width',set.width+'px');col.classList.toggle('mirror',set.mirror);$('#hud').classList.toggle('mirror',set.mirror);$('#mirror').setAttribute('aria-pressed',set.mirror);
   for(const k of ['wpm','size','width']){$('#'+k).value=set[k];$('#'+k+'V').textContent=fa(set[k])}
   save('set',set);if(cur){stage.scrollTop=pos=keep*range();status()}}
  function controls(show){tp.classList.toggle('quiet',!show);clearTimeout(idle);if(show&&run)idle=setTimeout(()=>controls(false),2200)}
