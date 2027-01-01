@@ -5,7 +5,7 @@ on:
     - cron: '20 1 * * *'
   push:
     branches: [main]
-    paths: [tools/index-my-videos.py, .github/workflows/my-videos.yml]
+    paths: [tools/index-my-videos.py, tools/fetch-video-thumbs.py, content/video-topics.json, 'content/protest-places/*.json', .github/workflows/my-videos.yml]
 permissions:
   contents: write
 concurrency:
@@ -18,11 +18,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install --quiet --disable-pip-version-check yt-dlp
-      - run: python tools/index-my-videos.py
+      - run: python -m pip install --quiet --disable-pip-version-check yt-dlp 'pillow==11.*'
+      - run: python tools/index-my-videos.py || true
+      - run: python tools/fetch-video-thumbs.py
       - name: Save the index
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add content/my-videos.json
+          git add content/my-videos.json assets/my-videos
           git diff --cached --quiet || { git commit -qm "Update video index"; git pull -q --rebase; git push -q; }
