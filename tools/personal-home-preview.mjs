@@ -111,18 +111,23 @@ export function addAtlases(pages){
    Object.assign(pages.find(p=>p.path===x.route.slice(1)+'index.html'),{lastmod:x.lastmod,unlisted:!listProtests,...(x.noindex?{index:false}:{})});
    if(x.noindex){const p=pages.find(p=>p.path===x.route.slice(1)+'index.html');p.content=p.content.replace('<meta name="robots" content="index,follow">','<meta name="robots" content="noindex,follow">')}
  }
- // Sealed pages: content/sealed/<address>.json holds only encrypted text. The key is in the owner's own link, after #k=,
- // and never in this repository. Not listed, not indexed, not linked from any page.
+ // Sealed pages: content/sealed/<address>.json holds only encrypted text. It opens with the owner's pass phrase (or his full link),
+ // and neither is ever in this repository. Not listed, not indexed, not linked from any page.
  for(const f of fs.readdirSync(new URL('../content/sealed/',import.meta.url)).filter(f=>f.endsWith('.json'))){
    const route='/iran/'+f.slice(0,-5)+'/',box=fs.readFileSync(new URL('../content/sealed/'+f,import.meta.url),'utf8').trim();
-   page(route,'صفحهٔ بسته','این صفحه فقط با لینک کامل باز می‌شود.','<div id="sealed" style="min-height:60vh"><p>این صفحه فقط با لینک کامل باز می‌شود.</p></div>','<meta name="referrer" content="no-referrer">',`<script type="application/json" id="sealed-data">${box}</script><script>(async()=>{
-const S='sealed:'+location.pathname,m=location.hash.match(/^#k=([\\w-]{43})/),el=document.getElementById('sealed');let k=m&&m[1];
-try{k=k||sessionStorage.getItem(S)}catch(e){}if(!k)return;
-const u=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),d=JSON.parse(document.getElementById('sealed-data').textContent);let p;
-try{const key=await crypto.subtle.importKey('raw',u(k),'AES-GCM',false,['decrypt']);p=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u(d.iv)},key,u(d.data))))}catch(e){el.firstChild.textContent='این لینک کامل نیست. لینک را از اول تا آخر کپی کنید.';return}
-try{sessionStorage.setItem(S,k)}catch(e){}if(m)history.replaceState(null,'',location.pathname);
+   page(route,'صفحهٔ بسته','این صفحه با رمز باز می‌شود.','<div id="sealed" style="min-height:60vh"><form style="display:grid;gap:12px;max-width:420px"><label for="sealed-pass">این صفحه با رمز باز می‌شود.</label><input id="sealed-pass" name="password" type="password" autocomplete="current-password" required style="font:inherit;padding:12px 14px;min-height:48px"><label><input type="checkbox" id="sealed-show"> نمایش رمز</label><button type="submit" style="font:inherit;font-weight:700;min-height:48px;cursor:pointer">باز کن</button><p role="status"></p></form></div>','<meta name="referrer" content="no-referrer">',`<script type="application/json" id="sealed-data">${box}</script><script>(()=>{
+const S='sealed:'+location.pathname,m=location.hash.match(/^#k=([\\w-]{43})/),el=document.getElementById('sealed'),form=el.querySelector('form'),inp=form.querySelector('#sealed-pass'),say=t=>form.querySelector('p').textContent=t;
+const u=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),D=JSON.parse(document.getElementById('sealed-data').textContent),C=crypto.subtle,dec=(key,iv,x)=>C.decrypt({name:'AES-GCM',iv:u(iv)},key,u(x));
+const show=async raw=>{const key=await C.importKey('raw',raw,'AES-GCM',false,['decrypt']),p=JSON.parse(new TextDecoder().decode(await dec(key,D.iv,D.data)));
 document.title=p.title;document.head.insertAdjacentHTML('beforeend',p.style);el.outerHTML=p.body;
-const t=document.createElement('template');t.innerHTML=p.script;for(const o of t.content.querySelectorAll('script')){const s=document.createElement('script');s.textContent=o.textContent;document.body.append(s)}
+const t=document.createElement('template');t.innerHTML=p.script;for(const o of t.content.querySelectorAll('script')){const s=document.createElement('script');s.textContent=o.textContent;document.body.append(s)}scrollTo(0,0)};
+const keep=k=>{try{sessionStorage.setItem(S,k)}catch(e){}};
+let k=m&&m[1];try{k=k||sessionStorage.getItem(S)}catch(e){}
+if(k)show(u(k)).then(()=>{keep(k);if(m)history.replaceState(null,'',location.pathname)}).catch(()=>say('این لینک کامل نیست. رمز را بنویسید.'));
+form.querySelector('#sealed-show').addEventListener('change',ev=>inp.type=ev.target.checked?'text':'password');
+form.addEventListener('submit',async ev=>{ev.preventDefault();say('در حال باز کردن…');const w=inp.value.replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[\\u200c\\u200e\\u200f]/g,'').trim().replace(/\\s+/g,' ');let raw;
+try{const pk=await C.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:u(D.pass.salt),iterations:D.pass.n},await C.importKey('raw',new TextEncoder().encode(w),'PBKDF2',false,['deriveKey']),{name:'AES-GCM',length:256},false,['decrypt']);raw=new Uint8Array(await dec(pk,D.pass.iv,D.pass.key))}catch(e){say('رمز درست نیست. فاصلهٔ بین کلمه‌ها را هم بررسی کنید.');return}
+keep(btoa(String.fromCharCode(...raw)));await show(raw)});
 })()</script>`);
    const p=pages.find(p=>p.path===route.slice(1)+'index.html');
    Object.assign(p,{index:false,unlisted:true,searchText:''});
