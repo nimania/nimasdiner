@@ -5,7 +5,7 @@ on:
     - cron: '20 1 * * *'
   push:
     branches: [main]
-    paths: [tools/index-my-videos.py, tools/fetch-video-thumbs.py, content/video-topics.json, 'content/protest-places/*.json', .github/workflows/my-videos.yml]
+    paths: [tools/index-my-videos.py, tools/fetch-video-thumbs.py, content/video-topics.json, content/video-playlists.json, 'content/protest-places/*.json', .github/workflows/my-videos.yml]
 permissions:
   contents: write
 concurrency:

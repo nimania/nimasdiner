@@ -63,7 +63,9 @@ for(const p of ['videos','writing','ketab','references','references/hirschman-ex
   const q=ref.split(/[?#]/)[0];assert.ok(fs.existsSync(path.join(dist,q,q.endsWith('/')?'index.html':'')),p+' missing local target '+ref);
  }
 }
-assert.ok((read('videos/index.html').match(/data-video="/g)||[]).length>=20,'Video archive is too short');
+// Owner request 2027-01-01: the channel page opens videos on YouTube, where his income comes from.
+assert.doesNotMatch(read('videos/index.html'),/data-video="/);
+assert.ok((read('videos/index.html').match(/data-yt="/g)||[]).length>=20,'Video archive is too short');
 assert.ok((read('writing/index.html').match(/<li data-k="/g)||[]).length>=20,'Writing archive is too short');
 // Owner decision 2026-12-26: home videos open on YouTube; the archive keeps in-page playback.
 assert.ok((root.match(/href="https:\/\/www\.youtube\.com\/watch\?v=/g)||[]).length>=7,'Home must link its videos to YouTube');
