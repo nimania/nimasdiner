@@ -70,6 +70,9 @@ for(const filename of ["index.html","media/index.html","jan-kalam/index.html","n
 assert.ok(!read("sitemap.xml").includes("https://nimania.net/photography/"));
 assert.ok(!JSON.parse(read("search-index.json")).some(x=>x.url.startsWith("/photography/")));
 assert.ok(read("nima/index.html").includes('id="photography"'));
+for (const marker of ['id="venice-2007"', 'id="shouka"', 'pinterest.com/pin/319826011025411783/', '2007/6713/', '2010/16246/']) {
+  assert.equal(read("nima/index.html").split(marker).length, 2, marker);
+}
 assert.match(read("nima/index.html"),/عکاسی و تصویرسازی/);
 assert.match(read("nima/index.html"),/Shutterstock/);
 {
