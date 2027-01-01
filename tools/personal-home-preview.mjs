@@ -111,6 +111,24 @@ export function addAtlases(pages){
    Object.assign(pages.find(p=>p.path===x.route.slice(1)+'index.html'),{lastmod:x.lastmod,unlisted:!listProtests,...(x.noindex?{index:false}:{})});
    if(x.noindex){const p=pages.find(p=>p.path===x.route.slice(1)+'index.html');p.content=p.content.replace('<meta name="robots" content="index,follow">','<meta name="robots" content="noindex,follow">')}
  }
+ // Sealed pages: content/sealed/<address>.json holds only encrypted text. The key is in the owner's own link, after #k=,
+ // and never in this repository. Not listed, not indexed, not linked from any page.
+ for(const f of fs.readdirSync(new URL('../content/sealed/',import.meta.url)).filter(f=>f.endsWith('.json'))){
+   const route='/iran/'+f.slice(0,-5)+'/',box=fs.readFileSync(new URL('../content/sealed/'+f,import.meta.url),'utf8').trim();
+   page(route,'صفحهٔ بسته','این صفحه فقط با لینک کامل باز می‌شود.','<div id="sealed" style="min-height:60vh"><p>این صفحه فقط با لینک کامل باز می‌شود.</p></div>','<meta name="referrer" content="no-referrer">',`<script type="application/json" id="sealed-data">${box}</script><script>(async()=>{
+const S='sealed:'+location.pathname,m=location.hash.match(/^#k=([\\w-]{43})/),el=document.getElementById('sealed');let k=m&&m[1];
+try{k=k||sessionStorage.getItem(S)}catch(e){}if(!k)return;
+const u=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),d=JSON.parse(document.getElementById('sealed-data').textContent);let p;
+try{const key=await crypto.subtle.importKey('raw',u(k),'AES-GCM',false,['decrypt']);p=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u(d.iv)},key,u(d.data))))}catch(e){el.firstChild.textContent='این لینک کامل نیست. لینک را از اول تا آخر کپی کنید.';return}
+try{sessionStorage.setItem(S,k)}catch(e){}if(m)history.replaceState(null,'',location.pathname);
+document.title=p.title;document.head.insertAdjacentHTML('beforeend',p.style);el.outerHTML=p.body;
+const t=document.createElement('template');t.innerHTML=p.script;for(const o of t.content.querySelectorAll('script')){const s=document.createElement('script');s.textContent=o.textContent;document.body.append(s)}
+})()</script>`);
+   const p=pages.find(p=>p.path===route.slice(1)+'index.html');
+   Object.assign(p,{index:false,unlisted:true,searchText:''});
+   p.content=p.content.replace('<meta name="robots" content="index,follow">','<meta name="robots" content="noindex,nofollow,noarchive">');
+   if(!p.content.includes('noindex,nofollow'))throw Error('Sealed page must be noindex');
+ }
  {const to='/iran/baharestan/',t='بهارستان؛ اطلس ایران'; // moved on 31 Dec 2026, see docs/URL-STABILITY.md
   pages.push({path:'protest/baharestan/index.html',index:false,content:'<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+t+'</title><link rel="canonical" href="https://nimania.net'+to+'"><meta http-equiv="refresh" content="0;url='+to+'"><script>location.replace("'+to+'"+location.hash)</script></head><body><p><a href="'+to+'">'+t+'</a></p></body></html>'});}
  pages.push({path:'protest/index.html',index:false,content:'<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+name+'</title><link rel="canonical" href="https://nimania.net'+child+'"><meta http-equiv="refresh" content="0;url='+child+'"><script>location.replace("'+child+'"+location.hash)</script></head><body><p><a href="'+child+'">'+name+'</a></p></body></html>'});
