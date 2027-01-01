@@ -29,7 +29,7 @@ function pageSources(p){
 }
 // The shelf at /iran/sources/ and one page per registered source at /iran/sources/<id>/.
 const KIND={book:'کتاب‌ها',paper:'دفترها و مقاله‌ها',video:'مستندها'};
-const READ={full:k=>k==='video'?'متن کامل بررسی شد':'کامل خوانده شد',queue:()=>'در صف خواندن'};
+const READ={full:k=>k==='video'?'متن کامل بررسی شد':'کامل خوانده شد',part:()=>'بخشی خوانده شد',queue:()=>'در صف خواندن'};
 const places=()=>fs.readdirSync(dir).filter(f=>f.endsWith('.json')).sort().map(f=>JSON.parse(fs.readFileSync(new URL(f,dir),'utf8')));
 const uses=(p,b)=>p.events.filter(e=>(e.book||[]).some(x=>x[0]===b.id)||(b.kind==='video'&&e.sources.includes(b.link)));
 const bookTitle=b=>b.fa?`${esc(b.fa)} <span class="mute"><bdi dir="ltr">${esc(b.title)}</bdi></span>`:esc(b.title);
