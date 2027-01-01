@@ -112,3 +112,5 @@ Read `docs/URL-STABILITY.md` before any routing, SEO, navigation or deployment c
 - **Name form (owner, 1 Jan 2027):** wherever the atlas names Khamenei, write «آیت‌الله سیدعلی خامنه‌ای، رهبر دوم جمهوری اسلامی ایران». Quoted words and titles of sources stay as they are; for events before 1368 add his office at that time.
 - **Sealed pages:** `content/sealed/` holds encrypted pages only. Never commit their plain text, key or subject, never link to them, and never reuse their data elsewhere.
 - **No source settles a claim:** Wikipedia or any single historian is not proof. Prefer primary documents; where accounts differ, name each speaker.
+
+- Atlas pages never say a bare «شاه» or «ولیعهد» where more than one is possible: write «رضا شاه (پهلوی اول)» or «محمدرضا شاه (پهلوی دوم)», name the Qajar shah, and say whose crown prince is meant (محمدرضا، ولیعهد رضا شاه / رضا پهلوی، ولیعهد محمدرضا شاه). Owner rule, 1 Jan 2027.
