@@ -490,9 +490,9 @@
  },
  {
   "slug": "kharratian",
-  "name": "مهدی خراطیان",
+  "name": "مهدی خراتیان",
   "lists": [],
-  "match": "خرا[طت]یان",
+  "match": "خرا[تط]یان",
   "quiet": true,
   "person": {
    "topics": []

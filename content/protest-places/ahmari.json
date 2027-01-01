@@ -1,6 +1,13 @@
 {
  "slug": "ahmari",
  "name": "سهراب احمری",
+ "portrait": {
+  "src": "/assets/atlas/ahmari/portrait.webp",
+  "w": 560,
+  "h": 560,
+  "alt": "تصویر سهراب احمری",
+  "caption": "سهراب احمری. عکس را نیما افشارنادری در اختیار گذاشته است."
+ },
  "sameAs": [
   "https://en.wikipedia.org/wiki/Sohrab_Ahmari"
  ],

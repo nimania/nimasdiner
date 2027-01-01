@@ -27,6 +27,48 @@
  "entities": {},
  "events": [
   {
+   "id": 7,
+   "year": 1405,
+   "date": "دی ۱۴۰۵",
+   "kind": "law",
+   "title": "اهرم هرمز با زمان ضعیف می‌شود",
+   "text": "می‌گوید مسیرها و قراردادهای جایگزین، ارزش این اهرم را کم می‌کند.",
+   "figures": [],
+   "case": null,
+   "roles": [],
+   "sources": [
+    "https://www.youtube.com/watch?v=6p2tW-PIVO0"
+   ]
+  },
+  {
+   "id": 6,
+   "year": 1405,
+   "date": "دی ۱۴۰۵",
+   "kind": "law",
+   "title": "توافق را به رفتار اسرائیل گره نزنید",
+   "text": "دوام توافق ایران و آمریکا را اگر به رفتار اسرائیل وابسته شود، آسیب‌پذیر می‌داند.",
+   "figures": [],
+   "case": null,
+   "roles": [],
+   "sources": [
+    "https://www.youtube.com/watch?v=6p2tW-PIVO0"
+   ]
+  },
+  {
+   "id": 5,
+   "year": 1405,
+   "date": "دی ۱۴۰۵",
+   "kind": "build",
+   "title": "مذاکره، حتی پس از شکست",
+   "text": "از تکرار مذاکره و بازگذاشتن راه خروج سیاسی برای آمریکا دفاع می‌کند.",
+   "figures": [],
+   "case": null,
+   "roles": [],
+   "sources": [
+    "https://www.youtube.com/watch?v=6p2tW-PIVO0"
+   ]
+  },
+  {
    "id": 4,
    "year": 1405,
    "date": "۹ دی ۱۴۰۵",

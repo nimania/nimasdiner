@@ -1,6 +1,13 @@
 {
  "slug": "holakouee",
  "name": "فرهنگ هلاکویی",
+ "portrait": {
+  "src": "/assets/atlas/holakouee/portrait.webp",
+  "w": 560,
+  "h": 560,
+  "alt": "تصویر فرهنگ هلاکویی",
+  "caption": "فرهنگ هلاکویی. عکس را نیما افشارنادری در اختیار گذاشته است."
+ },
  "sameAs": [
   "https://fa.wikipedia.org/wiki/فرهنگ_هلاکویی"
  ],

@@ -119,9 +119,11 @@ export function jananPage(template,date,nav,style){
  return {path:'janan-kalam/index.html',title,description:text,index:true,content,lastmod:date,searchText:title+' '+text+' '+J.map(v=>v.title).join(' ')};
 }
 
+// Programme texts live in content/jan-kalam.json; `programme` names the programme when it is not «جان کلام».
+const textsOf=slug=>JSON.parse(fs.readFileSync(new URL('../content/jan-kalam.json',import.meta.url),'utf8')).episodes.filter(e=>e.status==='published'&&e.programme===slug).sort((a,b)=>b.publishedAt.localeCompare(a.publishedAt));
 // Videos of a programme that has its own playlist on the channel (برآیند, دماسنج, ...). Empty when there is none.
 export function programmeList(name){
  const l=index.lists.find(x=>x.title.trim()===name);if(!l)return null;
  const V=l.videos.map(id=>byId.get(id)).filter(Boolean);if(!V.length)return null;
- return {url:`https://www.youtube.com/playlist?list=${l.id}`,html:PCSS+`<section class="wrap jk"><h2 id="latest">${V.length>1?`${fa(V.length)} ویدئوی ${esc(name)}`:'ویدئوی '+esc(name)}</h2><ul class="vgrid">${V.map(v=>vcard(v)).join('')}</ul><p><a class="more" href="https://www.youtube.com/playlist?list=${l.id}" target="_blank" rel="noopener">پلی‌لیست ${esc(name)} در یوتیوب ←</a></p></section>`};
+ return {url:`https://www.youtube.com/playlist?list=${l.id}`,html:PCSS+`<section class="wrap jk"><h2 id="latest">${V.length>1?`${fa(V.length)} ویدئوی ${esc(name)}`:'ویدئوی '+esc(name)}</h2><ul class="vgrid">${V.map(v=>vcard(v)).join('')}</ul><p><a class="more" href="https://www.youtube.com/playlist?list=${l.id}" target="_blank" rel="noopener">پلی‌لیست ${esc(name)} در یوتیوب ←</a></p>${name==='برآیند'&&textsOf('barayand').length?`<h2>متن برنامه‌ها</h2><ul>${textsOf('barayand').map(x=>`<li><a class="more" href="/barayand/${x.slug}/">${esc(x.title)}</a></li>`).join('')}</ul>`:''}</section>`};
 }

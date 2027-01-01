@@ -20,6 +20,20 @@
  "card": "/assets/atlas/motaharnia-card.webp",
  "events": [
   {
+   "id": 28,
+   "year": 1405,
+   "date": "۲۵ آذر ۱۴۰۵",
+   "kind": "law",
+   "title": "عبور نرم خاتمی",
+   "text": "سخن محمد خاتمی دربارهٔ اصلاح قانون اساسی را عبوری آرام از گفتمان انقلابی و نشانهٔ آشکارشدن شکاف در درون نظام می‌داند.",
+   "figures": [],
+   "case": null,
+   "roles": [],
+   "sources": [
+    "https://www.youtube.com/watch?v=LPoW_B0lkrg"
+   ]
+  },
+  {
    "id": 27,
    "year": 1405,
    "date": "۹ دی ۱۴۰۵",

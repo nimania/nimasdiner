@@ -27,6 +27,34 @@
  "entities": {},
  "events": [
   {
+   "id": 5,
+   "year": 1405,
+   "date": "آذر ۱۴۰۵",
+   "kind": "law",
+   "title": "مشکل فقط ساختار نیست",
+   "text": "ساختار، کارگزار و ایدئولوژی را سه بخش مسئله می‌داند. می‌گوید حتی بازگشت نظامیان به پادگان، سیاست خارجی را اصلاح نمی‌کند.",
+   "figures": [],
+   "case": null,
+   "roles": [],
+   "sources": [
+    "https://www.youtube.com/watch?v=ldzzH_bA9Vk"
+   ]
+  },
+  {
+   "id": 4,
+   "year": 1405,
+   "date": "آذر ۱۴۰۵",
+   "kind": "law",
+   "title": "نقد خاتمی",
+   "text": "می‌گوید محمد خاتمی هنوز حکمرانی را از اجتهاد در سنت می‌خواهد و این با حکمرانی مدرن جور درنمی‌آید.",
+   "figures": [],
+   "case": null,
+   "roles": [],
+   "sources": [
+    "https://www.youtube.com/watch?v=ldzzH_bA9Vk"
+   ]
+  },
+  {
    "id": 3,
    "year": 1405,
    "date": "دی ۱۴۰۵",
