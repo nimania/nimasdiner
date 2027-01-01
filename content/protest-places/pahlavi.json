@@ -1,6 +1,18 @@
 {
  "slug": "pahlavi",
  "name": "دودمان پهلوی",
+ "portrait": {
+  "src": "/assets/atlas/pahlavi/emblem.webp",
+  "w": 760,
+  "h": 736,
+  "alt": "نشان شاهنشاهی ایران در دورهٔ پهلوی: دو شیر، سپر چهاربخشی و تاج",
+  "caption": "نشان شاهنشاهی ایران در دورهٔ پهلوی، بازطراحی.",
+  "label": "طرح",
+  "credit": "Sodacan",
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.fa",
+  "page": "https://commons.wikimedia.org/wiki/File:Imperial_Coat_of_Arms_of_Iran.svg"
+ },
  "about": "Thing",
  "sameAs": [
   "https://en.wikipedia.org/wiki/Pahlavi_dynasty"
