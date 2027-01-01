@@ -538,8 +538,9 @@ function finishHTML(dir){
   }
   html=html.replace(/(<nav aria-label="ناوبری اصلی" class="person-nav">.*?)(<a href="https:\/\/www\.youtube)/,'$1<a href="/atlas/">اطلس‌ها</a>$2');
   // Browser-side localization catches results generated after page load.
-  if(!selfContainedAtlas&&!html.includes('src="/nimasdiner/persian-digits.js"')){
-    html=html.replace(new RegExp("</body>","i"),'<script defer src="/nimasdiner/persian-digits.js"></script></body>');
+  const digitsSrc=rel.startsWith("/payamavaran/kermanconcert/")?"/persian-digits.js":"/nimasdiner/persian-digits.js";
+  if(!selfContainedAtlas&&!html.includes('src="'+digitsSrc+'"')){
+    html=html.replace(new RegExp("</body>","i"),'<script defer src="'+digitsSrc+'"></script></body>');
   }
   // Render crawled/static HTML text in Persian; leave markup, IDs, links, data and JS intact.
   html=persianizeHTML(html);
