@@ -34,7 +34,8 @@ const sitemapLocs = root => new Set([...read(root, "sitemap.xml").matchAll(/<loc
 
 // Owner approved on 2026-12-31 (the day this page was first published): one page moved into
 // «اطلس ایران». The old address must stay and forward to the new, indexable page.
-const moved = {"protest/baharestan/index.html":"iran/baharestan/index.html"};
+// Owner approved on 2027-01-01 (the day these pages were first published): living people join the atlas.
+const moved = {"protest/baharestan/index.html":"iran/baharestan/index.html","videos/motaharnia/index.html":"iran/motaharnia/index.html","videos/zeidabadi/index.html":"iran/zeidabadi/index.html"};
 const movedOk = rel => {
   const to = moved[rel];
   if (!to || !newPaths.has(to) || !newPaths.has(rel)) return false;

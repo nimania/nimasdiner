@@ -1,14 +1,14 @@
 // Pages of «اطلس ایران»: /iran/<slug>/ from content/protest-places/<slug>.json.
 // Events are plain HTML (readable without scripts); the script only traces one person or group.
 import fs from 'node:fs';
-import {pick,persons} from './my-videos.mjs';
+import {pick,personVideos,ownVideo} from './my-videos.mjs';
 const dir=new URL('../content/protest-places/',import.meta.url);
 const part=f=>fs.readFileSync(new URL(f,dir),'utf8');
 const fa=v=>String(v).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 const esc=v=>String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 // Videos are named, because «youtube.com» says nothing about who is speaking.
 const VIDEO={'https://www.youtube.com/watch?v=EUJPZhIGR0w':'مستند منوتو','https://www.youtube.com/watch?v=i8-BoWnuCgY':'مستند «سردار سپه»'};
-const host=u=>VIDEO[u]||new URL(u).hostname.replace(/^www\./,'');
+const host=u=>VIDEO[u]||(/youtube\.com\/watch\?v=/.test(u)?(ownVideo(u.split('v=')[1])?'جان کلام نیما، یوتیوب':'گفت‌وگوی اصلی، یوتیوب'):'')||new URL(u).hostname.replace(/^www\./,'');
 // Books and sources. An event names its book as "book":[["<id in content/books.json>","<pages>"]].
 const BOOKS=JSON.parse(fs.readFileSync(new URL('../content/books.json',import.meta.url),'utf8'));
 const book=id=>{const b=BOOKS.find(x=>x.id===id);if(!b)throw Error('No book '+id);return b};
@@ -21,7 +21,7 @@ function sites(P,where){
  const L=[...S].map(([n,m])=>[n,[...m]]).sort((a,b)=>b[1].length-a[1].length);
  return {n:L.reduce((a,x)=>a+x[1].length,0),html:L.map(([n,m])=>`<details class="sr" data-q="${esc([n,...m.flatMap(x=>x[1])].join(' '))}"><summary><strong>${/^[\w.-]+$/.test(n)?`<bdi dir="ltr">${n}</bdi>`:esc(n)}</strong> <span class="mute">${fa(m.length)} منبع</span></summary><ul>${m.map(([u,t])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(VIDEO[u]||t.slice(0,3).join('، ')+(t.length>3?` و ${fa(t.length-3)} رویداد دیگر`:''))}</a></li>`).join('')}</ul></details>`).join('\n')};
 }
-const SRC='.place .srcs{display:block;margin-top:44px;max-width:860px}.place .srcs .bk a:not(.rd),.place .srcs li a{text-underline-offset:4px}.place .srcs h2{font-size:24px;margin:30px 0 8px}.place .bk{padding:16px 0;border-top:1px solid var(--line);scroll-margin-top:16px}.place .bk:target{background:var(--soft);padding-inline:14px}.place .bk h3{font-size:20px;line-height:1.6;margin:0}.place .bk p{margin:4px 0;max-width:70ch}.place .rd{display:inline-block;margin:8px 0 2px;padding:9px 18px;border-radius:6px;background:#f0b64a;color:#131416;font-weight:700;text-decoration:none}.place .sr{border-top:1px solid var(--line)}.place .sr summary{padding:10px 0;cursor:pointer}.place .sr ul{margin:0 0 14px;padding-inline-start:22px}.place .sr li{margin:5px 0;line-height:1.8;overflow-wrap:anywhere}.place .sr[hidden],.place .bk[hidden]{display:none}';
+const SRC='.place .clm{display:grid;gap:4px;margin:14px 0;padding:12px 16px;border-inline-start:3px solid #f0b64a;background:#f0b64a14;border-radius:4px}.place .clm span{color:var(--mute);font-size:15px}.place .st::before{content:none!important;display:none}.place .st{background:none;border:1px solid #f0b64a;color:#f0b64a}.place .vl{border-top:1px solid var(--line)}.place .vl summary{cursor:pointer;min-height:46px;padding:10px 0;font-weight:650}.place .vl small{color:var(--mute);font-weight:400}.place .vl ul{list-style:none;margin:0 0 14px;padding:0}.place .vl li{padding:7px 0;border-top:1px solid var(--line)}.place.hub .grp{margin:48px 0 4px;font-size:28px}.place .srcs{display:block;margin-top:44px;max-width:860px}.place .srcs .bk a:not(.rd),.place .srcs li a{text-underline-offset:4px}.place .srcs h2{font-size:24px;margin:30px 0 8px}.place .bk{padding:16px 0;border-top:1px solid var(--line);scroll-margin-top:16px}.place .bk:target{background:var(--soft);padding-inline:14px}.place .bk h3{font-size:20px;line-height:1.6;margin:0}.place .bk p{margin:4px 0;max-width:70ch}.place .rd{display:inline-block;margin:8px 0 2px;padding:9px 18px;border-radius:6px;background:#f0b64a;color:#131416;font-weight:700;text-decoration:none}.place .sr{border-top:1px solid var(--line)}.place .sr summary{padding:10px 0;cursor:pointer}.place .sr ul{margin:0 0 14px;padding-inline-start:22px}.place .sr li{margin:5px 0;line-height:1.8;overflow-wrap:anywhere}.place .sr[hidden],.place .bk[hidden]{display:none}';
 // The list at the foot of a page.
 function pageSources(p){
  const B=new Map();for(const e of p.events)for(const [id,pg] of e.book||[]){book(id);B.set(id,(B.get(id)||0)+1)}
@@ -63,6 +63,20 @@ export function protestPlaces(atlas){
 // Front pages: one calm list. Every subject is one row: picture, name, sentence, one link.
 const CARDS=`.place.hub{max-width:980px}.place.hub h1{font-size:clamp(34px,4.4vw,54px);margin:14px 0 6px}.place.hub .intro{font-size:18px;line-height:1.9;color:var(--mute)}.cards{margin-top:34px;border-bottom:1px solid var(--line)}.place .card{display:grid;grid-template-columns:320px minmax(0,1fr);gap:0 32px;align-items:center;padding:24px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}.card .pic{display:block;aspect-ratio:16/9;background:#1b1e22;border-radius:4px;overflow:hidden}.card .pic>*{display:block;width:100%;height:100%;object-fit:cover}.card .pic img{filter:grayscale(1);transition:filter .2s}.card:hover .pic img,.card:focus-visible .pic img{filter:none}.place .card h2{color:#fff;font-size:26px;line-height:1.5;margin:0 0 4px;transition:color .15s}.place .card p{color:#c9c8c2;font-size:16px;line-height:1.85;max-width:48ch}.place .card:hover h2,.place .card:focus-visible h2{color:var(--gold)}@media(max-width:700px){.place .card{grid-template-columns:minmax(0,1fr);gap:14px;padding:20px 0 22px}.place .card h2{font-size:24px}}</style>`;
 const card=(href,name,text,pic,id='')=>`<a class="card" href="${href}"${id?` id="${id}"`:''}><span class="pic">${pic}</span><span><h2>${esc(name)}</h2><p>${esc(text)}</p></span></a>`;
+const theories=()=>{const d=new URL('../content/iran-theories/',import.meta.url);return fs.readdirSync(d).filter(f=>f.endsWith('.json')).sort().map(f=>JSON.parse(fs.readFileSync(new URL(f,d),'utf8')))};
+// One question, every view with its date, evidence on both sides. The page never says who is right.
+export function theoryPages(){
+ const P=places();
+ return theories().map(t=>{
+  const view=v=>{const p=P.find(x=>x.slug===v.who),e=p&&p.events.find(x=>x.id===v.event);if(!e||!e.claim)throw Error('Theory view '+v.who);return `<section class="tv"><h2><a href="/iran/${p.slug}/#e${e.id}">${esc(p.name)}</a></h2><p class="big">${esc(v.short)}</p><p>${esc(v.why)}</p><p class="mute">${esc(e.date)}؛ وضعیت: ${esc(e.claim.status)}</p>${clip({yt:e.own.yt,t:0,name:e.own.name}).replace('class="clip im"','class="clip im out"')}</section>`};
+  const ev=x=>{if(!/^https:/.test(x.src))throw Error('Evidence source');return `<li>${esc(x.text)} <span class="mute">${esc(x.date)}، <a href="${esc(x.src)}" target="_blank" rel="noopener noreferrer">${esc(host(x.src))}</a></span></li>`};
+  const body=`<div class="place theory"><a class="more" href="/iran/">اطلس ایران ←</a><p class="kick">رصد نظریه‌ها</p><h1>${esc(t.name)}</h1><p class="intro">${esc(t.intro)}</p><div class="tvs">${t.views.map(view).join('')}</div>
+<section class="srcs"><h2>کجا هم‌نظرند؟</h2><p>${esc(t.agree)}</p><h2>کجا اختلاف دارند؟</h2><p>${esc(t.differ)}</p></section>
+<div class="tvs"><section class="tv"><h2>شواهدی که احتمال را بالا می‌برد</h2><ul>${t.pro.map(ev).join('')}</ul></section><section class="tv"><h2>شواهدی که احتمال را پایین می‌آورد</h2><ul>${t.con.map(ev).join('')}</ul></section></div>
+<section class="srcs"><h2>نشانه‌هایی که باید دید</h2><ul>${t.signals.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h2>چگونه می‌سنجیم؟</h2><p>${esc(t.test)} موعد مقایسه: ${esc(t.due)}.</p><p class="mute">خلاصهٔ نظرها از ماست. نقل آن‌ها به معنی تأیید نیست و این صفحه به کسی توصیه‌ای نمی‌کند.</p></section></div>`;
+  return {route:`/iran/theories/${t.slug}/`,title:t.name,description:t.description,lastmod:t.lastmod,body,style:STYLE.replace('</style>',()=>part('dark.css')+CLIP+SRC+'.theory h1{max-width:900px}.tvs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px;margin:28px 0}.place .tv{display:block;border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin:0}.place .tv h2{margin:0 0 8px;font-size:21px}.place .tv .big{font-size:20px;font-weight:650;line-height:1.8}.place.theory ul{padding-inline-start:20px;margin:0}.place.theory li{margin:0 0 12px}.place.theory .srcs h2{font-size:23px;margin:26px 0 8px}</style>'),script:PLAYER};
+ });
+}
 const frontStyle=()=>STYLE.replace('</style>',()=>part('dark.css')+CARDS);
 const shahestan=()=>card('/atlas/shahestan/','شهستان پهلوی','شهری که قرار بود روی تپه‌های عباس‌آباد ساخته شود و نشد.','<img src="/assets/atlas/shahestan-card.webp" alt="" width="1200" height="675">','shahestan');
 const img=src=>`<img src="${esc(src)}" alt="" width="1024" height="576">`;
@@ -92,11 +106,12 @@ export function filmBank(){
 export function iranHub(){
  const P=fs.readdirSync(dir).filter(f=>f.endsWith('.json')).sort().map(f=>JSON.parse(fs.readFileSync(new URL(f,dir),'utf8')));
  const body=`<div class="place hub"><a class="more" href="/atlas/">اطلس‌ها ←</a><h1>اطلس ایران</h1><p class="intro">سرگذشت مکان‌ها، آدم‌ها و نام‌های ایران، با تاریخ و منبع.</p>
-<div class="cards">${P.map(p=>card(`/iran/${p.slug}/`,p.name,p.hub,img(p.card))).join('\n')}
-${persons().map(h=>card(`/videos/${h.slug}/`,h.name,h.person.card,img(h.cover))).join('\n')}
+<div class="cards">${P.filter(p=>!p.living).map(p=>card(`/iran/${p.slug}/`,p.name,p.hub,img(p.card))).join('\n')}
 ${shahestan()}
 ${card('/iran/films/','فیلم‌های تاریخی','فیلم‌های خبری و مستند قدیمی با مالکیت عمومی، آمادهٔ پخش.',img('/assets/atlas/reza-shah/ghatar-1943.webp'),'films')}
-${card('/iran/sources/','منابع و کتاب‌ها','کتاب‌ها، سندها و مقاله‌هایی که این اطلس بر آن‌ها تکیه دارد، با لینک.','<svg viewBox="0 0 320 180" aria-hidden="true"><rect width="320" height="180" fill="#1b1e22"/>'+[[70,60,22],[96,76,18],[118,50,26],[148,68,16],[168,56,24],[196,80,18],[218,62,28]].map(([x,y,w],i)=>`<rect x="${x}" y="${y}" width="${w}" height="${150-y}" fill="${i===2?'#f0b64a':i%2?'#4a4f57':'#6b717a'}"/>`).join('')+'<path d="M56 151H262" stroke="#8a8f97" stroke-width="2"/></svg>','sources')}</div></div>`;
+${card('/iran/sources/','منابع و کتاب‌ها','کتاب‌ها، سندها و مقاله‌هایی که این اطلس بر آن‌ها تکیه دارد، با لینک.','<svg viewBox="0 0 320 180" aria-hidden="true"><rect width="320" height="180" fill="#1b1e22"/>'+[[70,60,22],[96,76,18],[118,50,26],[148,68,16],[168,56,24],[196,80,18],[218,62,28]].map(([x,y,w],i)=>`<rect x="${x}" y="${y}" width="${w}" height="${150-y}" fill="${i===2?'#f0b64a':i%2?'#4a4f57':'#6b717a'}"/>`).join('')+'<path d="M56 151H262" stroke="#8a8f97" stroke-width="2"/></svg>','sources')}</div>
+<h2 class="grp">چهره‌های امروز</h2><p class="mute">چه گفتند، کِی گفتند و پیش‌بینی‌هایشان به کجا رسید.</p><div class="cards">${P.filter(p=>p.living).map(p=>card(`/iran/${p.slug}/`,p.name,p.hub,img(p.card))).join('\n')}</div>
+<h2 class="grp">رصد نظریه‌ها</h2><p class="mute">یک پرسش، چند نظر، شواهد دو طرف.</p><div class="cards">${theories().map(t=>card(`/iran/theories/${t.slug}/`,t.name,t.intro,img('/assets/atlas/theories-card.webp'))).join('\n')}</div></div>`;
  return {route:'/iran/',title:'اطلس ایران',description:'اطلس ایران: سرگذشت مکان‌ها، آدم‌ها و نام‌ها با تاریخ و منبع. از بهارستان و شهستان پهلوی شروع کنید.',lastmod:'2026-12-31',body,style:frontStyle(),script:''};
 }
 // The list of atlases at /atlas/.
@@ -155,7 +170,7 @@ function render(p,cases,prov,kin){
  let gap=false;
  const list=E.map((e,i)=>{
   const g=p.gap&&!gap&&e.year>=p.gap.before?(gap=true,`<p class="gapy" data-k="street">${esc(p.gap.text)}</p>`):'';
-  return g+`<details class="pv k-${e.kind}${thumb(e)?' ph':''}" id="e${e.id}" data-i="${i}" data-k="${e.kind}" data-who="${e.roles.map(r=>r[0]).join(' ')}"${e.id===p.open?' open':''}><summary><time>${esc(e.date)}</time><strong>${esc(e.title)}${e.film||e.clips?' <em class="vb">ویدئو</em>':''}</strong>${thumb(e)?`<img class="th" src="${e.photo.src}" alt="" width="96" height="60" loading="lazy">`:''}</summary><div class="pb"><p>${esc(e.text)}</p>`+(e.photo?figure(e.photo):'')+(e.film?film(e.film):'')+(e.clips||[]).map(clip).join('')+
+  return g+`<details class="pv k-${e.kind}${thumb(e)?' ph':''}" id="e${e.id}" data-i="${i}" data-k="${e.kind}" data-who="${e.roles.map(r=>r[0]).join(' ')}"${e.id===p.open?' open':''}><summary><time>${esc(e.date)}</time><strong>${esc(e.title)}${e.claim?` <em class="vb st">${esc(e.claim.status.split('،')[0])}</em>`:''}${e.film||e.clips?' <em class="vb">ویدئو</em>':''}</strong>${thumb(e)?`<img class="th" src="${e.photo.src}" alt="" width="96" height="60" loading="lazy">`:''}</summary><div class="pb"><p>${esc(e.text)}</p>`+(e.photo?figure(e.photo):'')+(e.film?film(e.film):'')+(e.clips||[]).map(clip).join('')+(e.claim?`<p class="clm"><b>وضعیت: ${esc(e.claim.status)}</b><span>موعد: ${esc(e.claim.due)}</span><span>چگونه می‌سنجیم: ${esc(e.claim.test)}</span></p>`:'')+(e.own?clip({yt:e.own.yt,t:0,name:e.own.name}).replace('class="clip im"','class="clip im out"'):'')+
    e.figures.map(v=>`<p><b>${esc(v[0])}</b> <span class="mute">${esc(v[1])}</span></p>`).join('')+
    (e.roles.length?`<div class="rl">${e.roles.map(r=>btn(r[0],r[1])).join('')}</div>`:'')+
    (kin.ev[e.id]||[]).map(v=>`<p><a href="${esc(v[0])}">${esc(v[1])} ←</a></p>`).join('')+
@@ -169,15 +184,18 @@ function render(p,cases,prov,kin){
   (N[k].elsewhere.length?`<p class="mute" style="margin-top:10px">در پرونده‌های دیگر اطلس</p>`+N[k].elsewhere.map(x=>`<a class="rel" href="${caseLink(x.case)}"><strong>${esc(x.role)}</strong><small>${esc(cases[x.case].title)}، ${esc(cases[x.case].date)}</small></a>`).join(''):'')+
   `<button type="button" class="pn" data-clear>پاک‌کردن</button></div>`).join('');
  const gallery=p.photoOrder?`<div class="galw"><button type="button" class="ga" data-g="-1" aria-label="عکس‌های قبلی">›</button><div class="gal" role="group" aria-label="عکس‌ها به ترتیب سال">${p.photoOrder.map(id=>E.find(e=>e.id===id)).map(e=>`<a href="#e${e.id}"><img src="${e.photo.src}" alt="${esc(e.photo.alt)}" width="${e.photo.w}" height="${e.photo.h}" loading="lazy"><span>${esc(e.photo.when)}</span></a>`).join('')}</div><button type="button" class="ga" data-g="1" aria-label="عکس‌های بعدی">‹</button></div>`:'';
- const body=`<div class="place"><a class="more" href="/iran/">اطلس ایران ←</a>${p.portrait?'<div class="who"><div>':''}<p class="kick">${esc(p.kicker)}</p><h1>${esc(p.title).replace(/؛ (.+)$/,'؛ <span style="display:inline-block">$1</span>')}</h1>
+ const views=p.living?theories().filter(t=>t.views.some(v=>v.who===p.slug)):[],own=p.living&&personVideos(p.slug);
+ const body0=`<div class="place"><a class="more" href="/iran/">اطلس ایران ←</a>${p.portrait?'<div class="who"><div>':''}<p class="kick">${esc(p.kicker)}</p><h1>${esc(p.title).replace(/؛ (.+)$/,'؛ <span style="display:inline-block">$1</span>')}</h1>
 <p class="intro">${fa(E.length)} ${esc(p.intro)}</p>${p.portrait?`</div>${face(p.portrait)}</div>`:''}
 <div class="pf" role="group" aria-label="چه رویدادهایی دیده شود"><button type="button" class="pn" data-f="" aria-pressed="true"><b>همه</b> <small>${fa(E.length)}</small></button>${Object.keys(KIND).filter(count).map(k=>`<button type="button" class="pn k-${k}" data-f="${k}" aria-pressed="false"><b>${KIND[k]}</b> <small>${fa(count(k))}</small></button>`).join('')}</div>
-${p.live?part('live.html'):p.life?part('life.html'):''}${gallery}${strip}
+${p.live?part('live.html'):p.life?part('life.html'):''}${gallery}${p.living?'':strip}
 <div class="pw"><div><p class="hint">روی هر رویداد بزنید تا متن و منبع آن باز شود.${E.some(e=>e.film||e.clips)?' رویدادهایی که نشان <em class="vb">ویدئو</em> دارند، ویدئو هم دارند.':''}</p>${list}</div><aside class="pside" aria-label="آدم‌ها و گروه‌ها">${kin.box}${p.videos?`<h2>ویدئو</h2>${p.videos.map(clip).join('')}`:''}<div aria-live="polite">${cards}</div><p class="mute">روی هر نام بزنید تا رویدادهای او روشن شود و صفحه به اولین آن‌ها برود.</p><h2>آدم‌ها</h2><div class="rl">${names('person')}</div><h2>گروه‌ها و نیروها</h2><div class="rl">${names('group')}</div></aside></div>${talk(p)}
 <p class="mute note">سند، عکس یا اصلاحی دارید؟ دکمهٔ زیر هر رویداد، تلگرام نیما افشارنادری را باز می‌کند. پیام خصوصی است و خودکار در این صفحه منتشر نمی‌شود. لطفاً منبع را هم بنویسید.</p>
 ${p.sourceNote?`<p class="mute note">${esc(p.sourceNote)}</p>`:''}
 ${pageSources(p)}
 <p class="mute note">آمدن نام هر کس فقط یعنی منبع، نقش نوشته‌شده را برایش ثبت کرده است؛ نه داوری دربارهٔ او. فهرست کامل نیست و رویدادی که منبع نداشته نیامده است. روش و محدودیت‌ها در <a href="/atlas/protests/#method">اطلس اعتراضات</a> آمده است.</p></div>`;
+ // Living people: no cast list, no protest-atlas method note; their videos and the questions they are compared on instead.
+ const body=p.living?body0.replace(/<p class="mute">روی هر نام بزنید[\s\S]*?<\/aside>/,()=>(views.length?`<h2>در رصد نظریه‌ها</h2>${views.map(t=>`<a class="rel" href="/iran/theories/${t.slug}/"><strong>${esc(t.name)}</strong></a>`).join('')}`:'')+'</aside>').replace(/فهرست کامل نیست[\s\S]*?آمده است\./,'').replace('<section class="srcs" id="sources">',()=>own?`<section class="srcs" id="videos"><h2>${fa(own.count)} ویدئوی نیما دربارهٔ ${esc(p.name)}</h2><p class="mute">دسته‌بندی از روی عنوان ویدئوهاست. ویدئوها در یوتیوب باز می‌شوند.</p><div class="vt">${own.latest.map(x=>clip({yt:x.id,t:0,name:x.title}).replace('class="clip im"','class="clip im out"')).join('')}</div>${own.lists}</section><section class="srcs" id="sources">`:'<section class="srcs" id="sources">'):body0;
  return {route:`/iran/${p.slug}/`,title:p.title,description:p.description,lastmod:p.lastmod,body,style:schema(p,kin.others)+(p.live||p.life?STYLE.replace('</style>',()=>part('live.css')+part('dark.css')+CLIP+SRC+'</style>'):STYLE.replace('</style>',()=>part('dark.css')+CLIP+SRC+'</style>')),script:PLAYER+(p.live||p.life?SCRIPT+liveScript(p,prov):SCRIPT)};
 }
 // The living square: same events, crowd sizes as dots. See content/protest-places/live.js.
