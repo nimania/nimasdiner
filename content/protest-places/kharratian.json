@@ -30,6 +30,36 @@
  "entities": {},
  "events": [
   {
+   "id": 3,
+   "year": 1405,
+   "date": "۲۵ آذر ۱۴۰۵",
+   "kind": "law",
+   "title": "گفت‌وگو بله، معاملهٔ بزرگ نه",
+   "text": "کاهش تنش و گفت‌وگو با آمریکا را ممکن می‌داند، ولی می‌گوید معاملهٔ بزرگی که امنیت ایران را تضمین کند از آن درنمی‌آید. در همین برنامه گفت ایران در نهایت با آمریکا معامله‌ای می‌کند؛ اندازه و زمانش را نگفت.",
+   "figures": [],
+   "case": null,
+   "roles": [],
+   "sources": [
+    "https://open.spotify.com/episode/3c1ryzTfxY0mBbVWUJthVO",
+    "https://www.youtube.com/watch?v=ltjqe5KQHow"
+   ]
+  },
+  {
+   "id": 2,
+   "year": 1405,
+   "date": "۲۵ آذر ۱۴۰۵",
+   "kind": "law",
+   "title": "چین نیرو نمی‌فرستد؛ کمک پنهان ممکن است",
+   "text": "از گفت‌وگویی علنی با سفیر چین نقل می‌کند که پکن برای ایران وتو کرده، ولی نیرو نمی‌فرستد. به برداشت او کمک اطلاعاتی و لجستیکی، اگر محرمانه بماند، ممکن است.",
+   "figures": [],
+   "case": null,
+   "roles": [],
+   "sources": [
+    "https://open.spotify.com/episode/3c1ryzTfxY0mBbVWUJthVO",
+    "https://www.youtube.com/watch?v=ltjqe5KQHow"
+   ]
+  },
+  {
    "year": 1404,
    "date": "این سال‌ها",
    "kind": "life",
