@@ -1611,6 +1611,10 @@
     {
      "label": "راهنمای حسابداری رستوران",
      "path": "guides/restaurant-accounting/"
+    },
+    {
+     "label": "باز کردن و بستن رستوران؛ چه کسی چه چیزی را نگاه می‌کند",
+     "path": "reading/restaurant-opening-closing-checklist/"
     }
    ]
   },
@@ -2022,6 +2026,10 @@
     {
      "label": "فرم تحویل شیفت",
      "path": "kits/shift-handover/"
+    },
+    {
+     "label": "باز کردن و بستن رستوران؛ چه کسی چه چیزی را نگاه می‌کند",
+     "path": "reading/restaurant-opening-closing-checklist/"
     }
    ]
   },
