@@ -14,7 +14,11 @@ export function checkDot(before,after,files){
  let made=0,changed=0;
  for(const f of files.filter(f=>f.startsWith('content/protest-places/')&&f.endsWith('.json'))){
   const o=J(before,f),n=J(after,f);if(!n){say('صفحه حذف نمی‌شود: '+f);continue}
-  if(!n.living||(o&&!o.living)){say('فقط صفحهٔ افراد زنده: '+f);continue}
+  // Historical pages (places, people of history, organisations): only new sourced events before 1357 may be added; nothing else changes.
+  if(o&&!o.living&&!n.living){const rest=({events,lastmod,...x})=>x,top=Math.max(...o.events.map(e=>e.id)),K=new Set(o.events.map(e=>e.kind)),add=n.events.filter(e=>!o.events.some(p=>p.id===e.id));
+   if(!same(rest(o),rest(n)))say(f+': در صفحهٔ تاریخی فقط رویداد اضافه می‌شود');if(o.events.some(e=>!same(e,n.events.find(p=>p.id===e.id))))say(f+': رویدادهای قبلی عوض یا حذف نمی‌شود');if(new Set(n.events.map(e=>e.id)).size!==n.events.length)say(f+': شناسهٔ تکراری');if(add.length>3)say(f+': هر نوبت حداکثر سه رویداد');
+   for(const e of add){changed++;const w=f.slice(23,-5)+' '+e.id;if(!Number.isInteger(e.id)||e.id<=top||!Number.isInteger(e.year)||!e.date||!e.title||!e.text)say(w+': شناسهٔ تازه و بزرگ‌تر، سال، تاریخ، عنوان و متن لازم است');if(e.year>=1357||e.year<1100)say(w+': فقط پیش از ۱۳۵۷');if(!K.has(e.kind))say(w+': نوع ناشناخته');if(e.title?.length>60)say(w+': عنوان بلندتر از ۶۰ نویسه');if(e.text?.length>280)say(w+': متن بلندتر از ۲۸۰ نویسه');if(e.photo)say(w+': عکس را Claude یا مالک می‌گذارد');src(e.sources,w);words(e.title+' '+e.text,w)}continue}
+  if(!n.living||(o&&!o.living)){say('صفحهٔ تازهٔ تاریخی با Claude است: '+f);continue}
   if(n.slug+'.json'!==path.basename(f)||(o&&o.slug!==n.slug))say('نشانی عوض نمی‌شود: '+f);
   if(!o){made++;if(n.events.length<2)say(f+': صفحهٔ تازه دست‌کم دو گفته می‌خواهد');if(n.portrait)say(f+': عکس را مالک می‌دهد')}
   else if(!same(o.portrait,n.portrait))say(f+': عکس عوض نمی‌شود');
