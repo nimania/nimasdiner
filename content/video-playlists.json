@@ -587,5 +587,25 @@
   "person": {
    "topics": []
   }
+ },
+ {
+  "slug": "sohrab-delangizan",
+  "name": "سهراب دل‌انگیزان",
+  "lists": [],
+  "match": "سهراب دل‌انگیزان",
+  "quiet": true,
+  "person": {
+   "topics": []
+  }
+ },
+ {
+  "slug": "ahmad-vahidi",
+  "name": "احمد وحیدی",
+  "lists": [],
+  "match": "احمد وحیدی",
+  "quiet": true,
+  "person": {
+   "topics": []
+  }
  }
 ]
