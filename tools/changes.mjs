@@ -139,6 +139,6 @@ export const changesFeed=items=>JSON.stringify({items:items.slice(0,120).map(({i
 const BELL='<div class="bell"><a href="/tazeha/" aria-label="تازه‌های نیمانیا"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7 2.5 8h-17C3.500 16 6 15 6 9z"/><path d="M10 20.500a2.200 2.200 0 0 0 4 0"/></svg><span class="bn" hidden></span></a></div>';
 export function addBell(pages){
  let n=0;for(const p of pages){if(!/\.html$/.test(p.path)||p.content.includes('id="sealed"'))continue;const at='</nav>\n</div></header>';if(!p.content.includes('<header class="top">')||p.content.split(at).length!==2)continue;
-  p.content=p.content.replace(at,()=>'</nav>\n'+BELL+'\n</div></header>').replace('</head>','<link rel="stylesheet" href="/assets/personal/bell.css"></head>').replace('</body>','<script src="/assets/personal/bell.js" defer></script></body>');n++}
+  p.content=p.content.replace(at,()=>'</nav>\n'+BELL+'\n</div></header>').replace('</head>','<link rel="stylesheet" href="/assets/bell/bell.css"></head>').replace('</body>','<script src="/assets/bell/bell.js" defer></script></body>');n++}
  if(!n)throw Error('Bell not placed');return n;
 }
