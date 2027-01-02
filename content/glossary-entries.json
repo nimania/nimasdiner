@@ -2943,7 +2943,7 @@
    "related": [
     "inventory-count",
     "inventory-turnover",
-    "par-cooking",
+    "par-level",
     "waste",
     "working-capital"
    ],
