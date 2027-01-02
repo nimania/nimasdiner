@@ -4,7 +4,7 @@
  "name": "بهارستان",
  "title": "بهارستان؛ یک میدان، ۱۵۰ سال",
  "description": "میدان بهارستان تهران از ۱۲۵۸ تا امروز: ساختن و سوختن بناها، قانون و سیاست، کتابخانه و سازفروش‌ها، تجمع‌ها و جنگ، در ۴۶ رویداد با منبع.",
- "lastmod": "2027-01-01",
+ "lastmod": "2027-01-02",
  "away": [
   1357,
   1383,
@@ -402,6 +402,23 @@
    "say": "مجسمه‌ای که بعدها دو بار پایین کشیده شد.",
    "fx": "mark",
    "id": 8
+  },
+  {
+   "id": 47,
+   "year": 1309,
+   "date": "۱۳۰۹",
+   "kind": "law",
+   "title": "قانون حفظ آثار ملی در مجلس",
+   "text": "مجلس شورای ملی در دوره‌ای که در ساختمان بهارستان مستقر بود، قانون حفظ آثار ملی را تصویب کرد. این قانون برای ثبت آثار و نظارت بر مرمت و تغییر بناهای ثبت‌شده مقررات گذاشت.",
+   "figures": [],
+   "case": null,
+   "roles": [],
+   "sources": [
+    "https://amagestate.com/legal/law-on-preservation-of-national-monuments/",
+    "https://www.iranicaonline.org/articles/conservation-and-restoration-of-persian-monuments/",
+    "https://www.iranicaonline.org/articles/baharestan-central-tehran/"
+   ],
+   "say": "ثبت و حفاظت آثار تاریخی موضوع قانون شد."
   },
   {
    "year": 1310,
