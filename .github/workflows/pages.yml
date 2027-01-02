@@ -22,6 +22,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Fetch recent history for the change list (/tazeha/)
+        run: git fetch --no-tags --shallow-since="$(date -u -d '45 days ago' +%F)" origin "$GITHUB_SHA"
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -93,6 +95,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Fetch recent history for the change list (/tazeha/)
+        run: git fetch --no-tags --shallow-since="$(date -u -d '45 days ago' +%F)" origin "$GITHUB_SHA"
       - uses: actions/setup-node@v4
         with:
           node-version: '22'

@@ -1,0 +1,14 @@
+.bell{position:relative}
+.bell>a{position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:#fff}
+.bell>a:hover,.bell>a[aria-expanded=true]{background:#303236;color:#ffce25}
+.bell>a:focus-visible{outline:2px solid #ffce25;outline-offset:2px}
+.bell .bn{position:absolute;top:1px;inset-inline-end:0;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#d3261a;color:#fff;font-size:12.5px;font-weight:800;line-height:20px;text-align:center}
+.bell .bn[hidden]{display:none}
+.bell-box{position:absolute;z-index:60;top:52px;inset-inline-end:0;width:min(380px,calc(100vw - 32px));max-height:min(70vh,560px);overflow:auto;background:#fff;color:#1b1c1e;border-radius:12px;box-shadow:0 12px 40px #0006;text-align:start}
+.bell-box p{margin:0;padding:12px 16px;font-weight:800;border-bottom:1px solid #e3e5e8}
+.bell-box a{display:block;padding:11px 16px;color:inherit;text-decoration:none;border-bottom:1px solid #eceef0;line-height:1.7;font-size:15px}
+.bell-box a:hover,.bell-box a:focus-visible{background:#f1f3f5}
+.bell-box a.new{background:#fff8dc}
+.bell-box a small{display:block;color:#5b6067;font-size:13.5px}
+.bell-box a.all{position:sticky;bottom:0;background:#1b1c1e;color:#fff;text-align:center;font-weight:700}
+@media (max-width:900px){.top .bell{order:1}.top nav{order:2}}
