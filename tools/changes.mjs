@@ -168,3 +168,13 @@ export function addBell(pages){
   p.content=p.content.replace(at,()=>'</nav>\n'+BELL+'\n</div></header>').replace('</head>','<link rel="stylesheet" href="/assets/bell/bell.css"></head>').replace('</body>','<script src="/assets/bell/bell.js" defer></script></body>');n++}
  if(!n)throw Error('Bell not placed');return n;
 }
+
+// Pages of the personal shell that had no structured data get a plain WebPage and breadcrumb (additive; titles and addresses stay as they are).
+export function addStructured(pages){
+ const H='https://nimania.net',T=new Map(pages.map(p=>['/'+p.path.replace(/index\.html$/,''),p]));
+ for(const p of pages){if(!p.index||!/index\.html$/.test(p.path)||p.path==='index.html'||p.content.includes('application/ld+json')||!p.content.includes('<header class="top">'))continue;
+  const u='/'+p.path.replace(/index\.html$/,''),name=x=>(x.title||'').split(' | ')[0],trail=[{name:'خانه',item:H+'/'}];let at='/';
+  for(const s of u.split('/').filter(Boolean)){at+=s+'/';const q=T.get(at);if(q?.index)trail.push({name:name(q),item:H+at})}
+  const ld=[{'@context':'https://schema.org','@type':'WebPage',name:name(p),description:p.description,url:H+u,inLanguage:'fa',isPartOf:{'@type':'WebSite',name:'نیمانیا',url:H+'/'},author:{'@type':'Person',name:'نیما افشارنادری',url:H+'/nima/'}},{'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:trail.map((x,i)=>({'@type':'ListItem',position:i+1,...x}))}];
+  p.content=p.content.replace('</head>',()=>'<script type="application/ld+json">'+JSON.stringify(ld).replace(/</g,'\\u003c')+'</script></head>');}
+}
