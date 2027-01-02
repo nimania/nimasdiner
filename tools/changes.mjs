@@ -63,6 +63,7 @@ export function compare(file,a,b){ // a: state before (null when the file is new
   if(!b)gone('iran',1,'پرسش از نظریه‌ها','/iran/theories/');
   else if(!a)put('add','iran','این پرسش را باز کردم',b.name,b.intro,url);
   else{
+   if(b.now&&a.now?.text!==b.now.text)put('edit','iran','وضع تازه را بالای این پرسش نوشتم',b.name,b.now.date+'. '+b.now.text,url);
    for(const [k,w] of [['intro','معرفی'],['agree','بخش «سر چه چیزی هم‌نظرند»'],['differ','بخش «اختلاف کجاست»']]){const F=fresh(a[k],b[k]);if(F)put('edit','iran',`${w} را در این پرسش تغییر دادم`,b.name,`متن تازه: «${cut(F,170)}»`,url)}
    {const id=v=>v.claim||v.who+v.event,A=new Map((a.views||[]).map(v=>[id(v),v]));for(const v of b.views||[]){const o=A.get(id(v));if(!o)put('add','iran',`این نظر را به «${b.name}» اضافه کردم`,v.short||v.claim,v.why,url,['vw'+m[1],`نظر در «${b.name}»`]);else if(o.short!==v.short||o.why!==v.why)put('edit','iran',`این نظر را در «${b.name}» تغییر دادم`,v.short||v.claim,`متن تازه: «${cut(fresh(o.why,v.why)||v.short,170)}»`,url,['ve'+m[1],`نظر تغییرکرده در «${b.name}»`])}
     gone('iran',(a.views||[]).filter(v=>!(b.views||[]).some(x=>id(x)===id(v))).length,`نظر از «${b.name}»`,url)}
@@ -111,6 +112,7 @@ export function compare(file,a,b){ // a: state before (null when the file is new
    else if(c.result?.mark&&o.result?.mark!==c.result.mark)put('edit','iran',`نتیجهٔ این پیش‌بینی ${w} را ثبت کردم: ${c.result.mark}`,c.text,c.result.why,at,['mark','نتیجه در کارنامه']);}
   gone('iran',a.claims.filter(x=>!b.claims.some(y=>y.id===x.id)).length,'پیش‌بینی از کارنامه',url);
  }
+ if(a&&b.now&&a.now?.text!==b.now.text&&(f==='scenarios'||f==='karname'))put('edit','iran','وضع تازه را بالای این صفحه نوشتم',f==='karname'?'کارنامهٔ پیش‌بینی‌ها':'نقشهٔ سناریوها',b.now.date+'. '+b.now.text,`/iran/${f}/`);
  const L=LISTS.find(x=>x[0]===f);
  if(L&&a){
   const [,k,key,cat,what,many,title,text,url,hub]=L,X=arr(a,k).filter(pub),Y=arr(b,k).filter(pub),A=by(X,key),B=by(Y,key);
