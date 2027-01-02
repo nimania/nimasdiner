@@ -17,7 +17,9 @@
     var h = document.createElement("p"); h.textContent = "تازه‌های نیمانیا"; box.appendChild(h);
     items.slice(0, 8).forEach(function (x) {
       var a = document.createElement("a"), s = document.createElement("small");
-      a.href = x.url; a.textContent = x.text; if (fresh[x.id]) a.className = "new";
+      a.href = x.url; [["span", x.k, "k"], ["b", x.t, ""], ["span", x.x, "x"]].forEach(function (y) { if (!y[1]) return; var n = document.createElement(y[0]); n.className = y[2]; n.textContent = y[1]; a.appendChild(n); });
+      if (/^https:/.test(x.url)) { a.target = "_blank"; a.rel = "noopener"; }
+      if (fresh[x.id]) a.className = "new";
       s.textContent = ago(x.at); a.appendChild(s); box.appendChild(a);
     });
     var all = document.createElement("a"); all.className = "all"; all.href = "/tazeha/"; all.textContent = "همهٔ تازه‌ها"; box.appendChild(all);

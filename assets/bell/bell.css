@@ -10,5 +10,6 @@
 .bell-box a:hover,.bell-box a:focus-visible{background:#f1f3f5}
 .bell-box a.new{background:#fff8dc}
 .bell-box a small{display:block;color:#5b6067;font-size:13.5px}
+.bell-box a b,.bell-box a span{display:block}.bell-box .k{font-size:13px;color:#5b6067}.bell-box .x{font-size:14px;line-height:1.75;color:#3c4046}
 .bell-box a.all{position:sticky;bottom:0;background:#1b1c1e;color:#fff;text-align:center;font-weight:700}
 @media (max-width:900px){.top .bell{order:1}.top nav{order:2}}
