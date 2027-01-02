@@ -2,12 +2,16 @@
 // HTML is imported from nimania/nimaafsharnaderi with tools/import-personal-home.py.
 import fs from 'node:fs';
 import {channelPage,hubPages,janKalamBlock,jananPage,programmeList} from './my-videos.mjs';
+import {changeList,checkLinks,changesPage,changesFeed,addBell} from './changes.mjs';
 import {protestPlaces,iranHub,atlasHub,filmBank,sourcesPage,bookPages,theoryPages,karnamePage,ratingPage,peopleJSON,homeSlide,HOMECSS,eventsPage,peoplePage,theoriesHub,relationsPage,scenariosPage,signalsPage} from './protest-places.mjs';
 const read=name=>fs.readFileSync(new URL('../content/personal-home/'+name,import.meta.url),'utf8');
 const pick=(html,re)=>{const m=html.match(re);if(!m)throw Error('Personal page metadata missing');return m[1];};
+const OTHER=JSON.parse(fs.readFileSync(new URL('../content/jan-kalam.json',import.meta.url),'utf8')).episodes.filter(e=>e.programme&&e.programme!=='jan-kalam');
 function personalPages(date){
  return [['index.html','home.html'],['nima/index.html','nima.html'],['social-responsibility/index.html','social-responsibility.html'],['projects/index.html','projects.html'],['projects/retro/index.html','project-retro.html'],['projects/pendar/index.html','project-pendar.html'],['projects/pishkhan/index.html','project-pishkhan.html'],['projects/graffiti/index.html','project-graffiti.html'],['projects/websites/index.html','project-websites.html'],['projects/badbadak/index.html','project-badbadak.html'],['projects/reading-research/index.html','project-reading-research.html'],['social-responsibility/isar/index.html','isar.html'],['social-responsibility/unesco/index.html','unesco.html'],['videos/index.html','videos.html'],['writing/index.html','writing.html'],['ketab/index.html','ketab.html'],['references/index.html','references.html'],['references/hirschman-exit-voice-loyalty/index.html','reference-hirschman.html'],['references/olson-logic-of-collective-action/index.html','reference-olson.html'],['references/atabaki-authoritarian-modernization/index.html','reference-atabaki.html'],['jostoju/index.html','jostoju.html'],['jadval/index.html','jadval.html'],['nameh/index.html','nameh.html'],['social-responsibility/report-2010/index.html','report-2010.html']].map(([path,file])=>{
   let content=read(file);
+  // The upstream writing list puts every programme text under /jan-kalam/; texts of other programmes live at /<programme>/<slug>/.
+  for(const e of OTHER)content=content.replaceAll('/jan-kalam/'+e.slug+'/','/'+e.programme+'/'+e.slug+'/');
   // Keep the Diner entry visible on the personal homepage even after refreshing upstream content.
   if(file==='home.html'){
    content=content.replace('<li><a href="/diner/">نیما داینر</a></li>','<li><a class="diner-nav-link" href="/diner/">نیما داینر <span aria-hidden="true">↗</span></a></li>');
@@ -53,6 +57,7 @@ export function stagePersonalHome(pages, catalog, collections, date){
  pages.splice(pages.indexOf(root),1,...personalPages(date),diner);
  addSeries(pages,date);
  addAtlases(pages);
+ addBell(pages);
 }
 
 // Keep the personal site shell in sync with future imports, including asset versions.
@@ -112,6 +117,11 @@ export function addAtlases(pages){
    Object.assign(pages.find(p=>p.path===x.route.slice(1)+'index.html'),{lastmod:x.lastmod,unlisted:!listProtests,...(x.noindex?{index:false}:{})});
    if(x.noindex){const p=pages.find(p=>p.path===x.route.slice(1)+'index.html');p.content=p.content.replace('<meta name="robots" content="index,follow">','<meta name="robots" content="noindex,follow">')}
  }
+ // «تازه‌های نیمانیا» and its bell (owner's request, 2 Jan 2027): written by the git history of content/, see tools/changes.mjs.
+ const news=checkLinks(changeList(),pages),nx=changesPage(news);
+ page(nx.route,nx.title,nx.description,nx.body,nx.style,nx.script);
+ pages.find(p=>p.path==='tazeha/index.html').lastmod=news[0]?.at.slice(0,10)||'2027-01-02';
+ pages.push({path:'tazeha/feed.json',content:changesFeed(news),index:false});
  // Sealed pages: content/sealed/<address>.json holds only encrypted text. It opens with the owner's pass phrase (or his full link),
  // and neither is ever in this repository. Not listed, not indexed, not linked from any page.
  for(const f of fs.readdirSync(new URL('../content/sealed/',import.meta.url)).filter(f=>f.endsWith('.json'))){
